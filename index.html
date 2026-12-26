@@ -1,1 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steadfast Courier Ltd. — HR Work Report Portal Enterprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --sf-primary: #00A66C;
+      --sf-primary-dark: #007A50;
+      --sf-accent: #10B981;
+      --sf-bg-dark: #040B12;
+      --sf-card-dark: #081522;
+      --sf-card-2: #0C2033;
+      --sf-input-dark: #0E2338;
+      --sf-border-dark: rgba(16, 185, 129, 0.25);
+      --sf-bg-light: #F1F6F4;
+      --sf-surface-light: #FFFFFF;
+      --sf-border-light: #D7E4DF;
+      --sf-text: #F8FAFC;
+      --sf-muted: #94A3B8;
+      --sf-danger: #EF4444;
+      --sf-warning: #F59E0B;
+      --sf-info: #0EA5E9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      background: radial-gradient(circle at 50% 0%, rgba(0, 166, 108, 0.24), transparent 55%), linear-gradient(180deg, #040B12 0%, #05111B 100%);
+      color: var(--sf-text);
+      min-height: 100vh;
+    }
+    body.light-mode { background: var(--sf-bg-light); color: #0F172A; }
 
+    /* Auth */
+    .auth-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px 14px; }
+    .top-controls { position: fixed; top: 14px; right: 14px; display: flex; gap: 8px; z-index: 90; }
+    .auth-card {
+      width: 100%; max-width: 480px; background: rgba(8, 21, 34, 0.96);
+      border: 1px solid var(--sf-border-dark); border-radius: 22px; padding: 26px 24px;
+      box-shadow: 0 26px 65px rgba(0,0,0,0.7); backdrop-filter: blur(12px);
+    }
+    body.light-mode .auth-card { background: var(--sf-surface-light); border-color: var(--sf-border-light); color: #0F172A; }
+    .auth-header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .logo-box {
+      width: 54px; height: 54px; border-radius: 14px;
+      background: linear-gradient(145deg, #07221B, #0B1926); border: 1px solid rgba(16, 185, 129, 0.35);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .auth-header h1 { font-size: 20px; font-weight: 800; }
+    .auth-header p { font-size: 12.5px; color: var(--sf-muted); margin-top: 3px; }
+    .tab-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .tab-btn {
+      padding: 10px 12px; border-radius: 11px; border: 1px solid rgba(148,163,184,0.28);
+      background: transparent; color: inherit; font-weight: 700; font-size: 13.5px; cursor: pointer;
+    }
+    .tab-btn.active { background: linear-gradient(180deg, #10B981 0%, #00A66C 100%); border-color: transparent; color: #fff; }
+    .grid-2-inp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3-inp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .fg { margin-bottom: 12px; }
+    .fg label { display: block; font-size: 12px; font-weight: 600; color: #CBD5E1; margin-bottom: 5px; }
+    body.light-mode .fg label { color: #334155; }
+    .fc {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.25);
+      background: var(--sf-input-dark); color: #fff; font-size: 13.5px; font-family: inherit; outline: none;
+    }
+    body.light-mode .fc { background: #F8FAFC; color: #0F172A; border-color: #CBD5E1; }
+    .fc:focus { border-color: var(--sf-accent); box-shadow: 0 0 0 3px rgba(0,166,108,0.2); }
+    .submit-btn {
+      width: 100%; padding: 12px; border: none; border-radius: 12px;
+      background: linear-gradient(180deg, #10B981 0%, #008F5D 100%); color: #fff;
+      font-size: 14.5px; font-weight: 800; cursor: pointer; margin-top: 4px;
+    }
+    .auth-msg { font-size: 12.5px; margin-top: 10px; min-height: 18px; }
+
+    /* Shell */
+    .app-shell { display: none; min-height: 100vh; }
+    .app-shell.active { display: flex; }
+    .sidebar {
+      width: 270px; background: #061018; border-right: 1px solid var(--sf-border-dark);
+      padding: 18px 14px; display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; z-index: 50;
+      transition: transform 0.2s ease;
+    }
+    body.light-mode .sidebar { background: #FFFFFF; border-color: var(--sf-border-light); color: #0F172A; }
+    .nav { display: flex; flex-direction: column; gap: 5px; margin-top: 16px; flex: 1; overflow-y: auto; }
+    .nav-btn {
+      width: 100%; text-align: left; padding: 10px 13px; border-radius: 10px; border: none;
+      background: transparent; color: #CBD5E1; font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    body.light-mode .nav-btn { color: #334155; }
+    .nav-btn:hover { background: rgba(16,185,129,0.12); color: #fff; }
+    body.light-mode .nav-btn:hover { color: #0F172A; }
+    .nav-btn.active { background: var(--sf-primary); color: #fff; }
+    .main { margin-left: 270px; flex: 1; min-width: 0; }
+    .topbar {
+      min-height: 68px; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between;
+      background: rgba(8, 21, 34, 0.93); border-bottom: 1px solid var(--sf-border-dark);
+      position: sticky; top: 0; z-index: 35; gap: 10px; flex-wrap: wrap; backdrop-filter: blur(10px);
+    }
+    body.light-mode .topbar { background: #FFFFFF; border-color: var(--sf-border-light); color: #0F172A; }
+    .btn {
+      padding: 7px 12px; border-radius: 9px; border: 1px solid rgba(148,163,184,0.28);
+      background: var(--sf-input-dark); color: #fff; font-weight: 600; font-size: 12px; cursor: pointer;
+    }
+    body.light-mode .btn { background: #fff; color: #0F172A; border-color: #CBD5E1; }
+    .btn-primary { background: var(--sf-primary); border-color: var(--sf-primary); color: #fff; }
+    .btn-danger { background: rgba(239,68,68,0.16); border-color: transparent; color: #FCA5A5; }
+    body.light-mode .btn-danger { color: #B91C1C; }
+    .content { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .kpi {
+      background: var(--sf-card-dark); border: 1px solid var(--sf-border-dark);
+      border-radius: 14px; padding: 14px; border-left: 4px solid var(--sf-primary);
+    }
+    body.light-mode .kpi { background: #fff; border-color: var(--sf-border-light); border-left-color: var(--sf-primary); }
+    .kpi small { color: var(--sf-muted); font-size: 11.5px; }
+    .kpi strong { display: block; font-size: 19px; margin-top: 6px; }
+    .charts-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    .panel {
+      background: var(--sf-card-dark); border: 1px solid var(--sf-border-dark); border-radius: 14px; padding: 18px;
+    }
+    body.light-mode .panel { background: #fff; border-color: var(--sf-border-light); }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .b-solved { background: rgba(16,185,129,0.18); color: #34D399; }
+    .b-proc { background: rgba(245,158,11,0.18); color: #FBBF24; }
+    .b-pend { background: rgba(239,68,68,0.18); color: #F87171; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--sf-border-dark); border-radius: 12px; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 1120px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid rgba(148,163,184,0.15); text-align: left; vertical-align: top; }
+    th { background: rgba(16,185,129,0.09); font-weight: 700; }
+    .view { display: none; flex-direction: column; gap: 16px; }
+    .view.active { display: flex; }
+    .summary-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 12px; }
+    .summary-box {
+      background: var(--sf-card-2); border: 1px solid var(--sf-border-dark); border-radius: 12px; padding: 12px;
+    }
+    body.light-mode .summary-box { background: #F8FAFC; border-color: var(--sf-border-light); }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.74); display: none;
+      align-items: center; justify-content: center; z-index: 85; padding: 14px;
+    }
+    .modal-bg.active { display: flex; }
+    .modal {
+      width: 100%; max-width: 820px; background: var(--sf-card-dark); border: 1px solid var(--sf-border-dark);
+      border-radius: 16px; padding: 20px; max-height: 92vh; overflow-y: auto;
+    }
+    body.light-mode .modal { background: #fff; border-color: var(--sf-border-light); color: #0F172A; }
+    pre.sql-box {
+      background: #040B12; color: #34D399; padding: 13px; border-radius: 10px;
+      font-size: 11px; overflow-x: auto; margin-top: 10px;
+    }
+    .toast {
+      position: fixed; bottom: 18px; right: 18px; background: #065F46; color: #ECFDF5;
+      padding: 10px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+      display: none; z-index: 120;
+    }
+    @media (max-width: 1280px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } .charts-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; }
+      #menuBtn { display: inline-flex !important; }
+      .grid-2-inp, .grid-3-inp, .summary-strip { grid-template-columns: 1fr; }
+    }
+    @media print { .sidebar, .topbar, .top-controls, .toolbar, .no-print { display: none !important; } .main { margin-left: 0; } }
+  </style>
+</head>
+<body>
+  <div class="top-controls">
+    <button class="btn" onclick="toggleLang()" id="langBtn">বাংলা</button>
+    <button class="btn" onclick="toggleTheme()" id="themeBtn">☀️</button>
+  </div>
+
+  <!-- AUTH -->
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="logo-box">
+          <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+            <polygon points="10,32 34,8 50,32 30,52" fill="#00A66C"/>
+            <polygon points="34,8 50,32 58,20" fill="#10B981"/>
+            <line x1="10" y1="32" x2="50" y2="32" stroke="#040B12" stroke-width="3"/>
+            <line x1="34" y1="8" x2="30" y2="52" stroke="#040B12" stroke-width="3"/>
+          </svg>
+        </div>
+        <div>
+          <h1 data-i18n="brand">Steadfast Courier Ltd.</h1>
+          <p data-i18n="authSub">HR Work Report Portal Enterprise • BN/EN Vault</p>
+        </div>
+      </div>
+
+      <div class="tab-row">
+        <button type="button" class="tab-btn" id="tabSignin" onclick="switchMode('signin')" data-i18n="signin">Sign In</button>
+        <button type="button" class="tab-btn active" id="tabSignup" onclick="switchMode('signup')" data-i18n="signup">Create Account</button>
+      </div>
+
+      <form onsubmit="handleAuth(event)">
+        <div id="signupFields">
+          <div class="fg"><label data-i18n="fullName">Full Name</label><input id="inpName" class="fc" type="text" required /></div>
+          <div class="grid-2-inp">
+            <div class="fg"><label data-i18n="designation">Designation</label><input id="inpDesig" class="fc" type="text" required /></div>
+            <div class="fg"><label data-i18n="empId">Employee ID</label><input id="inpEmpId" class="fc" type="text" required /></div>
+          </div>
+          <div class="fg"><label data-i18n="dept">Department</label><input id="inpDept" class="fc" type="text" required /></div>
+        </div>
+        <div class="fg"><label data-i18n="email">Email (Gmail)</label><input id="inpEmail" class="fc" type="email" required /></div>
+        <div class="fg"><label data-i18n="password">Password</label><input id="inpPass" class="fc" type="password" minlength="6" required /></div>
+        <button type="submit" class="submit-btn" id="authSubmitBtn">Create Account</button>
+      </form>
+      <div id="authMsg" class="auth-msg"></div>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <div id="appShell" class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <div class="auth-header" style="margin-bottom:4px;">
+        <div class="logo-box" style="width:42px;height:42px;">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+            <polygon points="10,32 34,8 50,32 30,52" fill="#00A66C"/>
+            <polygon points="34,8 50,32 58,20" fill="#10B981"/>
+          </svg>
+        </div>
+        <div>
+          <div style="font-weight:800;font-size:14.5px;" data-i18n="brandShort">Steadfast Courier</div>
+          <div id="syncBadge" style="font-size:11px;color:#10B981;">● LOCAL VAULT</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" onclick="showView('dash',this)" data-i18n="navDash">📊 Dashboard</button>
+        <button class="nav-btn" onclick="showView('inc',this)" data-i18n="navInc">🚛 Accident Reports</button>
+        <button class="nav-btn" onclick="showView('due',this)" data-i18n="navDue">💳 Driver Due Ledger</button>
+        <button class="nav-btn" onclick="showView('pol',this)" data-i18n="navPol">👮 Monthly Police Bill</button>
+        <button class="nav-btn" onclick="showView('out',this)" data-i18n="navOut">🚚 Outstation Fleet</button>
+        <button class="nav-btn" onclick="showView('sec',this)" data-i18n="navSec">🔐 Security & Backup</button>
+      </nav>
+
+      <div style="border-top:1px solid rgba(148,163,184,0.18);padding-top:12px;font-size:12px;">
+        <div id="userMeta" style="font-weight:700;word-break:break-all;"></div>
+        <div id="userSub" style="color:var(--sf-muted);margin:3px 0 10px;"></div>
+        <button class="btn btn-danger" style="width:100%;" onclick="logout()" data-i18n="signOut">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="btn" id="menuBtn" style="display:none;" onclick="sidebar.classList.toggle('open')">☰</button>
+          <div>
+            <strong style="font-size:15px;" data-i18n="portalTitle">Steadfast Courier Ltd. — HR Work Report Enterprise</strong>
+            <div id="vaultTag" style="font-size:11.5px;color:#10B981;"></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" onclick="loadPdfPack()" data-i18n="loadPack">↺ Load PDF Pack</button>
+          <button class="btn" onclick="openDueStatement()" data-i18n="dueStmt">📄 Due Statement</button>
+          <button class="btn" onclick="exportCSV()" data-i18n="csv">⬇ CSV</button>
+          <button class="btn" onclick="window.print()" data-i18n="print">🖨 PDF/Print</button>
+          <button class="btn btn-primary" onclick="openIncModal()" data-i18n="newInc">+ New Incident</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- DASHBOARD -->
+        <section id="view-dash" class="view active">
+          <div class="kpi-grid">
+            <div class="kpi"><small data-i18n="kpiInc">Total Incidents</small><strong id="kTotal">0</strong></div>
+            <div class="kpi"><small data-i18n="kpiSolved">Solved</small><strong id="kSolved" style="color:#10B981;">0</strong></div>
+            <div class="kpi"><small data-i18n="kpiProc">Under Process</small><strong id="kProc" style="color:#F59E0B;">0</strong></div>
+            <div class="kpi"><small data-i18n="kpiWork">Workshop Cost</small><strong id="kWork" style="color:#A78BFA;">৳0</strong></div>
+            <div class="kpi"><small data-i18n="kpiDue">Driver Net Due</small><strong id="kDue" style="color:#EF4444;">৳0</strong></div>
+            <div class="kpi"><small data-i18n="kpiPol">Police Bill</small><strong id="kPol" style="color:#0EA5E9;">৳0</strong></div>
+          </div>
+
+          <div class="panel">
+            <strong data-i18n="benchTitle">PDF Benchmark Summary (Nov 2026 & Sep-26 Police Bill)</strong>
+            <div class="summary-strip">
+              <div class="summary-box"><small style="color:var(--sf-muted);">Minor (ছোট)</small><strong style="display:block;font-size:18px;margin-top:4px;">226</strong></div>
+              <div class="summary-box"><small style="color:var(--sf-muted);">Medium (মাঝারি)</small><strong style="display:block;font-size:18px;margin-top:4px;color:#F59E0B;">22</strong></div>
+              <div class="summary-box"><small style="color:var(--sf-muted);">Major (মেজর)</small><strong style="display:block;font-size:18px;margin-top:4px;color:#EF4444;">04</strong></div>
+              <div class="summary-box"><small style="color:var(--sf-muted);">Nov Total</small><strong style="display:block;font-size:18px;margin-top:4px;color:#10B981;">252</strong></div>
+              <div class="summary-box"><small style="color:var(--sf-muted);">Sep-26 Bill Ref</small><strong style="display:block;font-size:18px;margin-top:4px;color:#0EA5E9;">৳159,000</strong></div>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="panel" style="height:300px;"><canvas id="sevChart"></canvas></div>
+            <div class="panel" style="height:300px;"><canvas id="statusChart"></canvas></div>
+            <div class="panel" style="height:300px;"><canvas id="whChart"></canvas></div>
+          </div>
+        </section>
+
+        <!-- INCIDENTS -->
+        <section id="view-inc" class="view">
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <h3 data-i18n="incTitle">Daily Accident Reports</h3>
+              <button class="btn btn-primary" onclick="openIncModal()" data-i18n="addReport">+ Add Report</button>
+            </div>
+            <div class="toolbar">
+              <input id="incSearch" class="fc" style="max-width:260px;" placeholder="Search vehicle, driver, route..." oninput="renderIncidents()" />
+              <select id="incWHFilter" class="fc" style="max-width:190px;" onchange="renderIncidents()"><option value="">All Warehouses</option></select>
+              <select id="incStatusFilter" class="fc" style="max-width:170px;" onchange="renderIncidents()">
+                <option value="">All Status</option><option>Solved</option><option>Under Process</option><option>Pending</option>
+              </select>
+              <select id="incSevFilter" class="fc" style="max-width:160px;" onchange="renderIncidents()">
+                <option value="">All Severity</option><option>Minor</option><option>Medium</option><option>Major</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th><th>Vehicle</th><th>Warehouse / Route</th><th>Driver & ID</th>
+                    <th>Location</th><th>Severity</th><th>Workshop</th><th>Due</th>
+                    <th>Status</th><th>Incharge</th><th>Details</th><th class="no-print">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="incBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- DRIVER DUE LEDGER -->
+        <section id="view-due" class="view">
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <h3 data-i18n="dueTitle">Driver Due & Recovery Ledger</h3>
+              <button class="btn btn-primary" onclick="openDueStatement()" data-i18n="dueStmt">📄 Print Due Statement</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>SL</th><th>Driver</th><th>Vehicle(s)</th><th>Incidents</th>
+                    <th>Total Due (৳)</th><th>Recovered (৳)</th><th>Net Balance (৳)</th><th class="no-print">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="dueBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- POLICE BILL -->
+        <section id="view-pol" class="view">
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <div>
+                <h3 data-i18n="polTitle">Monthly Police Bill Ledger</h3>
+                <small id="polGrandTotal" style="color:#0EA5E9;font-weight:700;">Grand Total: ৳0</small>
+              </div>
+              <button class="btn btn-primary" onclick="openPolModal()" data-i18n="addBill">+ Add Bill</button>
+            </div>
+            <div class="toolbar">
+              <input id="polSearch" class="fc" style="max-width:280px;" placeholder="Search officer, zone, month..." oninput="renderPolice()" />
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>SL</th><th>Officer</th><th>Rank</th><th>Mobile</th><th>Month</th>
+                    <th>Zone / Area</th><th>Payment</th><th>Amount (৳)</th><th class="no-print">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="polBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- OUTSTATION FLEET -->
+        <section id="view-out" class="view">
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <div>
+                <h3 data-i18n="outTitle">Outstation Vehicle Expense Sheet (Reference Pack)</h3>
+                <small id="outTotal" style="color:#10B981;font-weight:700;">Total Road Cost: ৳0</small>
+              </div>
+              <button class="btn btn-primary" onclick="openOutModal()">+ Add Vehicle Expense</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>SL</th><th>Vehicle No.</th><th>Model</th><th>Size</th><th>From</th><th>To</th><th>Road Cost (৳)</th><th>Remark</th><th class="no-print">Action</th></tr>
+                </thead>
+                <tbody id="outBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECURITY & BACKUP -->
+        <section id="view-sec" class="view">
+          <div class="panel">
+            <h3>Supabase Cloud RLS & Vault Backup</h3>
+            <div class="grid-2-inp" style="margin-top:12px;">
+              <div class="fg"><label>Supabase URL</label><input id="sbUrl" class="fc" placeholder="https://xxxx.supabase.co"></div>
+              <div class="fg"><label>Supabase Anon Key</label><input id="sbKey" class="fc" placeholder="eyJhbGciOi..."></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+              <button class="btn btn-primary" onclick="saveSB()">Save & Connect Supabase</button>
+              <button class="btn" onclick="syncFromCloud()">↻ Pull Cloud Data</button>
+              <button class="btn" onclick="exportJSON()">⬇ Export Vault JSON</button>
+              <label class="btn" style="cursor:pointer;">⬆ Import JSON <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)"></label>
+            </div>
+            <pre class="sql-box">create table if not exists public.user_incidents (
+  id text primary key, user_id uuid references auth.users not null default auth.uid(),
+  date text, vehicle text, warehouse text, route text, driver text, phone text,
+  location text, severity text, description text, action_taken text,
+  workshop_cost numeric default 0, driver_due numeric default 0, status text, incharge text,
+  created_at timestamptz default now()
+);
+alter table public.user_incidents enable row level security;
+create policy "own_incidents" on public.user_incidents for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+create table if not exists public.user_police_bills (
+  id text primary key, user_id uuid references auth.users not null default auth.uid(),
+  name text, rank text, phone text, month text, zone text, payment_method text,
+  amount numeric default 0, created_at timestamptz default now()
+);
+alter table public.user_police_bills enable row level security;
+create policy "own_police_bills" on public.user_police_bills for all using (auth.uid() = user_id) with check (auth.uid() = user_id);</pre>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <div id="incModal" class="modal-bg">
+    <div class="modal">
+      <h3 id="incModalTitle" style="margin-bottom:12px;">Add / Edit Accident Report</h3>
+      <form onsubmit="saveInc(event)">
+        <input type="hidden" id="iEditId" />
+        <div class="grid-3-inp">
+          <div class="fg"><label>Date</label><input id="iDate" class="fc" type="date" required></div>
+          <div class="fg"><label>Vehicle No</label><input id="iVeh" class="fc" required></div>
+          <div class="fg"><label>Warehouse</label><input id="iWH" class="fc" required></div>
+          <div class="fg"><label>Route</label><input id="iRoute" class="fc"></div>
+          <div class="fg"><label>Driver & ID</label><input id="iDriver" class="fc" required></div>
+          <div class="fg"><label>Phone</label><input id="iPhone" class="fc"></div>
+          <div class="fg"><label>Location</label><input id="iLoc" class="fc"></div>
+          <div class="fg"><label>Severity</label><select id="iSev" class="fc"><option>Minor</option><option>Medium</option><option>Major</option></select></div>
+          <div class="fg"><label>Status</label><select id="iStatus" class="fc"><option>Solved</option><option>Under Process</option><option>Pending</option></select></div>
+          <div class="fg"><label>Workshop Cost (৳)</label><input id="iWork" class="fc" type="number" min="0" value="0"></div>
+          <div class="fg"><label>Driver Due (৳)</label><input id="iDue" class="fc" type="number" min="0" value="0"></div>
+          <div class="fg"><label>Incharge</label><input id="iInc" class="fc"></div>
+        </div>
+        <div class="fg"><label>Description</label><textarea id="iDesc" class="fc" rows="2"></textarea></div>
+        <div class="fg"><label>Action Taken</label><textarea id="iAction" class="fc" rows="2"></textarea></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn" onclick="incModal.classList.remove('active')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="polModal" class="modal-bg">
+    <div class="modal" style="max-width:500px;">
+      <h3 style="margin-bottom:12px;">Add Police Bill</h3>
+      <form onsubmit="savePol(event)">
+        <div class="grid-2-inp">
+          <div class="fg"><label>Officer</label><input id="pName" class="fc" required></div>
+          <div class="fg"><label>Rank</label><input id="pRank" class="fc" value="সার্জেন্ট" required></div>
+          <div class="fg"><label>Mobile</label><input id="pPhone" class="fc" required></div>
+          <div class="fg"><label>Month</label><input id="pMonth" class="fc" value="ডিসেম্বর-২৬" required></div>
+          <div class="fg"><label>Zone</label><input id="pZone" class="fc" required></div>
+          <div class="fg"><label>Payment</label><select id="pMethod" class="fc"><option>bKash</option><option>Cash</option><option>Bank</option></select></div>
+        </div>
+        <div class="fg"><label>Amount (৳)</label><input id="pAmt" class="fc" type="number" min="0" required></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn" onclick="polModal.classList.remove('active')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="outModal" class="modal-bg">
+    <div class="modal" style="max-width:520px;">
+      <h3 style="margin-bottom:12px;">Add Outstation Vehicle Expense</h3>
+      <form onsubmit="saveOut(event)">
+        <div class="grid-2-inp">
+          <div class="fg"><label>Vehicle No.</label><input id="oVeh" class="fc" required></div>
+          <div class="fg"><label>Model</label><input id="oModel" class="fc" value="TATA-407"></div>
+          <div class="fg"><label>Size</label><input id="oSize" class="fc" value="12 Feet"></div>
+          <div class="fg"><label>Road Cost (৳)</label><input id="oCost" class="fc" type="number" min="0" required></div>
+          <div class="fg"><label>From</label><input id="oFrom" class="fc" value="Bogura" required></div>
+          <div class="fg"><label>To</label><input id="oTo" class="fc" value="Dhaka Central Hub" required></div>
+        </div>
+        <div class="fg"><label>Remark</label><input id="oRemark" class="fc"></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn" onclick="outModal.classList.remove('active')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="stmtModal" class="modal-bg">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3>Driver Due Statement (Steadfast Courier Ltd.)</h3>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary" onclick="window.print()">🖨 Print</button>
+          <button class="btn" onclick="stmtModal.classList.remove('active')">Close</button>
+        </div>
+      </div>
+      <div id="stmtContent" style="font-size:13px;line-height:1.6;"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const I18N = {
+      en: {
+        brand: 'Steadfast Courier Ltd.', brandShort: 'Steadfast Courier',
+        authSub: 'HR Work Report Portal Enterprise • BN/EN Vault',
+        signin: 'Sign In', signup: 'Create Account', fullName: 'Full Name', designation: 'Designation',
+        empId: 'Employee ID', dept: 'Department', email: 'Email (Gmail)', password: 'Password',
+        portalTitle: 'Steadfast Courier Ltd. — HR Work Report Enterprise',
+        navDash: '📊 Dashboard', navInc: '🚛 Accident Reports', navDue: '💳 Driver Due Ledger',
+        navPol: '👮 Monthly Police Bill', navOut: '🚚 Outstation Fleet', navSec: '🔐 Security & Backup',
+        signOut: 'Sign Out', loadPack: '↺ Load PDF Pack', dueStmt: '📄 Due Statement', csv: '⬇ CSV',
+        print: '🖨 PDF/Print', newInc: '+ New Incident',
+        kpiInc: 'Total Incidents', kpiSolved: 'Solved', kpiProc: 'Under Process',
+        kpiWork: 'Workshop Cost', kpiDue: 'Driver Net Due', kpiPol: 'Police Bill',
+        benchTitle: 'PDF Benchmark Summary (Nov 2026 & Sep-26 Police Bill)',
+        incTitle: 'Daily Accident Reports', addReport: '+ Add Report',
+        dueTitle: 'Driver Due & Recovery Ledger', polTitle: 'Monthly Police Bill Ledger', addBill: '+ Add Bill',
+        outTitle: 'Outstation Vehicle Expense Sheet (Reference Pack)'
+      },
+      bn: {
+        brand: 'স্টেডফাস্ট কুরিয়ার লিমিটেড', brandShort: 'স্টেডফাস্ট কুরিয়ার',
+        authSub: 'এইচআর ওয়ার্ক রিপোর্ট এন্টারপ্রাইজ • বাংলা/ইংরেজি ভল্ট',
+        signin: 'লগইন', signup: 'নতুন অ্যাকাউন্ট', fullName: 'পূর্ণ নাম', designation: 'পদবি',
+        empId: 'এমপ্লয়ি আইডি', dept: 'বিভাগ', email: 'ইমেইল (Gmail)', password: 'পাসওয়ার্ড',
+        portalTitle: 'স্টেডফাস্ট কুরিয়ার লিমিটেড — এইচআর ওয়ার্ক রিপোর্ট পোর্টাল',
+        navDash: '📊 ড্যাশবোর্ড', navInc: '🚛 অ্যাক্সিডেন্ট রিপোর্ট', navDue: '💳 ড্রাইভার ডিউ লেজার',
+        navPol: '👮 মাসিক পুলিশ বিল', navOut: '🚚 আউটস্টেশন ফ্লিট', navSec: '🔐 সিকিউরিটি ও ব্যাকআপ',
+        signOut: 'লগআউট', loadPack: '↺ পিডিএফ প্যাক লোড', dueStmt: '📄 ডিউ স্টেটমেন্ট', csv: '⬇ সিএসভি',
+        print: '🖨 পিডিএফ/প্রিন্ট', newInc: '+ নতুন রিপোর্ট',
+        kpiInc: 'মোট অ্যাক্সিডেন্ট', kpiSolved: 'সমাধানকৃত', kpiProc: 'চলমান',
+        kpiWork: 'ওয়ার্কশপ খরচ', kpiDue: 'নেট ড্রাইভার ডিউ', kpiPol: 'পুলিশ বিল',
+        benchTitle: 'পিডিএফ বেঞ্চমার্ক সামারি (নভেম্বর ২০২৬ ও সেপ্টেম্বর-২৬ বিল)',
+        incTitle: 'দৈনিক অ্যাক্সিডেন্ট রিপোর্ট', addReport: '+ রিপোর্ট যোগ করুন',
+        dueTitle: 'ড্রাইভার ডিউ ও আদায় লেজার', polTitle: 'মাসিক পুলিশ বিল লেজার', addBill: '+ বিল যোগ করুন',
+        outTitle: 'আউটস্টেশন গাড়ি খরচ শিট (রেফারেন্স প্যাক)'
+      }
+    };
+
+    let mode = 'signup', lang = 'en', activeEmail = '';
+    let incidents = [], policeBills = [], recoveries = {}, outstation = [];
+    let sb = null, sbUser = null, sevChart, statusChart, whChart;
+
+    const urlSaved = localStorage.getItem('sf_sb_url'), keySaved = localStorage.getItem('sf_sb_key');
+    if (urlSaved && keySaved && window.supabase) {
+      sb = window.supabase.createClient(urlSaved, keySaved);
+      sbUrl.value = urlSaved; sbKey.value = keySaved;
+    }
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg; t.style.display = 'block';
+      clearTimeout(window._t); window._t = setTimeout(() => t.style.display = 'none', 2600);
+    }
+    function applyLang() {
+      const d = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => { if (d[el.dataset.i18n]) el.innerText = d[el.dataset.i18n]; });
+      authSubmitBtn.innerText = mode === 'signup' ? d.signup : d.signin;
+    }
+    function toggleLang() { lang = lang === 'en' ? 'bn' : 'en'; langBtn.innerText = lang === 'en' ? 'বাংলা' : 'English'; applyLang(); render(); }
+    function toggleTheme() { document.body.classList.toggle('light-mode'); themeBtn.innerText = document.body.classList.contains('light-mode') ? '🌙' : '☀️'; }
+    function switchMode(m) {
+      mode = m;
+      tabSignup.classList.toggle('active', m === 'signup'); tabSignin.classList.toggle('active', m === 'signin');
+      signupFields.style.display = m === 'signup' ? 'block' : 'none';
+      [inpName, inpDesig, inpEmpId, inpDept].forEach(el => el.required = m === 'signup');
+      applyLang(); authMsg.innerText = '';
+    }
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+    }
+    function getUsers() { return JSON.parse(localStorage.getItem('sf_v7_users') || '{}'); }
+    function saveLocal() {
+      if (!activeEmail) return;
+      localStorage.setItem(`sf_v7_${activeEmail}_inc`, JSON.stringify(incidents));
+      localStorage.setItem(`sf_v7_${activeEmail}_pol`, JSON.stringify(policeBills));
+      localStorage.setItem(`sf_v7_${activeEmail}_rec`, JSON.stringify(recoveries));
+      localStorage.setItem(`sf_v7_${activeEmail}_out`, JSON.stringify(outstation));
+    }
+
+    async function handleAuth(e) {
+      e.preventDefault();
+      const email = inpEmail.value.trim().toLowerCase(), pass = inpPass.value;
+      authMsg.innerText = '';
+      if (sb) {
+        try {
+          if (mode === 'signup') {
+            const { data, error } = await sb.auth.signUp({
+              email, password: pass,
+              options: { data: { name: inpName.value, designation: inpDesig.value, empId: inpEmpId.value, dept: inpDept.value } }
+            });
+            if (error) throw error; sbUser = data.user;
+            if (data.session) return enterApp(email, data.user.user_metadata);
+            authMsg.style.color = '#10B981'; authMsg.innerText = 'Account created! Verify Gmail, then Sign In.'; return;
+          } else {
+            const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
+            if (error) throw error; sbUser = data.user;
+            return enterApp(email, data.user.user_metadata || {});
+          }
+        } catch (err) { authMsg.style.color = '#FCA5A5'; authMsg.innerText = err.message; return; }
+      }
+      const users = getUsers(), hash = await sha256(email + ':' + pass);
+      if (mode === 'signup') {
+        if (users[email]) { authMsg.style.color = '#FCA5A5'; authMsg.innerText = 'Account already exists.'; return; }
+        users[email] = { name: inpName.value, designation: inpDesig.value, empId: inpEmpId.value, dept: inpDept.value, hash };
+        localStorage.setItem('sf_v7_users', JSON.stringify(users));
+        enterApp(email, users[email]);
+      } else {
+        if (!users[email] || users[email].hash !== hash) { authMsg.style.color = '#FCA5A5'; authMsg.innerText = 'Invalid credentials.'; return; }
+        enterApp(email, users[email]);
+      }
+    }
+
+    async function enterApp(email, meta) {
+      activeEmail = email;
+      userMeta.innerText = `${meta.name || email.split('@')[0]} (${email})`;
+      userSub.innerText = `${meta.designation || 'HR & Admin'} • ${meta.dept || 'Operations'} • ${meta.empId || ''}`;
+      vaultTag.innerText = `🔒 Vault: ${email}`;
+      syncBadge.innerText = sb && sbUser ? '● SUPABASE RLS' : '● LOCAL VAULT';
+      authScreen.style.display = 'none'; appShell.classList.add('active');
+      if (sb && sbUser) await syncFromCloud(true);
+      else {
+        incidents = JSON.parse(localStorage.getItem(`sf_v7_${email}_inc`) || '[]');
+        policeBills = JSON.parse(localStorage.getItem(`sf_v7_${email}_pol`) || '[]');
+        recoveries = JSON.parse(localStorage.getItem(`sf_v7_${email}_rec`) || '{}');
+        outstation = JSON.parse(localStorage.getItem(`sf_v7_${email}_out`) || '[]');
+        render();
+      }
+    }
+
+    async function syncFromCloud(silent = false) {
+      if (!sb || !sbUser) return;
+      const [{ data: i }, { data: p }] = await Promise.all([
+        sb.from('user_incidents').select('*').order('created_at', { ascending: false }),
+        sb.from('user_police_bills').select('*').order('created_at', { ascending: false })
+      ]);
+      incidents = i || []; policeBills = p || [];
+      saveLocal(); render();
+      if (!silent) toast('Synced with Supabase!');
+    }
+
+    function loadPdfPack() {
+      incidents = [
+        { id: 'pdf1', date: '2026-10-29', vehicle: '11-6722', warehouse: 'Savar W.H', route: 'Dhaka to Pabna', driver: 'Abul Bashar', phone: '017xxxxxxxx', location: 'Hatia Bazar', severity: 'Minor', workshop_cost: 0, driver_due: 1500, status: 'Solved', incharge: 'Rashed Khan Milon', description: 'Rangpur Paribahan broke looking glass.', action_taken: '1500/- fine collected.' },
+        { id: 'pdf2', date: '2026-10-31', vehicle: '12-5704', warehouse: 'Savar W.H', route: 'Gaibandha-1', driver: 'Nurul Amin', phone: '017xxxxxxxx', location: 'Mirzapur', severity: 'Major', workshop_cost: 25000, driver_due: 0, status: 'Under Process', incharge: 'Arif', description: 'Head-on collision with truck; driver & helper hospitalized.', action_taken: 'Hospitalized & treatment ongoing.' },
+        { id: 'pdf3', date: '2026-11-02', vehicle: '11-7614', warehouse: 'Cumilla W.H', route: 'Cumilla to Muradnagar', driver: 'Sahin', phone: '01615934647', location: 'Muradnagar', severity: 'Major', workshop_cost: 60000, driver_due: 0, status: 'Solved', incharge: 'Zubayer', description: 'Rear collision with private car.', action_taken: 'Settled with 60,000 BDT.' },
+        { id: 'pdf4', date: '2026-11-20', vehicle: '11-8348', warehouse: 'Cumilla W.H', route: 'Cumilla to Sylhet', driver: 'Moinuddin', phone: '01643679615', location: 'Nimshar', severity: 'Medium', workshop_cost: 4500, driver_due: 1500, status: 'Under Process', incharge: 'Rumon', description: 'Headlight & bumper damaged.', action_taken: 'Due logged for driver.' }
+      ];
+      policeBills = [
+        { id: 'p1', name: 'নুর ইসলাম', rank: 'ওসি', phone: '01320182657', month: 'সেপ্টেম্বর-২৬', zone: 'পদ্মা থেকে ফেরানীগঞ্জ', payment_method: 'bKash', amount: 2000 },
+        { id: 'p2', name: 'আবুল হোসেন', rank: 'টি.আই', phone: '01929070783', month: 'সেপ্টেম্বর-২৬', zone: 'শাপলা চত্বর / মতিঝিল', payment_method: 'Cash', amount: 1000 },
+        { id: 'p3', name: 'ফেলাল', rank: 'সার্জেন্ট', phone: '01791629554', month: 'সেপ্টেম্বর-২৬', zone: 'গাবতলী জোন', payment_method: 'bKash', amount: 10000 },
+        { id: 'p4', name: 'হাসনাত', rank: 'সার্জেন্ট', phone: '01576513734', month: 'সেপ্টেম্বর-২৬', zone: 'ধানমন্ডি / জিগাতলা', payment_method: 'Bank', amount: 12000 }
+      ];
+      outstation = [
+        { id: 'o1', vehicle: 'Dhaka Metro-U-14-3474', model: 'FUSO', size: '18 Feet', from: 'Bogura', to: 'Dhaka Central Hub', cost: 7000, remark: 'Engine issue' },
+        { id: 'o2', vehicle: 'Dhaka Metro-MA-11-6661', model: 'TATA-407', size: '12 Feet', from: 'Cox.Bazar', to: 'Dhaka Central Hub', cost: 8500, remark: 'Staff & rent' }
+      ];
+      saveLocal(); render(); toast('PDF Pack loaded!');
+    }
+
+    function showView(v, btn) {
+      document.querySelectorAll('.view').forEach(x => x.classList.remove('active'));
+      document.getElementById('view-' + v).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(x => x.classList.remove('active'));
+      if (btn) btn.classList.add('active'); sidebar.classList.remove('open');
+    }
+    async function logout() { if (sb) await sb.auth.signOut().catch(() => {}); activeEmail = ''; sbUser = null; appShell.classList.remove('active'); authScreen.style.display = 'flex'; }
+
+    function openIncModal(id = null) {
+      incModal.classList.add('active');
+      if (!id) {
+        incModalTitle.innerText = 'Add Accident Report'; iEditId.value = ''; iDate.value = new Date().toISOString().split('T')[0];
+        [iVeh,iWH,iRoute,iDriver,iPhone,iLoc,iInc,iDesc,iAction].forEach(el => el.value = '');
+        iSev.value = 'Minor'; iStatus.value = 'Under Process'; iWork.value = 0; iDue.value = 0; return;
+      }
+      const r = incidents.find(x => x.id === id); if (!r) return;
+      incModalTitle.innerText = 'Edit Accident Report'; iEditId.value = r.id; iDate.value = r.date; iVeh.value = r.vehicle;
+      iWH.value = r.warehouse; iRoute.value = r.route || ''; iDriver.value = r.driver; iPhone.value = r.phone || '';
+      iLoc.value = r.location || ''; iSev.value = r.severity; iStatus.value = r.status; iWork.value = r.workshop_cost || 0;
+      iDue.value = r.driver_due || 0; iInc.value = r.incharge || ''; iDesc.value = r.description || ''; iAction.value = r.action_taken || '';
+    }
+    function openPolModal() { polModal.classList.add('active'); }
+    function openOutModal() { outModal.classList.add('active'); }
+
+    async function saveInc(e) {
+      e.preventDefault();
+      const editId = iEditId.value;
+      const row = {
+        id: editId || ('inc_' + Date.now()), date: iDate.value, vehicle: iVeh.value.trim(), warehouse: iWH.value.trim(),
+        route: iRoute.value.trim(), driver: iDriver.value.trim(), phone: iPhone.value.trim(), location: iLoc.value.trim(),
+        severity: iSev.value, workshop_cost: Number(iWork.value || 0), driver_due: Number(iDue.value || 0),
+        status: iStatus.value, incharge: iInc.value.trim(), description: iDesc.value.trim(), action_taken: iAction.value.trim()
+      };
+      if (sb && sbUser) { const { error } = await sb.from('user_incidents').upsert([{ ...row, user_id: sbUser.id }]); if (error) return toast(error.message); }
+      if (editId) incidents = incidents.map(x => x.id === editId ? row : x); else incidents.unshift(row);
+      saveLocal(); incModal.classList.remove('active'); render(); toast('Saved!');
+    }
+    async function delInc(id) { if (sb && sbUser) await sb.from('user_incidents').delete().eq('id', id); incidents = incidents.filter(x => x.id !== id); saveLocal(); render(); }
+    async function savePol(e) {
+      e.preventDefault();
+      const row = { id: 'pol_' + Date.now(), name: pName.value.trim(), rank: pRank.value.trim(), phone: pPhone.value.trim(), month: pMonth.value.trim(), zone: pZone.value.trim(), payment_method: pMethod.value, amount: Number(pAmt.value || 0) };
+      if (sb && sbUser) { const { error } = await sb.from('user_police_bills').insert([{ ...row, user_id: sbUser.id }]); if (error) return toast(error.message); }
+      policeBills.unshift(row); saveLocal(); polModal.classList.remove('active'); render();
+    }
+    async function delPol(id) { if (sb && sbUser) await sb.from('user_police_bills').delete().eq('id', id); policeBills = policeBills.filter(x => x.id !== id); saveLocal(); render(); }
+    function saveOut(e) {
+      e.preventDefault();
+      outstation.unshift({ id: 'out_' + Date.now(), vehicle: oVeh.value.trim(), model: oModel.value.trim(), size: oSize.value.trim(), from: oFrom.value.trim(), to: oTo.value.trim(), cost: Number(oCost.value || 0), remark: oRemark.value.trim() });
+      saveLocal(); outModal.classList.remove('active'); render();
+    }
+    function delOut(id) { outstation = outstation.filter(x => x.id !== id); saveLocal(); render(); }
+
+    function addRecovery(driver) {
+      const amt = Number(prompt(`Enter recovered amount (৳) for ${driver}:`, '0') || 0);
+      if (amt <= 0) return;
+      recoveries[driver] = (recoveries[driver] || 0) + amt;
+      saveLocal(); render(); toast('Recovery recorded!');
+    }
+
+    function openDueStatement() {
+      const map = buildDueMap();
+      stmtContent.innerHTML = `<table style="min-width:100%;"><thead><tr><th>Driver</th><th>Total Due</th><th>Recovered</th><th>Net Balance</th></tr></thead><tbody>` +
+        Object.entries(map).map(([d, v]) => `<tr><td>${d}</td><td>৳${v.due.toLocaleString()}</td><td>৳${v.rec.toLocaleString()}</td><td><b>৳${Math.max(0, v.due - v.rec).toLocaleString()}</b></td></tr>`).join('') +
+        `</tbody></table>`;
+      stmtModal.classList.add('active');
+    }
+
+    function saveSB() {
+      const u = sbUrl.value.trim(), k = sbKey.value.trim();
+      if (!u || !k) return toast('Enter URL & Key.');
+      localStorage.setItem('sf_sb_url', u); localStorage.setItem('sf_sb_key', k);
+      sb = window.supabase.createClient(u, k); toast('Supabase connected!');
+    }
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify({ incidents, policeBills, recoveries, outstation }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `steadfast-vault-${activeEmail || 'backup'}.json`; a.click();
+    }
+    function importJSON(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const d = JSON.parse(r.result || '{}');
+        incidents = d.incidents || incidents; policeBills = d.policeBills || policeBills;
+        recoveries = d.recoveries || recoveries; outstation = d.outstation || outstation;
+        saveLocal(); render(); toast('Vault restored!');
+      };
+      r.readAsText(f);
+    }
+    function escCSV(v) { return `"${String(v ?? '').replaceAll('"', '""')}"`; }
+    function exportCSV() {
+      const h = ['Date','Vehicle','Warehouse','Route','Driver','Phone','Location','Severity','Workshop','Due','Status','Incharge'];
+      const rows = incidents.map(i => [i.date,i.vehicle,i.warehouse,i.route,i.driver,i.phone,i.location,i.severity,i.workshop_cost,i.driver_due,i.status,i.incharge].map(escCSV).join(','));
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([[h.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' }));
+      a.download = `steadfast-incidents-${activeEmail || 'vault'}.csv`; a.click();
+    }
+
+    function buildDueMap() {
+      const map = {};
+      incidents.forEach(i => {
+        const k = i.driver || 'Unknown';
+        if (!map[k]) map[k] = { due: 0, count: 0, vehicles: new Set(), rec: recoveries[k] || 0 };
+        map[k].due += Number(i.driver_due || 0); map[k].count += 1; map[k].vehicles.add(i.vehicle);
+      });
+      return map;
+    }
+
+    function statusLabel(s) {
+      if (lang === 'bn') return s === 'Solved' ? 'সমাধানকৃত' : s === 'Under Process' ? 'চলমান' : 'পেন্ডিং';
+      return s;
+    }
+    function badgeClass(s) { return s === 'Solved' ? 'b-solved' : s === 'Under Process' ? 'b-proc' : 'b-pend'; }
+
+    function renderIncidents() {
+      const whs = [...new Set(incidents.map(i => i.warehouse).filter(Boolean))];
+      const curWH = incWHFilter.value;
+      incWHFilter.innerHTML = `<option value="">${lang === 'bn' ? 'সব ওয়্যারহাউজ' : 'All Warehouses'}</option>` + whs.map(w => `<option ${w===curWH?'selected':''}>${w}</option>`).join('');
+      const q = (incSearch.value || '').toLowerCase(), st = incStatusFilter.value, sv = incSevFilter.value, wh = incWHFilter.value;
+      const list = incidents.filter(i => (!st||i.status===st) && (!sv||i.severity===sv) && (!wh||i.warehouse===wh) && (!q||[i.vehicle,i.driver,i.warehouse,i.route,i.location,i.incharge].some(x=>(x||'').toLowerCase().includes(q))));
+      incBody.innerHTML = list.map(i => `
+        <tr>
+          <td>${i.date}</td><td><b>${i.vehicle}</b></td><td>${i.warehouse} / ${i.route||'-'}</td>
+          <td>${i.driver}<br><small style="color:var(--sf-muted);">${i.phone||''}</small></td><td>${i.location||'-'}</td><td>${i.severity}</td>
+          <td>৳${Number(i.workshop_cost||0).toLocaleString()}</td><td>৳${Number(i.driver_due||0).toLocaleString()}</td>
+          <td><span class="badge ${badgeClass(i.status)}">${statusLabel(i.status)}</span></td><td>${i.incharge||'-'}</td>
+          <td style="max-width:220px;"><small>${i.description||''}</small></td>
+          <td class="no-print" style="white-space:nowrap;">
+            <button class="btn" onclick="openIncModal('${i.id}')">Edit</button>
+            <button class="btn btn-danger" onclick="delInc('${i.id}')">Del</button>
+          </td>
+        </tr>`).join('');
+    }
+
+    function renderDue() {
+      const map = buildDueMap();
+      dueBody.innerHTML = Object.entries(map).map(([d, v], idx) => {
+        const net = Math.max(0, v.due - v.rec);
+        return `<tr><td>${idx+1}</td><td><b>${d}</b></td><td>${[...v.vehicles].join(', ')}</td><td>${v.count}</td>
+          <td>৳${v.due.toLocaleString()}</td><td>৳${v.rec.toLocaleString()}</td><td><b style="color:#EF4444;">৳${net.toLocaleString()}</b></td>
+          <td class="no-print"><button class="btn btn-primary" onclick="addRecovery('${d.replaceAll("'","\\'")}')">+ Recovery</button></td></tr>`;
+      }).join('');
+    }
+
+    function renderPolice() {
+      const q = (polSearch.value || '').toLowerCase();
+      const list = policeBills.filter(p => !q || [p.name,p.rank,p.month,p.zone,p.phone].some(x=>(x||'').toLowerCase().includes(q)));
+      const total = list.reduce((a,b)=>a+Number(b.amount||0),0);
+      polGrandTotal.innerText = `${lang==='bn'?'সর্বমোট':'Grand Total'}: ৳${total.toLocaleString()}`;
+      polBody.innerHTML = list.map((p,idx)=>`<tr><td>${idx+1}</td><td>${p.name}</td><td>${p.rank}</td><td>${p.phone}</td><td>${p.month}</td><td>${p.zone}</td><td>${p.payment_method||'Cash'}</td><td>৳${Number(p.amount||0).toLocaleString()}</td><td class="no-print"><button class="btn btn-danger" onclick="delPol('${p.id}')">Del</button></td></tr>`).join('');
+    }
+
+    function renderOutstation() {
+      outTotal.innerText = `${lang==='bn'?'মোট রোড খরচ':'Total Road Cost'}: ৳${outstation.reduce((a,b)=>a+Number(b.cost||0),0).toLocaleString()}`;
+      outBody.innerHTML = outstation.map((o,idx)=>`<tr><td>${idx+1}</td><td><b>${o.vehicle}</b></td><td>${o.model}</td><td>${o.size}</td><td>${o.from}</td><td>${o.to}</td><td>৳${Number(o.cost||0).toLocaleString()}</td><td>${o.remark||''}</td><td class="no-print"><button class="btn btn-danger" onclick="delOut('${o.id}')">Del</button></td></tr>`).join('');
+    }
+
+    function render() {
+      const dueMap = buildDueMap();
+      const netDue = Object.values(dueMap).reduce((a,v)=>a+Math.max(0,v.due-v.rec),0);
+      kTotal.innerText = incidents.length;
+      kSolved.innerText = incidents.filter(i=>i.status==='Solved').length;
+      kProc.innerText = incidents.filter(i=>i.status==='Under Process').length;
+      kWork.innerText = '৳' + incidents.reduce((a,b)=>a+Number(b.workshop_cost||0),0).toLocaleString();
+      kDue.innerText = '৳' + netDue.toLocaleString();
+      kPol.innerText = '৳' + policeBills.reduce((a,b)=>a+Number(b.amount||0),0).toLocaleString();
+      renderIncidents(); renderDue(); renderPolice(); renderOutstation();
+
+      [sevChart, statusChart, whChart].forEach(c => { if (c) c.destroy(); });
+      sevChart = new Chart(document.getElementById('sevChart'), { type:'bar', data:{ labels:['Minor','Medium','Major'], datasets:[{ label: lang==='bn'?'তীব্রতা':'Severity', data:[incidents.filter(i=>i.severity==='Minor').length, incidents.filter(i=>i.severity==='Medium').length, incidents.filter(i=>i.severity==='Major').length], backgroundColor:['#0EA5E9','#F59E0B','#00A66C'], borderRadius:8 }] }, options:{ responsive:true, maintainAspectRatio:false } });
+      statusChart = new Chart(document.getElementById('statusChart'), { type:'doughnut', data:{ labels:[statusLabel('Solved'),statusLabel('Under Process'),statusLabel('Pending')], datasets:[{ data:[incidents.filter(i=>i.status==='Solved').length, incidents.filter(i=>i.status==='Under Process').length, incidents.filter(i=>i.status==='Pending').length], backgroundColor:['#10B981','#F59E0B','#EF4444'] }] }, options:{ responsive:true, maintainAspectRatio:false } });
+      const whMap = {}; incidents.forEach(i => { whMap[i.warehouse||'Other'] = (whMap[i.warehouse||'Other']||0)+1; });
+      whChart = new Chart(document.getElementById('whChart'), { type:'bar', data:{ labels:Object.keys(whMap), datasets:[{ label: lang==='bn'?'ওয়্যারহাউজ':'Warehouse', data:Object.values(whMap), backgroundColor:'#10B981', borderRadius:8 }] }, options:{ responsive:true, maintainAspectRatio:false } });
+    }
+    applyLang();
+  </script>
+</body>
+</html>
