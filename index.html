@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Steadfast Courier Ltd. — Accident Department Enterprise Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,35 +14,26 @@
       --sf-emerald-bright: #00d68f;
       --sf-emerald-glow: #28f5b2;
       --sf-emerald-deep: #007a52;
-      --sf-charcoal: #1e242b;
-      --sf-slate: #2b333d;
       --sf-cyan: #0ea5e9;
-      --sf-amber: #f59e0b;
-      --sf-rose: #f43f5e;
-      --sf-violet: #8b5cf6;
-
       --bg-canvas: #060d12;
       --bg-elevated: #0c1720;
-      --bg-surface: rgba(13, 25, 35, 0.88);
-      --bg-surface-2: rgba(20, 38, 52, 0.94);
-      --bg-surface-3: rgba(27, 50, 68, 0.96);
+      --bg-surface: rgba(13, 25, 35, 0.9);
+      --bg-surface-2: rgba(20, 38, 52, 0.95);
+      --bg-surface-3: rgba(27, 50, 68, 0.98);
       --border-subtle: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(0, 214, 143, 0.34);
       --text-primary: #f2fbf7;
       --text-secondary: #9bb5c2;
       --text-muted: #688291;
-
       --radius-xs: 8px;
       --radius-sm: 12px;
       --radius-md: 16px;
       --radius-lg: 22px;
-      --radius-xl: 28px;
-
+      --radius-xl: 24px;
       --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.28);
       --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.42);
       --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.62);
       --shadow-emerald: 0 12px 32px rgba(0, 184, 124, 0.28);
-
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
       --font-en: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-bn: "Hind Siliguri", "Plus Jakarta Sans", sans-serif;
@@ -52,9 +43,9 @@
     html[data-theme="light"] {
       --bg-canvas: #f2f7f5;
       --bg-elevated: #ffffff;
-      --bg-surface: rgba(255, 255, 255, 0.92);
-      --bg-surface-2: rgba(244, 249, 247, 0.96);
-      --bg-surface-3: rgba(232, 243, 239, 0.98);
+      --bg-surface: rgba(255, 255, 255, 0.94);
+      --bg-surface-2: rgba(244, 249, 247, 0.98);
+      --bg-surface-3: rgba(232, 243, 239, 1);
       --border-subtle: rgba(15, 35, 30, 0.1);
       --border-strong: rgba(0, 184, 124, 0.45);
       --text-primary: #0f241e;
@@ -68,7 +59,8 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
-      min-height: 100vh;
+      width: 100%;
+      min-height: 100dvh;
       background: var(--bg-canvas);
       color: var(--text-primary);
       font-family: var(--font-en);
@@ -135,26 +127,40 @@
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); }
 
+    /* Full-bleed responsive Auth Gate across phone, tablet & desktop */
     .auth-gate {
-      position: fixed; inset: 0; z-index: 1500; display: grid; place-items: center; padding: 20px; overflow-y: auto;
-      background: radial-gradient(circle at 20% 20%, rgba(0, 184, 124, 0.22), transparent 45%), radial-gradient(circle at 82% 75%, rgba(14, 165, 233, 0.18), transparent 45%), rgba(4, 10, 15, 0.95);
+      position: fixed; inset: 0; z-index: 1500;
+      display: flex; align-items: stretch; justify-content: center;
+      padding: 0; overflow-y: auto;
+      background: radial-gradient(circle at 20% 20%, rgba(0, 184, 124, 0.22), transparent 45%), radial-gradient(circle at 82% 75%, rgba(14, 165, 233, 0.18), transparent 45%), rgba(4, 10, 15, 0.96);
       backdrop-filter: blur(18px);
     }
     .auth-gate.hidden { display: none; }
-    .auth-shell { width: 100%; max-width: 980px; display: grid; grid-template-columns: 1.05fr 1fr; border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--border-strong); background: var(--bg-surface); box-shadow: var(--shadow-lg); }
-    .auth-hero { padding: 34px 32px; background: linear-gradient(155deg, rgba(0, 184, 124, 0.22), rgba(30, 36, 43, 0.92) 55%, rgba(6, 13, 18, 0.98)); border-right: 1px solid var(--border-subtle); display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+    .auth-shell {
+      width: 100%; min-height: 100dvh;
+      display: grid; grid-template-columns: 1.05fr 1fr;
+      border-radius: 0; border: none;
+      background: var(--bg-surface); box-shadow: var(--shadow-lg);
+    }
+    .auth-hero {
+      padding: clamp(22px, 4vw, 44px);
+      background: linear-gradient(155deg, rgba(0, 184, 124, 0.22), rgba(30, 36, 43, 0.92) 55%, rgba(6, 13, 18, 0.98));
+      border-right: 1px solid var(--border-subtle);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+    }
     .auth-features { display: grid; gap: 12px; }
     .auth-feat { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.07); }
     .auth-feat-dot { width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: var(--sf-emerald-glow); box-shadow: 0 0 12px var(--sf-emerald-glow); flex-shrink: 0; }
-    .auth-panel { padding: 30px; display: flex; flex-direction: column; gap: 14px; }
-    .auth-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .auth-panel { padding: clamp(20px, 4vw, 40px); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+    .auth-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: var(--radius-md); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); }
     .auth-tabs button { border: none; background: transparent; color: var(--text-secondary); padding: 10px; border-radius: var(--radius-sm); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
     .auth-tabs button.active { background: linear-gradient(135deg, var(--sf-emerald), var(--sf-emerald-bright)); color: #031a12; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 11px; }
 
-    .app-shell { position: relative; z-index: 1; display: grid; grid-template-columns: 286px 1fr; min-height: 100vh; }
-    .sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--bg-surface); backdrop-filter: blur(18px); border-right: 1px solid var(--border-subtle); padding: 18px 14px; display: flex; flex-direction: column; gap: 14px; }
+    /* Full-width App Shell */
+    .app-shell { position: relative; z-index: 1; display: grid; grid-template-columns: 286px minmax(0, 1fr); width: 100%; min-height: 100dvh; }
+    .sidebar { position: sticky; top: 0; height: 100dvh; overflow-y: auto; background: var(--bg-surface); backdrop-filter: blur(18px); border-right: 1px solid var(--border-subtle); padding: 18px 14px; display: flex; flex-direction: column; gap: 14px; }
     .brand-card { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-md); background: linear-gradient(135deg, rgba(0, 184, 124, 0.18), rgba(14, 165, 233, 0.08)); border: 1px solid var(--border-strong); }
     .nav-section-title { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--text-muted); padding: 6px 10px 2px; }
     .nav-list { display: flex; flex-direction: column; gap: 4px; }
@@ -164,14 +170,14 @@
     .nav-count { font-family: var(--font-mono); font-size: 10.5px; padding: 2px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); color: var(--text-secondary); }
     .sidebar-footer { margin-top: auto; padding: 13px; border-radius: var(--radius-md); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px; }
 
-    .officer-strip { display: grid; grid-template-columns: repeat(4, minmax(160px, 1fr)); gap: 12px; padding: 14px 18px; border-radius: var(--radius-lg); background: linear-gradient(135deg, rgba(0, 184, 124, 0.12), rgba(14, 165, 233, 0.06)); border: 1px solid var(--border-strong); box-shadow: var(--shadow-sm); }
-    .officer-item { padding: 8px 12px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); }
+    .officer-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; padding: 14px 18px; border-radius: var(--radius-lg); background: linear-gradient(135deg, rgba(0, 184, 124, 0.12), rgba(14, 165, 233, 0.06)); border: 1px solid var(--border-strong); box-shadow: var(--shadow-sm); }
+    .officer-item { padding: 8px 12px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); min-width: 0; }
     .officer-item .o-lbl { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
-    .officer-item .o-val { font-size: 13.5px; font-weight: 800; color: var(--text-primary); margin-top: 3px; font-family: var(--font-mono); }
+    .officer-item .o-val { font-size: 13.5px; font-weight: 800; color: var(--text-primary); margin-top: 3px; font-family: var(--font-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    .main-area { padding: 20px 26px 36px; display: flex; flex-direction: column; gap: 18px; max-width: 1640px; width: 100%; }
+    .main-area { padding: clamp(14px, 2.4vw, 28px); display: flex; flex-direction: column; gap: 18px; width: 100%; max-width: none; min-width: 0; }
     .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 20px; border-radius: var(--radius-lg); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
-    .topbar-left h1 { font-size: 19px; font-weight: 800; }
+    .topbar-left h1 { font-size: clamp(17px, 2vw, 22px); font-weight: 800; }
     .topbar-left p { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
     .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
@@ -185,35 +191,35 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: flex; flex-direction: column; gap: 18px; }
 
-    .card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-md); }
+    .card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: clamp(14px, 2vw, 22px); box-shadow: var(--shadow-md); min-width: 0; }
     .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
     .card-header h2 { font-size: 16px; font-weight: 800; }
-    .layout-split { display: grid; grid-template-columns: 1.32fr 0.98fr; gap: 18px; }
+    .layout-split { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.98fr); gap: 18px; }
 
-    .radar-stage { position: relative; border-radius: var(--radius-md); overflow: hidden; min-height: 430px; border: 1px solid var(--border-strong); background: radial-gradient(circle at 50% 48%, rgba(0, 184, 124, 0.16), rgba(4, 12, 18, 0.98) 74%); }
+    .radar-stage { position: relative; border-radius: var(--radius-md); overflow: hidden; min-height: clamp(300px, 46vh, 460px); border: 1px solid var(--border-strong); background: radial-gradient(circle at 50% 48%, rgba(0, 184, 124, 0.16), rgba(4, 12, 18, 0.98) 74%); }
     .radar-sweep { position: absolute; inset: -35%; background: conic-gradient(from 0deg, transparent 0deg, rgba(0, 214, 143, 0.25) 38deg, rgba(14, 165, 233, 0.11) 74deg, transparent 112deg); animation: radarSpin 6.2s linear infinite; pointer-events: none; mix-blend-mode: screen; }
     @keyframes radarSpin { to { transform: rotate(360deg); } }
     .radar-pulse { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--sf-emerald-glow); }
     .radar-pulse i { width: 9px; height: 9px; border-radius: 50%; background: var(--sf-emerald-glow); }
 
-    .division-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .division-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 12px; }
     .div-tile { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 700; }
     .div-tile:hover, .div-tile.active { border-color: var(--sf-emerald-bright); background: rgba(0, 184, 124, 0.16); }
 
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 11px; margin-bottom: 16px; }
     .form-span-2 { grid-column: span 2; }
     .table-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); }
+    .table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: middle; }
     th { background: var(--bg-surface-2); color: var(--text-secondary); font-size: 11px; font-weight: 800; text-transform: uppercase; position: sticky; top: 0; }
     .empty-cell { text-align: center; padding: 28px 14px; color: var(--text-muted); font-size: 13px; }
 
-    .perm-matrix { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin-top: 12px; }
+    .perm-matrix { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 12px; }
     .perm-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); font-size: 12.5px; font-weight: 700; }
     .perm-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--sf-emerald-bright); cursor: pointer; }
 
-    .site-footer { margin-top: auto; padding: 22px 26px; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--bg-surface), var(--bg-surface-2)); border: 1px solid var(--border-strong); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .site-footer { margin-top: auto; padding: 20px 24px; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--bg-surface), var(--bg-surface-2)); border: 1px solid var(--border-strong); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
     .footer-brand { display: flex; align-items: center; gap: 12px; }
     .footer-brand p { font-size: 13px; font-weight: 700; }
     .footer-sub { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
@@ -223,23 +229,23 @@
     .footer-credit a { color: var(--sf-emerald-glow); text-decoration: none; font-weight: 800; border-bottom: 1px dashed rgba(40, 245, 178, 0.5); }
 
     .print-report-header { display: none; }
-    .modal-backdrop { position: fixed; inset: 0; z-index: 1800; display: none; place-items: center; padding: 18px; background: rgba(3, 9, 14, 0.84); backdrop-filter: blur(12px); }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 1800; display: none; place-items: center; padding: 14px; background: rgba(3, 9, 14, 0.84); backdrop-filter: blur(12px); }
     .modal-backdrop.open { display: grid; }
-    .modal-card { width: 100%; max-width: 720px; max-height: 88vh; overflow-y: auto; padding: 24px; border-radius: var(--radius-lg); background: var(--bg-elevated); border: 1px solid var(--border-strong); }
-    .toast { position: fixed; right: 22px; bottom: 22px; z-index: 2500; max-width: 390px; padding: 13px 18px; border-radius: var(--radius-md); background: var(--bg-elevated); border: 1px solid var(--sf-emerald-bright); font-size: 13px; font-weight: 700; display: none; }
-    .toast.show { display: flex; align-items: center; gap: 10px; }
+    .modal-card { width: 100%; max-width: 760px; max-height: 90dvh; overflow-y: auto; padding: 24px; border-radius: var(--radius-lg); background: var(--bg-elevated); border: 1px solid var(--border-strong); }
+    .toast { position: fixed; right: 16px; left: 16px; bottom: 16px; margin: 0 auto; z-index: 2500; max-width: 440px; padding: 13px 18px; border-radius: var(--radius-md); background: var(--bg-elevated); border: 1px solid var(--sf-emerald-bright); font-size: 13px; font-weight: 700; display: none; }
+    .toast.show { display: flex; align-items: center; justify-content: center; gap: 10px; }
 
     @media (max-width: 1080px) {
       .app-shell { grid-template-columns: 1fr; }
-      .sidebar { position: relative; height: auto; }
+      .sidebar { position: relative; height: auto; border-right: none; border-bottom: 1px solid var(--border-subtle); }
+      .nav-list { flex-direction: row; flex-wrap: wrap; }
+      .nav-btn { width: auto; flex: 1 1 160px; }
       .layout-split, .auth-shell { grid-template-columns: 1fr; }
       .auth-hero { border-right: none; border-bottom: 1px solid var(--border-subtle); }
-      .division-grid, .officer-strip { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
-      .grid-2, .form-grid, .officer-strip { grid-template-columns: 1fr; }
       .form-span-2 { grid-column: span 1; }
-      .main-area { padding: 14px 14px 36px; }
+      .topbar-actions .btn { flex: 1 1 auto; }
     }
 
     @page { size: A4 portrait; margin: 12mm; }
@@ -286,14 +292,14 @@
             </div>
           </div>
           <div class="auth-features" style="margin-top:24px;">
-            <div class="auth-feat"><div class="auth-feat-dot"></div><div><div style="font-size:13px;font-weight:800;" data-i18n="feat1Title">Per-User Account Isolation</div><div style="font-size:12px;color:var(--text-secondary);" data-i18n="feat1Desc">Every record is scoped to the authenticated user account and cloud-synced.</div></div></div>
+            <div class="auth-feat"><div class="auth-feat-dot"></div><div><div style="font-size:13px;font-weight:800;" data-i18n="feat1Title">Per-User Account Isolation</div><div style="font-size:12px;color:var(--text-secondary);" data-i18n="feat1Desc">Every record is scoped to your authenticated user account and cloud-synced.</div></div></div>
             <div class="auth-feat"><div class="auth-feat-dot"></div><div><div style="font-size:13px;font-weight:800;" data-i18n="feat2Title">Admin-Controlled Permission Matrix</div><div style="font-size:12px;color:var(--text-secondary);" data-i18n="feat2Desc">Granular read/write &amp; Security/Backup toggles per user in RBAC.</div></div></div>
             <div class="auth-feat"><div class="auth-feat-dot"></div><div><div style="font-size:13px;font-weight:800;" data-i18n="feat3Title">Instant EN / BN Bilingual Engine</div><div style="font-size:12px;color:var(--text-secondary);" data-i18n="feat3Desc">Defaults to English and switches seamlessly to Bangla anytime.</div></div></div>
           </div>
         </div>
         <div style="font-size:11.5px;color:var(--text-secondary);display:flex;justify-content:space-between;">
           <span data-i18n="heroFooter">8 Divisions • Radar Telemetry</span>
-          <span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">v4.4 ENTERPRISE</span>
+          <span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">v4.5 FULLSCREEN</span>
         </div>
       </div>
 
@@ -328,7 +334,7 @@
         <div class="field"><label data-i18n="lblEmail">Work / Gmail Address</label><input id="authEmail" type="email" placeholder="name@gmail.com" /></div>
         <div class="field"><label data-i18n="lblPassword">Password</label><input id="authPassword" type="password" placeholder="Minimum 6 characters" /></div>
 
-        <div style="display:flex;gap:8px;margin-top:6px;">
+        <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;">
           <button type="button" class="btn primary" style="flex:1;" id="authSubmitBtn" onclick="submitAuth()" data-i18n="createAccount">Create Account</button>
           <button type="button" class="btn" onclick="openManualModal()" data-i18n="manualBtn">User Manual</button>
         </div>
@@ -418,7 +424,7 @@
             <div class="card-header"><h2 data-i18n="radarTitle">Bangladesh 8-Division Radar Telemetry</h2><span class="radar-pulse"><i></i> RADAR ACTIVE</span></div>
             <div class="radar-stage">
               <div class="radar-sweep"></div>
-              <svg viewBox="0 0 540 620" width="100%" height="430">
+              <svg viewBox="0 0 540 620" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
                 <circle cx="275" cy="318" r="92" fill="none" stroke="rgba(0,214,143,0.18)" stroke-dasharray="5 7" />
                 <circle cx="275" cy="318" r="184" fill="none" stroke="rgba(14,165,233,0.18)" stroke-dasharray="5 7" />
                 <circle cx="275" cy="318" r="270" fill="none" stroke="rgba(0,214,143,0.1)" stroke-dasharray="3 9" />
@@ -557,7 +563,7 @@
           <div class="card-header"><h2 data-i18n="secTitle">Security, Supabase Cloud &amp; Backup</h2><span class="badge danger">LOCKED</span></div>
           <div class="grid-2" style="margin-bottom:14px;">
             <div class="field"><label>Supabase Project URL</label><input id="cfgUrl" /></div>
-            <div class="field"><label>Supabase Publishable Key</label><input id="cfgKey" /></div>
+            <div class="field"><label>Supabase Publishable / anon Key</label><input id="cfgKey" /></div>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;">
             <button type="button" class="btn primary" onclick="saveSupabaseConfig()">Save Config</button>
