@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Steadfast Courier Ltd. — HR Work Report Portal Enterprise</title>
+  <title>Steadfast Courier Ltd. — Accident Department Report Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -47,10 +47,11 @@
     body.light-mode .auth-card { background: var(--sf-surface-light); border-color: var(--sf-border-light); color: #0F172A; }
     .auth-header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
     .logo-box {
-      width: 54px; height: 54px; border-radius: 14px;
-      background: linear-gradient(145deg, #07221B, #0B1926); border: 1px solid rgba(16, 185, 129, 0.35);
+      width: 56px; height: 56px; border-radius: 14px; overflow: hidden;
+      background: #E8F8EB; border: 1px solid rgba(16, 185, 129, 0.35);
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
+    .logo-box img, .logo-box svg { width: 100%; height: 100%; object-fit: cover; }
     .auth-header h1 { font-size: 20px; font-weight: 800; }
     .auth-header p { font-size: 12.5px; color: var(--sf-muted); margin-top: 3px; }
     .tab-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
@@ -180,17 +181,10 @@
   <section id="authScreen" class="auth-screen">
     <div class="auth-card">
       <div class="auth-header">
-        <div class="logo-box">
-          <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
-            <polygon points="10,32 34,8 50,32 30,52" fill="#00A66C"/>
-            <polygon points="34,8 50,32 58,20" fill="#10B981"/>
-            <line x1="10" y1="32" x2="50" y2="32" stroke="#040B12" stroke-width="3"/>
-            <line x1="34" y1="8" x2="30" y2="52" stroke="#040B12" stroke-width="3"/>
-          </svg>
-        </div>
+        <div class="logo-box" data-sf-logo></div>
         <div>
           <h1 data-i18n="brand">Steadfast Courier Ltd.</h1>
-          <p data-i18n="authSub">HR Work Report Portal Enterprise • BN/EN Vault</p>
+          <p data-i18n="authSub">Accident Department Report Portal</p>
         </div>
       </div>
 
@@ -220,12 +214,7 @@
   <div id="appShell" class="app-shell">
     <aside id="sidebar" class="sidebar">
       <div class="auth-header" style="margin-bottom:4px;">
-        <div class="logo-box" style="width:42px;height:42px;">
-          <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
-            <polygon points="10,32 34,8 50,32 30,52" fill="#00A66C"/>
-            <polygon points="34,8 50,32 58,20" fill="#10B981"/>
-          </svg>
-        </div>
+        <div class="logo-box" style="width:44px;height:44px;" data-sf-logo></div>
         <div>
           <div style="font-weight:800;font-size:14.5px;" data-i18n="brandShort">Steadfast Courier</div>
           <div id="syncBadge" style="font-size:11px;color:#10B981;">● LOCAL VAULT</div>
@@ -252,8 +241,9 @@
       <header class="topbar">
         <div style="display:flex;align-items:center;gap:10px;">
           <button class="btn" id="menuBtn" style="display:none;" onclick="sidebar.classList.toggle('open')">☰</button>
+          <div class="logo-box" style="width:38px;height:38px;border-radius:10px;" data-sf-logo></div>
           <div>
-            <strong style="font-size:15px;" data-i18n="portalTitle">Steadfast Courier Ltd. — HR Work Report Enterprise</strong>
+            <strong style="font-size:15px;" data-i18n="portalTitle">Steadfast Courier Ltd. — Accident Department Report Portal</strong>
             <div id="vaultTag" style="font-size:11.5px;color:#10B981;"></div>
           </div>
         </div>
@@ -400,6 +390,16 @@
         <!-- SECURITY & BACKUP -->
         <section id="view-sec" class="view">
           <div class="panel">
+            <h3>Brand Logo Override (Upload / URL)</h3>
+            <div class="grid-2-inp" style="margin-top:12px;">
+              <div class="fg"><label>Logo Image URL (optional)</label><input id="logoUrlInp" class="fc" placeholder="https://.../185943.png"></div>
+              <div class="fg"><label>Upload Steadfast Logo (PNG/JPG/SVG)</label><input type="file" accept="image/*" class="fc" onchange="uploadLogoFile(event)"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;">
+              <button class="btn btn-primary" onclick="saveLogoUrl()">Apply Logo URL</button>
+              <button class="btn" onclick="resetLogo()">Reset Default Kite Logo</button>
+            </div>
+
             <h3>Supabase Cloud RLS & Vault Backup</h3>
             <div class="grid-2-inp" style="margin-top:12px;">
               <div class="fg"><label>Supabase URL</label><input id="sbUrl" class="fc" placeholder="https://xxxx.supabase.co"></div>
@@ -509,7 +509,10 @@ create policy "own_police_bills" on public.user_police_bills for all using (auth
   <div id="stmtModal" class="modal-bg">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3>Driver Due Statement (Steadfast Courier Ltd.)</h3>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="logo-box" style="width:36px;height:36px;border-radius:9px;" data-sf-logo></div>
+          <h3>Driver Due Statement — Accident Department Report Portal</h3>
+        </div>
         <div style="display:flex;gap:8px;">
           <button class="btn btn-primary" onclick="window.print()">🖨 Print</button>
           <button class="btn" onclick="stmtModal.classList.remove('active')">Close</button>
@@ -522,13 +525,55 @@ create policy "own_police_bills" on public.user_police_bills for all using (auth
   <div id="toast" class="toast"></div>
 
   <script>
+    const DEFAULT_KITE_SVG = `
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="120" height="120" fill="#E8F8EB"/>
+        <path d="M62 32H90.5C92.3 32 93.2 34.2 91.9 35.5L67.5 59.9C66.2 61.2 64 60.3 64 58.5V34C64 32.9 63.1 32 62 32Z" fill="#23272A"/>
+        <path d="M72.5 64.5L95.5 41.5C96.8 40.2 99 41.1 99 42.9V79.5C99 80.6 98.1 81.5 97 81.5C95.9 81.5 95 80.6 95 79.5C95 73.2 87.5 67.5 73.9 67.3C72.1 67.3 71.2 65.8 72.5 64.5Z" fill="#23272A"/>
+        <path d="M45 36.5C45 35.1 46.5 34.2 47.7 34.9L60.2 42.2C61.4 42.9 61.7 44.5 60.8 45.6L46.4 61.8C45.7 62.6 44.5 62.1 44.5 61V36.5Z" fill="#00A66C"/>
+        <path d="M64.8 48.2L82.5 65.9C83.5 66.9 82.8 68.7 81.4 68.7H48.6C47.3 68.7 46.6 67.1 47.5 66.2L62.2 48.4C62.9 47.5 64.1 47.5 64.8 48.2Z" fill="#00A66C"/>
+        <path d="M31 74.5L43.5 74.5C44.8 74.5 45.5 76.1 44.6 77.1L38.4 84.3C37.6 85.2 36.2 85.2 35.4 84.2L29.9 77.4C29.1 76.4 29.8 74.5 31 74.5Z" fill="#00A66C"/>
+      </svg>`;
+
+    function applyBrandLogo() {
+      const customLogo = localStorage.getItem('sf_custom_logo');
+      document.querySelectorAll('[data-sf-logo]').forEach(box => {
+        box.innerHTML = customLogo
+          ? `<img src="${customLogo}" alt="Steadfast Courier Logo" />`
+          : DEFAULT_KITE_SVG;
+      });
+    }
+    function saveLogoUrl() {
+      const u = logoUrlInp.value.trim();
+      if (!u) return toast('Enter image URL.');
+      localStorage.setItem('sf_custom_logo', u);
+      applyBrandLogo();
+      toast('Brand logo updated!');
+    }
+    function uploadLogoFile(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        localStorage.setItem('sf_custom_logo', r.result);
+        applyBrandLogo();
+        toast('Steadfast logo uploaded!');
+      };
+      r.readAsDataURL(f);
+    }
+    function resetLogo() {
+      localStorage.removeItem('sf_custom_logo');
+      logoUrlInp.value = '';
+      applyBrandLogo();
+      toast('Default kite logo restored.');
+    }
+
     const I18N = {
       en: {
         brand: 'Steadfast Courier Ltd.', brandShort: 'Steadfast Courier',
-        authSub: 'HR Work Report Portal Enterprise • BN/EN Vault',
+        authSub: 'Accident Department Report Portal',
         signin: 'Sign In', signup: 'Create Account', fullName: 'Full Name', designation: 'Designation',
         empId: 'Employee ID', dept: 'Department', email: 'Email (Gmail)', password: 'Password',
-        portalTitle: 'Steadfast Courier Ltd. — HR Work Report Enterprise',
+        portalTitle: 'Steadfast Courier Ltd. — Accident Department Report Portal',
         navDash: '📊 Dashboard', navInc: '🚛 Accident Reports', navDue: '💳 Driver Due Ledger',
         navPol: '👮 Monthly Police Bill', navOut: '🚚 Outstation Fleet', navSec: '🔐 Security & Backup',
         signOut: 'Sign Out', loadPack: '↺ Load PDF Pack', dueStmt: '📄 Due Statement', csv: '⬇ CSV',
@@ -542,10 +587,10 @@ create policy "own_police_bills" on public.user_police_bills for all using (auth
       },
       bn: {
         brand: 'স্টেডফাস্ট কুরিয়ার লিমিটেড', brandShort: 'স্টেডফাস্ট কুরিয়ার',
-        authSub: 'এইচআর ওয়ার্ক রিপোর্ট এন্টারপ্রাইজ • বাংলা/ইংরেজি ভল্ট',
+        authSub: 'অ্যাক্সিডেন্ট ডিপার্টমেন্ট রিপোর্ট পোর্টাল',
         signin: 'লগইন', signup: 'নতুন অ্যাকাউন্ট', fullName: 'পূর্ণ নাম', designation: 'পদবি',
         empId: 'এমপ্লয়ি আইডি', dept: 'বিভাগ', email: 'ইমেইল (Gmail)', password: 'পাসওয়ার্ড',
-        portalTitle: 'স্টেডফাস্ট কুরিয়ার লিমিটেড — এইচআর ওয়ার্ক রিপোর্ট পোর্টাল',
+        portalTitle: 'স্টেডফাস্ট কুরিয়ার লিমিটেড — অ্যাক্সিডেন্ট ডিপার্টমেন্ট রিপোর্ট পোর্টাল',
         navDash: '📊 ড্যাশবোর্ড', navInc: '🚛 অ্যাক্সিডেন্ট রিপোর্ট', navDue: '💳 ড্রাইভার ডিউ লেজার',
         navPol: '👮 মাসিক পুলিশ বিল', navOut: '🚚 আউটস্টেশন ফ্লিট', navSec: '🔐 সিকিউরিটি ও ব্যাকআপ',
         signOut: 'লগআউট', loadPack: '↺ পিডিএফ প্যাক লোড', dueStmt: '📄 ডিউ স্টেটমেন্ট', csv: '⬇ সিএসভি',
@@ -854,6 +899,7 @@ create policy "own_police_bills" on public.user_police_bills for all using (auth
       const whMap = {}; incidents.forEach(i => { whMap[i.warehouse||'Other'] = (whMap[i.warehouse||'Other']||0)+1; });
       whChart = new Chart(document.getElementById('whChart'), { type:'bar', data:{ labels:Object.keys(whMap), datasets:[{ label: lang==='bn'?'ওয়্যারহাউজ':'Warehouse', data:Object.values(whMap), backgroundColor:'#10B981', borderRadius:8 }] }, options:{ responsive:true, maintainAspectRatio:false } });
     }
+    applyBrandLogo();
     applyLang();
   </script>
 </body>
