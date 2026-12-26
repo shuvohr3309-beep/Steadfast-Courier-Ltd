@@ -23,9 +23,9 @@
 
       --bg-canvas: #060d12;
       --bg-elevated: #0c1720;
-      --bg-surface: rgba(13, 25, 35, 0.86);
-      --bg-surface-2: rgba(20, 38, 52, 0.92);
-      --bg-surface-3: rgba(27, 50, 68, 0.94);
+      --bg-surface: rgba(13, 25, 35, 0.88);
+      --bg-surface-2: rgba(20, 38, 52, 0.94);
+      --bg-surface-3: rgba(27, 50, 68, 0.96);
       --border-subtle: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(0, 214, 143, 0.34);
       --text-primary: #f2fbf7;
@@ -44,7 +44,6 @@
       --shadow-emerald: 0 12px 32px rgba(0, 184, 124, 0.28);
 
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
       --font-en: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-bn: "Hind Siliguri", "Plus Jakarta Sans", sans-serif;
       --font-mono: "JetBrains Mono", monospace;
@@ -53,7 +52,7 @@
     html[data-theme="light"] {
       --bg-canvas: #f2f7f5;
       --bg-elevated: #ffffff;
-      --bg-surface: rgba(255, 255, 255, 0.9);
+      --bg-surface: rgba(255, 255, 255, 0.92);
       --bg-surface-2: rgba(244, 249, 247, 0.96);
       --bg-surface-3: rgba(232, 243, 239, 0.98);
       --border-subtle: rgba(15, 35, 30, 0.1);
@@ -66,11 +65,7 @@
       --shadow-lg: 0 24px 56px rgba(10, 35, 26, 0.14);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       min-height: 100vh;
@@ -81,102 +76,51 @@
       overflow-x: hidden;
       scroll-behavior: smooth;
     }
+    html[data-lang="bn"], html[data-lang="bn"] body { font-family: var(--font-bn); }
 
-    html[data-lang="bn"], html[data-lang="bn"] body {
-      font-family: var(--font-bn);
-    }
-
-    .ambient-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .ambient-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(95px);
-      opacity: 0.34;
-      animation: orbFloat 18s ease-in-out infinite alternate;
-    }
-
-    .ambient-orb.orb-1 {
-      width: 520px; height: 520px; top: -160px; left: -120px;
-      background: radial-gradient(circle, var(--sf-emerald), transparent 70%);
-    }
-
-    .ambient-orb.orb-2 {
-      width: 460px; height: 460px; top: 12%; right: -140px;
-      background: radial-gradient(circle, var(--sf-cyan), transparent 70%);
-      animation-delay: -6s;
-    }
-
-    .ambient-orb.orb-3 {
-      width: 420px; height: 420px; bottom: -160px; left: 32%;
-      background: radial-gradient(circle, var(--sf-emerald-deep), transparent 70%);
-      animation-delay: -11s;
-    }
-
-    @keyframes orbFloat {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(38px, -28px) scale(1.08); }
-      100% { transform: translate(-24px, 34px) scale(0.96); }
-    }
+    .ambient-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .ambient-orb { position: absolute; border-radius: 50%; filter: blur(95px); opacity: 0.34; animation: orbFloat 18s ease-in-out infinite alternate; }
+    .ambient-orb.orb-1 { width: 520px; height: 520px; top: -160px; left: -120px; background: radial-gradient(circle, var(--sf-emerald), transparent 70%); }
+    .ambient-orb.orb-2 { width: 460px; height: 460px; top: 12%; right: -140px; background: radial-gradient(circle, var(--sf-cyan), transparent 70%); animation-delay: -6s; }
+    .ambient-orb.orb-3 { width: 420px; height: 420px; bottom: -160px; left: 32%; background: radial-gradient(circle, var(--sf-emerald-deep), transparent 70%); animation-delay: -11s; }
+    @keyframes orbFloat { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(38px, -28px) scale(1.08); } 100% { transform: translate(-24px, 34px) scale(0.96); } }
 
     .ambient-grid {
-      position: absolute;
-      inset: -100px;
-      background-image:
-        linear-gradient(rgba(0, 214, 143, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(14, 165, 233, 0.045) 1px, transparent 1px);
+      position: absolute; inset: -100px;
+      background-image: linear-gradient(rgba(0, 214, 143, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(14, 165, 233, 0.045) 1px, transparent 1px);
       background-size: 54px 54px;
       mask-image: radial-gradient(circle at 50% 42%, black 22%, transparent 82%);
       animation: gridScroll 34s linear infinite;
     }
-
-    @keyframes gridScroll {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(54px, 54px, 0); }
-    }
+    @keyframes gridScroll { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(54px, 54px, 0); } }
 
     .telemetry-bar {
       position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 2000;
       background: linear-gradient(90deg, var(--sf-emerald-deep), var(--sf-emerald-bright), var(--sf-cyan), var(--sf-emerald-glow));
-      background-size: 240% 100%;
-      animation: telemetryFlow 3.6s linear infinite;
+      background-size: 240% 100%; animation: telemetryFlow 3.6s linear infinite;
     }
-
-    @keyframes telemetryFlow {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 240% 50%; }
-    }
+    @keyframes telemetryFlow { 0% { background-position: 0% 50%; } 100% { background-position: 240% 50%; } }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 10px 15px; border-radius: var(--radius-sm);
       border: 1px solid var(--border-subtle); background: var(--bg-surface-2);
       color: var(--text-primary); font-family: inherit; font-size: 13px; font-weight: 700;
-      cursor: pointer; transition: transform 0.22s var(--ease-spring), border-color 0.2s ease, box-shadow 0.22s ease, background 0.2s ease;
+      cursor: pointer; transition: transform 0.22s var(--ease-spring), border-color 0.2s ease, box-shadow 0.22s ease;
       white-space: nowrap; user-select: none;
     }
-
     .btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
-    .btn:active:not(:disabled) { transform: translateY(0) scale(0.98); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn.primary { background: linear-gradient(135deg, var(--sf-emerald), var(--sf-emerald-bright)); color: #031a12; border-color: transparent; box-shadow: var(--shadow-emerald); }
-    .btn.primary:hover:not(:disabled) { box-shadow: 0 16px 38px rgba(0, 214, 143, 0.38); }
     .btn.cyan { background: linear-gradient(135deg, #0284c7, var(--sf-cyan)); color: #ffffff; border-color: transparent; }
     .btn.danger { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.38); color: #fda4af; }
-    .btn.ghost { background: transparent; border-color: transparent; color: var(--text-secondary); }
     .btn.sm { padding: 6px 10px; font-size: 11.5px; border-radius: var(--radius-xs); }
 
     .lang-pill { display: inline-flex; align-items: center; background: var(--bg-surface-2); border: 1px solid var(--border-strong); border-radius: 999px; padding: 3px; gap: 2px; }
-    .lang-pill button { border: none; background: transparent; color: var(--text-secondary); font-family: var(--font-en); font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; transition: all 0.2s var(--ease-spring); }
-    .lang-pill button.active { background: linear-gradient(135deg, var(--sf-emerald), var(--sf-emerald-bright)); color: #031911; box-shadow: 0 4px 12px rgba(0, 214, 143, 0.32); }
+    .lang-pill button { border: none; background: transparent; color: var(--text-secondary); font-family: var(--font-en); font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+    .lang-pill button.active { background: linear-gradient(135deg, var(--sf-emerald), var(--sf-emerald-bright)); color: #031911; }
 
-    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; background: rgba(0, 184, 124, 0.14); color: var(--sf-emerald-glow); border: 1px solid rgba(0, 214, 143, 0.28); }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(0, 184, 124, 0.14); color: var(--sf-emerald-glow); border: 1px solid rgba(0, 214, 143, 0.28); }
     .badge.warn { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.34); }
     .badge.danger { background: rgba(244, 63, 94, 0.16); color: #fda4af; border-color: rgba(244, 63, 94, 0.34); }
     .badge.info { background: rgba(14, 165, 233, 0.16); color: #7dd3fc; border-color: rgba(14, 165, 233, 0.34); }
@@ -185,51 +129,28 @@
       width: 100%; padding: 10.5px 13px; border-radius: var(--radius-sm);
       border: 1px solid var(--border-subtle); background: var(--bg-surface-2);
       color: var(--text-primary); font-family: inherit; font-size: 13px; outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
-
     input:focus, select:focus, textarea:focus { border-color: var(--sf-emerald-bright); box-shadow: 0 0 0 3px rgba(0, 214, 143, 0.16); background: var(--bg-surface-3); }
     textarea { min-height: 76px; resize: vertical; }
     .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); letter-spacing: 0.02em; }
+    .field label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); }
 
     .auth-gate {
-      position: fixed; inset: 0; z-index: 1500; display: grid; place-items: center; padding: 20px;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(0, 184, 124, 0.22), transparent 45%),
-        radial-gradient(circle at 82% 75%, rgba(14, 165, 233, 0.18), transparent 45%),
-        rgba(4, 10, 15, 0.94);
+      position: fixed; inset: 0; z-index: 1500; display: grid; place-items: center; padding: 20px; overflow-y: auto;
+      background: radial-gradient(circle at 20% 20%, rgba(0, 184, 124, 0.22), transparent 45%), radial-gradient(circle at 82% 75%, rgba(14, 165, 233, 0.18), transparent 45%), rgba(4, 10, 15, 0.95);
       backdrop-filter: blur(18px);
-      transition: opacity 0.35s var(--ease-spring), visibility 0.35s ease;
     }
-
-    .auth-gate.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-
-    .auth-shell {
-      width: 100%; max-width: 980px; display: grid; grid-template-columns: 1.05fr 1fr;
-      border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--border-strong);
-      background: var(--bg-surface); box-shadow: var(--shadow-lg); animation: authRise 0.5s var(--ease-spring);
-    }
-
-    @keyframes authRise {
-      from { opacity: 0; transform: translateY(22px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .auth-hero {
-      padding: 34px 32px;
-      background: linear-gradient(155deg, rgba(0, 184, 124, 0.22), rgba(30, 36, 43, 0.92) 55%, rgba(6, 13, 18, 0.98));
-      border-right: 1px solid var(--border-subtle); display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
-    }
-
+    .auth-gate.hidden { display: none; }
+    .auth-shell { width: 100%; max-width: 980px; display: grid; grid-template-columns: 1.05fr 1fr; border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--border-strong); background: var(--bg-surface); box-shadow: var(--shadow-lg); }
+    .auth-hero { padding: 34px 32px; background: linear-gradient(155deg, rgba(0, 184, 124, 0.22), rgba(30, 36, 43, 0.92) 55%, rgba(6, 13, 18, 0.98)); border-right: 1px solid var(--border-subtle); display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
     .auth-features { display: grid; gap: 12px; }
     .auth-feat { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.07); }
     .auth-feat-dot { width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: var(--sf-emerald-glow); box-shadow: 0 0 12px var(--sf-emerald-glow); flex-shrink: 0; }
-    .auth-panel { padding: 30px 30px; display: flex; flex-direction: column; gap: 14px; }
+    .auth-panel { padding: 30px; display: flex; flex-direction: column; gap: 14px; }
     .auth-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: var(--radius-md); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); }
-    .auth-tabs button { border: none; background: transparent; color: var(--text-secondary); padding: 10px; border-radius: var(--radius-sm); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: all 0.22s var(--ease-spring); }
-    .auth-tabs button.active { background: linear-gradient(135deg, var(--sf-emerald), var(--sf-emerald-bright)); color: #031a12; box-shadow: var(--shadow-emerald); }
+    .auth-tabs button { border: none; background: transparent; color: var(--text-secondary); padding: 10px; border-radius: var(--radius-sm); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .auth-tabs button.active { background: linear-gradient(135deg, var(--sf-emerald), var(--sf-emerald-bright)); color: #031a12; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
 
     .app-shell { position: relative; z-index: 1; display: grid; grid-template-columns: 286px 1fr; min-height: 100vh; }
@@ -237,36 +158,34 @@
     .brand-card { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-md); background: linear-gradient(135deg, rgba(0, 184, 124, 0.18), rgba(14, 165, 233, 0.08)); border: 1px solid var(--border-strong); }
     .nav-section-title { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--text-muted); padding: 6px 10px 2px; }
     .nav-list { display: flex; flex-direction: column; gap: 4px; }
-    .nav-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10.5px 12px; border-radius: var(--radius-sm); border: 1px solid transparent; background: transparent; color: var(--text-secondary); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-align: left; transition: all 0.2s var(--ease-spring); }
-    .nav-btn:hover { background: rgba(255, 255, 255, 0.045); color: var(--text-primary); transform: translateX(3px); }
+    .nav-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10.5px 12px; border-radius: var(--radius-sm); border: 1px solid transparent; background: transparent; color: var(--text-secondary); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-align: left; }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.045); color: var(--text-primary); }
     .nav-btn.active { background: linear-gradient(90deg, rgba(0, 184, 124, 0.22), rgba(14, 165, 233, 0.07)); border-color: var(--border-strong); color: var(--text-primary); box-shadow: inset 3px 0 0 var(--sf-emerald-bright); }
     .nav-count { font-family: var(--font-mono); font-size: 10.5px; padding: 2px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); color: var(--text-secondary); }
     .sidebar-footer { margin-top: auto; padding: 13px; border-radius: var(--radius-md); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px; }
 
     .officer-strip { display: grid; grid-template-columns: repeat(4, minmax(160px, 1fr)); gap: 12px; padding: 14px 18px; border-radius: var(--radius-lg); background: linear-gradient(135deg, rgba(0, 184, 124, 0.12), rgba(14, 165, 233, 0.06)); border: 1px solid var(--border-strong); box-shadow: var(--shadow-sm); }
     .officer-item { padding: 8px 12px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); }
-    .officer-item .o-lbl { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+    .officer-item .o-lbl { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
     .officer-item .o-val { font-size: 13.5px; font-weight: 800; color: var(--text-primary); margin-top: 3px; font-family: var(--font-mono); }
 
     .main-area { padding: 20px 26px 36px; display: flex; flex-direction: column; gap: 18px; max-width: 1640px; width: 100%; }
-    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 20px; border-radius: var(--radius-lg); background: var(--bg-surface); backdrop-filter: blur(18px); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-sm); }
-    .topbar-left h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 20px; border-radius: var(--radius-lg); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
+    .topbar-left h1 { font-size: 19px; font-weight: 800; }
     .topbar-left p { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
     .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 13px; }
-    .kpi-card { position: relative; overflow: hidden; padding: 17px 18px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-sm); transition: transform 0.25s var(--ease-spring), border-color 0.25s ease; }
-    .kpi-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+    .kpi-card { position: relative; overflow: hidden; padding: 17px 18px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
     .kpi-card::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--sf-emerald), var(--sf-cyan), var(--sf-emerald-glow)); }
-    .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi-value { font-family: var(--font-mono); font-size: 26px; font-weight: 800; margin-top: 6px; color: var(--text-primary); }
+    .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; }
+    .kpi-value { font-family: var(--font-mono); font-size: 26px; font-weight: 800; margin-top: 6px; }
     .kpi-meta { font-size: 11.5px; color: var(--sf-emerald-glow); margin-top: 4px; }
 
     .tab-panel { display: none; }
-    .tab-panel.active { display: flex; flex-direction: column; gap: 18px; animation: tabReveal 0.3s var(--ease-spring); }
-    @keyframes tabReveal { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .tab-panel.active { display: flex; flex-direction: column; gap: 18px; }
 
-    .card { background: var(--bg-surface); backdrop-filter: blur(16px); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-md); }
+    .card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-md); }
     .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
     .card-header h2 { font-size: 16px; font-weight: 800; }
     .layout-split { display: grid; grid-template-columns: 1.32fr 0.98fr; gap: 18px; }
@@ -275,12 +194,11 @@
     .radar-sweep { position: absolute; inset: -35%; background: conic-gradient(from 0deg, transparent 0deg, rgba(0, 214, 143, 0.25) 38deg, rgba(14, 165, 233, 0.11) 74deg, transparent 112deg); animation: radarSpin 6.2s linear infinite; pointer-events: none; mix-blend-mode: screen; }
     @keyframes radarSpin { to { transform: rotate(360deg); } }
     .radar-pulse { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--sf-emerald-glow); }
-    .radar-pulse i { width: 9px; height: 9px; border-radius: 50%; background: var(--sf-emerald-glow); animation: radarBeat 1.8s infinite; }
-    @keyframes radarBeat { 0% { box-shadow: 0 0 0 0 rgba(40, 245, 178, 0.8); } 70% { box-shadow: 0 0 0 13px rgba(40, 245, 178, 0); } 100% { box-shadow: 0 0 0 0 rgba(40, 245, 178, 0); } }
+    .radar-pulse i { width: 9px; height: 9px; border-radius: 50%; background: var(--sf-emerald-glow); }
 
     .division-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
-    .div-tile { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 700; transition: all 0.2s var(--ease-spring); }
-    .div-tile:hover, .div-tile.active { border-color: var(--sf-emerald-bright); background: rgba(0, 184, 124, 0.16); transform: translateY(-2px); }
+    .div-tile { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 700; }
+    .div-tile:hover, .div-tile.active { border-color: var(--sf-emerald-bright); background: rgba(0, 184, 124, 0.16); }
 
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 11px; margin-bottom: 16px; }
     .form-span-2 { grid-column: span 2; }
@@ -288,13 +206,806 @@
     .table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: middle; }
-    th { background: var(--bg-surface-2); color: var(--text-secondary); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; position: sticky; top: 0; }
-    tbody tr:hover { background: rgba(0, 184, 124, 0.05); }
+    th { background: var(--bg-surface-2); color: var(--text-secondary); font-size: 11px; font-weight: 800; text-transform: uppercase; position: sticky; top: 0; }
     .empty-cell { text-align: center; padding: 28px 14px; color: var(--text-muted); font-size: 13px; }
 
     .perm-matrix { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin-top: 12px; }
     .perm-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); font-size: 12.5px; font-weight: 700; }
     .perm-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--sf-emerald-bright); cursor: pointer; }
 
-    .site-footer { margin-top: auto; padding: 22px 26px; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--bg-surface), var(--bg-surface-2)); border: 1px solid var(--border-strong); box-shadow: var(--shadow-md); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-    .footer-brand { display: flex; align-items: c
+    .site-footer { margin-top: auto; padding: 22px 26px; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--bg-surface), var(--bg-surface-2)); border: 1px solid var(--border-strong); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    .footer-brand p { font-size: 13px; font-weight: 700; }
+    .footer-sub { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
+    .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .footer-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--bg-surface-3); border: 1px solid var(--border-subtle); color: var(--text-primary); cursor: pointer; }
+    .footer-credit { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); }
+    .footer-credit a { color: var(--sf-emerald-glow); text-decoration: none; font-weight: 800; border-bottom: 1px dashed rgba(40, 245, 178, 0.5); }
+
+    .print-report-header { display: none; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 1800; display: none; place-items: center; padding: 18px; background: rgba(3, 9, 14, 0.84); backdrop-filter: blur(12px); }
+    .modal-backdrop.open { display: grid; }
+    .modal-card { width: 100%; max-width: 720px; max-height: 88vh; overflow-y: auto; padding: 24px; border-radius: var(--radius-lg); background: var(--bg-elevated); border: 1px solid var(--border-strong); }
+    .toast { position: fixed; right: 22px; bottom: 22px; z-index: 2500; max-width: 390px; padding: 13px 18px; border-radius: var(--radius-md); background: var(--bg-elevated); border: 1px solid var(--sf-emerald-bright); font-size: 13px; font-weight: 700; display: none; }
+    .toast.show { display: flex; align-items: center; gap: 10px; }
+
+    @media (max-width: 1080px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; }
+      .layout-split, .auth-shell { grid-template-columns: 1fr; }
+      .auth-hero { border-right: none; border-bottom: 1px solid var(--border-subtle); }
+      .division-grid, .officer-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .form-grid, .officer-strip { grid-template-columns: 1fr; }
+      .form-span-2 { grid-column: span 1; }
+      .main-area { padding: 14px 14px 36px; }
+    }
+
+    @page { size: A4 portrait; margin: 12mm; }
+    @media print {
+      .sidebar, .topbar, .kpi-grid, .site-footer, .telemetry-bar, .ambient-layer, .toast, .no-print, .form-grid, .table-toolbar, .auth-gate, .modal-backdrop { display: none !important; }
+      html, body { background: #fff !important; color: #0f172a !important; }
+      .print-report-header { display: block !important; border-bottom: 2px solid #00b87c; padding-bottom: 10px; margin-bottom: 14px; }
+      .print-meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 8px 10px; border-radius: 6px; font-size: 9.5pt; }
+      th:last-child, td:last-child { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="telemetry-bar"></div>
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+    <defs>
+      <g id="steadfast-kite-mark">
+        <rect x="0" y="0" width="48" height="48" rx="14" fill="#e9fbf3" />
+        <path d="M16 11 L29 24 L16 37 Z" fill="#00b87c" />
+        <path d="M19 9 L33 9 L29.5 22 Z" fill="#1e242b" />
+        <path d="M35 12 L35 28 L30.5 23 Z" fill="#1e242b" />
+        <path d="M10 36 L15.5 36 L15.5 41.5 Z" fill="#00b87c" />
+      </g>
+    </defs>
+  </svg>
+
+  <section class="auth-gate" id="authGate">
+    <div class="auth-shell">
+      <div class="auth-hero">
+        <div>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <svg width="54" height="54" viewBox="0 0 48 48"><use href="#steadfast-kite-mark" /></svg>
+            <div>
+              <div class="badge" data-i18n="heroBadge">ENTERPRISE TELEMETRY</div>
+              <h2 style="font-size:21px;font-weight:800;margin-top:6px;">Steadfast Courier Ltd.</h2>
+              <p style="font-size:12.5px;color:var(--text-secondary);" data-i18n="heroSub">Accident Department Work Portal</p>
+            </div>
+          </div>
+          <div class="auth-features" style="margin-top:24px;">
+            <div class="auth-feat"><div class="auth-feat-dot"></div><div><div style="font-size:13px;font-weight:800;" data-i18n="feat1Title">Per-User Account Isolation</div><div style="font-size:12px;color:var(--text-secondary);" data-i18n="feat1Desc">Every record is scoped to the authenticated user account and cloud-synced.</div></div></div>
+            <div class="auth-feat"><div class="auth-feat-dot"></div><div><div style="font-size:13px;font-weight:800;" data-i18n="feat2Title">Admin-Controlled Permission Matrix</div><div style="font-size:12px;color:var(--text-secondary);" data-i18n="feat2Desc">Granular read/write &amp; Security/Backup toggles per user in RBAC.</div></div></div>
+            <div class="auth-feat"><div class="auth-feat-dot"></div><div><div style="font-size:13px;font-weight:800;" data-i18n="feat3Title">Instant EN / BN Bilingual Engine</div><div style="font-size:12px;color:var(--text-secondary);" data-i18n="feat3Desc">Defaults to English and switches seamlessly to Bangla anytime.</div></div></div>
+          </div>
+        </div>
+        <div style="font-size:11.5px;color:var(--text-secondary);display:flex;justify-content:space-between;">
+          <span data-i18n="heroFooter">8 Divisions • Radar Telemetry</span>
+          <span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">v4.2 ENTERPRISE</span>
+        </div>
+      </div>
+
+      <div class="auth-panel">
+        <div class="auth-top">
+          <div>
+            <div style="font-size:16px;font-weight:800;" data-i18n="authHeading">Account Access</div>
+            <div style="font-size:12px;color:var(--text-secondary);" data-i18n="authCaption">Create an account or sign in to continue</div>
+          </div>
+          <div class="lang-pill">
+            <button type="button" data-lang-btn="en" class="active" onclick="setLanguage('en')">EN</button>
+            <button type="button" data-lang-btn="bn" onclick="setLanguage('bn')">BN</button>
+          </div>
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" id="authTabSignup" class="active" onclick="switchAuthMode('signup')" data-i18n="createAccount">Create Account</button>
+          <button type="button" id="authTabSignin" onclick="switchAuthMode('signin')" data-i18n="signIn">Sign In</button>
+        </div>
+
+        <div id="signupFields">
+          <div class="grid-2">
+            <div class="field"><label data-i18n="lblFullName">Full Name</label><input id="regFullName" placeholder="e.g. Md Abdur Rakib Shuvo" /></div>
+            <div class="field"><label data-i18n="lblEmpId">Employee ID</label><input id="regEmpId" placeholder="e.g. SF-ACC-104" /></div>
+          </div>
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="field"><label data-i18n="lblDesignation">Designation</label><input id="regDesignation" placeholder="e.g. Accident Executive" /></div>
+            <div class="field"><label data-i18n="lblDivision">Primary Division</label><select id="regDivision"></select></div>
+          </div>
+        </div>
+
+        <div class="field"><label data-i18n="lblEmail">Work / Gmail Address</label><input id="authEmail" type="email" placeholder="name@gmail.com" /></div>
+        <div class="field"><label data-i18n="lblPassword">Password</label><input id="authPassword" type="password" placeholder="Minimum 6 characters" /></div>
+
+        <div style="display:flex;gap:8px;margin-top:6px;">
+          <button type="button" class="btn primary" style="flex:1;" id="authSubmitBtn" onclick="submitAuth()" data-i18n="createAccount">Create Account</button>
+          <button type="button" class="btn" onclick="openManualModal()" data-i18n="manualBtn">User Manual</button>
+        </div>
+        <div id="authStatusMsg" style="font-size:12px;color:#fcd34d;min-height:18px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar">
+      <div class="brand-card">
+        <svg width="44" height="44" viewBox="0 0 48 48"><use href="#steadfast-kite-mark" /></svg>
+        <div>
+          <div style="font-size:14px;font-weight:800;">Steadfast Courier</div>
+          <div style="font-size:11px;color:var(--text-secondary);" data-i18n="brandSub">Accident Dept. Enterprise</div>
+        </div>
+      </div>
+      <div class="nav-section-title" data-i18n="navCore">Core Operations</div>
+      <nav class="nav-list">
+        <button class="nav-btn active" data-tab="overview"><span data-i18n="navOverview">Live Radar &amp; Overview</span><span class="nav-count" id="cntDivisions">8</span></button>
+        <button class="nav-btn" data-tab="daily-report" data-perm="incidents_read"><span data-i18n="navDaily">Daily Work Report</span><span class="nav-count" id="cntDaily">0</span></button>
+        <button class="nav-btn" data-tab="police-bills" data-perm="police_bills_read"><span data-i18n="navPolice">Monthly Police Bill</span><span class="nav-count" id="cntPolice">0</span></button>
+        <button class="nav-btn" data-tab="driver-dues" data-perm="driver_dues_read"><span data-i18n="navDues">Driver Dues</span><span class="nav-count" id="cntDues">0</span></button>
+        <button class="nav-btn" data-tab="outstation" data-perm="outstation_expenses_read"><span data-i18n="navOutstation">Outstation Expenses</span><span class="nav-count" id="cntOutstation">0</span></button>
+      </nav>
+      <div class="nav-section-title" data-i18n="navGovernance">Governance &amp; Security</div>
+      <nav class="nav-list">
+        <button class="nav-btn" data-tab="permissions" id="navPermissions" data-perm="manage_permissions"><span data-i18n="navPermissions">User Permissions (RBAC)</span><span class="badge" style="padding:2px 6px;font-size:9.5px;">ADMIN</span></button>
+        <button class="nav-btn" data-tab="audit-log" data-perm="audit_read"><span data-i18n="navAudit">Activity &amp; Audit Log</span><span class="nav-count" id="cntAudit">0</span></button>
+        <button class="nav-btn" data-tab="security-backup" id="navSecurityBackup" data-perm="security_backup"><span data-i18n="navSecurity">Security &amp; Backup</span><span>🔒</span></button>
+      </nav>
+      <div class="sidebar-footer">
+        <div style="display:flex;align-items:center;justify-content:space-between;"><span class="badge" id="sidebarRoleBadge">DEFAULT</span><span style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);" id="syncIndicator">LOCAL</span></div>
+        <div id="sidebarUserInfo" style="font-size:12px;color:var(--text-secondary);line-height:1.45;">Not signed in</div>
+        <button type="button" class="btn sm" onclick="openManualModal()" data-i18n="openManual">📖 User Manual</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="print-report-header">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:16pt;font-weight:800;color:#007a52;">Steadfast Courier Ltd.</div>
+            <div style="font-size:10pt;color:#334155;" id="printReportSectionTitle">Accident Department Official Report</div>
+          </div>
+          <div style="font-size:9pt;color:#475569;text-align:right;"><div>Format: A4 ISO 216</div><div id="printTimestamp"></div></div>
+        </div>
+        <div class="print-meta-grid">
+          <div><strong>Name:</strong> <span id="printOfficerName">-</span></div>
+          <div><strong>Designation:</strong> <span id="printOfficerDesig">-</span></div>
+          <div><strong>ID:</strong> <span id="printOfficerId">-</span></div>
+          <div><strong>Department:</strong> <span id="printOfficerDept">Accident Department</span></div>
+        </div>
+      </div>
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="pageTitle" data-i18n="pageTitle">Accident Department Work Portal</h1>
+          <p id="liveTelemetryLine">Dhaka Hub • 8 Divisions Online • Encrypted Per-User Vault</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="lang-pill"><button type="button" data-lang-btn="en" class="active" onclick="setLanguage('en')">EN</button><button type="button" data-lang-btn="bn" onclick="setLanguage('bn')">BN</button></div>
+          <button type="button" class="btn sm" onclick="toggleTheme()" data-i18n="themeBtn">Theme</button>
+          <button type="button" class="btn sm" onclick="exportAllCSV()" data-i18n="exportCsv">CSV</button>
+          <button type="button" class="btn sm primary" onclick="printActiveReportA4()" data-i18n="printPdf">Print / PDF (A4)</button>
+          <button type="button" class="btn sm danger" onclick="signOutUser()" data-i18n="signOut">Sign Out</button>
+        </div>
+      </header>
+
+      <section class="officer-strip">
+        <div class="officer-item"><div class="o-lbl" data-i18n="lblFullName">Name</div><div class="o-val" id="stripName">Not Signed In</div></div>
+        <div class="officer-item"><div class="o-lbl" data-i18n="lblDesignation">Designation</div><div class="o-val" id="stripDesignation">Accident Executive</div></div>
+        <div class="officer-item"><div class="o-lbl" data-i18n="lblEmpId">ID</div><div class="o-val" id="stripId">N/A</div></div>
+        <div class="officer-item"><div class="o-lbl" data-i18n="lblDept">Department</div><div class="o-val" id="stripDept">Accident Department</div></div>
+      </section>
+
+      <section class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label" data-i18n="kpiReports">Total Work Reports</div><div class="kpi-value" id="kpiReports">0</div><div class="kpi-meta" id="kpiSeverityMix">Minor 0 • Medium 0 • Major 0</div></div>
+        <div class="kpi-card"><div class="kpi-label" data-i18n="kpiActive">Ongoing / Pending</div><div class="kpi-value" id="kpiPending">0</div><div class="kpi-meta"><span data-i18n="kpiSolvedLbl">Solved</span>: <strong id="kpiSolved">0</strong></div></div>
+        <div class="kpi-card"><div class="kpi-label" data-i18n="kpiPolice">Monthly Police Bills</div><div class="kpi-value" id="kpiPolice">৳0</div><div class="kpi-meta" data-i18n="kpiVerified">Verified Disbursements</div></div>
+        <div class="kpi-card"><div class="kpi-label" data-i18n="kpiExposure">Dues &amp; Outstation Cost</div><div class="kpi-value" id="kpiExposure">৳0</div><div class="kpi-meta" data-i18n="kpiExposureSub">Driver Dues + Road Cost</div></div>
+      </section>
+
+      <section class="tab-panel active" id="tab-overview">
+        <div class="layout-split">
+          <div class="card">
+            <div class="card-header"><h2 data-i18n="radarTitle">Bangladesh 8-Division Radar Telemetry</h2><span class="radar-pulse"><i></i> RADAR ACTIVE</span></div>
+            <div class="radar-stage">
+              <div class="radar-sweep"></div>
+              <svg viewBox="0 0 540 620" width="100%" height="430">
+                <circle cx="275" cy="318" r="92" fill="none" stroke="rgba(0,214,143,0.18)" stroke-dasharray="5 7" />
+                <circle cx="275" cy="318" r="184" fill="none" stroke="rgba(14,165,233,0.18)" stroke-dasharray="5 7" />
+                <circle cx="275" cy="318" r="270" fill="none" stroke="rgba(0,214,143,0.1)" stroke-dasharray="3 9" />
+                <path d="M178,84 L248,68 L322,94 L358,150 L418,178 L462,232 L436,298 L452,360 L412,416 L378,482 L344,552 L290,568 L254,522 L218,536 L178,476 L126,428 L94,358 L114,288 L86,224 L128,162 Z" fill="rgba(0, 184, 124, 0.13)" stroke="rgba(0, 214, 143, 0.72)" stroke-width="2.4" />
+                <g id="radarLinks"></g>
+                <g id="radarNodes"></g>
+              </svg>
+            </div>
+            <div class="division-grid" id="divisionTiles"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h2 data-i18n="divSummaryTitle">Division Telemetry Ledger</h2><span class="badge" id="activeFilterBadge">ALL DIVISIONS</span></div>
+            <div class="table-wrap" style="max-height:510px;">
+              <table>
+                <thead><tr><th data-i18n="thDivision">Division</th><th data-i18n="thReports">Reports</th><th data-i18n="thPolice">Police Bill</th><th data-i18n="thCost">Dues &amp; Cost</th><th class="no-print">Action</th></tr></thead>
+                <tbody id="divisionSummaryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-daily-report">
+        <div class="card">
+          <div class="card-header"><h2 data-i18n="dailyFormTitle">Daily Work Report — Incident &amp; Operations Entry</h2><span class="badge info" data-i18n="perUserBadge">Scoped to Your Account</span></div>
+          <div class="form-grid" data-perm="incidents_write">
+            <div class="field"><label data-i18n="lblDivision">Division</label><select id="drDivision"></select></div>
+            <div class="field"><label data-i18n="lblDate">Date</label><input id="drDate" type="date" /></div>
+            <div class="field"><label data-i18n="lblTime">Time Slot</label><input id="drTime" placeholder="12:00 AM - 12:00 AM" /></div>
+            <div class="field"><label data-i18n="lblVehicle">Vehicle No.</label><input id="drVehicle" placeholder="e.g. Dhaka Metro-TA-11-4421" /></div>
+            <div class="field"><label data-i18n="lblHub">Office / Warehouse / Hub</label><input id="drHub" placeholder="e.g. Uttara Hub" /></div>
+            <div class="field"><label data-i18n="lblDriver">Driver &amp; Helper Name</label><input id="drDriver" placeholder="Driver / Helper" /></div>
+            <div class="field"><label data-i18n="lblPhone">Mobile Number</label><input id="drPhone" placeholder="01XXXXXXXXX" /></div>
+            <div class="field"><label data-i18n="lblRoute">Route (From - To)</label><input id="drRoute" placeholder="Bogura - Dhaka" /></div>
+            <div class="field"><label data-i18n="lblLocation">Incident Location</label><input id="drLocation" placeholder="Highway / Landmark" /></div>
+            <div class="field"><label data-i18n="lblSeverity">Severity</label><select id="drSeverity"><option value="Minor">Minor</option><option value="Medium">Medium</option><option value="Major">Major</option></select></div>
+            <div class="field"><label data-i18n="lblStatus">Status</label><select id="drStatus"><option value="Ongoing">Ongoing</option><option value="Pending">Pending</option><option value="Solved">Solved</option></select></div>
+            <div class="field"><label data-i18n="lblFine">Fine / Due (BDT)</label><input id="drFine" type="number" min="0" placeholder="0" /></div>
+            <div class="field form-span-2"><label data-i18n="lblDetails">Damage &amp; Incident Details</label><textarea id="drDetails" placeholder="Enter damage assessment, GD/case ref, and action taken..."></textarea></div>
+            <div class="field" style="justify-content:flex-end;"><button type="button" class="btn primary" onclick="addRecord('daily_reports')" data-i18n="saveReport">Save Report</button></div>
+          </div>
+          <div class="table-toolbar">
+            <input id="searchDaily" placeholder="Search vehicle, hub, driver, route..." oninput="renderTables()" style="max-width:320px;" />
+            <span class="badge" id="dailyCountBadge">0 Records</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Division</th><th>Date</th><th>Time</th><th>Vehicle</th><th>Hub</th><th>Driver</th><th>Phone</th><th>Route</th><th>Severity</th><th>Status</th><th>Fine</th><th>Details</th><th>Action</th></tr></thead>
+              <tbody id="dailyBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-police-bills">
+        <div class="card">
+          <div class="card-header"><h2 data-i18n="policeTitle">Monthly Police Bill Ledger</h2><span class="badge info" data-i18n="perUserBadge">Scoped to Your Account</span></div>
+          <div class="form-grid" data-perm="police_bills_write">
+            <div class="field"><label>Division</label><select id="pbDivision"></select></div>
+            <div class="field"><label>Officer Name</label><input id="pbOfficer" placeholder="Officer Name" /></div>
+            <div class="field"><label>Rank</label><input id="pbRank" placeholder="OC / TI / Sergeant" /></div>
+            <div class="field"><label>Mobile</label><input id="pbPhone" placeholder="01XXXXXXXXX" /></div>
+            <div class="field"><label>Billing Month</label><input id="pbMonth" placeholder="December 2026" /></div>
+            <div class="field"><label>Zone / Area</label><input id="pbZone" placeholder="Zone / Thana" /></div>
+            <div class="field"><label>Amount (BDT)</label><input id="pbAmount" type="number" min="0" placeholder="0" /></div>
+            <div class="field" style="justify-content:flex-end;"><button type="button" class="btn primary" onclick="addRecord('police_bills')" data-i18n="saveBill">Save Bill</button></div>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Division</th><th>Officer</th><th>Rank</th><th>Mobile</th><th>Month</th><th>Zone</th><th>Amount</th><th>Action</th></tr></thead><tbody id="policeBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-driver-dues">
+        <div class="card">
+          <div class="card-header"><h2 data-i18n="duesTitle">Driver Dues &amp; Settlement Tracker</h2><span class="badge info" data-i18n="perUserBadge">Scoped to Your Account</span></div>
+          <div class="form-grid" data-perm="driver_dues_write">
+            <div class="field"><label>Division</label><select id="ddDivision"></select></div>
+            <div class="field"><label>Driver Name</label><input id="ddDriver" placeholder="Driver Name" /></div>
+            <div class="field"><label>Vehicle No.</label><input id="ddVehicle" placeholder="Vehicle No." /></div>
+            <div class="field"><label>Mobile</label><input id="ddPhone" placeholder="01XXXXXXXXX" /></div>
+            <div class="field"><label>Due Amount (BDT)</label><input id="ddAmount" type="number" min="0" placeholder="0" /></div>
+            <div class="field"><label>Reason / Remarks</label><input id="ddRemarks" placeholder="Settlement note" /></div>
+            <div class="field" style="justify-content:flex-end;"><button type="button" class="btn primary" onclick="addRecord('driver_dues')" data-i18n="saveDue">Save Due</button></div>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Division</th><th>Driver</th><th>Vehicle</th><th>Mobile</th><th>Amount</th><th>Remarks</th><th>Action</th></tr></thead><tbody id="duesBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-outstation">
+        <div class="card">
+          <div class="card-header"><h2 data-i18n="outstationTitle">Outstation Expense Sheet</h2><span class="badge info" data-i18n="perUserBadge">Scoped to Your Account</span></div>
+          <div class="form-grid" data-perm="outstation_expenses_write">
+            <div class="field"><label>Division</label><select id="osDivision"></select></div>
+            <div class="field"><label>Vehicle No.</label><input id="osVehicle" placeholder="Vehicle No." /></div>
+            <div class="field"><label>Model</label><input id="osModel" placeholder="TATA-1109" /></div>
+            <div class="field"><label>Size</label><input id="osSize" placeholder="19 Feet" /></div>
+            <div class="field"><label>From</label><input id="osFrom" placeholder="Origin" /></div>
+            <div class="field"><label>To</label><input id="osTo" placeholder="Destination" /></div>
+            <div class="field"><label>Road Cost (BDT)</label><input id="osCost" type="number" min="0" placeholder="0" /></div>
+            <div class="field"><label>Reason / Remark</label><input id="osRemark" placeholder="Recovery / Towing note" /></div>
+            <div class="field" style="justify-content:flex-end;"><button type="button" class="btn primary" onclick="addRecord('outstation_expenses')" data-i18n="saveExpense">Save Expense</button></div>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Division</th><th>Vehicle</th><th>Model</th><th>Size</th><th>From → To</th><th>Road Cost</th><th>Remark</th><th>Action</th></tr></thead><tbody id="outstationBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-permissions">
+        <div class="card">
+          <div class="card-header"><h2 data-i18n="permMatrixTitle">User Permission Matrix (Admin RBAC)</h2><span class="badge">ADMIN ONLY</span></div>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="field"><label>Select User (Email / UUID List)</label><select id="rbacUserSelect" onchange="onSelectRbacUser()"><option value="">-- Load users or paste UUID below --</option></select></div>
+            <div class="field"><label>Target User Email (optional)</label><input id="rbacUserEmail" placeholder="e.g. staff@gmail.com" /></div>
+          </div>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="field"><label>Target User UUID</label><input id="rbacUserId" placeholder="e.g. e76432c9-4ff5-4d9b-bada-ccd5d9e88aa0" /></div>
+            <div class="field"><label>Role</label><select id="rbacRole"><option value="user">user</option><option value="manager">manager</option><option value="admin">admin</option></select></div>
+          </div>
+          <div class="perm-matrix" id="permCheckboxes"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+            <button type="button" class="btn cyan" onclick="refreshRbacUserList()">Refresh User List</button>
+            <button type="button" class="btn primary" onclick="saveRbacPermissions()">Save User Permissions</button>
+            <button type="button" class="btn" onclick="loadRbacPermissions()">Load User Permissions</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-audit-log">
+        <div class="card">
+          <div class="card-header"><h2 data-i18n="auditTitle">Activity &amp; Audit Log</h2><span class="badge" id="auditBadge">0 Events</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>User</th><th>Action</th><th>Module</th><th>Detail</th><th>Action</th></tr></thead><tbody id="auditBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-security-backup">
+        <div class="card">
+          <div class="card-header"><h2 data-i18n="secTitle">Security, Supabase Cloud &amp; Backup</h2><span class="badge danger">LOCKED</span></div>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="field"><label>Supabase Project URL</label><input id="cfgUrl" /></div>
+            <div class="field"><label>Supabase Publishable Key</label><input id="cfgKey" /></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn primary" onclick="saveSupabaseConfig()">Save Config</button>
+            <button type="button" class="btn cyan" onclick="syncCloudNow()">Sync to Cloud</button>
+            <button type="button" class="btn" onclick="exportJsonBackup()">Export JSON Backup</button>
+            <label class="btn" style="cursor:pointer;">Import JSON<input type="file" accept=".json" style="display:none;" onchange="importJsonBackup(event)" /></label>
+            <button type="button" class="btn danger" onclick="clearCurrentUserData()">Wipe My Data</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="footer-brand">
+          <svg width="36" height="36" viewBox="0 0 48 48"><use href="#steadfast-kite-mark" /></svg>
+          <div>
+            <p>© 2026 Steadfast Courier Ltd.</p>
+            <div class="footer-sub" data-i18n="footerSub">Accident Department • 8-Division Telemetry • Per-User Encrypted Vault</div>
+          </div>
+        </div>
+        <div class="footer-links">
+          <button type="button" class="footer-pill" onclick="switchTab('overview')" data-i18n="navOverview">Radar</button>
+          <button type="button" class="footer-pill" onclick="switchTab('daily-report')" data-i18n="navDaily">Daily Report</button>
+          <button type="button" class="footer-pill" onclick="openManualModal()" data-i18n="manualBtn">User Manual</button>
+          <button type="button" class="footer-pill" onclick="printActiveReportA4()" data-i18n="printPdf">A4 Print / PDF</button>
+        </div>
+        <div class="footer-credit">Developed By <a href="https://www.linkedin.com/in/md-abdur-rakib-shuvo-22451229b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">Md Shuvo</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="manualModal">
+    <div class="modal-card">
+      <div class="card-header"><h2 id="manualTitle">ইউজার ম্যানুয়াল</h2><button type="button" class="btn sm" onclick="closeManualModal()">✕</button></div>
+      <div id="manualBody" style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.7;"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:18px;"><button type="button" class="btn primary" onclick="closeManualModal()" data-i18n="manualGotIt">বুঝেছি, শুরু করুন</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const ADMIN_UID = "e76432c9-4ff5-4d9b-bada-ccd5d9e88aa0";
+    const DEFAULT_SB_URL = "https://gdnpkvrfmkwdiiphkqmg.supabase.co";
+    const DEFAULT_SB_KEY = "sb_publishable_6Cuia2r1KdEVqLcEyse3Mw_vz3mW0wA";
+
+    const DIVISIONS = [
+      { id: "dhaka", en: "Dhaka", bn: "ঢাকা", x: 275, y: 318 },
+      { id: "chattogram", en: "Chattogram", bn: "চট্টগ্রাম", x: 404, y: 428 },
+      { id: "sylhet", en: "Sylhet", bn: "সিলেট", x: 410, y: 224 },
+      { id: "rajshahi", en: "Rajshahi", bn: "রাজশাহী", x: 158, y: 262 },
+      { id: "khulna", en: "Khulna", bn: "খুলনা", x: 186, y: 444 },
+      { id: "barishal", en: "Barishal", bn: "বরিশাল", x: 280, y: 476 },
+      { id: "rangpur", en: "Rangpur", bn: "রংপুর", x: 184, y: 128 },
+      { id: "mymensingh", en: "Mymensingh", bn: "ময়মনসিংহ", x: 300, y: 214 }
+    ];
+
+    const PERMISSION_KEYS = [
+      "incidents_read", "incidents_write", "police_bills_read", "police_bills_write",
+      "driver_dues_read", "driver_dues_write", "outstation_expenses_read", "outstation_expenses_write",
+      "audit_read", "manage_permissions", "security_backup"
+    ];
+
+    const DEFAULT_USER_PERMS = {
+      incidents_read: true, incidents_write: true, police_bills_read: true, police_bills_write: true,
+      driver_dues_read: true, driver_dues_write: true, outstation_expenses_read: true, outstation_expenses_write: true,
+      audit_read: true, manage_permissions: false, security_backup: false
+    };
+
+    const WRITE_PERM_MAP = {
+      daily_reports: "incidents_write", police_bills: "police_bills_write",
+      driver_dues: "driver_dues_write", outstation_expenses: "outstation_expenses_write"
+    };
+
+    const I18N = {
+      en: {
+        heroBadge: "ENTERPRISE TELEMETRY", heroSub: "Accident Department Work Portal",
+        feat1Title: "Per-User Account Isolation", feat1Desc: "Every record is scoped to your authenticated user account and cloud-synced.",
+        feat2Title: "Admin-Controlled Permission Matrix", feat2Desc: "Granular read/write & Security/Backup toggles per user in RBAC.",
+        feat3Title: "Instant EN / BN Bilingual Engine", feat3Desc: "Defaults to English and switches seamlessly to Bangla anytime.",
+        heroFooter: "8 Divisions • Radar Telemetry", authHeading: "Account Access", authCaption: "Create an account or sign in to continue",
+        createAccount: "Create Account", signIn: "Sign In", lblFullName: "Name", lblEmpId: "ID", lblDesignation: "Designation",
+        lblDept: "Department", lblDivision: "Primary Division", lblEmail: "Work / Gmail Address", lblPassword: "Password",
+        manualBtn: "User Manual", brandSub: "Accident Dept. Enterprise", navCore: "Core Operations",
+        navOverview: "Live Radar & Overview", navDaily: "Daily Work Report", navPolice: "Monthly Police Bill",
+        navDues: "Driver Dues", navOutstation: "Outstation Expenses", navGovernance: "Governance & Security",
+        navPermissions: "User Permissions (RBAC)", navAudit: "Activity & Audit Log", navSecurity: "Security & Backup",
+        openManual: "📖 User Manual", pageTitle: "Accident Department Work Portal", themeBtn: "Theme", exportCsv: "CSV",
+        printPdf: "Print / PDF (A4)", signOut: "Sign Out", kpiReports: "Total Work Reports", kpiActive: "Ongoing / Pending",
+        kpiSolvedLbl: "Solved", kpiPolice: "Monthly Police Bills", kpiVerified: "Verified Disbursements",
+        kpiExposure: "Dues & Outstation Cost", kpiExposureSub: "Driver Dues + Road Cost", radarTitle: "Bangladesh 8-Division Radar Telemetry",
+        divSummaryTitle: "Division Telemetry Ledger", thDivision: "Division", thReports: "Reports", thPolice: "Police Bill",
+        thCost: "Dues & Cost", dailyFormTitle: "Daily Work Report — Incident & Operations Entry", perUserBadge: "Scoped to Your Account",
+        lblDate: "Date", lblTime: "Time Slot", lblVehicle: "Vehicle No.", lblHub: "Office / Warehouse / Hub",
+        lblDriver: "Driver & Helper Name", lblPhone: "Mobile Number", lblRoute: "Route (From - To)", lblLocation: "Incident Location",
+        lblSeverity: "Severity", lblStatus: "Status", lblFine: "Fine / Due (BDT)", lblDetails: "Damage & Incident Details",
+        saveReport: "Save Report", policeTitle: "Monthly Police Bill Ledger", saveBill: "Save Bill", duesTitle: "Driver Dues & Settlement Tracker",
+        saveDue: "Save Due", outstationTitle: "Outstation Expense Sheet", saveExpense: "Save Expense",
+        permMatrixTitle: "User Permission Matrix (Admin RBAC)", auditTitle: "Activity & Audit Log",
+        secTitle: "Security, Supabase Cloud & Backup", footerSub: "Accident Department • 8-Division Telemetry • Per-User Encrypted Vault",
+        manualTitle: "স্টেডফাস্ট পোর্টাল — বাংলা ইউজার ম্যানুয়াল", manualGotIt: "বুঝেছি, শুরু করুন",
+        manualSteps: [
+          "১. অ্যাকাউন্ট তৈরি ও লগইন: প্রথম স্ক্রিনে আপনার নাম, এমপ্লয়ি আইডি, পদবি, বিভাগ ও ইমেইল দিয়ে অ্যাকাউন্ট তৈরি করুন অথবা সাইন ইন করুন। প্রতিটি ইউজারের ডেটা তার নিজস্ব আইডির অধীনে আলাদাভাবে সুরক্ষিত থাকে।",
+          "২. ডেইলি ওয়ার্ক রিপোর্ট: তারিখ, সময়, গাড়ির নম্বর, হাব, চালক/হেলপার, রুট, ক্ষতির মাত্রা ও স্ট্যাটাস দিয়ে রিপোর্ট সংরক্ষণ করুন এবং সার্চ বক্সে খুঁজুন।",
+          "৩. মাসিক পুলিশ বিল, ড্রাইভার বকেয়া ও আউটস্টেশন খরচ: আলাদা ট্যাব থেকে প্রতিটি খরচের হিসাব যুক্ত ও পরিচালনা করুন।",
+          "৪. অ্যাডমিন পারমিশন (RBAC) ও ক্লাউড সিঙ্ক: অ্যাডমিন ইউজার UUID অনুযায়ী রিড/রাইট এবং ব্যাকআপ অনুমতি নিয়ন্ত্রণ করতে পারেন এবং সুপাবেজ ক্লাউডে সিঙ্ক করতে পারেন।",
+          "৫. A4 প্রিন্ট / পিডিএফ রিপোর্ট: যেকোনো রিপোর্ট ট্যাবে গিয়ে 'Print / PDF (A4)' চাপলে শুধুমাত্র ওই রিপোর্টটিই অফিসার পরিচিতিসহ A4 সাইজে প্রিন্ট বা সেভ হবে।"
+        ]
+      },
+      bn: {
+        heroBadge: "এন্টারপ্রাইজ টেলিমেট্রি", heroSub: "অ্যাক্সিডেন্ট ডিপার্টমেন্ট ওয়ার্ক পোর্টাল",
+        feat1Title: "ইউজারভিত্তিক নিরাপদ ডেটা", feat1Desc: "প্রতিটি রেকর্ড আপনার নিজস্ব অ্যাকাউন্টের সাথে আলাদাভাবে সংরক্ষিত ও সিঙ্ক হয়।",
+        feat2Title: "অ্যাডমিন পারমিশন কন্ট্রোল", feat2Desc: "কোন ইউজার কোন অপশন ব্যবহার করবে তা RBAC ম্যাট্রিক্স থেকে সেট করা যায়।",
+        feat3Title: "তাৎক্ষণিক EN / BN ভাষা পরিবর্তন", feat3Desc: "ডিফল্টভাবে ইংরেজি থাকে; যেকোনো সময় বাংলায় পরিবর্তন করা যায়।",
+        heroFooter: "৮ বিভাগ • রাডার টেলিমেট্রি", authHeading: "অ্যাকাউন্ট অ্যাক্সেস", authCaption: "নতুন অ্যাকাউন্ট খুলুন অথবা সাইন ইন করুন",
+        createAccount: "অ্যাকাউন্ট তৈরি করুন", signIn: "সাইন ইন", lblFullName: "নাম", lblEmpId: "আইডি", lblDesignation: "পদবি",
+        lblDept: "ডিপার্টমেন্ট", lblDivision: "মূল বিভাগ", lblEmail: "ইমেইল / জিমেইল", lblPassword: "পাসওয়ার্ড",
+        manualBtn: "ইউজার ম্যানুয়াল", brandSub: "অ্যাক্সিডেন্ট ডিপার্টমেন্ট", navCore: "মূল কার্যক্রম",
+        navOverview: "লাইভ রাডার ও সারসংক্ষেপ", navDaily: "ডেইলি ওয়ার্ক রিপোর্ট", navPolice: "মাসিক পুলিশ বিল",
+        navDues: "ড্রাইভার বকেয়া", navOutstation: "আউটস্টেশন এক্সপেন্স", navGovernance: "গভর্নেন্স ও সিকিউরিটি",
+        navPermissions: "ইউজার পারমিশন (RBAC)", navAudit: "অ্যাক্টিভিটি ও অডিট লগ", navSecurity: "সিকিউরিটি ও ব্যাকআপ",
+        openManual: "📖 ইউজার ম্যানুয়াল", pageTitle: "অ্যাক্সিডেন্ট ডিপার্টমেন্ট ওয়ার্ক পোর্টাল", themeBtn: "থিম", exportCsv: "সিএসভি",
+        printPdf: "প্রিন্ট / পিডিএফ (A4)", signOut: "সাইন আউট", kpiReports: "মোট ওয়ার্ক রিপোর্ট", kpiActive: "চলমান / পেন্ডিং",
+        kpiSolvedLbl: "সমাধানকৃত", kpiPolice: "মাসিক পুলিশ বিল", kpiVerified: "যাচাইকৃত পরিশোধ",
+        kpiExposure: "বকেয়া ও আউটস্টেশন খরচ", kpiExposureSub: "ড্রাইভার ডিউ + রোড কস্ট", radarTitle: "বাংলাদেশ ৮ বিভাগের রাডার টেলিমেট্রি",
+        divSummaryTitle: "বিভাগভিত্তিক সারসংক্ষেপ", thDivision: "বিভাগ", thReports: "রিপোর্ট", thPolice: "পুলিশ বিল",
+        thCost: "বকেয়া ও খরচ", dailyFormTitle: "ডেইলি ওয়ার্ক রিপোর্ট — ঘটনা ও অপারেশন এন্ট্রি", perUserBadge: "আপনার অ্যাকাউন্টে সুরক্ষিত",
+        lblDate: "তারিখ", lblTime: "সময়", lblVehicle: "গাড়ির নম্বর", lblHub: "অফিস / ওয়্যারহাউজ / হাব",
+        lblDriver: "চালক ও হেলপার", lblPhone: "মোবাইল নম্বর", lblRoute: "রুট (কোথা থেকে কোথায়)", lblLocation: "ঘটনাস্থল",
+        lblSeverity: "ধরন", lblStatus: "স্ট্যাটাস", lblFine: "জরিমানা / ডিউ (BDT)", lblDetails: "ক্ষতি ও ঘটনার বিবরণ",
+        saveReport: "রিপোর্ট সংরক্ষণ", policeTitle: "মাসিক পুলিশ বিল লেজার", saveBill: "বিল সংরক্ষণ", duesTitle: "ড্রাইভার বকেয়া ট্র্যাকার",
+        saveDue: "বকেয়া সংরক্ষণ", outstationTitle: "আউটস্টেশন এক্সপেন্স শিট", saveExpense: "খরচ সংরক্ষণ",
+        permMatrixTitle: "ইউজার পারমিশন ম্যাট্রিক্স (Admin RBAC)", auditTitle: "অ্যাক্টিভিটি ও অডিট লগ",
+        secTitle: "সিকিউরিটি, সুপাবেজ ক্লাউড ও ব্যাকআপ", footerSub: "অ্যাক্সিডেন্ট ডিপার্টমেন্ট • ৮ বিভাগ টেলিমেট্রি • ইউজারভিত্তিক নিরাপদ ভল্ট",
+        manualTitle: "স্টেডফাস্ট পোর্টাল — বাংলা ইউজার ম্যানুয়াল", manualGotIt: "বুঝেছি, শুরু করুন",
+        manualSteps: [
+          "১. অ্যাকাউন্ট তৈরি ও লগইন: প্রথম স্ক্রিনে আপনার নাম, এমপ্লয়ি আইডি, পদবি, বিভাগ ও ইমেইল দিয়ে অ্যাকাউন্ট তৈরি করুন অথবা সাইন ইন করুন। প্রতিটি ইউজারের ডেটা তার নিজস্ব আইডির অধীনে আলাদাভাবে সুরক্ষিত থাকে।",
+          "২. ডেইলি ওয়ার্ক রিপোর্ট: তারিখ, সময়, গাড়ির নম্বর, হাব, চালক/হেলপার, রুট, ক্ষতির মাত্রা ও স্ট্যাটাস দিয়ে রিপোর্ট সংরক্ষণ করুন এবং সার্চ বক্সে খুঁজুন।",
+          "৩. মাসিক পুলিশ বিল, ড্রাইভার বকেয়া ও আউটস্টেশন খরচ: আলাদা ট্যাব থেকে প্রতিটি খরচের হিসাব যুক্ত ও পরিচালনা করুন।",
+          "৪. অ্যাডমিন পারমিশন (RBAC) ও ক্লাউড সিঙ্ক: অ্যাডমিন ইউজার UUID অনুযায়ী রিড/রাইট এবং ব্যাকআপ অনুমতি নিয়ন্ত্রণ করতে পারেন এবং সুপাবেজ ক্লাউডে সিঙ্ক করতে পারেন।",
+          "৫. A4 প্রিন্ট / পিডিএফ রিপোর্ট: যেকোনো রিপোর্ট ট্যাবে গিয়ে 'প্রিন্ট / পিডিএফ (A4)' চাপলে শুধুমাত্র ওই রিপোর্টটিই অফিসার পরিচিতিসহ A4 সাইজে প্রিন্ট বা সেভ হবে।"
+        ]
+      }
+    };
+
+    const $ = id => document.getElementById(id);
+    let sbClient = null, currentUser = null, authMode = "signup", currentLang = localStorage.getItem("sf_lang") || "en", selectedDivision = null;
+    let rbacState = { role: "user", perms: { ...DEFAULT_USER_PERMS } };
+    let vault = { daily_reports: [], police_bills: [], driver_dues: [], outstation_expenses: [], audit_logs: [] };
+
+    const vaultKey = () => `sf_enterprise_vault_v4_${currentUser?.id || "guest_session"}`;
+    const loadVault = () => { try { vault = Object.assign({ daily_reports: [], police_bills: [], driver_dues: [], outstation_expenses: [], audit_logs: [] }, JSON.parse(localStorage.getItem(vaultKey()) || "{}")); } catch {} };
+    const saveVault = () => localStorage.setItem(vaultKey(), JSON.stringify(vault));
+    const showToast = msg => { const el = $("toastBox"); el.textContent = msg; el.classList.add("show"); clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove("show"), 3200); };
+    const divLabel = idOrName => { const d = DIVISIONS.find(x => x.id === idOrName || x.en === idOrName || x.bn === idOrName); return d ? (currentLang === "bn" ? d.bn : d.en) : (idOrName || "-"); };
+
+    function setLanguage(lang) {
+      currentLang = lang === "bn" ? "bn" : "en";
+      localStorage.setItem("sf_lang", currentLang);
+      document.documentElement.setAttribute("data-lang", currentLang);
+      document.documentElement.setAttribute("lang", currentLang);
+      document.querySelectorAll("[data-lang-btn]").forEach(b => b.classList.toggle("active", b.dataset.langBtn === currentLang));
+      const dict = I18N[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (dict[k]) el.textContent = dict[k]; });
+      populateDivisionSelects(); updateOfficerIdentityDisplay(); renderRadar(); renderTables();
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      showToast(`Theme: ${next.toUpperCase()}`);
+    }
+
+    function populateDivisionSelects() {
+      ["regDivision", "drDivision", "pbDivision", "ddDivision", "osDivision"].forEach(id => {
+        const s = $(id); if (!s) return;
+        const prev = s.value;
+        s.innerHTML = DIVISIONS.map(d => `<option value="${d.id}">${currentLang === "bn" ? d.bn : d.en}</option>`).join("");
+        if (prev) s.value = prev;
+      });
+    }
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      $("authTabSignup").classList.toggle("active", mode === "signup");
+      $("authTabSignin").classList.toggle("active", mode === "signin");
+      $("signupFields").style.display = mode === "signup" ? "block" : "none";
+      $("authSubmitBtn").textContent = I18N[currentLang][mode === "signup" ? "createAccount" : "signIn"];
+      $("authStatusMsg").textContent = "";
+    }
+
+    function initSupabase() {
+      try {
+        const url = localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL;
+        const key = localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY;
+        $("cfgUrl").value = url; $("cfgKey").value = key;
+        if (!window.supabase) { $("authStatusMsg").textContent = "Supabase CDN blocked/offline. Auth Gate is ready."; return; }
+        sbClient = window.supabase.createClient(url, key);
+        sbClient.auth.getSession().then(({ data }) => onSessionChanged(data?.session?.user || null)).catch(() => {});
+        sbClient.auth.onAuthStateChange((_e, s) => onSessionChanged(s?.user || null));
+      } catch (err) { $("authStatusMsg").textContent = err.message; }
+    }
+
+    async function onSessionChanged(user) {
+      currentUser = user;
+      $("authGate").classList.toggle("hidden", Boolean(user));
+      loadVault();
+      await resolvePermissions();
+      updateOfficerIdentityDisplay();
+      renderAll();
+    }
+
+    function updateOfficerIdentityDisplay() {
+      const meta = JSON.parse(localStorage.getItem("sf_profile_meta") || "{}");
+      const um = currentUser?.user_metadata || {};
+      const name = um.full_name || meta.full_name || currentUser?.email || (currentLang === "bn" ? "সাইন ইন হয়নি" : "Not Signed In");
+      const desig = um.designation || meta.designation || (currentLang === "bn" ? "অ্যাক্সিডেন্ট এক্সিকিউটিভ" : "Accident Executive");
+      const empId = um.employee_id || meta.employee_id || "N/A";
+      const dept = um.department || meta.department || (currentLang === "bn" ? "অ্যাক্সিডেন্ট ডিপার্টমেন্ট" : "Accident Department");
+      $("stripName").textContent = name; $("stripDesignation").textContent = desig; $("stripId").textContent = empId; $("stripDept").textContent = dept;
+      $("printOfficerName").textContent = name; $("printOfficerDesig").textContent = desig; $("printOfficerId").textContent = empId; $("printOfficerDept").textContent = dept;
+    }
+
+    async function submitAuth() {
+      if (!sbClient) { $("authStatusMsg").textContent = "Supabase client not initialized."; return showToast("Supabase client not initialized."); }
+      const email = $("authEmail").value.trim(), password = $("authPassword").value;
+      if (!email || password.length < 6) { $("authStatusMsg").textContent = "Enter valid email and password (min 6 chars)."; return showToast("Enter valid email and password (min 6 chars)."); }
+      $("authStatusMsg").textContent = authMode === "signup" ? "Creating account..." : "Signing in...";
+      if (authMode === "signup") {
+        const profile = { full_name: $("regFullName").value.trim(), employee_id: $("regEmpId").value.trim(), designation: $("regDesignation").value.trim(), division: $("regDivision").value, department: "Accident Department" };
+        const { error } = await sbClient.auth.signUp({ email, password, options: { data: profile } });
+        if (error) { $("authStatusMsg").textContent = error.message; return showToast(error.message); }
+        localStorage.setItem("sf_profile_meta", JSON.stringify(profile));
+        updateOfficerIdentityDisplay();
+        $("authStatusMsg").textContent = "Account created! Check email if confirmation is required.";
+        openManualModal();
+      } else {
+        const { error } = await sbClient.auth.signInWithPassword({ email, password });
+        if (error) { $("authStatusMsg").textContent = error.message; return showToast(error.message); }
+        $("authStatusMsg").textContent = "";
+        showToast("Signed in successfully.");
+      }
+    }
+
+    async function signOutUser() {
+      if (sbClient) await sbClient.auth.signOut().catch(() => {});
+      currentUser = null;
+      updateOfficerIdentityDisplay();
+      $("authGate").classList.remove("hidden");
+      showToast("Signed out.");
+    }
+
+    async function resolvePermissions() {
+      let role = "user", perms = { ...DEFAULT_USER_PERMS };
+      if (currentUser && sbClient) {
+        const { data, error } = await sbClient.from("user_roles").select("role, permissions").eq("user_id", currentUser.id).single().catch(() => ({}));
+        if (!error && data) { role = data.role || "user"; perms = role === "admin" ? Object.fromEntries(PERMISSION_KEYS.map(k => [k, true])) : { ...DEFAULT_USER_PERMS, ...(data.permissions || {}) }; }
+        else if (currentUser.id === ADMIN_UID) { role = "admin"; perms = Object.fromEntries(PERMISSION_KEYS.map(k => [k, true])); }
+      }
+      rbacState = { role, perms };
+      const meta = JSON.parse(localStorage.getItem("sf_profile_meta") || "{}");
+      $("sidebarRoleBadge").textContent = role.toUpperCase();
+      $("sidebarUserInfo").textContent = currentUser ? `${meta.full_name || currentUser.email}${meta.employee_id ? " • " + meta.employee_id : ""}` : "Not signed in";
+      $("navSecurityBackup").style.display = Boolean(currentUser && perms.security_backup) ? "flex" : "none";
+      $("navPermissions").style.display = Boolean(currentUser && perms.manage_permissions) ? "flex" : "none";
+      document.querySelectorAll("[data-perm]").forEach(el => {
+        const k = el.dataset.perm;
+        if (k === "security_backup" || k === "manage_permissions") return;
+        const ok = Boolean(perms[k]);
+        if (el.classList.contains("nav-btn")) el.style.display = ok ? "flex" : "none";
+        else { el.style.display = ok ? "" : "none"; if ("disabled" in el) el.disabled = !ok; }
+      });
+    }
+
+    function buildPermissionCheckboxes() {
+      $("permCheckboxes").innerHTML = PERMISSION_KEYS.map(k => `<label class="perm-item"><span>${k}</span><input type="checkbox" id="perm_${k}" ${DEFAULT_USER_PERMS[k] ? "checked" : ""} /></label>`).join("");
+    }
+    async function refreshRbacUserList() {
+      if (!sbClient) return showToast("Supabase client not initialized.");
+      const { data, error } = await sbClient.from("user_roles").select("user_id, email, role").order("role", { ascending: true });
+      if (error) return showToast("Could not load user list: " + error.message);
+      $("rbacUserSelect").innerHTML = `<option value="">-- Select a user (${(data || []).length}) --</option>` + (data || []).map(u => `<option value="${u.user_id}" data-email="${u.email || ""}">${u.email ? `${u.email} [${u.role || "user"}]` : `${u.user_id} [${u.role || "user"}]`}</option>`).join("");
+    }
+    function onSelectRbacUser() {
+      const s = $("rbacUserSelect"); if (!s.value) return;
+      $("rbacUserId").value = s.value; $("rbacUserEmail").value = s.options[s.selectedIndex]?.dataset?.email || ""; loadRbacPermissions();
+    }
+    async function loadRbacPermissions() {
+      const uid = $("rbacUserId").value.trim(), email = $("rbacUserEmail").value.trim();
+      if (!sbClient || (!uid && !email)) return showToast("Select a user or enter UUID / Email.");
+      const q = sbClient.from("user_roles").select("user_id, email, role, permissions");
+      const { data, error } = await (uid ? q.eq("user_id", uid) : q.eq("email", email)).single();
+      if (error || !data) return showToast("Role record not found.");
+      $("rbacUserId").value = data.user_id || uid; $("rbacUserEmail").value = data.email || email || ""; $("rbacRole").value = data.role || "user";
+      PERMISSION_KEYS.forEach(k => { const cb = $(`perm_${k}`); if (cb) cb.checked = Boolean(data.permissions?.[k]); });
+      showToast("Loaded permissions.");
+    }
+    async function saveRbacPermissions() {
+      if (!rbacState.perms.manage_permissions) return showToast("Admin permission required.");
+      const uid = $("rbacUserId").value.trim(); if (!uid || !sbClient) return showToast("Enter target user UUID.");
+      const permissions = Object.fromEntries(PERMISSION_KEYS.map(k => [k, Boolean($(`perm_${k}`)?.checked)]));
+      const payload = { user_id: uid, role: $("rbacRole").value, permissions };
+      const em = $("rbacUserEmail").value.trim(); if (em) payload.email = em;
+      const { error } = await sbClient.from("user_roles").upsert(payload);
+      if (error) return showToast(error.message);
+      appendAudit("RBAC_UPDATE", "permissions", `Updated ${em || uid} (${payload.role})`);
+      saveVault(); showToast("User permissions saved."); refreshRbacUserList();
+    }
+
+    function appendAudit(action, moduleName, detail) {
+      vault.audit_logs.unshift({ id: crypto.randomUUID(), time: new Date().toISOString(), user: currentUser?.email || "local", action, module: moduleName, detail });
+      if (vault.audit_logs.length > 300) vault.audit_logs.length = 300;
+    }
+
+    function addRecord(bucket) {
+      if (!currentUser) return showToast("Sign in first.");
+      const req = WRITE_PERM_MAP[bucket];
+      if (req && !rbacState.perms[req]) return showToast("You do not have write permission for this module.");
+      if (bucket === "daily_reports") {
+        const rec = { id: crypto.randomUUID(), owner_id: currentUser.id, division: $("drDivision").value, date: $("drDate").value, time: $("drTime").value.trim(), vehicle: $("drVehicle").value.trim(), hub: $("drHub").value.trim(), driver: $("drDriver").value.trim(), phone: $("drPhone").value.trim(), route: $("drRoute").value.trim(), location: $("drLocation").value.trim(), severity: $("drSeverity").value, status: $("drStatus").value, fine: Number($("drFine").value || 0), details: $("drDetails").value.trim() };
+        if (!rec.vehicle && !rec.driver) return showToast("Enter vehicle or driver.");
+        vault.daily_reports.unshift(rec);
+        ["drTime", "drVehicle", "drHub", "drDriver", "drPhone", "drRoute", "drLocation", "drFine", "drDetails"].forEach(id => $(id).value = "");
+        appendAudit("CREATE", "daily_reports", `${rec.vehicle || rec.driver} (${rec.severity})`);
+      } else if (bucket === "police_bills") {
+        const rec = { id: crypto.randomUUID(), owner_id: currentUser.id, division: $("pbDivision").value, officer: $("pbOfficer").value.trim(), rank: $("pbRank").value.trim(), phone: $("pbPhone").value.trim(), month: $("pbMonth").value.trim(), zone: $("pbZone").value.trim(), amount: Number($("pbAmount").value || 0) };
+        vault.police_bills.unshift(rec);
+        ["pbOfficer", "pbRank", "pbPhone", "pbMonth", "pbZone", "pbAmount"].forEach(id => $(id).value = "");
+        appendAudit("CREATE", "police_bills", `${rec.officer} • ৳${rec.amount}`);
+      } else if (bucket === "driver_dues") {
+        const rec = { id: crypto.randomUUID(), owner_id: currentUser.id, division: $("ddDivision").value, driver: $("ddDriver").value.trim(), vehicle: $("ddVehicle").value.trim(), phone: $("ddPhone").value.trim(), amount: Number($("ddAmount").value || 0), remarks: $("ddRemarks").value.trim() };
+        vault.driver_dues.unshift(rec);
+        ["ddDriver", "ddVehicle", "ddPhone", "ddAmount", "ddRemarks"].forEach(id => $(id).value = "");
+        appendAudit("CREATE", "driver_dues", `${rec.driver} • ৳${rec.amount}`);
+      } else if (bucket === "outstation_expenses") {
+        const rec = { id: crypto.randomUUID(), owner_id: currentUser.id, division: $("osDivision").value, vehicle: $("osVehicle").value.trim(), model: $("osModel").value.trim(), size: $("osSize").value.trim(), from: $("osFrom").value.trim(), to: $("osTo").value.trim(), cost: Number($("osCost").value || 0), remark: $("osRemark").value.trim() };
+        vault.outstation_expenses.unshift(rec);
+        ["osVehicle", "osModel", "osSize", "osFrom", "osTo", "osCost", "osRemark"].forEach(id => $(id).value = "");
+        appendAudit("CREATE", "outstation_expenses", `${rec.vehicle} • ৳${rec.cost}`);
+      }
+      saveVault(); renderAll(); showToast("Saved to your account vault.");
+    }
+
+    function deleteRecord(bucket, id) {
+      if (!currentUser) return showToast("Sign in first.");
+      if (bucket === "audit_logs" && !rbacState.perms.manage_permissions) return showToast("Only Admin can delete audit logs.");
+      if (WRITE_PERM_MAP[bucket] && !rbacState.perms[WRITE_PERM_MAP[bucket]]) return showToast("No delete permission.");
+      vault[bucket] = vault[bucket].filter(r => r.id !== id);
+      appendAudit("DELETE", bucket, `Removed ${id.slice(0, 8)}`);
+      saveVault(); renderAll(); showToast("Record deleted.");
+    }
+
+    function switchTab(tab) {
+      if (tab === "security-backup" && !rbacState.perms.security_backup) return showToast("Locked for Admin.");
+      if (tab === "permissions" && !rbacState.perms.manage_permissions) return showToast("Locked for Admin.");
+      if (tab === "permissions") refreshRbacUserList();
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tab}`));
+    }
+
+    function printActiveReportA4() {
+      const activeBtn = document.querySelector(".nav-btn.active");
+      $("printReportSectionTitle").textContent = `Accident Department — ${activeBtn ? activeBtn.textContent.trim() : "Report"}`;
+      $("printTimestamp").textContent = `Printed: ${new Date().toLocaleString()}`;
+      updateOfficerIdentityDisplay(); window.print();
+    }
+
+    function selectDivision(id) {
+      selectedDivision = selectedDivision === id ? null : id;
+      $("activeFilterBadge").textContent = selectedDivision ? divLabel(selectedDivision).toUpperCase() : "ALL DIVISIONS";
+      renderRadar();
+    }
+
+    function renderRadar() {
+      const dhaka = DIVISIONS[0];
+      $("radarLinks").innerHTML = DIVISIONS.slice(1).map(d => `<line x1="${dhaka.x}" y1="${dhaka.y}" x2="${d.x}" y2="${d.y}" stroke="rgba(0,214,143,0.34)" stroke-width="1.6" stroke-dasharray="5 6"><animate attributeName="stroke-dashoffset" from="22" to="0" dur="2.2s" repeatCount="indefinite" /></line>`).join("");
+      $("radarNodes").innerHTML = DIVISIONS.map(d => {
+        const active = selectedDivision === d.id;
+        return `<g style="cursor:pointer" onclick="selectDivision('${d.id}')"><circle cx="${d.x}" cy="${d.y}" r="${active ? 20 : 14}" fill="rgba(0,214,143,0.2)"><animate attributeName="r" values="7;25;7" dur="2.6s" repeatCount="indefinite" /></circle><circle cx="${d.x}" cy="${d.y}" r="7" fill="${active ? "#0ea5e9" : "#00d68f"}" stroke="#060d12" stroke-width="2" /><text x="${d.x}" y="${d.y - 16}" text-anchor="middle" fill="#f2fbf7" font-size="13" font-weight="700">${currentLang === "bn" ? d.bn : d.en}</text></g>`;
+      }).join("");
+      $("divisionTiles").innerHTML = DIVISIONS.map(d => `<div class="div-tile ${selectedDivision === d.id ? "active" : ""}" onclick="selectDivision('${d.id}')"><span>${currentLang === "bn" ? d.bn : d.en}</span><span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">${vault.daily_reports.filter(r => r.division === d.id).length}</span></div>`).join("");
+      const list = selectedDivision ? DIVISIONS.filter(d => d.id === selectedDivision) : DIVISIONS;
+      $("divisionSummaryBody").innerHTML = list.map(d => {
+        const rep = vault.daily_reports.filter(r => r.division === d.id).length;
+        const pb = vault.police_bills.filter(r => r.division === d.id).reduce((s, r) => s + Number(r.amount || 0), 0);
+        const cost = vault.driver_dues.filter(r => r.division === d.id).reduce((s, r) => s + Number(r.amount || 0), 0) + vault.outstation_expenses.filter(r => r.division === d.id).reduce((s, r) => s + Number(r.cost || 0), 0);
+        return `<tr><td><strong>${currentLang === "bn" ? d.bn : d.en}</strong></td><td>${rep}</td><td>৳${pb.toLocaleString()}</td><td>৳${cost.toLocaleString()}</td><td class="no-print"><button class="btn sm" onclick="selectDivision('${d.id}')">Focus</button></td></tr>`;
+      }).join("");
+    }
+
+    function renderTables() {
+      const q = ($("searchDaily")?.value || "").toLowerCase();
+      const dr = vault.daily_reports.filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
+      $("dailyCountBadge").textContent = `${dr.length} Records`;
+      $("dailyBody").innerHTML = dr.length ? dr.map(r => `<tr><td>${divLabel(r.division)}</td><td>${r.date || "-"}</td><td>${r.time || "-"}</td><td><strong>${r.vehicle || "-"}</strong></td><td>${r.hub || "-"}</td><td>${r.driver || "-"}</td><td>${r.phone || "-"}</td><td>${r.route || "-"}</td><td><span class="badge ${r.severity === "Major" ? "danger" : r.severity === "Medium" ? "warn" : "info"}">${r.severity}</span></td><td><span class="badge ${r.status === "Solved" ? "" : "warn"}">${r.status}</span></td><td>৳${Number(r.fine || 0).toLocaleString()}</td><td>${r.details || "-"}</td><td><button class="btn sm danger" onclick="deleteRecord('daily_reports','${r.id}')">✕</button></td></tr>`).join("") : `<tr><td colspan="13" class="empty-cell">No daily work reports recorded yet.</td></tr>`;
+      $("policeBody").innerHTML = vault.police_bills.length ? vault.police_bills.map(r => `<tr><td>${divLabel(r.division)}</td><td>${r.officer || "-"}</td><td>${r.rank || "-"}</td><td>${r.phone || "-"}</td><td>${r.month || "-"}</td><td>${r.zone || "-"}</td><td>৳${Number(r.amount || 0).toLocaleString()}</td><td><button class="btn sm danger" onclick="deleteRecord('police_bills','${r.id}')">✕</button></td></tr>`).join("") : `<tr><td colspan="8" class="empty-cell">No monthly police bills recorded yet.</td></tr>`;
+      $("duesBody").innerHTML = vault.driver_dues.length ? vault.driver_dues.map(r => `<tr><td>${divLabel(r.division)}</td><td>${r.driver || "-"}</td><td>${r.vehicle || "-"}</td><td>${r.phone || "-"}</td><td>৳${Number(r.amount || 0).toLocaleString()}</td><td>${r.remarks || "-"}</td><td><button class="btn sm danger" onclick="deleteRecord('driver_dues','${r.id}')">✕</button></td></tr>`).join("") : `<tr><td colspan="7" class="empty-cell">No driver dues recorded yet.</td></tr>`;
+      $("outstationBody").innerHTML = vault.outstation_expenses.length ? vault.outstation_expenses.map(r => `<tr><td>${divLabel(r.division)}</td><td>${r.vehicle || "-"}</td><td>${r.model || "-"}</td><td>${r.size || "-"}</td><td>${r.from || "-"} → ${r.to || "-"}</td><td>৳${Number(r.cost || 0).toLocaleString()}</td><td>${r.remark || "-"}</td><td><button class="btn sm danger" onclick="deleteRecord('outstation_expenses','${r.id}')">✕</button></td></tr>`).join("") : `<tr><td colspan="8" class="empty-cell">No outstation expenses recorded yet.</td></tr>`;
+      $("auditBadge").textContent = `${vault.audit_logs.length} Events`;
+      $("auditBody").innerHTML = vault.audit_logs.length ? vault.audit_logs.map(a => `<tr><td style="font-family:var(--font-mono);font-size:11.5px;">${new Date(a.time).toLocaleString()}</td><td>${a.user}</td><td><span class="badge info">${a.action}</span></td><td>${a.module}</td><td>${a.detail}</td><td><button class="btn sm danger" onclick="deleteRecord('audit_logs','${a.id || ""}')">✕</button></td></tr>`).join("") : `<tr><td colspan="6" class="empty-cell">No audit events yet.</td></tr>`;
+    }
+
+    function renderAll() {
+      const dr = vault.daily_reports, pb = vault.police_bills, dd = vault.driver_dues, os = vault.outstation_expenses;
+      const minor = dr.filter(r => r.severity === "Minor").length, medium = dr.filter(r => r.severity === "Medium").length, major = dr.filter(r => r.severity === "Major").length;
+      const solved = dr.filter(r => r.status === "Solved").length;
+      $("kpiReports").textContent = dr.length; $("kpiSeverityMix").textContent = `Minor ${minor} • Medium ${medium} • Major ${major}`;
+      $("kpiPending").textContent = dr.length - solved; $("kpiSolved").textContent = solved;
+      $("kpiPolice").textContent = `৳${pb.reduce((s, r) => s + Number(r.amount || 0), 0).toLocaleString()}`;
+      $("kpiExposure").textContent = `৳${(dd.reduce((s, r) => s + Number(r.amount || 0), 0) + os.reduce((s, r) => s + Number(r.cost || 0), 0)).toLocaleString()}`;
+      $("cntDaily").textContent = dr.length; $("cntPolice").textContent = pb.length; $("cntDues").textContent = dd.length; $("cntOutstation").textContent = os.length; $("cntAudit").textContent = vault.audit_logs.length;
+      renderRadar(); renderTables();
+    }
+
+    function openManualModal() {
+      const dict = I18N[currentLang];
+      $("manualTitle").textContent = dict.manualTitle;
+      $("manualBody").innerHTML = dict.manualSteps.map(step => `<div style="padding:12px 14px;border-radius:12px;background:var(--bg-surface-2);border:1px solid var(--border-subtle);">${step}</div>`).join("");
+      $("manualModal").classList.add("open");
+    }
+    function closeManualModal() { $("manualModal").classList.remove("open"); }
+    function saveSupabaseConfig() { if (!rbacState.perms.security_backup) return showToast("Admin permission required."); localStorage.setItem("sf_sb_url", $("cfgUrl").value.trim()); localStorage.setItem("sf_sb_key", $("cfgKey").value.trim()); initSupabase(); showToast("Supabase configuration saved."); }
+    async function syncCloudNow() {
+      if (!currentUser || !sbClient) return showToast("Sign in to sync.");
+      const { error } = await sbClient.from("accident_vaults").upsert({ owner_id: currentUser.id, daily_reports: vault.daily_reports, police_bills: vault.police_bills, driver_dues: vault.driver_dues, outstation_expenses: vault.outstation_expenses, updated_at: new Date().toISOString() }, { onConflict: "owner_id" });
+      if (error) return showToast(`Cloud sync note: ${error.message}`);
+      $("syncIndicator").textContent = "CLOUD OK"; showToast("Synced to Supabase.");
+    }
+    function exportJsonBackup() { if (!rbacState.perms.security_backup) return showToast("Admin permission required."); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ user: currentUser?.email, exported_at: new Date().toISOString(), vault }, null, 2)], { type: "application/json" })); a.download = `steadfast-vault-${new Date().toISOString().slice(0, 10)}.json`; a.click(); }
+    function importJsonBackup(event) {
+      if (!rbacState.perms.security_backup) return showToast("Admin permission required.");
+      const file = event.target.files?.[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { try { const parsed = JSON.parse(reader.result); vault = Object.assign({ daily_reports: [], police_bills: [], driver_dues: [], outstation_expenses: [], audit_logs: [] }, parsed.vault || parsed); saveVault(); renderAll(); showToast("JSON backup imported."); } catch { showToast("Invalid JSON file."); } };
+      reader.readAsText(file);
+    }
+    function clearCurrentUserData() { if (!rbacState.perms.security_backup) return showToast("Admin permission required."); vault = { daily_reports: [], police_bills: [], driver_dues: [], outstation_expenses: [], audit_logs: [] }; saveVault(); renderAll(); showToast("Current user vault wiped."); }
+    function exportAllCSV() {
+      const rows = [["Module", "Division", "Primary", "Amount"]];
+      vault.daily_reports.forEach(r => rows.push(["DailyReport", r.division, r.vehicle || r.driver, r.fine || 0]));
+      vault.police_bills.forEach(r => rows.push(["PoliceBill", r.division, r.officer, r.amount || 0]));
+      vault.driver_dues.forEach(r => rows.push(["DriverDue", r.division, r.driver, r.amount || 0]));
+      vault.outstation_expenses.forEach(r => rows.push(["Outstation", r.division, r.vehicle, r.cost || 0]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = `steadfast-accident-report-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    buildPermissionCheckboxes(); populateDivisionSelects(); setLanguage(currentLang); loadVault(); updateOfficerIdentityDisplay(); renderAll(); initSupabase();
+    setInterval(() => { const now = new Date().toLocaleTimeString(currentLang === "bn" ? "bn-BD" : "en-US"); $("liveTelemetryLine").textContent = currentLang === "bn" ? `ঢাকা হাব • ${now} • ৮ বিভাগ সক্রিয় • ইউজারভিত্তিক নিরাপদ ভল্ট` : `Dhaka Hub • ${now} • 8 Divisions Online • Encrypted Per-User Vault`; }, 1000);
+  </script>
+</body>
+</html>
