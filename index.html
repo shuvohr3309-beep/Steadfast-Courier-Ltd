@@ -297,7 +297,7 @@
         </div>
         <div style="font-size:11.5px;color:var(--text-secondary);display:flex;justify-content:space-between;">
           <span data-i18n="heroFooter">8 Divisions • Radar Telemetry</span>
-          <span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">v4.6 FULLSCREEN</span>
+          <span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">v4.7 PATCHED</span>
         </div>
       </div>
 
@@ -362,7 +362,7 @@
       <nav class="nav-list">
         <button class="nav-btn" data-tab="permissions" id="navPermissions" data-perm="manage_permissions"><span data-i18n="navPermissions">User Permissions (RBAC)</span><span class="badge" style="padding:2px 6px;font-size:9.5px;">ADMIN</span></button>
         <button class="nav-btn" data-tab="audit-log" data-perm="audit_read"><span data-i18n="navAudit">Activity &amp; Audit Log</span><span class="nav-count" id="cntAudit">0</span></button>
-        <button class="nav-btn" data-tab="security-backup" id="navSecurityBackup" data-perm="security_backup"><span data-i18n="navSecurity">Security &amp; Backup</span><span>🔒</span></button>
+        <button class="nav-btn" data-tab="security-backup" id="navSecurityBackup" data-perm="security_backup"><span data-i18n="navSecurity">Security &amp; Backup</span><span id="navSecurityLock">🔒</span></button>
       </nav>
       <div class="sidebar-footer">
         <div style="display:flex;align-items:center;justify-content:space-between;"><span class="badge" id="sidebarRoleBadge">DEFAULT</span><span style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);" id="syncIndicator">LOCAL</span></div>
@@ -558,7 +558,7 @@
 
       <section class="tab-panel" id="tab-security-backup">
         <div class="card">
-          <div class="card-header"><h2 data-i18n="secTitle">Security, Supabase Cloud &amp; Backup</h2><span class="badge danger">LOCKED</span></div>
+          <div class="card-header"><h2 data-i18n="secTitle">Security, Supabase Cloud &amp; Backup</h2><span class="badge danger" id="securityVaultBadge">LOCKED</span></div>
           <div class="grid-2" style="margin-bottom:14px;">
             <div class="field"><label>Supabase Project URL</label><input id="cfgUrl" /></div>
             <div class="field"><label>Supabase Publishable / anon Key</label><input id="cfgKey" /></div>
@@ -709,15 +709,57 @@
     };
 
     const $ = id => document.getElementById(id);
-    let sbClient = null, currentUser = null, authMode = "signup", currentLang = localStorage.getItem("sf_lang") || "en", selectedDivision = null;
+    let sbClient = null, currentSession = null, currentUser = null, authMode = "signup", currentLang = localStorage.getItem("sf_lang") || "en", selectedDivision = null;
     let rbacState = { role: "user", perms: { ...DEFAULT_USER_PERMS } };
     let vault = { daily_reports: [], police_bills: [], driver_dues: [], outstation_expenses: [], audit_logs: [] };
 
     const vaultKey = () => `sf_enterprise_vault_v4_${currentUser?.id || "guest_session"}`;
     const loadVault = () => { try { vault = Object.assign({ daily_reports: [], police_bills: [], driver_dues: [], outstation_expenses: [], audit_logs: [] }, JSON.parse(localStorage.getItem(vaultKey()) || "{}")); } catch {} };
     const saveVault = () => localStorage.setItem(vaultKey(), JSON.stringify(vault));
-    const showToast = msg => { const el = $("toastBox"); el.textContent = msg; el.classList.add("show"); clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove("show"), 3200); };
+    const showToast = msg => { const el = $("toastBox"); el.textContent = msg; el.classList.add("show"); clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove("show"), 3600); };
     const divLabel = idOrName => { const d = DIVISIONS.find(x => x.id === idOrName || x.en === idOrName || x.bn === idOrName); return d ? (currentLang === "bn" ? d.bn : d.en) : (idOrName || "-"); };
+
+    function normalizeSbUrl(u) {
+      const cleaned = String(u || DEFAULT_SB_URL).trim().replace(/\/+$/, "");
+      return cleaned.startsWith("https://") && cleaned.includes(".supabase.co") ? cleaned : DEFAULT_SB_URL;
+    }
+
+    function isLegacyJwt(k) {
+      return typeof k === "string" && k.trim().startsWith("eyJ");
+    }
+
+    function getActiveAccessToken() {
+      if (currentSession?.access_token) return currentSession.access_token;
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || "";
+        if (k.includes("auth-token")) {
+          try {
+            const v = JSON.parse(localStorage.getItem(k) || "null");
+            if (v?.access_token) return v.access_token;
+            if (v?.currentSession?.access_token) return v.currentSession.access_token;
+          } catch {}
+        }
+      }
+      return "";
+    }
+
+    async function restSelectUserRoles() {
+      const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
+      const key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
+      const token = getActiveAccessToken() || key;
+      const res = await fetch(`${url}/rest/v1/user_roles?select=user_id,email,role,permissions&order=role.asc`, {
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${token}`,
+          Accept: "application/json"
+        }
+      });
+      if (!res.ok) {
+        const txt = await res.text();
+        throw new Error(`HTTP ${res.status}: ${txt || res.statusText}`);
+      }
+      return res.json();
+    }
 
     function setLanguage(lang) {
       currentLang = lang === "bn" ? "bn" : "en";
@@ -756,45 +798,47 @@
 
     function initSupabase() {
       try {
-        let url = localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL;
-        let key = localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY;
-        if (!url.startsWith("https://") || !url.includes(".supabase.co")) { url = DEFAULT_SB_URL; localStorage.setItem("sf_sb_url", url); }
-        if (!key || key.length < 20) { key = DEFAULT_SB_KEY; localStorage.setItem("sf_sb_key", key); }
+        const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
+        const key = (localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
+        localStorage.setItem("sf_sb_url", url);
+        localStorage.setItem("sf_sb_key", key);
         $("cfgUrl").value = url; $("cfgKey").value = key;
         if (!window.supabase) { $("authStatusMsg").textContent = "Supabase CDN blocked/offline. Local fallback ready."; return; }
         sbClient = window.supabase.createClient(url, key, {
           auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" }
         });
-        sbClient.auth.getSession().then(({ data }) => onSessionChanged(data?.session?.user || null)).catch(() => {});
-        sbClient.auth.onAuthStateChange((_e, s) => onSessionChanged(s?.user || null));
+        sbClient.auth.getSession().then(({ data }) => onSessionChanged(data?.session || null)).catch(() => {});
+        sbClient.auth.onAuthStateChange((_e, s) => onSessionChanged(s || null));
       } catch (err) { $("authStatusMsg").textContent = err.message; }
     }
 
     async function fallbackLocalAuth(email, password, profile) {
       const users = JSON.parse(localStorage.getItem("sf_local_users") || "{}");
       const key = email.toLowerCase();
-      const uid = "local_" + btoa(unescape(encodeURIComponent(key))).replace(/[^a-zA-Z0-9]/g, "").slice(0, 16);
+      const uid = key === ADMIN_EMAIL ? ADMIN_UID : ("local_" + btoa(unescape(encodeURIComponent(key))).replace(/[^a-zA-Z0-9]/g, "").slice(0, 16));
       if (authMode === "signup") {
         users[key] = { email, password, profile };
         localStorage.setItem("sf_local_users", JSON.stringify(users));
         localStorage.setItem("sf_profile_meta", JSON.stringify(profile || {}));
-        await onSessionChanged({ id: uid, email, user_metadata: profile || {} });
+        await onSessionChanged({ access_token: "", user: { id: uid, email, user_metadata: profile || {} } });
         return true;
       }
       const found = users[key];
       if (found && found.password === password) {
         localStorage.setItem("sf_profile_meta", JSON.stringify(found.profile || {}));
-        await onSessionChanged({ id: uid, email, user_metadata: found.profile || {} });
+        await onSessionChanged({ access_token: "", user: { id: uid, email, user_metadata: found.profile || {} } });
         return true;
       }
       return false;
     }
 
-    async function onSessionChanged(user) {
-      currentUser = user;
-      $("authGate").classList.toggle("hidden", Boolean(user));
-      const isLocal = String(user?.id || "").startsWith("local_");
-      $("syncIndicator").textContent = !user ? "LOCAL" : (isLocal ? "LOCAL" : "CLOUD");
+    async function onSessionChanged(sessionOrUser) {
+      const session = sessionOrUser && "user" in sessionOrUser ? sessionOrUser : (sessionOrUser ? { user: sessionOrUser } : null);
+      currentSession = session;
+      currentUser = session?.user || null;
+      $("authGate").classList.toggle("hidden", Boolean(currentUser));
+      const isLocal = !currentUser || String(currentUser.id || "").startsWith("local_") || (!currentSession?.access_token && !isLegacyJwt(localStorage.getItem("sf_sb_key") || ""));
+      $("syncIndicator").textContent = isLocal ? "LOCAL" : "CLOUD";
       loadVault();
       await resolvePermissions();
       updateOfficerIdentityDisplay();
@@ -834,6 +878,7 @@
 
         if (!res.error) {
           localStorage.setItem("sf_profile_meta", JSON.stringify(profile));
+          if (res.data?.session) await onSessionChanged(res.data.session);
           updateOfficerIdentityDisplay();
           $("authStatusMsg").textContent = "";
           showToast(authMode === "signup" ? "Account created!" : "Signed in successfully.");
@@ -860,8 +905,10 @@
 
     async function signOutUser() {
       if (sbClient) await sbClient.auth.signOut().catch(() => {});
+      currentSession = null;
       currentUser = null;
       rbacState = { role: "user", perms: { ...DEFAULT_USER_PERMS } };
+      $("syncIndicator").textContent = "LOCAL";
       updateOfficerIdentityDisplay();
       $("authGate").classList.remove("hidden");
       showToast("Signed out.");
@@ -892,8 +939,14 @@
       const meta = JSON.parse(localStorage.getItem("sf_profile_meta") || "{}");
       $("sidebarRoleBadge").textContent = role.toUpperCase();
       $("sidebarUserInfo").textContent = currentUser ? `${meta.full_name || currentUser.email}${meta.employee_id ? " • " + meta.employee_id : ""}` : "Not signed in";
-      $("navSecurityBackup").style.display = Boolean(currentUser && perms.security_backup) ? "flex" : "none";
-      $("navPermissions").style.display = Boolean(currentUser && perms.manage_permissions) ? "flex" : "none";
+      const canSec = Boolean(currentUser && perms.security_backup);
+      const canRbac = Boolean(currentUser && perms.manage_permissions);
+      $("navSecurityBackup").style.display = canSec ? "flex" : "none";
+      $("navPermissions").style.display = canRbac ? "flex" : "none";
+      $("navSecurityLock").textContent = canSec ? "🔓" : "🔒";
+      $("securityVaultBadge").textContent = canSec ? "CLOUD OK" : "LOCKED";
+      $("securityVaultBadge").classList.toggle("danger", !canSec);
+
       document.querySelectorAll("[data-perm]").forEach(el => {
         const k = el.dataset.perm;
         if (k === "security_backup" || k === "manage_permissions") return;
@@ -906,12 +959,28 @@
     function buildPermissionCheckboxes() {
       $("permCheckboxes").innerHTML = PERMISSION_KEYS.map(k => `<label class="perm-item"><span>${k}</span><input type="checkbox" id="perm_${k}" ${DEFAULT_USER_PERMS[k] ? "checked" : ""} /></label>`).join("");
     }
+
+    function populateRbacSelect(rows) {
+      $("rbacUserSelect").innerHTML = `<option value="">-- Select a user (${(rows || []).length}) --</option>` + (rows || []).map(u => `<option value="${u.user_id}" data-email="${u.email || ""}">${u.email ? `${u.email} [${u.role || "user"}]` : `${u.user_id} [${u.role || "user"}]`}</option>`).join("");
+    }
+
     async function refreshRbacUserList() {
       if (!sbClient) return showToast("Supabase client not initialized.");
       const { data, error } = await sbClient.from("user_roles").select("user_id, email, role").order("role", { ascending: true });
-      if (error) return showToast("Could not load user list: " + error.message);
-      $("rbacUserSelect").innerHTML = `<option value="">-- Select a user (${(data || []).length}) --</option>` + (data || []).map(u => `<option value="${u.user_id}" data-email="${u.email || ""}">${u.email ? `${u.email} [${u.role || "user"}]` : `${u.user_id} [${u.role || "user"}]`}</option>`).join("");
+      if (!error && Array.isArray(data)) {
+        populateRbacSelect(data);
+        showToast(`Loaded ${data.length} user(s).`);
+        return;
+      }
+      try {
+        const rows = await restSelectUserRoles();
+        populateRbacSelect(rows);
+        showToast(`Loaded ${rows.length} user(s) via REST.`);
+      } catch (err) {
+        showToast("Could not load user list: " + (error?.message || err.message || err));
+      }
     }
+
     function onSelectRbacUser() {
       const s = $("rbacUserSelect"); if (!s.value) return;
       $("rbacUserId").value = s.value; $("rbacUserEmail").value = s.options[s.selectedIndex]?.dataset?.email || ""; loadRbacPermissions();
@@ -1050,7 +1119,7 @@
       $("manualModal").classList.add("open");
     }
     function closeManualModal() { $("manualModal").classList.remove("open"); }
-    function saveSupabaseConfig() { if (!rbacState.perms.security_backup) return showToast("Admin permission required."); localStorage.setItem("sf_sb_url", $("cfgUrl").value.trim()); localStorage.setItem("sf_sb_key", $("cfgKey").value.trim()); initSupabase(); showToast("Supabase configuration saved."); }
+    function saveSupabaseConfig() { if (!rbacState.perms.security_backup) return showToast("Admin permission required."); localStorage.setItem("sf_sb_url", normalizeSbUrl($("cfgUrl").value)); localStorage.setItem("sf_sb_key", $("cfgKey").value.trim()); initSupabase(); showToast("Supabase configuration saved."); }
     function resetSupabaseDefaults() { if (!rbacState.perms.security_backup) return showToast("Admin permission required."); localStorage.removeItem("sf_sb_url"); localStorage.removeItem("sf_sb_key"); initSupabase(); showToast("Reset to default Supabase config."); }
     async function syncCloudNow() {
       if (!currentUser || !sbClient || String(currentUser.id || "").startsWith("local_")) return showToast("Sign in with Supabase cloud account to sync.");
