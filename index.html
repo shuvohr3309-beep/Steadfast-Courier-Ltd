@@ -1192,12 +1192,45 @@
     function closeManualModal() { $("manualModal").classList.remove("open"); }
     function saveSupabaseConfig() { if (!rbacState.perms.security_backup) return showToast("Admin permission required."); localStorage.setItem("sf_sb_url", normalizeSbUrl($("cfgUrl").value)); localStorage.setItem("sf_sb_key", $("cfgKey").value.trim()); initSupabase(); showToast("Supabase configuration saved."); }
     function resetSupabaseDefaults() { if (!rbacState.perms.security_backup) return showToast("Admin permission required."); localStorage.removeItem("sf_sb_url"); localStorage.removeItem("sf_sb_key"); initSupabase(); showToast("Reset to default Supabase config."); }
+
     async function syncCloudNow() {
-      if (!currentUser || !sbClient || String(currentUser.id || "").startsWith("local_")) return showToast("Sign in with Supabase cloud account to sync.");
-      const { error } = await sbClient.from("accident_vaults").upsert({ owner_id: currentUser.id, daily_reports: vault.daily_reports, police_bills: vault.police_bills, driver_dues: vault.driver_dues, outstation_expenses: vault.outstation_expenses, updated_at: new Date().toISOString() }, { onConflict: "owner_id" });
-      if (error) return showToast(`Cloud sync note: ${error.message}`);
-      $("syncIndicator").textContent = "CLOUD OK"; showToast("Synced to Supabase.");
+      if (!currentUser || String(currentUser.id || "").startsWith("local_")) return showToast("Sign in with Supabase cloud account to sync.");
+      const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
+      const key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
+      const token = getActiveAccessToken() || key;
+
+      const payload = {
+        owner_id: currentUser.id,
+        daily_reports: vault.daily_reports,
+        police_bills: vault.police_bills,
+        driver_dues: vault.driver_dues,
+        outstation_expenses: vault.outstation_expenses,
+        updated_at: new Date().toISOString()
+      };
+
+      try {
+        const res = await fetch(`${url}/rest/v1/accident_vaults?on_conflict=owner_id`, {
+          method: "POST",
+          headers: {
+            apikey: key,
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+            Prefer: "resolution=merge-duplicates,return=minimal"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          const txt = await res.text();
+          return showToast(`Cloud sync note: HTTP ${res.status} — ${txt || res.statusText}`);
+        }
+        $("syncIndicator").textContent = "CLOUD OK";
+        showToast("Synced to Supabase.");
+      } catch (err) {
+        showToast(`Cloud sync note: ${err.message || err}`);
+      }
     }
+
     function exportJsonBackup() { if (!rbacState.perms.security_backup) return showToast("Admin permission required."); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ user: currentUser?.email, exported_at: new Date().toISOString(), vault }, null, 2)], { type: "application/json" })); a.download = `steadfast-vault-${new Date().toISOString().slice(0, 10)}.json`; a.click(); }
     function importJsonBackup(event) {
       if (!rbacState.perms.security_backup) return showToast("Admin permission required.");
