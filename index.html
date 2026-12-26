@@ -173,25 +173,6 @@
       100% { background-position: 240% 50%; }
     }
 
-    /* PNG Brand Logo Slot */
-    .brand-logo-slot {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #e9fbf3;
-    }
-
-    .brand-logo-slot img.sf-logo-png {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
     /* Shared Controls */
     .btn {
       display: inline-flex;
@@ -590,8 +571,43 @@
       gap: 8px;
     }
 
+    /* Official Officer Identity Strip */
+    .officer-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(160px, 1fr));
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(0, 184, 124, 0.12), rgba(14, 165, 233, 0.06));
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .officer-item {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .officer-item .o-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .officer-item .o-val {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 3px;
+      font-family: var(--font-mono);
+    }
+
     .main-area {
-      padding: 20px 26px 40px;
+      padding: 20px 26px 36px;
       display: flex;
       flex-direction: column;
       gap: 18px;
@@ -902,20 +918,19 @@
       cursor: pointer;
     }
 
-    /* Enterprise Footer */
-    .portal-footer {
+    /* Professional Enterprise Footer */
+    .site-footer {
       margin-top: auto;
-      padding: 18px 22px;
+      padding: 22px 26px;
       border-radius: var(--radius-lg);
-      background: var(--bg-surface);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-sm);
+      background: linear-gradient(135deg, var(--bg-surface), var(--bg-surface-2));
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
     }
 
     .footer-brand {
@@ -924,20 +939,67 @@
       gap: 12px;
     }
 
-    .footer-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      font-size: 12px;
+    .footer-brand p {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .footer-sub {
+      font-size: 11.5px;
       color: var(--text-secondary);
+      margin-top: 2px;
     }
 
     .footer-links {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+    }
+
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-surface-3);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-spring);
+    }
+
+    .footer-pill:hover {
+      border-color: var(--sf-emerald-bright);
+      transform: translateY(-2px);
+    }
+
+    .footer-credit {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .footer-credit a {
+      color: var(--sf-emerald-glow);
+      text-decoration: none;
+      font-weight: 800;
+      border-bottom: 1px dashed rgba(40, 245, 178, 0.5);
+    }
+
+    .footer-credit a:hover {
+      color: #fff;
+      border-bottom-style: solid;
+    }
+
+    /* Print-Only A4 Report Header (Hidden on Screen) */
+    .print-report-header {
+      display: none;
     }
 
     /* Modal & Toast */
@@ -958,7 +1020,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 640px;
+      max-width: 720px;
       max-height: 88vh;
       overflow-y: auto;
       padding: 24px;
@@ -1000,21 +1062,133 @@
       .auth-shell { grid-template-columns: 1fr; }
       .auth-hero { border-right: none; border-bottom: 1px solid var(--border-subtle); }
       .division-grid { grid-template-columns: repeat(2, 1fr); }
+      .officer-strip { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 640px) {
-      .grid-2, .form-grid { grid-template-columns: 1fr; }
+      .grid-2, .form-grid, .officer-strip { grid-template-columns: 1fr; }
       .form-span-2 { grid-column: span 1; }
-      .main-area { padding: 14px 14px 32px; }
+      .main-area { padding: 14px 14px 36px; }
+    }
+
+    /* =========================================================================
+       A4 PRINT / PDF ISOLATION — ONLY ACTIVE REPORT IS PRINTED
+       ========================================================================= */
+    @page {
+      size: A4 portrait;
+      margin: 12mm 12mm 14mm 12mm;
     }
 
     @media print {
-      .sidebar, .topbar-actions, .telemetry-bar, .ambient-layer, .toast, .no-print, .footer-links {
+      .sidebar,
+      .topbar,
+      .kpi-grid,
+      .site-footer,
+      .telemetry-bar,
+      .ambient-layer,
+      .toast,
+      .no-print,
+      .form-grid,
+      .table-toolbar,
+      .auth-gate,
+      .modal-backdrop {
         display: none !important;
       }
-      .app-shell { grid-template-columns: 1fr; }
-      body { background: #fff; color: #000; }
-      .card, .portal-footer { box-shadow: none; border: 1px solid #ccc; }
+
+      html, body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        width: 210mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 10.5pt;
+      }
+
+      .app-shell {
+        display: block !important;
+        width: 100% !important;
+      }
+
+      .main-area {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+
+      .tab-panel:not(.active) {
+        display: none !important;
+      }
+
+      .tab-panel.active {
+        display: block !important;
+      }
+
+      .card {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        padding: 14px !important;
+        border-radius: 8px !important;
+      }
+
+      .print-report-header {
+        display: block !important;
+        border-bottom: 2px solid #00b87c;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .print-meta-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-top: 8px;
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        padding: 8px 10px;
+        border-radius: 6px;
+        font-size: 9.5pt;
+      }
+
+      .officer-strip {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        margin-bottom: 12px;
+        page-break-inside: avoid;
+      }
+
+      .officer-item {
+        background: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+      }
+
+      .officer-item .o-val,
+      .officer-item .o-lbl {
+        color: #0f172a !important;
+      }
+
+      table {
+        font-size: 9pt !important;
+        border-collapse: collapse !important;
+      }
+
+      th, td {
+        border: 1px solid #cbd5e1 !important;
+        color: #0f172a !important;
+        background: #ffffff !important;
+        padding: 6px 8px !important;
+      }
+
+      th {
+        background: #ecfdf5 !important;
+        font-weight: 800 !important;
+      }
+
+      /* Hide Action column during print */
+      th:last-child, td:last-child {
+        display: none;
+      }
     }
   </style>
 </head>
@@ -1027,7 +1201,7 @@
     <div class="ambient-grid"></div>
   </div>
 
-  <!-- Official Steadfast Courier Kite Logo SVG Symbol (Fallback if PNG not set/missing) -->
+  <!-- Official Steadfast Courier Kite Logo SVG Symbol -->
   <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
     <defs>
       <g id="steadfast-kite-mark">
@@ -1048,10 +1222,7 @@
       <div class="auth-hero">
         <div>
           <div style="display:flex;align-items:center;gap:14px;">
-            <span class="brand-logo-slot" style="width:54px;height:54px;">
-              <img class="sf-logo-png" data-sf-logo alt="Steadfast Courier Ltd. Logo" style="display:none;" />
-              <svg data-sf-logo-fallback width="54" height="54" viewBox="0 0 48 48"><use href="#steadfast-kite-mark" /></svg>
-            </span>
+            <svg width="54" height="54" viewBox="0 0 48 48"><use href="#steadfast-kite-mark" /></svg>
             <div>
               <div class="badge" data-i18n="heroBadge">ENTERPRISE TELEMETRY</div>
               <h2 style="font-size:21px;font-weight:800;margin-top:6px;">Steadfast Courier Ltd.</h2>
@@ -1156,10 +1327,7 @@
   <div class="app-shell" id="appShell">
     <aside class="sidebar">
       <div class="brand-card">
-        <span class="brand-logo-slot" style="width:44px;height:44px;">
-          <img class="sf-logo-png" data-sf-logo alt="Steadfast Courier Ltd. Logo" style="display:none;" />
-          <svg data-sf-logo-fallback width="44" height="44" viewBox="0 0 48 48"><use href="#steadfast-kite-mark" /></svg>
-        </span>
+        <svg width="44" height="44" viewBox="0 0 48 48"><use href="#steadfast-kite-mark" /></svg>
         <div>
           <div style="font-size:14px;font-weight:800;">Steadfast Courier</div>
           <div style="font-size:11px;color:var(--text-secondary);" data-i18n="brandSub">Accident Dept. Enterprise</div>
@@ -1217,6 +1385,26 @@
     </aside>
 
     <main class="main-area">
+      <!-- Print-Only A4 Header -->
+      <div class="print-report-header">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:16pt;font-weight:800;color:#007a52;">Steadfast Courier Ltd.</div>
+            <div style="font-size:10pt;color:#334155;" id="printReportSectionTitle">Accident Department Official Report</div>
+          </div>
+          <div style="font-size:9pt;color:#475569;text-align:right;">
+            <div>Format: A4 ISO 216</div>
+            <div id="printTimestamp"></div>
+          </div>
+        </div>
+        <div class="print-meta-grid">
+          <div><strong>Name:</strong> <span id="printOfficerName">-</span></div>
+          <div><strong>Designation:</strong> <span id="printOfficerDesig">-</span></div>
+          <div><strong>ID:</strong> <span id="printOfficerId">-</span></div>
+          <div><strong>Department:</strong> <span id="printOfficerDept">Accident Department</span></div>
+        </div>
+      </div>
+
       <header class="topbar">
         <div class="topbar-left">
           <h1 id="pageTitle" data-i18n="pageTitle">Accident Department Work Portal</h1>
@@ -1229,10 +1417,30 @@
           </div>
           <button type="button" class="btn sm" onclick="toggleTheme()" data-i18n="themeBtn">Theme</button>
           <button type="button" class="btn sm" onclick="exportAllCSV()" data-i18n="exportCsv">CSV</button>
-          <button type="button" class="btn sm" onclick="window.print()" data-i18n="printPdf">Print / PDF</button>
+          <button type="button" class="btn sm primary" onclick="printActiveReportA4()" data-i18n="printPdf">Print / PDF (A4)</button>
           <button type="button" class="btn sm danger" onclick="signOutUser()" data-i18n="signOut">Sign Out</button>
         </div>
       </header>
+
+      <!-- Professional Officer Identity Strip (Name, Designation, ID, Department) -->
+      <section class="officer-strip" aria-label="Officer Identity">
+        <div class="officer-item">
+          <div class="o-lbl" data-i18n="lblFullName">Name</div>
+          <div class="o-val" id="stripName">Not Signed In</div>
+        </div>
+        <div class="officer-item">
+          <div class="o-lbl" data-i18n="lblDesignation">Designation</div>
+          <div class="o-val" id="stripDesignation">Accident Executive</div>
+        </div>
+        <div class="officer-item">
+          <div class="o-lbl" data-i18n="lblEmpId">ID</div>
+          <div class="o-val" id="stripId">N/A</div>
+        </div>
+        <div class="officer-item">
+          <div class="o-lbl" data-i18n="lblDept">Department</div>
+          <div class="o-val" id="stripDept">Accident Department</div>
+        </div>
+      </section>
 
       <!-- KPI STRIP -->
       <section class="kpi-grid">
@@ -1298,6 +1506,7 @@
                     <th data-i18n="thReports">Reports</th>
                     <th data-i18n="thPolice">Police Bill</th>
                     <th data-i18n="thCost">Dues &amp; Cost</th>
+                    <th class="no-print">Action</th>
                   </tr>
                 </thead>
                 <tbody id="divisionSummaryBody"></tbody>
@@ -1463,6 +1672,18 @@
           </div>
           <div class="grid-2" style="margin-bottom:14px;">
             <div class="field">
+              <label>Select User (Email / UUID List)</label>
+              <select id="rbacUserSelect" onchange="onSelectRbacUser()">
+                <option value="">-- Load users or paste UUID below --</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Target User Email (optional)</label>
+              <input id="rbacUserEmail" placeholder="e.g. staff@gmail.com" />
+            </div>
+          </div>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="field">
               <label>Target User UUID</label>
               <input id="rbacUserId" placeholder="e.g. e76432c9-4ff5-4d9b-bada-ccd5d9e88aa0" />
             </div>
@@ -1476,7 +1697,8 @@
             </div>
           </div>
           <div class="perm-matrix" id="permCheckboxes"></div>
-          <div style="display:flex;gap:10px;margin-top:16px;">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+            <button type="button" class="btn cyan" onclick="refreshRbacUserList()">Refresh User List</button>
             <button type="button" class="btn primary" onclick="saveRbacPermissions()">Save User Permissions</button>
             <button type="button" class="btn" onclick="loadRbacPermissions()">Load User Permissions</button>
           </div>
@@ -1493,7 +1715,7 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Timestamp</th><th>User</th><th>Action</th><th>Module</th><th>Detail</th></tr>
+                <tr><th>Timestamp</th><th>User</th><th>Action</th><th>Module</th><th>Detail</th><th>Action</th></tr>
               </thead>
               <tbody id="auditBody"></tbody>
             </table>
@@ -1525,28 +1747,32 @@
         </div>
       </section>
 
-      <!-- ENTERPRISE FOOTER -->
-      <footer class="portal-footer" id="portalFooter">
+      <!-- PROFESSIONAL ENTERPRISE FOOTER -->
+      <footer class="site-footer">
         <div class="footer-brand">
-          <span class="brand-logo-slot" style="width:36px;height:36px;">
-            <img class="sf-logo-png" data-sf-logo alt="Steadfast Courier Ltd. Logo" style="display:none;" />
-            <svg data-sf-logo-fallback width="36" height="36" viewBox="0 0 48 48"><use href="#steadfast-kite-mark" /></svg>
-          </span>
+          <svg width="36" height="36" viewBox="0 0 48 48"><use href="#steadfast-kite-mark" /></svg>
           <div>
-            <div style="font-size:13px;font-weight:800;">Steadfast Courier Ltd.</div>
-            <div style="font-size:11.5px;color:var(--text-secondary);" data-i18n="footerDept">Accident Department Enterprise Portal • Dhaka, Bangladesh</div>
+            <p>© 2026 Steadfast Courier Ltd.</p>
+            <div class="footer-sub" data-i18n="footerSub">Accident Department • 8-Division Telemetry • Per-User Encrypted Vault</div>
           </div>
         </div>
 
-        <div class="footer-meta">
-          <span data-i18n="footerCopyright">© 2026 Steadfast Courier Ltd. All rights reserved.</span>
-          <span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">v4.2 ENTERPRISE</span>
+        <div class="footer-links">
+          <button type="button" class="footer-pill" onclick="switchTab('overview')" data-i18n="navOverview">Radar</button>
+          <button type="button" class="footer-pill" onclick="switchTab('daily-report')" data-i18n="navDaily">Daily Report</button>
+          <button type="button" class="footer-pill" onclick="openManualModal()" data-i18n="manualBtn">User Manual</button>
+          <button type="button" class="footer-pill" onclick="printActiveReportA4()" data-i18n="printPdf">A4 Print / PDF</button>
         </div>
 
-        <div class="footer-links">
-          <button type="button" class="btn sm" onclick="switchTab('overview')" data-i18n="navOverview">Live Radar &amp; Overview</button>
-          <button type="button" class="btn sm" onclick="openManualModal()" data-i18n="manualBtn">User Manual</button>
-          <button type="button" class="btn sm" onclick="window.print()" data-i18n="printPdf">Print / PDF</button>
+        <div class="footer-credit">
+          Developed By
+          <a
+            href="https://www.linkedin.com/in/md-abdur-rakib-shuvo-22451229b?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Md Shuvo
+          </a>
         </div>
       </footer>
     </main>
@@ -1556,12 +1782,12 @@
   <div class="modal-backdrop" id="manualModal">
     <div class="modal-card">
       <div class="card-header">
-        <h2 id="manualTitle">User Manual</h2>
+        <h2 id="manualTitle">ইউজার ম্যানুয়াল</h2>
         <button type="button" class="btn sm" onclick="closeManualModal()">✕</button>
       </div>
-      <div id="manualBody" style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.65;"></div>
+      <div id="manualBody" style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.7;"></div>
       <div style="display:flex;justify-content:flex-end;margin-top:18px;">
-        <button type="button" class="btn primary" onclick="closeManualModal()" data-i18n="manualGotIt">Got it, Continue</button>
+        <button type="button" class="btn primary" onclick="closeManualModal()" data-i18n="manualGotIt">বুঝেছি, শুরু করুন</button>
       </div>
     </div>
   </div>
@@ -1572,31 +1798,6 @@
     const ADMIN_UID = "e76432c9-4ff5-4d9b-bada-ccd5d9e88aa0";
     const DEFAULT_SB_URL = "https://gdnpkvrfmkwdiiphkqmg.supabase.co";
     const DEFAULT_SB_KEY = "sb_publishable_6Cuia2r1KdEVqLcEyse3Mw_vz3mW0wA";
-
-    // Set your PNG logo path here (e.g., "./assets/steadfast-logo.png" or "/logo.png")
-    // or save it via localStorage.setItem("sf_logo_png", "assets/steadfast-logo.png")
-    const LOGO_PNG_URL = localStorage.getItem("sf_logo_png") || "./assets/steadfast-logo.png";
-
-    function applyBrandLogo(url) {
-      const target = (url || "").trim();
-      document.querySelectorAll("img[data-sf-logo]").forEach(img => {
-        const fallback = img.parentElement?.querySelector("[data-sf-logo-fallback]");
-        if (!target) {
-          img.style.display = "none";
-          if (fallback) fallback.style.display = "block";
-          return;
-        }
-        img.onload = () => {
-          img.style.display = "block";
-          if (fallback) fallback.style.display = "none";
-        };
-        img.onerror = () => {
-          img.style.display = "none";
-          if (fallback) fallback.style.display = "block";
-        };
-        img.src = target;
-      });
-    }
 
     const DIVISIONS = [
       { id: "dhaka", en: "Dhaka", bn: "ঢাকা", x: 275, y: 318 },
@@ -1640,9 +1841,10 @@
         authCaption: "Create an account or sign in to continue",
         createAccount: "Create Account",
         signIn: "Sign In",
-        lblFullName: "Full Name",
-        lblEmpId: "Employee ID",
+        lblFullName: "Name",
+        lblEmpId: "ID",
         lblDesignation: "Designation",
+        lblDept: "Department",
         lblDivision: "Primary Division",
         lblEmail: "Work / Gmail Address",
         lblPassword: "Password",
@@ -1662,7 +1864,7 @@
         pageTitle: "Accident Department Work Portal",
         themeBtn: "Theme",
         exportCsv: "CSV",
-        printPdf: "Print / PDF",
+        printPdf: "Print / PDF (A4)",
         signOut: "Sign Out",
         kpiReports: "Total Work Reports",
         kpiActive: "Ongoing / Pending",
@@ -1693,15 +1895,15 @@
         permMatrixTitle: "User Permission Matrix (Admin RBAC)",
         auditTitle: "Activity & Audit Log",
         secTitle: "Security, Supabase Cloud & Backup",
-        footerDept: "Accident Department Enterprise Portal • Dhaka, Bangladesh",
-        footerCopyright: "© 2026 Steadfast Courier Ltd. All rights reserved.",
-        manualTitle: "Steadfast Accident Portal — User Manual",
-        manualGotIt: "Got it, Continue",
+        footerSub: "Accident Department • 8-Division Telemetry • Per-User Encrypted Vault",
+        manualTitle: "স্টেডফাস্ট পোর্টাল — বাংলা ইউজার ম্যানুয়াল",
+        manualGotIt: "বুঝেছি, শুরু করুন",
         manualSteps: [
-          "1. Account Security: Every user account stores its own isolated records under their user ID.",
-          "2. Role Permissions: Admins can assign module read/write and Security/Backup rights in User Permissions (RBAC).",
-          "3. Daily Operations: Log Daily Work Reports, Monthly Police Bills, Driver Dues, and Outstation Expenses with zero pre-filled dummy rows.",
-          "4. Language Switcher: Use the BN / EN toggle anytime to switch the entire portal between English and Bangla."
+          "১. অ্যাকাউন্ট তৈরি ও লগইন: প্রথম স্ক্রিনে আপনার নাম, এমপ্লয়ি আইডি, পদবি, বিভাগ ও ইমেইল দিয়ে অ্যাকাউন্ট তৈরি করুন অথবা সাইন ইন করুন। প্রতিটি ইউজারের ডেটা তার নিজস্ব আইডির অধীনে আলাদাভাবে সুরক্ষিত থাকে।",
+          "২. ডেইলি ওয়ার্ক রিপোর্ট: তারিখ, সময়, গাড়ির নম্বর, হাব, চালক/হেলপার, রুট, ক্ষতির মাত্রা ও স্ট্যাটাস দিয়ে রিপোর্ট সংরক্ষণ করুন এবং সার্চ বক্সে খুঁজুন।",
+          "৩. মাসিক পুলিশ বিল, ড্রাইভার বকেয়া ও আউটস্টেশন খরচ: আলাদা ট্যাব থেকে প্রতিটি খরচের হিসাব যুক্ত ও পরিচালনা করুন।",
+          "৪. অ্যাডমিন পারমিশন (RBAC) ও ক্লাউড সিঙ্ক: অ্যাডমিন ইউজার UUID অনুযায়ী রিড/রাইট এবং ব্যাকআপ অনুমতি নিয়ন্ত্রণ করতে পারেন এবং সুপাবেজ ক্লাউডে সিঙ্ক করতে পারেন।",
+          "৫. A4 প্রিন্ট / পিডিএফ রিপোর্ট: যেকোনো রিপোর্ট ট্যাবে গিয়ে 'Print / PDF (A4)' চাপলে শুধুমাত্র ওই রিপোর্টটিই অফিসার পরিচিতিসহ A4 সাইজে প্রিন্ট বা সেভ হবে।"
         ]
       },
       bn: {
@@ -1718,9 +1920,10 @@
         authCaption: "নতুন অ্যাকাউন্ট খুলুন অথবা সাইন ইন করুন",
         createAccount: "অ্যাকাউন্ট তৈরি করুন",
         signIn: "সাইন ইন",
-        lblFullName: "পূর্ণ নাম",
-        lblEmpId: "এমপ্লয়ি আইডি",
+        lblFullName: "নাম",
+        lblEmpId: "আইডি",
         lblDesignation: "পদবি",
+        lblDept: "ডিপার্টমেন্ট",
         lblDivision: "মূল বিভাগ",
         lblEmail: "ইমেইল / জিমেইল",
         lblPassword: "পাসওয়ার্ড",
@@ -1740,7 +1943,7 @@
         pageTitle: "অ্যাক্সিডেন্ট ডিপার্টমেন্ট ওয়ার্ক পোর্টাল",
         themeBtn: "থিম",
         exportCsv: "সিএসভি",
-        printPdf: "প্রিন্ট / পিডিএফ",
+        printPdf: "প্রিন্ট / পিডিএফ (A4)",
         signOut: "সাইন আউট",
         kpiReports: "মোট ওয়ার্ক রিপোর্ট",
         kpiActive: "চলমান / পেন্ডিং",
@@ -1771,15 +1974,15 @@
         permMatrixTitle: "ইউজার পারমিশন ম্যাট্রিক্স (Admin RBAC)",
         auditTitle: "অ্যাক্টিভিটি ও অডিট লগ",
         secTitle: "সিকিউরিটি, সুপাবেজ ক্লাউড ও ব্যাকআপ",
-        footerDept: "অ্যাক্সিডেন্ট ডিপার্টমেন্ট এন্টারপ্রাইজ পোর্টাল • ঢাকা, বাংলাদেশ",
-        footerCopyright: "© ২০২৬ স্টেডফাস্ট কুরিয়ার লিমিটেড। সর্বস্বত্ব সংরক্ষিত।",
+        footerSub: "অ্যাক্সিডেন্ট ডিপার্টমেন্ট • ৮ বিভাগ টেলিমেট্রি • ইউজারভিত্তিক নিরাপদ ভল্ট",
         manualTitle: "স্টেডফাস্ট পোর্টাল — বাংলা ইউজার ম্যানুয়াল",
         manualGotIt: "বুঝেছি, শুরু করুন",
         manualSteps: [
-          "১. অ্যাকাউন্ট সুরক্ষা: প্রতিটি ইউজারের ডেটা তার নিজস্ব আইডির অধীনে আলাদাভাবে সংরক্ষিত থাকে।",
-          "২. পারমিশন কন্ট্রোল: অ্যাডমিন RBAC ট্যাব থেকে ইউজারভিত্তিক রিড/রাইট ও ব্যাকআপ অনুমতি দিতে পারেন।",
-          "৩. ডেইলি এন্ট্রি: ডেইলি রিপোর্ট, পুলিশ বিল, ড্রাইভার বকেয়া ও আউটস্টেশন খরচ যুক্ত করুন।",
-          "৪. ভাষা পরিবর্তন: যেকোনো সময় BN / EN বাটনে ক্লিক করে বাংলা বা ইংরেজি করুন।"
+          "১. অ্যাকাউন্ট তৈরি ও লগইন: প্রথম স্ক্রিনে আপনার নাম, এমপ্লয়ি আইডি, পদবি, বিভাগ ও ইমেইল দিয়ে অ্যাকাউন্ট তৈরি করুন অথবা সাইন ইন করুন। প্রতিটি ইউজারের ডেটা তার নিজস্ব আইডির অধীনে আলাদাভাবে সুরক্ষিত থাকে।",
+          "২. ডেইলি ওয়ার্ক রিপোর্ট: তারিখ, সময়, গাড়ির নম্বর, হাব, চালক/হেলপার, রুট, ক্ষতির মাত্রা ও স্ট্যাটাস দিয়ে রিপোর্ট সংরক্ষণ করুন এবং সার্চ বক্সে খুঁজুন।",
+          "৩. মাসিক পুলিশ বিল, ড্রাইভার বকেয়া ও আউটস্টেশন খরচ: আলাদা ট্যাব থেকে প্রতিটি খরচের হিসাব যুক্ত ও পরিচালনা করুন।",
+          "৪. অ্যাডমিন পারমিশন (RBAC) ও ক্লাউড সিঙ্ক: অ্যাডমিন ইউজার UUID অনুযায়ী রিড/রাইট এবং ব্যাকআপ অনুমতি নিয়ন্ত্রণ করতে পারেন এবং সুপাবেজ ক্লাউডে সিঙ্ক করতে পারেন।",
+          "৫. A4 প্রিন্ট / পিডিএফ রিপোর্ট: যেকোনো রিপোর্ট ট্যাবে গিয়ে 'প্রিন্ট / পিডিএফ (A4)' চাপলে শুধুমাত্র ওই রিপোর্টটিই অফিসার পরিচিতিসহ A4 সাইজে প্রিন্ট বা সেভ হবে।"
         ]
       }
     };
@@ -1846,6 +2049,7 @@
       });
 
       populateDivisionSelects();
+      updateOfficerIdentityDisplay();
       renderRadar();
       renderTables();
     }
@@ -1904,7 +2108,27 @@
       document.getElementById("authGate").classList.toggle("hidden", Boolean(user));
       loadVault();
       await resolvePermissions();
+      updateOfficerIdentityDisplay();
       renderAll();
+    }
+
+    function updateOfficerIdentityDisplay() {
+      const meta = JSON.parse(localStorage.getItem("sf_profile_meta") || "{}");
+      const userMeta = currentUser?.user_metadata || {};
+      const name = userMeta.full_name || meta.full_name || currentUser?.email || (currentLang === "bn" ? "সাইন ইন হয়নি" : "Not Signed In");
+      const designation = userMeta.designation || meta.designation || (currentLang === "bn" ? "অ্যাক্সিডেন্ট এক্সিকিউটিভ" : "Accident Executive");
+      const empId = userMeta.employee_id || meta.employee_id || "N/A";
+      const dept = userMeta.department || meta.department || (currentLang === "bn" ? "অ্যাক্সিডেন্ট ডিপার্টমেন্ট" : "Accident Department");
+
+      document.getElementById("stripName").textContent = name;
+      document.getElementById("stripDesignation").textContent = designation;
+      document.getElementById("stripId").textContent = empId;
+      document.getElementById("stripDept").textContent = dept;
+
+      document.getElementById("printOfficerName").textContent = name;
+      document.getElementById("printOfficerDesig").textContent = designation;
+      document.getElementById("printOfficerId").textContent = empId;
+      document.getElementById("printOfficerDept").textContent = dept;
     }
 
     async function submitAuth() {
@@ -1926,6 +2150,7 @@
         const { error } = await sbClient.auth.signUp({ email, password, options: { data: profile } });
         if (error) return showToast(error.message);
         localStorage.setItem("sf_profile_meta", JSON.stringify(profile));
+        updateOfficerIdentityDisplay();
         showToast("Account created. Opening User Manual...");
         openManualModal();
       } else {
@@ -1938,6 +2163,7 @@
     async function signOutUser() {
       if (sbClient) await sbClient.auth.signOut();
       currentUser = null;
+      updateOfficerIdentityDisplay();
       document.getElementById("authGate").classList.remove("hidden");
       showToast("Signed out.");
     }
@@ -1997,11 +2223,44 @@
       `).join("");
     }
 
+    async function refreshRbacUserList() {
+      if (!sbClient) return showToast("Supabase client not initialized.");
+      const sel = document.getElementById("rbacUserSelect");
+      if (!sel) return;
+      const { data, error } = await sbClient.from("user_roles").select("user_id, email, role").order("role", { ascending: true });
+      if (error) return showToast("Could not load user list: " + error.message);
+      sel.innerHTML = `<option value="">-- Select a user (${(data || []).length}) --</option>` + (data || []).map(u => {
+        const label = u.email ? `${u.email} [${u.role || "user"}]` : `${u.user_id} [${u.role || "user"}]`;
+        return `<option value="${u.user_id}" data-email="${u.email || ""}">${label}</option>`;
+      }).join("");
+      showToast(`Loaded ${(data || []).length} users.`);
+    }
+
+    function onSelectRbacUser() {
+      const sel = document.getElementById("rbacUserSelect");
+      if (!sel || !sel.value) return;
+      const opt = sel.options[sel.selectedIndex];
+      document.getElementById("rbacUserId").value = sel.value;
+      document.getElementById("rbacUserEmail").value = opt?.dataset?.email || "";
+      loadRbacPermissions();
+    }
+
     async function loadRbacPermissions() {
       const uid = document.getElementById("rbacUserId").value.trim();
-      if (!uid || !sbClient) return showToast("Enter target user UUID.");
-      const { data, error } = await sbClient.from("user_roles").select("role, permissions").eq("user_id", uid).single();
+      const emailInput = document.getElementById("rbacUserEmail")?.value.trim();
+      if (!sbClient) return showToast("Supabase client not initialized.");
+      if (!uid && !emailInput) return showToast("Select a user or enter target UUID / Email.");
+
+      let query = sbClient.from("user_roles").select("user_id, email, role, permissions");
+      if (uid) query = query.eq("user_id", uid);
+      else query = query.eq("email", emailInput);
+
+      const { data, error } = await query.single();
       if (error || !data) return showToast("Role record not found.");
+      document.getElementById("rbacUserId").value = data.user_id || uid;
+      if (document.getElementById("rbacUserEmail")) {
+        document.getElementById("rbacUserEmail").value = data.email || emailInput || "";
+      }
       document.getElementById("rbacRole").value = data.role || "user";
       PERMISSION_KEYS.forEach(k => {
         const cb = document.getElementById(`perm_${k}`);
@@ -2013,20 +2272,26 @@
     async function saveRbacPermissions() {
       if (!rbacState.perms.manage_permissions) return showToast("Admin permission required.");
       const uid = document.getElementById("rbacUserId").value.trim();
+      const emailVal = document.getElementById("rbacUserEmail")?.value.trim() || null;
       if (!uid || !sbClient) return showToast("Enter target user UUID.");
       const role = document.getElementById("rbacRole").value;
       const permissions = {};
       PERMISSION_KEYS.forEach(k => {
         permissions[k] = Boolean(document.getElementById(`perm_${k}`)?.checked);
       });
-      const { error } = await sbClient.from("user_roles").upsert({ user_id: uid, role, permissions });
+      const payload = { user_id: uid, role, permissions };
+      if (emailVal) payload.email = emailVal;
+      const { error } = await sbClient.from("user_roles").upsert(payload);
       if (error) return showToast(error.message);
-      appendAudit("RBAC_UPDATE", "permissions", `Updated ${uid} (${role})`);
+      appendAudit("RBAC_UPDATE", "permissions", `Updated ${emailVal || uid} (${role})`);
+      saveVault();
       showToast("User permissions saved.");
+      refreshRbacUserList();
     }
 
     function appendAudit(action, moduleName, detail) {
       vault.audit_logs.unshift({
+        id: crypto.randomUUID(),
         time: new Date().toISOString(),
         user: currentUser?.email || "local",
         action,
@@ -2036,8 +2301,19 @@
       if (vault.audit_logs.length > 300) vault.audit_logs.length = 300;
     }
 
+    const WRITE_PERM_MAP = {
+      daily_reports: "incidents_write",
+      police_bills: "police_bills_write",
+      driver_dues: "driver_dues_write",
+      outstation_expenses: "outstation_expenses_write"
+    };
+
     function addRecord(bucket) {
       if (!currentUser) return showToast("Sign in first.");
+      const reqPerm = WRITE_PERM_MAP[bucket];
+      if (reqPerm && !rbacState.perms[reqPerm]) {
+        return showToast("You do not have write permission for this module.");
+      }
       if (bucket === "daily_reports") {
         const rec = {
           id: crypto.randomUUID(),
@@ -2112,6 +2388,14 @@
     }
 
     function deleteRecord(bucket, id) {
+      if (!currentUser) return showToast("Sign in first.");
+      const reqPerm = WRITE_PERM_MAP[bucket];
+      if (bucket === "audit_logs" && !rbacState.perms.manage_permissions) {
+        return showToast("Only Admin can delete audit logs.");
+      }
+      if (reqPerm && !rbacState.perms[reqPerm]) {
+        return showToast("You do not have delete permission for this module.");
+      }
       vault[bucket] = vault[bucket].filter(r => r.id !== id);
       appendAudit("DELETE", bucket, `Removed record ${id.slice(0, 8)}`);
       saveVault();
@@ -2122,8 +2406,19 @@
     function switchTab(tab) {
       if (tab === "security-backup" && !rbacState.perms.security_backup) return showToast("Locked for Admin.");
       if (tab === "permissions" && !rbacState.perms.manage_permissions) return showToast("Locked for Admin.");
+      if (tab === "permissions") refreshRbacUserList();
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tab}`));
+    }
+
+    function printActiveReportA4() {
+      const activePanel = document.querySelector(".tab-panel.active");
+      const activeBtn = document.querySelector(".nav-btn.active");
+      const sectionName = activeBtn ? activeBtn.textContent.trim() : "Accident Department Report";
+      document.getElementById("printReportSectionTitle").textContent = `Accident Department — ${sectionName}`;
+      document.getElementById("printTimestamp").textContent = `Printed: ${new Date().toLocaleString()}`;
+      updateOfficerIdentityDisplay();
+      window.print();
     }
 
     function selectDivision(id) {
@@ -2172,7 +2467,13 @@
         const pb = vault.police_bills.filter(r => r.division === d.id).reduce((s, r) => s + Number(r.amount || 0), 0);
         const cost = vault.driver_dues.filter(r => r.division === d.id).reduce((s, r) => s + Number(r.amount || 0), 0)
                    + vault.outstation_expenses.filter(r => r.division === d.id).reduce((s, r) => s + Number(r.cost || 0), 0);
-        return `<tr><td><strong>${currentLang === "bn" ? d.bn : d.en}</strong></td><td>${rep}</td><td>৳${pb.toLocaleString()}</td><td>৳${cost.toLocaleString()}</td></tr>`;
+        return `<tr>
+          <td><strong>${currentLang === "bn" ? d.bn : d.en}</strong></td>
+          <td>${rep}</td>
+          <td>৳${pb.toLocaleString()}</td>
+          <td>৳${cost.toLocaleString()}</td>
+          <td class="no-print"><button class="btn sm" onclick="selectDivision('${d.id}')">Focus</button></td>
+        </tr>`;
       }).join("");
     }
 
@@ -2225,8 +2526,9 @@
           <td style="font-family:var(--font-mono);font-size:11.5px;">${new Date(a.time).toLocaleString()}</td>
           <td>${a.user}</td><td><span class="badge info">${a.action}</span></td>
           <td>${a.module}</td><td>${a.detail}</td>
+          <td><button class="btn sm danger" onclick="deleteRecord('audit_logs','${a.id || ""}')">✕</button></td>
         </tr>
-      `).join("") : `<tr><td colspan="5" class="empty-cell">No audit events yet.</td></tr>`;
+      `).join("") : `<tr><td colspan="6" class="empty-cell">No audit events yet.</td></tr>`;
     }
 
     function renderAll() {
@@ -2339,7 +2641,8 @@
       vault.police_bills.forEach(r => rows.push(["PoliceBill", r.division, r.officer, r.amount || 0]));
       vault.driver_dues.forEach(r => rows.push(["DriverDue", r.division, r.driver, r.amount || 0]));
       vault.outstation_expenses.forEach(r => rows.push(["Outstation", r.division, r.vehicle, r.cost || 0]));
-      const csv = rows.map(r => r.map(v => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\n");
+      const csv = rows.map(r => r.map(v => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("
+");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
       a.download = `steadfast-accident-report-${new Date().toISOString().slice(0, 10)}.csv`;
@@ -2350,11 +2653,11 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    applyBrandLogo(LOGO_PNG_URL);
     buildPermissionCheckboxes();
     populateDivisionSelects();
     setLanguage(currentLang);
     loadVault();
+    updateOfficerIdentityDisplay();
     renderAll();
     initSupabase();
 
