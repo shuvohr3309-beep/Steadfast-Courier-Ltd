@@ -293,7 +293,7 @@
         </div>
         <div style="font-size:11.5px;color:var(--text-secondary);display:flex;justify-content:space-between;">
           <span data-i18n="heroFooter">8 Divisions • Radar Telemetry</span>
-          <span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">v4.2 ENTERPRISE</span>
+          <span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">v4.4 ENTERPRISE</span>
         </div>
       </div>
 
@@ -561,6 +561,7 @@
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;">
             <button type="button" class="btn primary" onclick="saveSupabaseConfig()">Save Config</button>
+            <button type="button" class="btn" onclick="resetSupabaseDefaults()">Reset Supabase Defaults</button>
             <button type="button" class="btn cyan" onclick="syncCloudNow()">Sync to Cloud</button>
             <button type="button" class="btn" onclick="exportJsonBackup()">Export JSON Backup</button>
             <label class="btn" style="cursor:pointer;">Import JSON<input type="file" accept=".json" style="display:none;" onchange="importJsonBackup(event)" /></label>
@@ -601,6 +602,7 @@
     const ADMIN_UID = "e76432c9-4ff5-4d9b-bada-ccd5d9e88aa0";
     const DEFAULT_SB_URL = "https://gdnpkvrfmkwdiiphkqmg.supabase.co";
     const DEFAULT_SB_KEY = "sb_publishable_6Cuia2r1KdEVqLcEyse3Mw_vz3mW0wA";
+    const PORTAL_REDIRECT_URL = "https://shuvohr3309-beep.github.io/Steadfast-Courier-Ltd/";
 
     const DIVISIONS = [
       { id: "dhaka", en: "Dhaka", bn: "ঢাকা", x: 275, y: 318 },
@@ -749,14 +751,38 @@
 
     function initSupabase() {
       try {
-        const url = localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL;
-        const key = localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY;
+        let url = localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL;
+        let key = localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY;
+        if (!url.startsWith("https://") || !url.includes(".supabase.co")) { url = DEFAULT_SB_URL; localStorage.setItem("sf_sb_url", url); }
+        if (!key || key.length < 20) { key = DEFAULT_SB_KEY; localStorage.setItem("sf_sb_key", key); }
         $("cfgUrl").value = url; $("cfgKey").value = key;
-        if (!window.supabase) { $("authStatusMsg").textContent = "Supabase CDN blocked/offline. Auth Gate is ready."; return; }
-        sbClient = window.supabase.createClient(url, key);
+        if (!window.supabase) { $("authStatusMsg").textContent = "Supabase CDN blocked/offline. Local fallback ready."; return; }
+        sbClient = window.supabase.createClient(url, key, {
+          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" }
+        });
         sbClient.auth.getSession().then(({ data }) => onSessionChanged(data?.session?.user || null)).catch(() => {});
         sbClient.auth.onAuthStateChange((_e, s) => onSessionChanged(s?.user || null));
       } catch (err) { $("authStatusMsg").textContent = err.message; }
+    }
+
+    async function fallbackLocalAuth(email, password, profile) {
+      const users = JSON.parse(localStorage.getItem("sf_local_users") || "{}");
+      const key = email.toLowerCase();
+      const uid = "local_" + btoa(unescape(encodeURIComponent(key))).replace(/[^a-zA-Z0-9]/g, "").slice(0, 16);
+      if (authMode === "signup") {
+        users[key] = { email, password, profile };
+        localStorage.setItem("sf_local_users", JSON.stringify(users));
+        localStorage.setItem("sf_profile_meta", JSON.stringify(profile || {}));
+        await onSessionChanged({ id: uid, email, user_metadata: profile || {} });
+        return true;
+      }
+      const found = users[key];
+      if (found && found.password === password) {
+        localStorage.setItem("sf_profile_meta", JSON.stringify(found.profile || {}));
+        await onSessionChanged({ id: uid, email, user_metadata: found.profile || {} });
+        return true;
+      }
+      return false;
     }
 
     async function onSessionChanged(user) {
@@ -780,24 +806,49 @@
     }
 
     async function submitAuth() {
-      if (!sbClient) { $("authStatusMsg").textContent = "Supabase client not initialized."; return showToast("Supabase client not initialized."); }
       const email = $("authEmail").value.trim(), password = $("authPassword").value;
-      if (!email || password.length < 6) { $("authStatusMsg").textContent = "Enter valid email and password (min 6 chars)."; return showToast("Enter valid email and password (min 6 chars)."); }
-      $("authStatusMsg").textContent = authMode === "signup" ? "Creating account..." : "Signing in...";
-      if (authMode === "signup") {
-        const profile = { full_name: $("regFullName").value.trim(), employee_id: $("regEmpId").value.trim(), designation: $("regDesignation").value.trim(), division: $("regDivision").value, department: "Accident Department" };
-        const { error } = await sbClient.auth.signUp({ email, password, options: { data: profile } });
-        if (error) { $("authStatusMsg").textContent = error.message; return showToast(error.message); }
-        localStorage.setItem("sf_profile_meta", JSON.stringify(profile));
-        updateOfficerIdentityDisplay();
-        $("authStatusMsg").textContent = "Account created! Check email if confirmation is required.";
-        openManualModal();
-      } else {
-        const { error } = await sbClient.auth.signInWithPassword({ email, password });
-        if (error) { $("authStatusMsg").textContent = error.message; return showToast(error.message); }
-        $("authStatusMsg").textContent = "";
-        showToast("Signed in successfully.");
+      if (!email || password.length < 6) {
+        $("authStatusMsg").textContent = "Enter valid email and password (min 6 chars).";
+        return showToast("Enter valid email and password (min 6 chars).");
       }
+      const profile = {
+        full_name: $("regFullName").value.trim(),
+        employee_id: $("regEmpId").value.trim(),
+        designation: $("regDesignation").value.trim(),
+        division: $("regDivision").value,
+        department: "Accident Department"
+      };
+      $("authStatusMsg").textContent = authMode === "signup" ? "Creating account..." : "Signing in...";
+
+      if (sbClient) {
+        const res = authMode === "signup"
+          ? await sbClient.auth.signUp({ email, password, options: { data: profile, emailRedirectTo: PORTAL_REDIRECT_URL } })
+          : await sbClient.auth.signInWithPassword({ email, password });
+
+        if (!res.error) {
+          localStorage.setItem("sf_profile_meta", JSON.stringify(profile));
+          updateOfficerIdentityDisplay();
+          $("authStatusMsg").textContent = "";
+          showToast(authMode === "signup" ? "Account created!" : "Signed in successfully.");
+          if (authMode === "signup") openManualModal();
+          return;
+        }
+        if (/invalid path/i.test(res.error.message || "")) {
+          const ok = await fallbackLocalAuth(email, password, profile);
+          if (ok) {
+            $("authStatusMsg").textContent = "";
+            showToast("Signed in via local vault (Supabase Auth path rejected).");
+            if (authMode === "signup") openManualModal();
+            return;
+          }
+        }
+        $("authStatusMsg").textContent = res.error.message;
+        return showToast(res.error.message);
+      }
+
+      const ok = await fallbackLocalAuth(email, password, profile);
+      if (!ok) { $("authStatusMsg").textContent = "Invalid credentials for local session."; return showToast("Invalid credentials."); }
+      showToast("Signed in (offline mode).");
     }
 
     async function signOutUser() {
@@ -810,7 +861,7 @@
 
     async function resolvePermissions() {
       let role = "user", perms = { ...DEFAULT_USER_PERMS };
-      if (currentUser && sbClient) {
+      if (currentUser && sbClient && !String(currentUser.id || "").startsWith("local_")) {
         const { data, error } = await sbClient.from("user_roles").select("role, permissions").eq("user_id", currentUser.id).single().catch(() => ({}));
         if (!error && data) { role = data.role || "user"; perms = role === "admin" ? Object.fromEntries(PERMISSION_KEYS.map(k => [k, true])) : { ...DEFAULT_USER_PERMS, ...(data.permissions || {}) }; }
         else if (currentUser.id === ADMIN_UID) { role = "admin"; perms = Object.fromEntries(PERMISSION_KEYS.map(k => [k, true])); }
@@ -978,8 +1029,9 @@
     }
     function closeManualModal() { $("manualModal").classList.remove("open"); }
     function saveSupabaseConfig() { if (!rbacState.perms.security_backup) return showToast("Admin permission required."); localStorage.setItem("sf_sb_url", $("cfgUrl").value.trim()); localStorage.setItem("sf_sb_key", $("cfgKey").value.trim()); initSupabase(); showToast("Supabase configuration saved."); }
+    function resetSupabaseDefaults() { if (!rbacState.perms.security_backup) return showToast("Admin permission required."); localStorage.removeItem("sf_sb_url"); localStorage.removeItem("sf_sb_key"); initSupabase(); showToast("Reset to default Supabase config."); }
     async function syncCloudNow() {
-      if (!currentUser || !sbClient) return showToast("Sign in to sync.");
+      if (!currentUser || !sbClient || String(currentUser.id || "").startsWith("local_")) return showToast("Sign in with Supabase cloud account to sync.");
       const { error } = await sbClient.from("accident_vaults").upsert({ owner_id: currentUser.id, daily_reports: vault.daily_reports, police_bills: vault.police_bills, driver_dues: vault.driver_dues, outstation_expenses: vault.outstation_expenses, updated_at: new Date().toISOString() }, { onConflict: "owner_id" });
       if (error) return showToast(`Cloud sync note: ${error.message}`);
       $("syncIndicator").textContent = "CLOUD OK"; showToast("Synced to Supabase.");
