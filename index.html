@@ -402,8 +402,8 @@
 
             <h3>Supabase Cloud RLS & Vault Backup</h3>
             <div class="grid-2-inp" style="margin-top:12px;">
-              <div class="fg"><label>Supabase URL</label><input id="sbUrl" class="fc" placeholder="https://xxxx.supabase.co"></div>
-              <div class="fg"><label>Supabase Anon Key</label><input id="sbKey" class="fc" placeholder="eyJhbGciOi..."></div>
+              <div class="fg"><label>Supabase Project URL</label><input id="sbUrl" class="fc" placeholder="https://xxxx.supabase.co"></div>
+              <div class="fg"><label>Supabase Publishable / Anon Key</label><input id="sbKey" class="fc" placeholder="sb_publishable_... or eyJhbGciOi..."></div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
               <button class="btn btn-primary" onclick="saveSB()">Save & Connect Supabase</button>
@@ -525,6 +525,7 @@ create policy "own_police_bills" on public.user_police_bills for all using (auth
   <div id="toast" class="toast"></div>
 
   <script>
+    const DEFAULT_SB_PUBLISHABLE_KEY = 'sb_publishable_6Cuia2r1KdEVqLcEyse3Mw_vz3mW0wA';
     const DEFAULT_KITE_SVG = `
       <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect width="120" height="120" fill="#E8F8EB"/>
@@ -606,13 +607,62 @@ create policy "own_police_bills" on public.user_police_bills for all using (auth
 
     let mode = 'signup', lang = 'en', activeEmail = '';
     let incidents = [], policeBills = [], recoveries = {}, outstation = [];
-    let sb = null, sbUser = null, sevChart, statusChart, whChart;
+    let sb = null, sbUser = null, sbRest = null, sevChart, statusChart, whChart;
 
-    const urlSaved = localStorage.getItem('sf_sb_url'), keySaved = localStorage.getItem('sf_sb_key');
-    if (urlSaved && keySaved && window.supabase) {
-      sb = window.supabase.createClient(urlSaved, keySaved);
-      sbUrl.value = urlSaved; sbKey.value = keySaved;
+    function createRestClient(url, key) {
+      const base = url.replace(/\/+$/, '');
+      const headers = (token) => ({
+        'Content-Type': 'application/json',
+        'apikey': key,
+        'Authorization': `Bearer ${token || key}`
+      });
+      return {
+        async select(table, token) {
+          const res = await fetch(`${base}/rest/v1/${table}?order=created_at.desc`, { headers: headers(token) });
+          const data = await res.json().catch(() => []);
+          return res.ok ? { data, error: null } : { data: [], error: data };
+        },
+        async upsert(table, rows, token) {
+          const res = await fetch(`${base}/rest/v1/${table}`, {
+            method: 'POST',
+            headers: { ...headers(token), 'Prefer': 'resolution=merge-duplicates,return=representation' },
+            body: JSON.stringify(rows)
+          });
+          const data = await res.json().catch(() => ({}));
+          return res.ok ? { data, error: null } : { data: null, error: data };
+        },
+        async insert(table, rows, token) {
+          const res = await fetch(`${base}/rest/v1/${table}`, {
+            method: 'POST',
+            headers: { ...headers(token), 'Prefer': 'return=representation' },
+            body: JSON.stringify(rows)
+          });
+          const data = await res.json().catch(() => ({}));
+          return res.ok ? { data, error: null } : { data: null, error: data };
+        },
+        async remove(table, id, token) {
+          const res = await fetch(`${base}/rest/v1/${table}?id=eq.${encodeURIComponent(id)}`, {
+            method: 'DELETE',
+            headers: headers(token)
+          });
+          return res.ok ? { error: null } : { error: await res.json().catch(() => ({})) };
+        }
+      };
     }
+
+    function initSupabase(url, key) {
+      if (!url || !key) return;
+      sbRest = createRestClient(url, key);
+      if (window.supabase) {
+        try { sb = window.supabase.createClient(url, key); } catch (_) { sb = null; }
+      }
+    }
+
+    const urlSaved = localStorage.getItem('sf_sb_url') || '';
+    const keySaved = localStorage.getItem('sf_sb_key') || DEFAULT_SB_PUBLISHABLE_KEY;
+    sbUrl.value = urlSaved;
+    sbKey.value = keySaved;
+    if (urlSaved && keySaved) initSupabase(urlSaved, keySaved);
 
     function toast(msg) {
       const t = document.getElementById('toast');
@@ -679,6 +729,12 @@ create policy "own_police_bills" on public.user_police_bills for all using (auth
       }
     }
 
+    async function getAccessToken() {
+      if (!sb) return null;
+      const { data } = await sb.auth.getSession().catch(() => ({ data: null }));
+      return data?.session?.access_token || null;
+    }
+
     async function enterApp(email, meta) {
       activeEmail = email;
       userMeta.innerText = `${meta.name || email.split('@')[0]} (${email})`;
@@ -698,31 +754,43 @@ create policy "own_police_bills" on public.user_police_bills for all using (auth
 
     async function syncFromCloud(silent = false) {
       if (!sb || !sbUser) return;
-      const [{ data: i }, { data: p }] = await Promise.all([
+      const token = await getAccessToken();
+      let iData = [], pData = [];
+      const [{ data: i, error: iErr }, { data: p, error: pErr }] = await Promise.all([
         sb.from('user_incidents').select('*').order('created_at', { ascending: false }),
         sb.from('user_police_bills').select('*').order('created_at', { ascending: false })
       ]);
-      incidents = i || []; policeBills = p || [];
+      if ((!iErr || !pErr) && (i || p)) {
+        iData = i || []; pData = p || [];
+      } else if (sbRest) {
+        const [ri, rp] = await Promise.all([
+          sbRest.select('user_incidents', token),
+          sbRest.select('user_police_bills', token)
+        ]);
+        iData = ri.data || []; pData = rp.data || [];
+      }
+      incidents = iData; policeBills = pData;
       saveLocal(); render();
       if (!silent) toast('Synced with Supabase!');
     }
 
     function loadPdfPack() {
+      const prefix = activeEmail ? activeEmail.split('@')[0] + '_' : '';
       incidents = [
-        { id: 'pdf1', date: '2026-10-29', vehicle: '11-6722', warehouse: 'Savar W.H', route: 'Dhaka to Pabna', driver: 'Abul Bashar', phone: '017xxxxxxxx', location: 'Hatia Bazar', severity: 'Minor', workshop_cost: 0, driver_due: 1500, status: 'Solved', incharge: 'Rashed Khan Milon', description: 'Rangpur Paribahan broke looking glass.', action_taken: '1500/- fine collected.' },
-        { id: 'pdf2', date: '2026-10-31', vehicle: '12-5704', warehouse: 'Savar W.H', route: 'Gaibandha-1', driver: 'Nurul Amin', phone: '017xxxxxxxx', location: 'Mirzapur', severity: 'Major', workshop_cost: 25000, driver_due: 0, status: 'Under Process', incharge: 'Arif', description: 'Head-on collision with truck; driver & helper hospitalized.', action_taken: 'Hospitalized & treatment ongoing.' },
-        { id: 'pdf3', date: '2026-11-02', vehicle: '11-7614', warehouse: 'Cumilla W.H', route: 'Cumilla to Muradnagar', driver: 'Sahin', phone: '01615934647', location: 'Muradnagar', severity: 'Major', workshop_cost: 60000, driver_due: 0, status: 'Solved', incharge: 'Zubayer', description: 'Rear collision with private car.', action_taken: 'Settled with 60,000 BDT.' },
-        { id: 'pdf4', date: '2026-11-20', vehicle: '11-8348', warehouse: 'Cumilla W.H', route: 'Cumilla to Sylhet', driver: 'Moinuddin', phone: '01643679615', location: 'Nimshar', severity: 'Medium', workshop_cost: 4500, driver_due: 1500, status: 'Under Process', incharge: 'Rumon', description: 'Headlight & bumper damaged.', action_taken: 'Due logged for driver.' }
+        { id: prefix + 'pdf1', date: '2026-10-29', vehicle: '11-6722', warehouse: 'Savar W.H', route: 'Dhaka to Pabna', driver: 'Abul Bashar', phone: '017xxxxxxxx', location: 'Hatia Bazar', severity: 'Minor', workshop_cost: 0, driver_due: 1500, status: 'Solved', incharge: 'Rashed Khan Milon', description: 'Rangpur Paribahan broke looking glass.', action_taken: '1500/- fine collected.' },
+        { id: prefix + 'pdf2', date: '2026-10-31', vehicle: '12-5704', warehouse: 'Savar W.H', route: 'Gaibandha-1', driver: 'Nurul Amin', phone: '017xxxxxxxx', location: 'Mirzapur', severity: 'Major', workshop_cost: 25000, driver_due: 0, status: 'Under Process', incharge: 'Arif', description: 'Head-on collision with truck; driver & helper hospitalized.', action_taken: 'Hospitalized & treatment ongoing.' },
+        { id: prefix + 'pdf3', date: '2026-11-02', vehicle: '11-7614', warehouse: 'Cumilla W.H', route: 'Cumilla to Muradnagar', driver: 'Sahin', phone: '01615934647', location: 'Muradnagar', severity: 'Major', workshop_cost: 60000, driver_due: 0, status: 'Solved', incharge: 'Zubayer', description: 'Rear collision with private car.', action_taken: 'Settled with 60,000 BDT.' },
+        { id: prefix + 'pdf4', date: '2026-11-20', vehicle: '11-8348', warehouse: 'Cumilla W.H', route: 'Cumilla to Sylhet', driver: 'Moinuddin', phone: '01643679615', location: 'Nimshar', severity: 'Medium', workshop_cost: 4500, driver_due: 1500, status: 'Under Process', incharge: 'Rumon', description: 'Headlight & bumper damaged.', action_taken: 'Due logged for driver.' }
       ];
       policeBills = [
-        { id: 'p1', name: 'নুর ইসলাম', rank: 'ওসি', phone: '01320182657', month: 'সেপ্টেম্বর-২৬', zone: 'পদ্মা থেকে ফেরানীগঞ্জ', payment_method: 'bKash', amount: 2000 },
-        { id: 'p2', name: 'আবুল হোসেন', rank: 'টি.আই', phone: '01929070783', month: 'সেপ্টেম্বর-২৬', zone: 'শাপলা চত্বর / মতিঝিল', payment_method: 'Cash', amount: 1000 },
-        { id: 'p3', name: 'ফেলাল', rank: 'সার্জেন্ট', phone: '01791629554', month: 'সেপ্টেম্বর-২৬', zone: 'গাবতলী জোন', payment_method: 'bKash', amount: 10000 },
-        { id: 'p4', name: 'হাসনাত', rank: 'সার্জেন্ট', phone: '01576513734', month: 'সেপ্টেম্বর-২৬', zone: 'ধানমন্ডি / জিগাতলা', payment_method: 'Bank', amount: 12000 }
+        { id: prefix + 'p1', name: 'নুর ইসলাম', rank: 'ওসি', phone: '01320182657', month: 'সেপ্টেম্বর-২৬', zone: 'পদ্মা থেকে ফেরানীগঞ্জ', payment_method: 'bKash', amount: 2000 },
+        { id: prefix + 'p2', name: 'আবুল হোসেন', rank: 'টি.আই', phone: '01929070783', month: 'সেপ্টেম্বর-২৬', zone: 'শাপলা চত্বর / মতিঝিল', payment_method: 'Cash', amount: 1000 },
+        { id: prefix + 'p3', name: 'ফেলাল', rank: 'সার্জেন্ট', phone: '01791629554', month: 'সেপ্টেম্বর-২৬', zone: 'গাবতলী জোন', payment_method: 'bKash', amount: 10000 },
+        { id: prefix + 'p4', name: 'হাসনাত', rank: 'সার্জেন্ট', phone: '01576513734', month: 'সেপ্টেম্বর-২৬', zone: 'ধানমন্ডি / জিগাতলা', payment_method: 'Bank', amount: 12000 }
       ];
       outstation = [
-        { id: 'o1', vehicle: 'Dhaka Metro-U-14-3474', model: 'FUSO', size: '18 Feet', from: 'Bogura', to: 'Dhaka Central Hub', cost: 7000, remark: 'Engine issue' },
-        { id: 'o2', vehicle: 'Dhaka Metro-MA-11-6661', model: 'TATA-407', size: '12 Feet', from: 'Cox.Bazar', to: 'Dhaka Central Hub', cost: 8500, remark: 'Staff & rent' }
+        { id: prefix + 'o1', vehicle: 'Dhaka Metro-U-14-3474', model: 'FUSO', size: '18 Feet', from: 'Bogura', to: 'Dhaka Central Hub', cost: 7000, remark: 'Engine issue' },
+        { id: prefix + 'o2', vehicle: 'Dhaka Metro-MA-11-6661', model: 'TATA-407', size: '12 Feet', from: 'Cox.Bazar', to: 'Dhaka Central Hub', cost: 8500, remark: 'Staff & rent' }
       ];
       saveLocal(); render(); toast('PDF Pack loaded!');
     }
@@ -760,18 +828,42 @@ create policy "own_police_bills" on public.user_police_bills for all using (auth
         severity: iSev.value, workshop_cost: Number(iWork.value || 0), driver_due: Number(iDue.value || 0),
         status: iStatus.value, incharge: iInc.value.trim(), description: iDesc.value.trim(), action_taken: iAction.value.trim()
       };
-      if (sb && sbUser) { const { error } = await sb.from('user_incidents').upsert([{ ...row, user_id: sbUser.id }]); if (error) return toast(error.message); }
+      if (sb && sbUser) {
+        const { error } = await sb.from('user_incidents').upsert([{ ...row, user_id: sbUser.id }]);
+        if (error && sbRest) {
+          const r = await sbRest.upsert('user_incidents', [{ ...row, user_id: sbUser.id }], await getAccessToken());
+          if (r.error) return toast(r.error.message || 'Cloud save failed');
+        } else if (error) return toast(error.message);
+      }
       if (editId) incidents = incidents.map(x => x.id === editId ? row : x); else incidents.unshift(row);
       saveLocal(); incModal.classList.remove('active'); render(); toast('Saved!');
     }
-    async function delInc(id) { if (sb && sbUser) await sb.from('user_incidents').delete().eq('id', id); incidents = incidents.filter(x => x.id !== id); saveLocal(); render(); }
+    async function delInc(id) {
+      if (sb && sbUser) {
+        const { error } = await sb.from('user_incidents').delete().eq('id', id);
+        if (error && sbRest) await sbRest.remove('user_incidents', id, await getAccessToken());
+      }
+      incidents = incidents.filter(x => x.id !== id); saveLocal(); render();
+    }
     async function savePol(e) {
       e.preventDefault();
       const row = { id: 'pol_' + Date.now(), name: pName.value.trim(), rank: pRank.value.trim(), phone: pPhone.value.trim(), month: pMonth.value.trim(), zone: pZone.value.trim(), payment_method: pMethod.value, amount: Number(pAmt.value || 0) };
-      if (sb && sbUser) { const { error } = await sb.from('user_police_bills').insert([{ ...row, user_id: sbUser.id }]); if (error) return toast(error.message); }
+      if (sb && sbUser) {
+        const { error } = await sb.from('user_police_bills').insert([{ ...row, user_id: sbUser.id }]);
+        if (error && sbRest) {
+          const r = await sbRest.insert('user_police_bills', [{ ...row, user_id: sbUser.id }], await getAccessToken());
+          if (r.error) return toast(r.error.message || 'Cloud save failed');
+        } else if (error) return toast(error.message);
+      }
       policeBills.unshift(row); saveLocal(); polModal.classList.remove('active'); render();
     }
-    async function delPol(id) { if (sb && sbUser) await sb.from('user_police_bills').delete().eq('id', id); policeBills = policeBills.filter(x => x.id !== id); saveLocal(); render(); }
+    async function delPol(id) {
+      if (sb && sbUser) {
+        const { error } = await sb.from('user_police_bills').delete().eq('id', id);
+        if (error && sbRest) await sbRest.remove('user_police_bills', id, await getAccessToken());
+      }
+      policeBills = policeBills.filter(x => x.id !== id); saveLocal(); render();
+    }
     function saveOut(e) {
       e.preventDefault();
       outstation.unshift({ id: 'out_' + Date.now(), vehicle: oVeh.value.trim(), model: oModel.value.trim(), size: oSize.value.trim(), from: oFrom.value.trim(), to: oTo.value.trim(), cost: Number(oCost.value || 0), remark: oRemark.value.trim() });
@@ -795,10 +887,12 @@ create policy "own_police_bills" on public.user_police_bills for all using (auth
     }
 
     function saveSB() {
-      const u = sbUrl.value.trim(), k = sbKey.value.trim();
-      if (!u || !k) return toast('Enter URL & Key.');
+      const u = sbUrl.value.trim(), k = sbKey.value.trim() || DEFAULT_SB_PUBLISHABLE_KEY;
+      if (!u) return toast('Enter Supabase Project URL.');
       localStorage.setItem('sf_sb_url', u); localStorage.setItem('sf_sb_key', k);
-      sb = window.supabase.createClient(u, k); toast('Supabase connected!');
+      initSupabase(u, k);
+      syncBadge.innerText = sb && sbUser ? '● SUPABASE RLS' : '● READY (SIGN IN)';
+      toast('Supabase connected!');
     }
     function exportJSON() {
       const blob = new Blob([JSON.stringify({ incidents, policeBills, recoveries, outstation }, null, 2)], { type: 'application/json' });
