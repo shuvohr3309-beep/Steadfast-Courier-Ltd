@@ -127,7 +127,6 @@
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); }
 
-    /* Full-bleed responsive Auth Gate across phone, tablet & desktop */
     .auth-gate {
       position: fixed; inset: 0; z-index: 1500;
       display: flex; align-items: stretch; justify-content: center;
@@ -158,7 +157,6 @@
     .auth-tabs button.active { background: linear-gradient(135deg, var(--sf-emerald), var(--sf-emerald-bright)); color: #031a12; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 11px; }
 
-    /* Full-width App Shell */
     .app-shell { position: relative; z-index: 1; display: grid; grid-template-columns: 286px minmax(0, 1fr); width: 100%; min-height: 100dvh; }
     .sidebar { position: sticky; top: 0; height: 100dvh; overflow-y: auto; background: var(--bg-surface); backdrop-filter: blur(18px); border-right: 1px solid var(--border-subtle); padding: 18px 14px; display: flex; flex-direction: column; gap: 14px; }
     .brand-card { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-md); background: linear-gradient(135deg, rgba(0, 184, 124, 0.18), rgba(14, 165, 233, 0.08)); border: 1px solid var(--border-strong); }
@@ -299,7 +297,7 @@
         </div>
         <div style="font-size:11.5px;color:var(--text-secondary);display:flex;justify-content:space-between;">
           <span data-i18n="heroFooter">8 Divisions • Radar Telemetry</span>
-          <span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">v4.5 FULLSCREEN</span>
+          <span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">v4.6 FULLSCREEN</span>
         </div>
       </div>
 
@@ -606,6 +604,7 @@
 
   <script>
     const ADMIN_UID = "e76432c9-4ff5-4d9b-bada-ccd5d9e88aa0";
+    const ADMIN_EMAIL = "shuvohr3309@gmail.com";
     const DEFAULT_SB_URL = "https://gdnpkvrfmkwdiiphkqmg.supabase.co";
     const DEFAULT_SB_KEY = "sb_publishable_6Cuia2r1KdEVqLcEyse3Mw_vz3mW0wA";
     const PORTAL_REDIRECT_URL = "https://shuvohr3309-beep.github.io/Steadfast-Courier-Ltd/";
@@ -704,7 +703,7 @@
           "২. ডেইলি ওয়ার্ক রিপোর্ট: তারিখ, সময়, গাড়ির নম্বর, হাব, চালক/হেলপার, রুট, ক্ষতির মাত্রা ও স্ট্যাটাস দিয়ে রিপোর্ট সংরক্ষণ করুন এবং সার্চ বক্সে খুঁজুন।",
           "৩. মাসিক পুলিশ বিল, ড্রাইভার বকেয়া ও আউটস্টেশন খরচ: আলাদা ট্যাব থেকে প্রতিটি খরচের হিসাব যুক্ত ও পরিচালনা করুন।",
           "৪. অ্যাডমিন পারমিশন (RBAC) ও ক্লাউড সিঙ্ক: অ্যাডমিন ইউজার UUID অনুযায়ী রিড/রাইট এবং ব্যাকআপ অনুমতি নিয়ন্ত্রণ করতে পারেন এবং সুপাবেজ ক্লাউডে সিঙ্ক করতে পারেন।",
-          "৫. A4 প্রিন্ট / পিডিএফ রিপোর্ট: যেকোনো রিপোর্ট ট্যাবে গিয়ে 'প্রিন্ট / পিডিএফ (A4)' চাপলে শুধুমাত্র ওই রিপোর্টটিই অফিসার পরিচিতিসহ A4 সাইজে প্রিন্ট বা সেভ হবে।"
+          "৫. A4 প্রিন্ট / পিডিএফ রিপোর্ট: যেকোনো রিপোর্ট ট্যাবে গিয়ে 'Print / PDF (A4)' চাপলে শুধুমাত্র ওই রিপোর্টটিই অফিসার পরিচিতিসহ A4 সাইজে প্রিন্ট বা সেভ হবে।"
         ]
       }
     };
@@ -794,6 +793,8 @@
     async function onSessionChanged(user) {
       currentUser = user;
       $("authGate").classList.toggle("hidden", Boolean(user));
+      const isLocal = String(user?.id || "").startsWith("local_");
+      $("syncIndicator").textContent = !user ? "LOCAL" : (isLocal ? "LOCAL" : "CLOUD");
       loadVault();
       await resolvePermissions();
       updateOfficerIdentityDisplay();
@@ -860,6 +861,7 @@
     async function signOutUser() {
       if (sbClient) await sbClient.auth.signOut().catch(() => {});
       currentUser = null;
+      rbacState = { role: "user", perms: { ...DEFAULT_USER_PERMS } };
       updateOfficerIdentityDisplay();
       $("authGate").classList.remove("hidden");
       showToast("Signed out.");
@@ -867,11 +869,25 @@
 
     async function resolvePermissions() {
       let role = "user", perms = { ...DEFAULT_USER_PERMS };
+      const email = (currentUser?.email || "").toLowerCase();
+      const isAdminAccount = Boolean(currentUser && (currentUser.id === ADMIN_UID || email === ADMIN_EMAIL));
+
       if (currentUser && sbClient && !String(currentUser.id || "").startsWith("local_")) {
         const { data, error } = await sbClient.from("user_roles").select("role, permissions").eq("user_id", currentUser.id).single().catch(() => ({}));
-        if (!error && data) { role = data.role || "user"; perms = role === "admin" ? Object.fromEntries(PERMISSION_KEYS.map(k => [k, true])) : { ...DEFAULT_USER_PERMS, ...(data.permissions || {}) }; }
-        else if (currentUser.id === ADMIN_UID) { role = "admin"; perms = Object.fromEntries(PERMISSION_KEYS.map(k => [k, true])); }
+        if (!error && data) {
+          role = data.role || (isAdminAccount ? "admin" : "user");
+          perms = role === "admin"
+            ? Object.fromEntries(PERMISSION_KEYS.map(k => [k, true]))
+            : { ...DEFAULT_USER_PERMS, ...(data.permissions || {}) };
+        } else if (isAdminAccount) {
+          role = "admin";
+          perms = Object.fromEntries(PERMISSION_KEYS.map(k => [k, true]));
+        }
+      } else if (isAdminAccount) {
+        role = "admin";
+        perms = Object.fromEntries(PERMISSION_KEYS.map(k => [k, true]));
       }
+
       rbacState = { role, perms };
       const meta = JSON.parse(localStorage.getItem("sf_profile_meta") || "{}");
       $("sidebarRoleBadge").textContent = role.toUpperCase();
