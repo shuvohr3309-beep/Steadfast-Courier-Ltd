@@ -896,6 +896,17 @@
     function saveLocalPermsMap(map) {
       localStorage.setItem(LOCAL_PERMS_KEY, JSON.stringify(map || {}));
     }
+    function normalizePermObject(rawPerms, fallbackDefault = true) {
+      const out = {};
+      PERMISSION_KEYS.forEach(k => {
+        if (rawPerms && Object.prototype.hasOwnProperty.call(rawPerms, k)) {
+          out[k] = Boolean(rawPerms[k]);
+        } else {
+          out[k] = fallbackDefault ? Boolean(DEFAULT_USER_PERMS[k]) : false;
+        }
+      });
+      return out;
+    }
     function findLocalSavedPerm(uid, email) {
       const map = getLocalPermsMap();
       const normUid = String(uid || "").trim();
@@ -921,7 +932,7 @@
             user_id: uid,
             email,
             role: saved?.role || (email === ADMIN_EMAIL ? "admin" : "local"),
-            permissions: saved?.permissions ? { ...DEFAULT_USER_PERMS, ...saved.permissions } : { ...DEFAULT_USER_PERMS },
+            permissions: saved?.permissions ? normalizePermObject(saved.permissions, false) : { ...DEFAULT_USER_PERMS },
             is_local: true
           };
         });
@@ -1241,15 +1252,15 @@
             role = (dbRole === "admin" || dbRole === "manager") ? dbRole : "local";
             perms = role === "admin"
               ? Object.fromEntries(PERMISSION_KEYS.map(k => [k, true]))
-              : { ...DEFAULT_USER_PERMS, ...(data.permissions || {}) };
+              : normalizePermObject(data.permissions, true);
             cloudApplied = true;
           }
         }
-        if (!cloudApplied && localSaved) {
+        if (localSaved && (!cloudApplied || role === "local")) {
           role = localSaved.role || "local";
           perms = role === "admin"
             ? Object.fromEntries(PERMISSION_KEYS.map(k => [k, true]))
-            : { ...DEFAULT_USER_PERMS, ...(localSaved.permissions || {}) };
+            : normalizePermObject(localSaved.permissions, false);
         } else if (!cloudApplied) {
           role = "local";
         }
@@ -1355,7 +1366,7 @@
       const permissions = Object.fromEntries(PERMISSION_KEYS.map(k => [k, Boolean($(`perm_${k}`)?.checked)]));
       const role = $("rbacRole").value;
       const map = getLocalPermsMap();
-      const entry = { role, permissions, email: em };
+      const entry = { role, permissions, email: em, updated_at: Date.now() };
       if (uid) map[uid] = entry;
       if (em) {
         map[em] = entry;
@@ -1373,7 +1384,13 @@
       const payload = { user_id: uid, role, permissions };
       if (em) payload.email = em;
       const { error } = await sbClient.from("user_roles").upsert(payload);
-      if (error) return showToast(error.message);
+      if (error) {
+        appendAudit("RBAC_LOCAL_MIRROR", "permissions", `Mirrored ${em || uid} (${role}) locally`);
+        saveVault();
+        await resolvePermissions();
+        refreshRbacUserList();
+        return showToast(`Saved locally (Cloud: ${error.message})`);
+      }
       appendAudit("RBAC_UPDATE", "permissions", `Updated ${em || uid} (${payload.role})`);
       saveVault(); showToast("User permissions saved."); refreshRbacUserList();
     }
