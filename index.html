@@ -333,8 +333,12 @@
     }
     @page { size: A4 portrait; margin: 12mm; }
     @media print {
-      .sidebar, .topbar, .kpi-grid, .site-footer, .telemetry-bar, .ambient-layer, .toast, .no-print, .form-grid, .table-toolbar, .auth-gate, .modal-backdrop, .highway-telemetry-card { display: none !important; }
+      .sidebar, .topbar, .kpi-grid, .officer-strip, #tab-overview, .site-footer, .telemetry-bar, .ambient-layer, .toast, .no-print, .form-grid, .table-toolbar, .auth-gate, .modal-backdrop, .highway-telemetry-card { display: none !important; }
       html, body { background: #fff !important; color: #0f172a !important; }
+      .main-area { padding: 0 !important; gap: 10px !important; }
+      .card { background: #fff !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
+      .tab-panel { display: none !important; }
+      .tab-panel.active:not(#tab-overview) { display: block !important; }
       .print-report-header { display: block !important; border-bottom: 2px solid #00b87c; padding-bottom: 10px; margin-bottom: 14px; }
       .print-logo-box { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 3px; }
       .print-logo-box img { width: 100%; height: 100%; object-fit: contain; }
@@ -880,13 +884,11 @@
     let manualSignOut = false;
     let pendingExportMode = "print";
     let sessionSyncSeq = 0;
-
     const vaultKey = () => `sf_enterprise_vault_v4_${currentUser?.id || "guest_session"}`;
     const loadVault = () => { try { vault = Object.assign({ daily_reports: [], police_bills: [], driver_dues: [], outstation_expenses: [], audit_logs: [] }, JSON.parse(localStorage.getItem(vaultKey()) || "{}")); } catch {} };
     const saveVault = () => localStorage.setItem(vaultKey(), JSON.stringify(vault));
     const showToast = msg => { const el = $("toastBox"); el.textContent = msg; el.classList.add("show"); clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove("show"), 3600); };
     const divLabel = idOrName => { const d = DIVISIONS.find(x => x.id === idOrName || x.en === idOrName || x.bn === idOrName); return d ? (currentLang === "bn" ? d.bn : d.en) : (idOrName || "-"); };
-
     function computeLocalUid(email) {
       const em = String(email || "").trim().toLowerCase();
       if (!em) return "";
@@ -1246,14 +1248,12 @@
       const email = (currentUser?.email || "").trim().toLowerCase();
       const uid = String(currentUser?.id || "");
       const isAdminAccount = Boolean(currentUser && (uid === ADMIN_UID || email === ADMIN_EMAIL));
-
       if (isAdminAccount) {
         role = "admin";
         perms = Object.fromEntries(PERMISSION_KEYS.map(k => [k, true]));
       } else if (currentUser) {
         const localSaved = findLocalSavedPerm(uid, email);
         let cloudData = null;
-
         if (sbClient && !uid.startsWith("local_") && currentSession?.access_token) {
           try {
             const { data, error } = await sbClient
@@ -1264,12 +1264,10 @@
             if (!error && data) cloudData = data;
           } catch {}
         }
-
         const cloudRole = String(cloudData?.role || "").trim().toLowerCase();
         const cloudPerms = cloudData?.permissions ? normalizePermObject(cloudData.permissions, false) : null;
         const localRole = String(localSaved?.role || "").trim().toLowerCase();
         const localPerms = localSaved?.permissions ? normalizePermObject(localSaved.permissions, false) : null;
-
         // STRICT LATEST-WINS: No && bug, so unlocking a previously locked permission ALWAYS works cleanly.
         if (localSaved && cloudData) {
           const localTime = Number(localSaved.updated_at || 0);
@@ -1299,7 +1297,6 @@
           role = "local";
         }
       }
-
       rbacState = { role, perms };
       const idn = getOfficerIdentity();
       $("sidebarRoleBadge").textContent = role.toUpperCase();
@@ -1371,14 +1368,12 @@
       const uid = $("rbacUserId").value.trim(), email = $("rbacUserEmail").value.trim().toLowerCase();
       if (!uid && !email) return showToast("Select a user or enter UUID / Email.");
       const localSaved = findLocalSavedPerm(uid, email);
-
       if (uid.startsWith("local_") || !sbClient) {
         $("rbacRole").value = localSaved?.role || "local";
         const p = localSaved?.permissions ? normalizePermObject(localSaved.permissions, false) : DEFAULT_USER_PERMS;
         PERMISSION_KEYS.forEach(k => { const cb = $(`perm_${k}`); if (cb) cb.checked = Boolean(p[k]); });
         return showToast("Loaded local user permissions.");
       }
-
       const q = sbClient.from("user_roles").select("user_id, email, role, permissions, updated_at");
       const { data, error } = await (uid ? q.eq("user_id", uid) : q.eq("email", email)).single();
       if (error || !data) {
@@ -1390,16 +1385,13 @@
         }
         return showToast("Role record not found.");
       }
-
       const localTime = Number(localSaved?.updated_at || 0);
       const cloudTime = data?.updated_at ? new Date(data.updated_at).getTime() : 0;
       const useLocal = Boolean(localSaved && localTime >= cloudTime);
-
       const finalRole = useLocal ? (localSaved.role || "local") : (data.role || "local");
       const finalPerms = useLocal
         ? normalizePermObject(localSaved.permissions, false)
         : normalizePermObject(data.permissions, true);
-
       $("rbacUserId").value = data.user_id || uid;
       $("rbacUserEmail").value = data.email || email || "";
       $("rbacRole").value = finalRole;
@@ -1424,7 +1416,6 @@
         if (derived) map[derived] = entry;
       }
       saveLocalPermsMap(map);
-
       if (uid.startsWith("local_") || !sbClient) {
         appendAudit("RBAC_LOCAL_UPDATE", "permissions", `Updated local user ${em || uid} (${role})`);
         saveVault();
@@ -1432,7 +1423,6 @@
         refreshRbacUserList();
         return showToast("Local user permissions saved.");
       }
-
       const payload = { user_id: uid, role, permissions, updated_at: new Date(nowTs).toISOString() };
       if (em) payload.email = em;
       const { error } = await sbClient.from("user_roles").upsert(payload);
@@ -1443,7 +1433,6 @@
         refreshRbacUserList();
         return showToast(`Saved locally (Cloud: ${error.message})`);
       }
-
       appendAudit("RBAC_UPDATE", "permissions", `Updated ${em || uid} (${payload.role})`);
       saveVault();
       await resolvePermissions();
@@ -1684,6 +1673,27 @@
         closeReportExportModal();
         showToast("Formatted report downloaded.");
         return;
+      }
+      const sectionToTabMap = {
+        daily_reports: "daily-report",
+        police_bills: "police-bills",
+        driver_dues: "driver-dues",
+        outstation_expenses: "outstation",
+        audit_logs: "audit-log"
+      };
+      if (sectionKey !== "all" && sectionToTabMap[sectionKey]) {
+        switchTab(sectionToTabMap[sectionKey]);
+      } else if (sectionKey === "all") {
+        const html = buildStandaloneReportHtml("all", divisionFilter, dateFrom, dateTo, preparedBy, authTitle);
+        const pw = window.open("", "_blank");
+        if (pw) {
+          pw.document.write(html);
+          pw.document.close();
+          pw.focus();
+          setTimeout(() => pw.print(), 300);
+          closeReportExportModal();
+          return;
+        }
       }
       $("printReportSectionTitle").textContent = `Accident Department — ${sectionKey.replaceAll("_", " ").toUpperCase()} (${divisionFilter === "all" ? "All Divisions" : divLabel(divisionFilter)})`;
       $("printDateRangeLabel").textContent = `Date Filter: ${dateRangeTxt}`;
