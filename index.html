@@ -896,7 +896,7 @@
     function saveLocalPermsMap(map) {
       localStorage.setItem(LOCAL_PERMS_KEY, JSON.stringify(map || {}));
     }
-    function normalizePermObject(rawPerms, fallbackDefault = true) {
+    function normalizePermObject(rawPerms, fallbackDefault = false) {
       const out = {};
       PERMISSION_KEYS.forEach(k => {
         if (rawPerms && Object.prototype.hasOwnProperty.call(rawPerms, k)) {
@@ -1244,30 +1244,43 @@
         perms = Object.fromEntries(PERMISSION_KEYS.map(k => [k, true]));
       } else if (currentUser) {
         const localSaved = findLocalSavedPerm(uid, email);
-        let cloudApplied = false;
         let cloudData = null;
         if (sbClient && !uid.startsWith("local_") && currentSession?.access_token) {
-          const { data, error } = await sbClient.from("user_roles").select("role, permissions").eq("user_id", currentUser.id).single().catch(() => ({}));
+          const { data, error } = await sbClient.from("user_roles").select("role, permissions, updated_at").eq("user_id", currentUser.id).single().catch(() => ({}));
           if (!error && data) {
             cloudData = data;
-            const dbRole = String(data.role || "").trim().toLowerCase();
-            role = (dbRole === "admin" || dbRole === "manager") ? dbRole : "local";
-            perms = role === "admin"
-              ? Object.fromEntries(PERMISSION_KEYS.map(k => [k, true]))
-              : normalizePermObject(data.permissions, true);
-            cloudApplied = true;
           }
         }
-        if (localSaved && (!cloudApplied || role === "local")) {
+        const cloudRole = String(cloudData?.role || "").trim().toLowerCase();
+        const cloudPerms = cloudData?.permissions ? normalizePermObject(cloudData.permissions, false) : null;
+        const localRole = String(localSaved?.role || "").trim().toLowerCase();
+        const localPerms = localSaved?.permissions ? normalizePermObject(localSaved.permissions, false) : null;
+
+        if (localSaved && cloudData) {
           const localTime = Number(localSaved.updated_at || 0);
           const cloudTime = cloudData?.updated_at ? new Date(cloudData.updated_at).getTime() : 0;
-          if (!cloudApplied || localTime >= cloudTime) {
-            role = localSaved.role || "local";
+          if (localTime >= cloudTime) {
+            role = localRole || "local";
             perms = role === "admin"
               ? Object.fromEntries(PERMISSION_KEYS.map(k => [k, true]))
-              : normalizePermObject(localSaved.permissions, false);
+              : localPerms;
+          } else {
+            role = (cloudRole === "admin" || cloudRole === "manager") ? cloudRole : "local";
+            perms = role === "admin"
+              ? Object.fromEntries(PERMISSION_KEYS.map(k => [k, true]))
+              : Object.fromEntries(PERMISSION_KEYS.map(k => [k, Boolean(cloudPerms?.[k]) && Boolean(localPerms?.[k])]));
           }
-        } else if (!cloudApplied) {
+        } else if (localSaved) {
+          role = localRole || "local";
+          perms = role === "admin"
+            ? Object.fromEntries(PERMISSION_KEYS.map(k => [k, true]))
+            : localPerms;
+        } else if (cloudData) {
+          role = (cloudRole === "admin" || cloudRole === "manager") ? cloudRole : "local";
+          perms = role === "admin"
+            ? Object.fromEntries(PERMISSION_KEYS.map(k => [k, true]))
+            : normalizePermObject(cloudData.permissions, true);
+        } else {
           role = "local";
         }
       }
@@ -1276,7 +1289,6 @@
       $("sidebarRoleBadge").textContent = role.toUpperCase();
       $("sidebarUserInfo").textContent = currentUser ? `${idn.name}${idn.empId && idn.empId !== "N/A" ? " • " + idn.empId : ""}` : "Not signed in";
       const canSec = Boolean(currentUser && perms.security_backup);
-      const canRbac = Boolean(currentUser && perms.manage_permissions);
       $("navSecurityLock").textContent = canSec ? "🔓" : "🔒";
       $("securityVaultBadge").textContent = canSec ? "CLOUD OK" : "LOCKED";
       $("securityVaultBadge").classList.toggle("danger", !canSec);
@@ -1342,25 +1354,27 @@
     async function loadRbacPermissions() {
       const uid = $("rbacUserId").value.trim(), email = $("rbacUserEmail").value.trim().toLowerCase();
       if (!uid && !email) return showToast("Select a user or enter UUID / Email.");
+      const localSaved = findLocalSavedPerm(uid, email);
       if (uid.startsWith("local_") || !sbClient) {
-        const saved = findLocalSavedPerm(uid, email);
-        $("rbacRole").value = saved?.role || "local";
-        PERMISSION_KEYS.forEach(k => { const cb = $(`perm_${k}`); if (cb) cb.checked = Boolean((saved?.permissions || DEFAULT_USER_PERMS)[k]); });
+        $("rbacRole").value = localSaved?.role || "local";
+        PERMISSION_KEYS.forEach(k => { const cb = $(`perm_${k}`); if (cb) cb.checked = Boolean((localSaved?.permissions || DEFAULT_USER_PERMS)[k]); });
         return showToast("Loaded local user permissions.");
       }
       const q = sbClient.from("user_roles").select("user_id, email, role, permissions");
       const { data, error } = await (uid ? q.eq("user_id", uid) : q.eq("email", email)).single();
       if (error || !data) {
-        const saved = findLocalSavedPerm(uid, email);
-        if (saved) {
-          $("rbacRole").value = saved.role || "local";
-          PERMISSION_KEYS.forEach(k => { const cb = $(`perm_${k}`); if (cb) cb.checked = Boolean(saved.permissions?.[k]); });
+        if (localSaved) {
+          $("rbacRole").value = localSaved.role || "local";
+          PERMISSION_KEYS.forEach(k => { const cb = $(`perm_${k}`); if (cb) cb.checked = Boolean(localSaved.permissions?.[k]); });
           return showToast("Loaded local permissions.");
         }
         return showToast("Role record not found.");
       }
-      $("rbacUserId").value = data.user_id || uid; $("rbacUserEmail").value = data.email || email || ""; $("rbacRole").value = data.role || "local";
-      PERMISSION_KEYS.forEach(k => { const cb = $(`perm_${k}`); if (cb) cb.checked = Boolean(data.permissions?.[k]); });
+      const mergedPerms = localSaved?.permissions
+        ? Object.fromEntries(PERMISSION_KEYS.map(k => [k, Boolean(data.permissions?.[k]) && Boolean(localSaved.permissions[k])]))
+        : normalizePermObject(data.permissions, true);
+      $("rbacUserId").value = data.user_id || uid; $("rbacUserEmail").value = data.email || email || ""; $("rbacRole").value = localSaved?.role || data.role || "local";
+      PERMISSION_KEYS.forEach(k => { const cb = $(`perm_${k}`); if (cb) cb.checked = Boolean(mergedPerms[k]); });
       showToast("Loaded permissions.");
     }
     async function saveRbacPermissions() {
@@ -1399,7 +1413,10 @@
         return showToast(`Saved locally (Cloud: ${error.message})`);
       }
       appendAudit("RBAC_UPDATE", "permissions", `Updated ${em || uid} (${payload.role})`);
-      saveVault(); showToast("User permissions saved."); refreshRbacUserList();
+      saveVault();
+      await resolvePermissions();
+      showToast("User permissions saved.");
+      refreshRbacUserList();
     }
     function appendAudit(action, moduleName, detail) {
       vault.audit_logs.unshift({ id: crypto.randomUUID(), time: new Date().toISOString(), user: currentUser?.email || "local", action, module: moduleName, detail });
@@ -1444,6 +1461,7 @@
     function switchTab(tab) {
       const reqPerm = TAB_PERM_MAP[tab];
       if (reqPerm && (!currentUser || !rbacState.perms[reqPerm])) {
+        applyNavLockIndicators();
         return showToast(LOCK_MSG);
       }
       if (tab === "permissions") refreshRbacUserList();
@@ -1694,6 +1712,7 @@
       $("kpiPolice").textContent = `৳${pb.reduce((s, r) => s + Number(r.amount || 0), 0).toLocaleString()}`;
       $("kpiExposure").textContent = `৳${(dd.reduce((s, r) => s + Number(r.amount || 0), 0) + os.reduce((s, r) => s + Number(r.cost || 0), 0)).toLocaleString()}`;
       $("cntDaily").textContent = dr.length; $("cntPolice").textContent = pb.length; $("cntDues").textContent = dd.length; $("cntOutstation").textContent = os.length; $("cntAudit").textContent = vault.audit_logs.length;
+      applyNavLockIndicators();
       renderRadar(); renderTables();
     }
     function openManualModal() {
