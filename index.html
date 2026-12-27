@@ -373,7 +373,7 @@
         </div>
         <div style="font-size:11.5px;color:var(--text-secondary);display:flex;justify-content:space-between;">
           <span data-i18n="heroFooter">8 Divisions • Network Map Telemetry</span>
-          <span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">v4.9 FINAL</span>
+          <span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">v5.0 FINAL</span>
         </div>
       </div>
       <div class="auth-panel">
@@ -879,11 +879,14 @@
     let vault = { daily_reports: [], police_bills: [], driver_dues: [], outstation_expenses: [], audit_logs: [] };
     let manualSignOut = false;
     let pendingExportMode = "print";
+    let sessionSyncSeq = 0;
+
     const vaultKey = () => `sf_enterprise_vault_v4_${currentUser?.id || "guest_session"}`;
     const loadVault = () => { try { vault = Object.assign({ daily_reports: [], police_bills: [], driver_dues: [], outstation_expenses: [], audit_logs: [] }, JSON.parse(localStorage.getItem(vaultKey()) || "{}")); } catch {} };
     const saveVault = () => localStorage.setItem(vaultKey(), JSON.stringify(vault));
     const showToast = msg => { const el = $("toastBox"); el.textContent = msg; el.classList.add("show"); clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove("show"), 3600); };
     const divLabel = idOrName => { const d = DIVISIONS.find(x => x.id === idOrName || x.en === idOrName || x.bn === idOrName); return d ? (currentLang === "bn" ? d.bn : d.en) : (idOrName || "-"); };
+
     function computeLocalUid(email) {
       const em = String(email || "").trim().toLowerCase();
       if (!em) return "";
@@ -1075,14 +1078,15 @@
         sbClient.auth.getSession().then(({ data }) => {
           if (data?.session?.user) {
             manualSignOut = false;
-            onSessionChanged(data.session);
+            const sameUser = currentUser?.id === data.session.user.id && currentSession?.access_token === data.session.access_token;
+            if (!sameUser) onSessionChanged(data.session);
           } else if (!manualSignOut && cached?.user) {
-            onSessionChanged(cached, { fromCache: true });
+            if (!currentUser) onSessionChanged(cached, { fromCache: true });
           } else if (manualSignOut) {
             onSessionChanged(null);
           }
         }).catch(() => {
-          if (!manualSignOut && cached?.user) onSessionChanged(cached, { fromCache: true });
+          if (!manualSignOut && cached?.user && !currentUser) onSessionChanged(cached, { fromCache: true });
         });
         sbClient.auth.onAuthStateChange((event, s) => {
           if (event === "SIGNED_OUT") {
@@ -1091,10 +1095,11 @@
           }
           if (s?.user) {
             manualSignOut = false;
+            if (event === "INITIAL_SESSION" && currentUser?.id === s.user.id && currentSession?.access_token === s.access_token) return;
             onSessionChanged(s);
           } else if (!manualSignOut) {
             const fallbackCached = loadPersistedSession();
-            if (fallbackCached?.user) onSessionChanged(fallbackCached, { fromCache: true });
+            if (fallbackCached?.user && !currentUser) onSessionChanged(fallbackCached, { fromCache: true });
           }
         });
       } catch (err) { $("authStatusMsg").textContent = err.message; }
@@ -1121,6 +1126,7 @@
       return false;
     }
     async function onSessionChanged(sessionOrUser, opts = {}) {
+      const mySeq = ++sessionSyncSeq;
       const session = sessionOrUser && "user" in sessionOrUser ? sessionOrUser : (sessionOrUser ? { user: sessionOrUser } : null);
       currentSession = session;
       currentUser = session?.user || null;
@@ -1132,6 +1138,7 @@
       $("syncIndicator").textContent = isLocal ? "LOCAL" : "CLOUD";
       loadVault();
       await resolvePermissions();
+      if (mySeq !== sessionSyncSeq) return;
       updateOfficerIdentityDisplay();
       renderAll();
     }
@@ -1239,23 +1246,31 @@
       const email = (currentUser?.email || "").trim().toLowerCase();
       const uid = String(currentUser?.id || "");
       const isAdminAccount = Boolean(currentUser && (uid === ADMIN_UID || email === ADMIN_EMAIL));
+
       if (isAdminAccount) {
         role = "admin";
         perms = Object.fromEntries(PERMISSION_KEYS.map(k => [k, true]));
       } else if (currentUser) {
         const localSaved = findLocalSavedPerm(uid, email);
         let cloudData = null;
+
         if (sbClient && !uid.startsWith("local_") && currentSession?.access_token) {
-          const { data, error } = await sbClient.from("user_roles").select("role, permissions, updated_at").eq("user_id", currentUser.id).single().catch(() => ({}));
-          if (!error && data) {
-            cloudData = data;
-          }
+          try {
+            const { data, error } = await sbClient
+              .from("user_roles")
+              .select("role, permissions, updated_at")
+              .eq("user_id", currentUser.id)
+              .single();
+            if (!error && data) cloudData = data;
+          } catch {}
         }
+
         const cloudRole = String(cloudData?.role || "").trim().toLowerCase();
         const cloudPerms = cloudData?.permissions ? normalizePermObject(cloudData.permissions, false) : null;
         const localRole = String(localSaved?.role || "").trim().toLowerCase();
         const localPerms = localSaved?.permissions ? normalizePermObject(localSaved.permissions, false) : null;
 
+        // STRICT LATEST-WINS: No && bug, so unlocking a previously locked permission ALWAYS works cleanly.
         if (localSaved && cloudData) {
           const localTime = Number(localSaved.updated_at || 0);
           const cloudTime = cloudData?.updated_at ? new Date(cloudData.updated_at).getTime() : 0;
@@ -1268,7 +1283,7 @@
             role = (cloudRole === "admin" || cloudRole === "manager") ? cloudRole : "local";
             perms = role === "admin"
               ? Object.fromEntries(PERMISSION_KEYS.map(k => [k, true]))
-              : Object.fromEntries(PERMISSION_KEYS.map(k => [k, Boolean(cloudPerms?.[k]) && Boolean(localPerms?.[k])]));
+              : cloudPerms;
           }
         } else if (localSaved) {
           role = localRole || "local";
@@ -1284,6 +1299,7 @@
           role = "local";
         }
       }
+
       rbacState = { role, perms };
       const idn = getOfficerIdentity();
       $("sidebarRoleBadge").textContent = role.toUpperCase();
@@ -1355,26 +1371,39 @@
       const uid = $("rbacUserId").value.trim(), email = $("rbacUserEmail").value.trim().toLowerCase();
       if (!uid && !email) return showToast("Select a user or enter UUID / Email.");
       const localSaved = findLocalSavedPerm(uid, email);
+
       if (uid.startsWith("local_") || !sbClient) {
         $("rbacRole").value = localSaved?.role || "local";
-        PERMISSION_KEYS.forEach(k => { const cb = $(`perm_${k}`); if (cb) cb.checked = Boolean((localSaved?.permissions || DEFAULT_USER_PERMS)[k]); });
+        const p = localSaved?.permissions ? normalizePermObject(localSaved.permissions, false) : DEFAULT_USER_PERMS;
+        PERMISSION_KEYS.forEach(k => { const cb = $(`perm_${k}`); if (cb) cb.checked = Boolean(p[k]); });
         return showToast("Loaded local user permissions.");
       }
-      const q = sbClient.from("user_roles").select("user_id, email, role, permissions");
+
+      const q = sbClient.from("user_roles").select("user_id, email, role, permissions, updated_at");
       const { data, error } = await (uid ? q.eq("user_id", uid) : q.eq("email", email)).single();
       if (error || !data) {
         if (localSaved) {
           $("rbacRole").value = localSaved.role || "local";
-          PERMISSION_KEYS.forEach(k => { const cb = $(`perm_${k}`); if (cb) cb.checked = Boolean(localSaved.permissions?.[k]); });
+          const p = normalizePermObject(localSaved.permissions, false);
+          PERMISSION_KEYS.forEach(k => { const cb = $(`perm_${k}`); if (cb) cb.checked = Boolean(p[k]); });
           return showToast("Loaded local permissions.");
         }
         return showToast("Role record not found.");
       }
-      const mergedPerms = localSaved?.permissions
-        ? Object.fromEntries(PERMISSION_KEYS.map(k => [k, Boolean(data.permissions?.[k]) && Boolean(localSaved.permissions[k])]))
+
+      const localTime = Number(localSaved?.updated_at || 0);
+      const cloudTime = data?.updated_at ? new Date(data.updated_at).getTime() : 0;
+      const useLocal = Boolean(localSaved && localTime >= cloudTime);
+
+      const finalRole = useLocal ? (localSaved.role || "local") : (data.role || "local");
+      const finalPerms = useLocal
+        ? normalizePermObject(localSaved.permissions, false)
         : normalizePermObject(data.permissions, true);
-      $("rbacUserId").value = data.user_id || uid; $("rbacUserEmail").value = data.email || email || ""; $("rbacRole").value = localSaved?.role || data.role || "local";
-      PERMISSION_KEYS.forEach(k => { const cb = $(`perm_${k}`); if (cb) cb.checked = Boolean(mergedPerms[k]); });
+
+      $("rbacUserId").value = data.user_id || uid;
+      $("rbacUserEmail").value = data.email || email || "";
+      $("rbacRole").value = finalRole;
+      PERMISSION_KEYS.forEach(k => { const cb = $(`perm_${k}`); if (cb) cb.checked = Boolean(finalPerms[k]); });
       showToast("Loaded permissions.");
     }
     async function saveRbacPermissions() {
@@ -1395,6 +1424,7 @@
         if (derived) map[derived] = entry;
       }
       saveLocalPermsMap(map);
+
       if (uid.startsWith("local_") || !sbClient) {
         appendAudit("RBAC_LOCAL_UPDATE", "permissions", `Updated local user ${em || uid} (${role})`);
         saveVault();
@@ -1402,6 +1432,7 @@
         refreshRbacUserList();
         return showToast("Local user permissions saved.");
       }
+
       const payload = { user_id: uid, role, permissions, updated_at: new Date(nowTs).toISOString() };
       if (em) payload.email = em;
       const { error } = await sbClient.from("user_roles").upsert(payload);
@@ -1412,6 +1443,7 @@
         refreshRbacUserList();
         return showToast(`Saved locally (Cloud: ${error.message})`);
       }
+
       appendAudit("RBAC_UPDATE", "permissions", `Updated ${em || uid} (${payload.role})`);
       saveVault();
       await resolvePermissions();
