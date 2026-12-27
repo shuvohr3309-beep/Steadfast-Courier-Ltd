@@ -884,25 +884,44 @@
     const saveVault = () => localStorage.setItem(vaultKey(), JSON.stringify(vault));
     const showToast = msg => { const el = $("toastBox"); el.textContent = msg; el.classList.add("show"); clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove("show"), 3600); };
     const divLabel = idOrName => { const d = DIVISIONS.find(x => x.id === idOrName || x.en === idOrName || x.bn === idOrName); return d ? (currentLang === "bn" ? d.bn : d.en) : (idOrName || "-"); };
+    function computeLocalUid(email) {
+      const em = String(email || "").trim().toLowerCase();
+      if (!em) return "";
+      if (em === ADMIN_EMAIL) return ADMIN_UID;
+      return "local_" + btoa(unescape(encodeURIComponent(em))).replace(/[^a-zA-Z0-9]/g, "").slice(0, 16);
+    }
     function getLocalPermsMap() {
       try { return JSON.parse(localStorage.getItem(LOCAL_PERMS_KEY) || "{}"); } catch { return {}; }
     }
     function saveLocalPermsMap(map) {
       localStorage.setItem(LOCAL_PERMS_KEY, JSON.stringify(map || {}));
     }
+    function findLocalSavedPerm(uid, email) {
+      const map = getLocalPermsMap();
+      const normUid = String(uid || "").trim();
+      const normEmail = String(email || "").trim().toLowerCase();
+      if (normUid && map[normUid]) return map[normUid];
+      if (normEmail && map[normEmail]) return map[normEmail];
+      const derivedUid = computeLocalUid(normEmail);
+      if (derivedUid && map[derivedUid]) return map[derivedUid];
+      for (const [k, val] of Object.entries(map)) {
+        if (normEmail && String(val?.email || "").trim().toLowerCase() === normEmail) return val;
+        if (normUid && String(k).toLowerCase() === normUid.toLowerCase()) return val;
+      }
+      return null;
+    }
     function getLocalUsersList() {
       try {
         const users = JSON.parse(localStorage.getItem("sf_local_users") || "{}");
-        const permsMap = getLocalPermsMap();
         return Object.values(users).map(u => {
-          const email = String(u.email || "").toLowerCase();
-          const uid = email === ADMIN_EMAIL ? ADMIN_UID : ("local_" + btoa(unescape(encodeURIComponent(email))).replace(/[^a-zA-Z0-9]/g, "").slice(0, 16));
-          const saved = permsMap[uid] || permsMap[email];
+          const email = String(u.email || "").trim().toLowerCase();
+          const uid = computeLocalUid(email);
+          const saved = findLocalSavedPerm(uid, email);
           return {
             user_id: uid,
             email,
             role: saved?.role || (email === ADMIN_EMAIL ? "admin" : "local"),
-            permissions: saved?.permissions || { ...DEFAULT_USER_PERMS },
+            permissions: saved?.permissions ? { ...DEFAULT_USER_PERMS, ...saved.permissions } : { ...DEFAULT_USER_PERMS },
             is_local: true
           };
         });
@@ -1072,7 +1091,7 @@
     async function fallbackLocalAuth(email, password, profile) {
       const users = JSON.parse(localStorage.getItem("sf_local_users") || "{}");
       const key = email.trim().toLowerCase();
-      const uid = key === ADMIN_EMAIL ? ADMIN_UID : ("local_" + btoa(unescape(encodeURIComponent(key))).replace(/[^a-zA-Z0-9]/g, "").slice(0, 16));
+      const uid = computeLocalUid(key);
       if (authMode === "signup") {
         users[key] = { email: key, password, profile };
         localStorage.setItem("sf_local_users", JSON.stringify(users));
@@ -1212,26 +1231,26 @@
       if (isAdminAccount) {
         role = "admin";
         perms = Object.fromEntries(PERMISSION_KEYS.map(k => [k, true]));
-      } else if (currentUser && sbClient && !uid.startsWith("local_") && currentSession?.access_token) {
-        const { data, error } = await sbClient.from("user_roles").select("role, permissions").eq("user_id", currentUser.id).single().catch(() => ({}));
-        if (!error && data) {
-          const dbRole = String(data.role || "").trim().toLowerCase();
-          role = (dbRole === "admin" || dbRole === "manager") ? dbRole : "local";
-          perms = role === "admin"
-            ? Object.fromEntries(PERMISSION_KEYS.map(k => [k, true]))
-            : { ...DEFAULT_USER_PERMS, ...(data.permissions || {}) };
-        } else {
-          role = "local";
-        }
       } else if (currentUser) {
-        const localMap = getLocalPermsMap();
-        const saved = localMap[uid] || localMap[email];
-        if (saved) {
-          role = saved.role || "local";
+        const localSaved = findLocalSavedPerm(uid, email);
+        let cloudApplied = false;
+        if (sbClient && !uid.startsWith("local_") && currentSession?.access_token) {
+          const { data, error } = await sbClient.from("user_roles").select("role, permissions").eq("user_id", currentUser.id).single().catch(() => ({}));
+          if (!error && data) {
+            const dbRole = String(data.role || "").trim().toLowerCase();
+            role = (dbRole === "admin" || dbRole === "manager") ? dbRole : "local";
+            perms = role === "admin"
+              ? Object.fromEntries(PERMISSION_KEYS.map(k => [k, true]))
+              : { ...DEFAULT_USER_PERMS, ...(data.permissions || {}) };
+            cloudApplied = true;
+          }
+        }
+        if (!cloudApplied && localSaved) {
+          role = localSaved.role || "local";
           perms = role === "admin"
             ? Object.fromEntries(PERMISSION_KEYS.map(k => [k, true]))
-            : { ...DEFAULT_USER_PERMS, ...(saved.permissions || {}) };
-        } else {
+            : { ...DEFAULT_USER_PERMS, ...(localSaved.permissions || {}) };
+        } else if (!cloudApplied) {
           role = "local";
         }
       }
@@ -1307,8 +1326,7 @@
       const uid = $("rbacUserId").value.trim(), email = $("rbacUserEmail").value.trim().toLowerCase();
       if (!uid && !email) return showToast("Select a user or enter UUID / Email.");
       if (uid.startsWith("local_") || !sbClient) {
-        const map = getLocalPermsMap();
-        const saved = map[uid] || map[email];
+        const saved = findLocalSavedPerm(uid, email);
         $("rbacRole").value = saved?.role || "local";
         PERMISSION_KEYS.forEach(k => { const cb = $(`perm_${k}`); if (cb) cb.checked = Boolean((saved?.permissions || DEFAULT_USER_PERMS)[k]); });
         return showToast("Loaded local user permissions.");
@@ -1316,8 +1334,7 @@
       const q = sbClient.from("user_roles").select("user_id, email, role, permissions");
       const { data, error } = await (uid ? q.eq("user_id", uid) : q.eq("email", email)).single();
       if (error || !data) {
-        const map = getLocalPermsMap();
-        const saved = map[uid] || map[email];
+        const saved = findLocalSavedPerm(uid, email);
         if (saved) {
           $("rbacRole").value = saved.role || "local";
           PERMISSION_KEYS.forEach(k => { const cb = $(`perm_${k}`); if (cb) cb.checked = Boolean(saved.permissions?.[k]); });
@@ -1331,17 +1348,22 @@
     }
     async function saveRbacPermissions() {
       if (!rbacState.perms.manage_permissions) return showToast(LOCK_MSG);
-      const uid = $("rbacUserId").value.trim();
+      let uid = $("rbacUserId").value.trim();
       const em = $("rbacUserEmail").value.trim().toLowerCase();
       if (!uid && !em) return showToast("Enter target user UUID or email.");
+      if (!uid && em) uid = computeLocalUid(em);
       const permissions = Object.fromEntries(PERMISSION_KEYS.map(k => [k, Boolean($(`perm_${k}`)?.checked)]));
       const role = $("rbacRole").value;
+      const map = getLocalPermsMap();
+      const entry = { role, permissions, email: em };
+      if (uid) map[uid] = entry;
+      if (em) {
+        map[em] = entry;
+        const derived = computeLocalUid(em);
+        if (derived) map[derived] = entry;
+      }
+      saveLocalPermsMap(map);
       if (uid.startsWith("local_") || !sbClient) {
-        const map = getLocalPermsMap();
-        const entry = { role, permissions, email: em };
-        if (uid) map[uid] = entry;
-        if (em) map[em] = entry;
-        saveLocalPermsMap(map);
         appendAudit("RBAC_LOCAL_UPDATE", "permissions", `Updated local user ${em || uid} (${role})`);
         saveVault();
         await resolvePermissions();
