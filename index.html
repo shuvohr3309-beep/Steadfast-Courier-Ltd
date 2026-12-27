@@ -1,1048 +1,1524 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en" data-lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HR & Admin Work Portal — Steadfast Courier Ltd.</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Steadfast Courier Ltd. — HR &amp; Admin Enterprise Portal</title>
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("sf_theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+        var savedLang = localStorage.getItem("sf_lang");
+        if (savedLang === "bn" || savedLang === "en") {
+          document.documentElement.setAttribute("data-lang", savedLang);
+          document.documentElement.setAttribute("lang", savedLang);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    body { font-family: 'Inter', 'Hind Siliguri', sans-serif; }
-    .bn-font { font-family: 'Hind Siliguri', sans-serif; }
+    :root {
+      --sf-emerald: #00b87c;
+      --sf-emerald-bright: #00d68f;
+      --sf-emerald-glow: #28f5b2;
+      --sf-emerald-deep: #007a52;
+      --sf-cyan: #0ea5e9;
+      --bg-canvas: #060d12;
+      --bg-elevated: #0c1720;
+      --bg-surface: rgba(13, 25, 35, 0.9);
+      --bg-surface-2: rgba(20, 38, 52, 0.95);
+      --bg-surface-3: rgba(27, 50, 68, 0.98);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(0, 214, 143, 0.34);
+      --text-primary: #f2fbf7;
+      --text-secondary: #9bb5c2;
+      --text-muted: #688291;
+      --radius-xs: 8px;
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-xl: 24px;
+      --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.62);
+      --shadow-emerald: 0 12px 32px rgba(0, 184, 124, 0.28);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-en: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-bn: "Hind Siliguri", "Plus Jakarta Sans", sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+    }
+    html[data-theme="light"] {
+      --bg-canvas: #f2f7f5;
+      --bg-elevated: #ffffff;
+      --bg-surface: rgba(255, 255, 255, 0.94);
+      --bg-surface-2: rgba(244, 249, 247, 0.98);
+      --bg-surface-3: rgba(232, 243, 239, 1);
+      --border-subtle: rgba(15, 35, 30, 0.1);
+      --border-strong: rgba(0, 184, 124, 0.45);
+      --text-primary: #0f241e;
+      --text-secondary: #435e56;
+      --text-muted: #6c877f;
+      --shadow-sm: 0 4px 14px rgba(10, 35, 26, 0.06);
+      --shadow-md: 0 14px 32px rgba(10, 35, 26, 0.09);
+      --shadow-lg: 0 24px 56px rgba(10, 35, 26, 0.14);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-en);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    html[data-lang="bn"], html[data-lang="bn"] body { font-family: var(--font-bn); }
+    .ambient-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .ambient-orb { position: absolute; border-radius: 50%; filter: blur(95px); opacity: 0.34; animation: orbFloat 18s ease-in-out infinite alternate; }
+    .ambient-orb.orb-1 { width: 520px; height: 520px; top: -160px; left: -120px; background: radial-gradient(circle, var(--sf-emerald), transparent 70%); }
+    .ambient-orb.orb-2 { width: 460px; height: 460px; top: 12%; right: -140px; background: radial-gradient(circle, var(--sf-cyan), transparent 70%); animation-delay: -6s; }
+    .ambient-orb.orb-3 { width: 420px; height: 420px; bottom: -160px; left: 32%; background: radial-gradient(circle, var(--sf-emerald-deep), transparent 70%); animation-delay: -11s; }
+    @keyframes orbFloat { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(38px, -28px) scale(1.08); } 100% { transform: translate(-24px, 34px) scale(0.96); } }
+    .ambient-grid {
+      position: absolute; inset: -100px;
+      background-image: linear-gradient(rgba(0, 214, 143, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(14, 165, 233, 0.045) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: radial-gradient(circle at 50% 42%, black 22%, transparent 82%);
+      animation: gridScroll 34s linear infinite;
+    }
+    @keyframes gridScroll { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(54px, 54px, 0); } }
+    .telemetry-bar {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 2000;
+      background: linear-gradient(90deg, var(--sf-emerald-deep), var(--sf-emerald-bright), var(--sf-cyan), var(--sf-emerald-glow));
+      background-size: 240% 100%; animation: telemetryFlow 3.6s linear infinite;
+    }
+    @keyframes telemetryFlow { 0% { background-position: 0% 50%; } 100% { background-position: 240% 50%; } }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 15px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle); background: var(--bg-surface-2);
+      color: var(--text-primary); font-family: inherit; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: transform 0.22s var(--ease-spring), border-color 0.2s ease, box-shadow 0.22s ease;
+      white-space: nowrap; user-select: none;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn.primary { background: linear-gradient(135deg, var(--sf-emerald), var(--sf-emerald-bright)); color: #031a12; border-color: transparent; box-shadow: var(--shadow-emerald); }
+    .btn.cyan { background: linear-gradient(135deg, #0284c7, var(--sf-cyan)); color: #ffffff; border-color: transparent; }
+    .btn.danger { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.38); color: #fda4af; }
+    .btn.sm { padding: 6px 10px; font-size: 11.5px; border-radius: var(--radius-xs); }
+    .lang-pill { display: inline-flex; align-items: center; background: var(--bg-surface-2); border: 1px solid var(--border-strong); border-radius: 999px; padding: 3px; gap: 2px; }
+    .lang-pill button { border: none; background: transparent; color: var(--text-secondary); font-family: var(--font-en); font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+    .lang-pill button.active { background: linear-gradient(135deg, var(--sf-emerald), var(--sf-emerald-bright)); color: #031911; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(0, 184, 124, 0.14); color: var(--sf-emerald-glow); border: 1px solid rgba(0, 214, 143, 0.28); }
+    .badge.warn { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.34); }
+    .badge.danger { background: rgba(244, 63, 94, 0.16); color: #fda4af; border-color: rgba(244, 63, 94, 0.34); }
+    .badge.info { background: rgba(14, 165, 233, 0.16); color: #7dd3fc; border-color: rgba(14, 165, 233, 0.34); }
+    input, select, textarea {
+      width: 100%; padding: 10.5px 13px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle); background: var(--bg-surface-2);
+      color: var(--text-primary); font-family: inherit; font-size: 13px; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--sf-emerald-bright); box-shadow: 0 0 0 3px rgba(0, 214, 143, 0.16); background: var(--bg-surface-3); }
+    textarea { min-height: 76px; resize: vertical; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); }
+    .auth-gate {
+      position: fixed; inset: 0; z-index: 1500;
+      display: flex; align-items: stretch; justify-content: center;
+      padding: 0; overflow-y: auto;
+      background: radial-gradient(circle at 20% 20%, rgba(0, 184, 124, 0.22), transparent 45%), radial-gradient(circle at 82% 75%, rgba(14, 165, 233, 0.18), transparent 45%), rgba(4, 10, 15, 0.96);
+      backdrop-filter: blur(18px);
+    }
+    .auth-gate.hidden { display: none; }
+    .auth-shell {
+      width: 100%; min-height: 100dvh;
+      display: grid; grid-template-columns: 1.05fr 1fr;
+      border-radius: 0; border: none;
+      background: var(--bg-surface); box-shadow: var(--shadow-lg);
+    }
+    .auth-hero {
+      padding: clamp(22px, 4vw, 44px);
+      background: linear-gradient(155deg, rgba(0, 184, 124, 0.22), rgba(30, 36, 43, 0.92) 55%, rgba(6, 13, 18, 0.98));
+      border-right: 1px solid var(--border-subtle);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+    }
+    .auth-features { display: grid; gap: 12px; }
+    .auth-feat { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.07); }
+    .auth-feat-dot { width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: var(--sf-emerald-glow); box-shadow: 0 0 12px var(--sf-emerald-glow); flex-shrink: 0; }
+    .auth-panel { padding: clamp(20px, 4vw, 40px); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+    .auth-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: var(--radius-md); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); }
+    .auth-tabs button { border: none; background: transparent; color: var(--text-secondary); padding: 10px; border-radius: var(--radius-sm); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .auth-tabs button.active { background: linear-gradient(135deg, var(--sf-emerald), var(--sf-emerald-bright)); color: #031a12; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 11px; }
+    .app-shell { position: relative; z-index: 1; display: grid; grid-template-columns: 286px minmax(0, 1fr); width: 100%; min-height: 100dvh; }
+    .sidebar { position: sticky; top: 0; height: 100dvh; overflow-y: auto; background: var(--bg-surface); backdrop-filter: blur(18px); border-right: 1px solid var(--border-subtle); padding: 18px 14px; display: flex; flex-direction: column; gap: 14px; }
+    .brand-card { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-md); background: linear-gradient(135deg, rgba(0, 184, 124, 0.18), rgba(14, 165, 233, 0.08)); border: 1px solid var(--border-strong); }
+    .sf-logo-badge {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: #ffffff; border: 1px solid rgba(15, 35, 30, 0.14);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      display: inline-flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0; padding: 3px;
+    }
+    .sf-logo-badge.sm { width: 38px; height: 38px; border-radius: 10px; padding: 2px; }
+    .sf-logo-badge.lg { width: 58px; height: 58px; border-radius: 14px; padding: 4px; }
+    .sf-logo-badge img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .nav-section-title { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--text-muted); padding: 6px 10px 2px; }
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+    .nav-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10.5px 12px; border-radius: var(--radius-sm); border: 1px solid transparent; background: transparent; color: var(--text-secondary); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-align: left; }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.045); color: var(--text-primary); }
+    .nav-btn.active { background: linear-gradient(90deg, rgba(0, 184, 124, 0.22), rgba(14, 165, 233, 0.07)); border-color: var(--border-strong); color: var(--text-primary); box-shadow: inset 3px 0 0 var(--sf-emerald-bright); }
+    .nav-btn.locked-perm { opacity: 0.62; border-style: dashed; border-color: rgba(244, 63, 94, 0.35); color: #fda4af; }
+    .nav-count { font-family: var(--font-mono); font-size: 10.5px; padding: 2px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); color: var(--text-secondary); }
+    .sidebar-footer { margin-top: auto; padding: 13px; border-radius: var(--radius-md); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px; }
+    .officer-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; padding: 14px 18px; border-radius: var(--radius-lg); background: linear-gradient(135deg, rgba(0, 184, 124, 0.12), rgba(14, 165, 233, 0.06)); border: 1px solid var(--border-strong); box-shadow: var(--shadow-sm); }
+    .officer-item { padding: 8px 12px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); min-width: 0; }
+    .officer-item .o-lbl { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
+    .officer-item .o-val { font-size: 13.5px; font-weight: 800; color: var(--text-primary); margin-top: 3px; font-family: var(--font-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .main-area { padding: clamp(14px, 2.4vw, 28px); display: flex; flex-direction: column; gap: 18px; width: 100%; max-width: none; min-width: 0; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 20px; border-radius: var(--radius-lg); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
+    .topbar-left h1 { font-size: clamp(17px, 2vw, 22px); font-weight: 800; }
+    .topbar-left p { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 13px; }
+    .kpi-card { position: relative; overflow: hidden; padding: 17px 18px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
+    .kpi-card::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--sf-emerald), var(--sf-cyan), var(--sf-emerald-glow)); }
+    .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; }
+    .kpi-value { font-family: var(--font-mono); font-size: 26px; font-weight: 800; margin-top: 6px; }
+    .kpi-meta { font-size: 11.5px; color: var(--sf-emerald-glow); margin-top: 4px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: flex; flex-direction: column; gap: 18px; }
+    .card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: clamp(14px, 2vw, 22px); box-shadow: var(--shadow-md); min-width: 0; }
+    .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+    .card-header h2 { font-size: 16px; font-weight: 800; }
+    .layout-split { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.98fr); gap: 18px; }
+    .radar-stage {
+      position: relative; border-radius: var(--radius-md); overflow: hidden;
+      min-height: clamp(360px, 52vh, 520px);
+      border: 1px solid var(--border-strong);
+      background:
+        radial-gradient(circle at 52% 48%, rgba(0, 214, 143, 0.16), rgba(5, 16, 24, 0.96) 68%),
+        linear-gradient(180deg, rgba(6, 18, 28, 0.98), rgba(4, 11, 18, 0.99));
+      display: flex; align-items: center; justify-content: center;
+    }
+    .radar-grid-overlay {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        radial-gradient(circle at 52% 49%, transparent 110px, rgba(0, 214, 143, 0.14) 111px, transparent 112px),
+        radial-gradient(circle at 52% 49%, transparent 205px, rgba(14, 165, 233, 0.12) 206px, transparent 207px);
+    }
+    .radar-sweep {
+      position: absolute; inset: -35%;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(0, 214, 143, 0.28) 34deg, rgba(40, 245, 178, 0.11) 66deg, transparent 102deg);
+      animation: radarSpin 5.8s linear infinite;
+      pointer-events: none; mix-blend-mode: screen; z-index: 2;
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, #000 46%, transparent 51%);
+      mask-image: radial-gradient(circle at 50% 50%, #000 0%, #000 46%, transparent 51%);
+    }
+    @keyframes radarSpin { to { transform: rotate(360deg); } }
+    .radar-canvas {
+      position: relative; width: 100%; height: 100%; min-height: clamp(360px, 52vh, 520px);
+      display: flex; align-items: center; justify-content: center; z-index: 1;
+    }
+    .bd-map-frame {
+      position: relative; width: min(100%, 460px); aspect-ratio: 440 / 610;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bd-map-img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+      filter: drop-shadow(0 0 18px rgba(0, 214, 143, 0.28)) brightness(1.08);
+      opacity: 0.92; user-select: none; pointer-events: none;
+    }
+    .radar-overlay-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; overflow: visible;
+    }
+    .radar-node-group { cursor: pointer; }
+    .radar-node-label-bg {
+      fill: rgba(6, 17, 25, 0.9); stroke: rgba(0, 214, 143, 0.55); stroke-width: 1.2;
+    }
+    .radar-pulse { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--sf-emerald-glow); }
+    .radar-pulse i { width: 9px; height: 9px; border-radius: 50%; background: var(--sf-emerald-glow); animation: pulseDot 1.6s ease-in-out infinite; }
+    @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.55; } }
+    .highway-telemetry-card {
+      position: relative; overflow: hidden; border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(180deg, #071924 0%, #0d2b38 58%, #132129 58%, #0a1217 100%);
+      padding: 16px 18px 12px;
+    }
+    .highway-sky-meta {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px; z-index: 2; position: relative;
+    }
+    .highway-stage {
+      position: relative; width: 100%; height: 132px; border-radius: 12px; overflow: hidden;
+      border: 1px solid rgba(0, 214, 143, 0.25);
+      background: linear-gradient(180deg, rgba(6, 22, 34, 0.92) 0%, rgba(12, 46, 58, 0.88) 64%, #1e262c 64%, #141a1f 100%);
+    }
+    .highway-cityline {
+      position: absolute; left: 0; right: 0; bottom: 47px; height: 34px; opacity: 0.35;
+      background-image: repeating-linear-gradient(90deg, rgba(0, 214, 143, 0.35) 0 18px, transparent 18px 26px, rgba(14, 165, 233, 0.32) 26px 40px, transparent 40px 54px);
+    }
+    .highway-road-lines {
+      position: absolute; left: 0; right: 0; bottom: 20px; height: 4px;
+      background-image: repeating-linear-gradient(90deg, rgba(40, 245, 178, 0.9) 0 36px, transparent 36px 68px);
+      background-size: 136px 4px;
+      animation: roadMove 0.85s linear infinite;
+    }
+    @keyframes roadMove { from { background-position: 0 0; } to { background-position: -136px 0; } }
+    .highway-van-track {
+      position: absolute; bottom: 13px; left: -150px;
+      animation: vanDrive 11s linear infinite;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .highway-van-track.van-2 {
+      bottom: 24px; transform: scale(0.76); opacity: 0.82;
+      animation: vanDrive 15s linear -5s infinite;
+    }
+    @keyframes vanDrive {
+      0% { left: -160px; }
+      100% { left: calc(100% + 40px); }
+    }
+    .wheel-spin { transform-box: fill-box; transform-origin: center; animation: wheelRot 0.45s linear infinite; }
+    @keyframes wheelRot { to { transform: rotate(360deg); } }
+    .division-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 12px; }
+    .div-tile { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 700; }
+    .div-tile:hover, .div-tile.active { border-color: var(--sf-emerald-bright); background: rgba(0, 184, 124, 0.16); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 11px; margin-bottom: 16px; }
+    .form-span-2 { grid-column: span 2; }
+    .table-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: middle; }
+    th { background: var(--bg-surface-2); color: var(--text-secondary); font-size: 11px; font-weight: 800; text-transform: uppercase; position: sticky; top: 0; }
+    .empty-cell { text-align: center; padding: 28px 14px; color: var(--text-muted); font-size: 13px; }
+    .perm-matrix { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 12px; }
+    .perm-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); font-size: 12.5px; font-weight: 700; }
+    .perm-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--sf-emerald-bright); cursor: pointer; }
+    .site-footer { margin-top: auto; padding: 20px 24px; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--bg-surface), var(--bg-surface-2)); border: 1px solid var(--border-strong); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    .footer-brand p { font-size: 13px; font-weight: 700; }
+    .footer-sub { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
+    .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .footer-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--bg-surface-3); border: 1px solid var(--border-subtle); color: var(--text-primary); cursor: pointer; }
+    .footer-credit { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); }
+    .footer-credit a { color: var(--sf-emerald-glow); text-decoration: none; font-weight: 800; border-bottom: 1px dashed rgba(40, 245, 178, 0.5); }
+    .print-report-header { display: none; }
+    .print-signature-block { display: none; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 1800; display: none; place-items: center; padding: 14px; background: rgba(3, 9, 14, 0.84); backdrop-filter: blur(12px); }
+    .modal-backdrop.open { display: grid; }
+    .modal-card { width: 100%; max-width: 820px; max-height: 90dvh; overflow-y: auto; padding: 24px; border-radius: var(--radius-lg); background: var(--bg-elevated); border: 1px solid var(--border-strong); }
+    .toast { position: fixed; right: 16px; left: 16px; bottom: 16px; margin: 0 auto; z-index: 2500; max-width: 440px; padding: 13px 18px; border-radius: var(--radius-md); background: var(--bg-elevated); border: 1px solid var(--sf-emerald-bright); font-size: 13px; font-weight: 700; display: none; }
+    .toast.show { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    @media (max-width: 1080px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; border-right: none; border-bottom: 1px solid var(--border-subtle); }
+      .nav-list { flex-direction: row; flex-wrap: wrap; }
+      .nav-btn { width: auto; flex: 1 1 160px; }
+      .layout-split, .auth-shell { grid-template-columns: 1fr; }
+      .auth-hero { border-right: none; border-bottom: 1px solid var(--border-subtle); }
+    }
+    @media (max-width: 640px) {
+      .form-span-2 { grid-column: span 1; }
+      .topbar-actions .btn { flex: 1 1 auto; }
+    }
+    @page { size: A4 portrait; margin: 12mm; }
     @media print {
-      body * { visibility: hidden; }
-      #print-area, #print-area * { visibility: visible; }
-      #print-area {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        margin: 0;
-        padding: 12mm;
-        box-shadow: none !important;
-        border: none !important;
-      }
-      .no-print { display: none !important; }
-      .page-break { page-break-before: always; }
+      .sidebar, .topbar, .kpi-grid, .officer-strip, #tab-overview, .site-footer, .telemetry-bar, .ambient-layer, .toast, .no-print, .form-grid, .table-toolbar, .auth-gate, .modal-backdrop, .highway-telemetry-card { display: none !important; }
+      html, body { background: #fff !important; color: #0f172a !important; }
+      .main-area { padding: 0 !important; gap: 10px !important; }
+      .card { background: #fff !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
+      .tab-panel { display: none !important; }
+      .tab-panel.active:not(#tab-overview) { display: block !important; }
+      .print-report-header { display: block !important; border-bottom: 2px solid #00b87c; padding-bottom: 10px; margin-bottom: 14px; }
+      .print-logo-box { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 3px; }
+      .print-logo-box img { width: 100%; height: 100%; object-fit: contain; }
+      .print-meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 8px 10px; border-radius: 6px; font-size: 9.5pt; }
+      .print-signature-block { display: grid !important; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 40px; page-break-inside: avoid; }
+      .sig-box { border-top: 1.5px solid #0f172a; padding-top: 6px; font-size: 9.5pt; color: #0f172a; }
+      th:last-child, td:last-child { display: none; }
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen">
-
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-sm border border-emerald-500/40 no-print"></div>
-
-  <!-- LOGIN SCREEN -->
-  <div id="login-screen" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 p-4">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 border border-slate-200">
-      <div class="text-center mb-6">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-emerald-600 text-white font-bold text-2xl mb-3 shadow">SF</div>
-        <h1 class="text-2xl font-bold text-slate-900">HR & Admin Work Portal</h1>
-        <p class="text-sm text-slate-500 mt-1">Steadfast Courier Ltd. — Complete Operations Suite</p>
+<body>
+  <div class="telemetry-bar"></div>
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-grid"></div>
+  </div>
+  <section class="auth-gate" id="authGate">
+    <div class="auth-shell">
+      <div class="auth-hero">
+        <div>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div class="sf-logo-badge lg"><img src="185943_2.png" alt="Steadfast Courier Ltd. Logo" /></div>
+            <div>
+              <div class="badge" data-i18n="heroBadge">ENTERPRISE TELEMETRY</div>
+              <h2 style="font-size:21px;font-weight:800;margin-top:6px;">Steadfast Courier Ltd.</h2>
+              <p style="font-size:12.5px;color:var(--text-secondary);" data-i18n="heroSub">HR &amp; Admin Work Portal</p>
+            </div>
+          </div>
+          <div class="auth-features" style="margin-top:24px;">
+            <div class="auth-feat"><div class="auth-feat-dot"></div><div><div style="font-size:13px;font-weight:800;" data-i18n="feat1Title">Per-User Account Isolation</div><div style="font-size:12px;color:var(--text-secondary);" data-i18n="feat1Desc">Every record is scoped to your authenticated user account and cloud-synced.</div></div></div>
+            <div class="auth-feat"><div class="auth-feat-dot"></div><div><div style="font-size:13px;font-weight:800;" data-i18n="feat2Title">Admin-Controlled Permission Matrix</div><div style="font-size:12px;color:var(--text-secondary);" data-i18n="feat2Desc">Granular read/write &amp; Security/Backup toggles per user in RBAC.</div></div></div>
+            <div class="auth-feat"><div class="auth-feat-dot"></div><div><div style="font-size:13px;font-weight:800;" data-i18n="feat3Title">Instant EN / BN Bilingual Engine</div><div style="font-size:12px;color:var(--text-secondary);" data-i18n="feat3Desc">Defaults to English and switches seamlessly to Bangla anytime.</div></div></div>
+          </div>
+        </div>
+        <div style="font-size:11.5px;color:var(--text-secondary);display:flex;justify-content:space-between;">
+          <span data-i18n="heroFooter">8 Divisions • Network Map Telemetry</span>
+          <span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">v5.1 HR-PRO</span>
+        </div>
       </div>
-
-      <form id="login-form" class="space-y-4">
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Username</label>
-          <input type="text" id="login-user" required placeholder="admin / hr / headoffice" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none" />
+      <div class="auth-panel">
+        <div class="auth-top">
+          <div>
+            <div style="font-size:16px;font-weight:800;" data-i18n="authHeading">Account Access</div>
+            <div style="font-size:12px;color:var(--text-secondary);" data-i18n="authCaption">Create an account or sign in to continue</div>
+          </div>
+          <div class="lang-pill">
+            <button type="button" data-lang-btn="en" class="active" onclick="setLanguage('en')">EN</button>
+            <button type="button" data-lang-btn="bn" onclick="setLanguage('bn')">BN</button>
+          </div>
         </div>
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Password</label>
-          <input type="password" id="login-pass" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none" />
+        <div class="auth-tabs">
+          <button type="button" id="authTabSignup" class="active" onclick="switchAuthMode('signup')" data-i18n="createAccount">Create Account</button>
+          <button type="button" id="authTabSignin" onclick="switchAuthMode('signin')" data-i18n="signIn">Sign In</button>
         </div>
-        <p id="login-error" class="text-xs text-red-600 hidden"></p>
-        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-lg transition shadow">Sign In</button>
-      </form>
-
-      <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 space-y-1">
-        <p class="font-semibold text-slate-700">Demo Accounts:</p>
-        <p>• <b>Admin:</b> admin / admin123 (Full Access + Edit/Delete + Backup)</p>
-        <p>• <b>HR & Admin:</b> hr / hr123 (Recruitment + Transfer + Edit + Letters)</p>
-        <p>• <b>Head Office:</b> headoffice / ho123 (View + Assign/Edit Salary ID)</p>
+        <div id="signupFields">
+          <div class="grid-2">
+            <div class="field"><label data-i18n="lblFullName">Full Name</label><input id="regFullName" placeholder="e.g. Md Abdur Rakib Shuvo" /></div>
+            <div class="field"><label data-i18n="lblEmpId">Employee ID</label><input id="regEmpId" placeholder="e.g. SF-HR-104" /></div>
+          </div>
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="field"><label data-i18n="lblDesignation">Designation</label><input id="regDesignation" placeholder="e.g. HR & Admin Executive" /></div>
+            <div class="field"><label data-i18n="lblDivision">Primary Division</label><select id="regDivision"></select></div>
+          </div>
+        </div>
+        <div class="field"><label data-i18n="lblEmail">Work / Gmail Address</label><input id="authEmail" type="email" placeholder="name@gmail.com" /></div>
+        <div class="field"><label data-i18n="lblPassword">Password</label><input id="authPassword" type="password" placeholder="Minimum 6 characters" /></div>
+        <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;">
+          <button type="button" class="btn primary" style="flex:1;" id="authSubmitBtn" onclick="submitAuth()" data-i18n="createAccount">Create Account</button>
+          <button type="button" class="btn" onclick="openManualModal()" data-i18n="manualBtn">User Manual</button>
+        </div>
+        <div id="authStatusMsg" style="font-size:12px;color:#fcd34d;min-height:18px;"></div>
       </div>
     </div>
-  </div>
-
-  <!-- MAIN SHELL -->
-  <div id="app-shell" class="hidden min-h-screen flex flex-col">
-    <header class="bg-slate-900 text-white shadow-md no-print sticky top-0 z-30">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-        <div class="flex items-center space-x-3">
-          <div class="w-9 h-9 rounded-lg bg-emerald-500 flex items-center justify-center font-bold text-slate-900">SF</div>
-          <div>
-            <h1 class="font-bold text-base sm:text-lg leading-tight">HR & Admin Work Portal</h1>
-            <p class="text-[11px] text-emerald-300">Steadfast Courier Ltd. • Dhanmondi, Dhaka-1209</p>
-          </div>
-        </div>
-        <div class="flex items-center space-x-3">
-          <div class="text-right hidden sm:block">
-            <p id="nav-user-name" class="text-sm font-semibold"></p>
-            <p id="nav-user-role" class="text-[11px] text-emerald-300 uppercase tracking-wider"></p>
-          </div>
-          <button onclick="logout()" class="bg-slate-800 hover:bg-red-600 text-xs font-medium px-3.5 py-2 rounded-lg border border-slate-700 transition">Logout</button>
+  </section>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar">
+      <div class="brand-card">
+        <div class="sf-logo-badge"><img src="185943_2.png" alt="Steadfast Courier Ltd. Logo" /></div>
+        <div>
+          <div style="font-size:14px;font-weight:800;">Steadfast Courier</div>
+          <div style="font-size:11px;color:var(--text-secondary);" data-i18n="brandSub">HR &amp; Admin Enterprise</div>
         </div>
       </div>
-    </header>
-
-    <nav class="bg-white border-b border-slate-200 no-print">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-1 overflow-x-auto">
-        <button data-tab="dashboard" onclick="switchTab('dashboard')" class="tab-btn px-4 py-3.5 text-sm font-semibold border-b-2 border-emerald-600 text-emerald-700 whitespace-nowrap">Dashboard</button>
-        <button data-tab="recruitment" onclick="switchTab('recruitment')" class="tab-btn px-4 py-3.5 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">Recruitment (Driver & Helper)</button>
-        <button data-tab="transfer" onclick="switchTab('transfer')" class="tab-btn px-4 py-3.5 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">Transfer Employee</button>
-        <button data-tab="letter" onclick="switchTab('letter')" class="tab-btn px-4 py-3.5 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">Appointment Letter (বাংলা)</button>
-        <button data-tab="audit" onclick="switchTab('audit')" class="tab-btn px-4 py-3.5 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">Audit Log</button>
-        <button data-tab="permissions" onclick="switchTab('permissions')" class="tab-btn px-4 py-3.5 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">Permissions & Backup</button>
+      <div class="nav-section-title" data-i18n="navCore">Core Operations</div>
+      <nav class="nav-list">
+        <button class="nav-btn active" data-tab="overview"><span data-i18n="navOverview">Network Map &amp; Overview</span><span class="nav-count" id="cntDivisions">8</span></button>
+        <button class="nav-btn" data-tab="recruitment" data-perm="incidents_read"><span data-i18n="navRecruitment">Recruitment (Driver &amp; Helper)</span><span class="nav-count" id="cntRecruitment">0</span></button>
+        <button class="nav-btn" data-tab="transfer" data-perm="police_bills_read"><span data-i18n="navTransfer">Transfer Employee</span><span class="nav-count" id="cntTransfer">0</span></button>
+        <button class="nav-btn" data-tab="driver-dues" data-perm="driver_dues_read"><span data-i18n="navDues">Salary ID &amp; Dues Queue</span><span class="nav-count" id="cntDues">0</span></button>
+        <button class="nav-btn" data-tab="outstation" data-perm="outstation_expenses_read"><span data-i18n="navOutstation">Joining Letters (BN)</span><span class="nav-count" id="cntOutstation">0</span></button>
+      </nav>
+      <div class="nav-section-title" data-i18n="navGovernance">Governance &amp; Security</div>
+      <nav class="nav-list">
+        <button class="nav-btn" data-tab="permissions" id="navPermissions" data-perm="manage_permissions"><span data-i18n="navPermissions">User Permissions (RBAC)</span><span class="badge" style="padding:2px 6px;font-size:9.5px;">ADMIN</span></button>
+        <button class="nav-btn" data-tab="audit-log" data-perm="audit_read"><span data-i18n="navAudit">Activity &amp; Audit Log</span><span class="nav-count" id="cntAudit">0</span></button>
+        <button class="nav-btn" data-tab="security-backup" id="navSecurityBackup" data-perm="security_backup"><span data-i18n="navSecurity">Security &amp; Backup</span><span id="navSecurityLock">🔒</span></button>
+      </nav>
+      <div class="sidebar-footer">
+        <div style="display:flex;align-items:center;justify-content:space-between;"><span class="badge" id="sidebarRoleBadge">LOCAL</span><span style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);" id="syncIndicator">LOCAL</span></div>
+        <div id="sidebarUserInfo" style="font-size:12px;color:var(--text-secondary);line-height:1.45;">Not signed in</div>
+        <button type="button" class="btn sm" onclick="openManualModal()" data-i18n="openManual">📖 User Manual</button>
       </div>
-    </nav>
-
-    <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex-1 space-y-6">
-
-      <!-- DASHBOARD -->
-      <section id="tab-dashboard" class="tab-panel space-y-6">
-        <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
-          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-            <p class="text-xs text-slate-500 uppercase">Total Recruitment</p>
-            <p id="stat-rec-total" class="text-2xl font-bold text-slate-900 mt-1">0</p>
+    </aside>
+    <main class="main-area">
+      <div class="print-report-header">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="print-logo-box"><img src="185943_2.png" alt="Steadfast Courier Ltd. Logo" /></div>
+            <div>
+              <div style="font-size:16pt;font-weight:800;color:#007a52;">Steadfast Courier Ltd.</div>
+              <div style="font-size:10pt;color:#334155;" id="printReportSectionTitle">HR &amp; Admin Department Official Report</div>
+            </div>
           </div>
-          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-            <p class="text-xs text-amber-600 uppercase">Pending ID (Rec)</p>
-            <p id="stat-rec-pending" class="text-2xl font-bold text-amber-600 mt-1">0</p>
-          </div>
-          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-            <p class="text-xs text-slate-500 uppercase">Total Transfers</p>
-            <p id="stat-tr-total" class="text-2xl font-bold text-slate-900 mt-1">0</p>
-          </div>
-          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-            <p class="text-xs text-amber-600 uppercase">Pending ID (Tr)</p>
-            <p id="stat-tr-pending" class="text-2xl font-bold text-amber-600 mt-1">0</p>
-          </div>
-          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-            <p class="text-xs text-emerald-700 uppercase">Audit Events</p>
-            <p id="stat-audit-total" class="text-2xl font-bold text-emerald-700 mt-1">0</p>
+          <div style="font-size:9pt;color:#475569;text-align:right;">
+            <div>Format: A4 ISO 216</div>
+            <div id="printDateRangeLabel">Date Filter: All Dates</div>
+            <div id="printTimestamp"></div>
           </div>
         </div>
+        <div class="print-meta-grid">
+          <div><strong>Name:</strong> <span id="printOfficerName">-</span></div>
+          <div><strong>Designation:</strong> <span id="printOfficerDesig">-</span></div>
+          <div><strong>ID:</strong> <span id="printOfficerId">-</span></div>
+          <div><strong>Department:</strong> <span id="printOfficerDept">HR &amp; Admin Department</span></div>
+        </div>
+      </div>
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="pageTitle" data-i18n="pageTitle">HR &amp; Admin Work Portal</h1>
+          <p id="liveTelemetryLine">Dhaka Hub • 8 Divisions Online • Encrypted Per-User Vault</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="lang-pill"><button type="button" data-lang-btn="en" class="active" onclick="setLanguage('en')">EN</button><button type="button" data-lang-btn="bn" onclick="setLanguage('bn')">BN</button></div>
+          <button type="button" class="btn sm" id="themeToggleBtn" onclick="toggleTheme()" data-i18n="themeBtn">Theme</button>
+          <button type="button" class="btn sm" onclick="exportAllCSV()" data-i18n="exportCsv">CSV</button>
+          <button type="button" class="btn sm cyan" onclick="openReportExportModal('download')" data-i18n="downloadReportBtn">Download Report</button>
+          <button type="button" class="btn sm primary" onclick="openReportExportModal('print')" data-i18n="printPdf">Print / PDF (A4)</button>
+          <button type="button" class="btn sm danger" onclick="signOutUser()" data-i18n="signOut">Sign Out</button>
+        </div>
+      </header>
+      <section class="officer-strip">
+        <div class="officer-item"><div class="o-lbl" data-i18n="lblFullName">Name</div><div class="o-val" id="stripName">Not Signed In</div></div>
+        <div class="officer-item"><div class="o-lbl" data-i18n="lblDesignation">Designation</div><div class="o-val" id="stripDesignation">HR &amp; Admin Executive</div></div>
+        <div class="officer-item"><div class="o-lbl" data-i18n="lblEmpId">ID</div><div class="o-val" id="stripId">N/A</div></div>
+        <div class="officer-item"><div class="o-lbl" data-i18n="lblDept">Department</div><div class="o-val" id="stripDept">HR &amp; Admin Department</div></div>
+      </section>
+      <section class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label" data-i18n="kpiReports">Total Recruitment</div><div class="kpi-value" id="kpiRecruitment">0</div><div class="kpi-meta" id="kpiRoleMix">Driver 0 • Helper 0</div></div>
+        <div class="kpi-card"><div class="kpi-label" data-i18n="kpiActive">Pending Salary ID</div><div class="kpi-value" id="kpiPendingId">0</div><div class="kpi-meta"><span data-i18n="kpiAssignedLbl">Assigned</span>: <strong id="kpiAssignedId">0</strong></div></div>
+        <div class="kpi-card"><div class="kpi-label" data-i18n="kpiTransfers">Employee Transfers</div><div class="kpi-value" id="kpiTransfers">0</div><div class="kpi-meta" data-i18n="kpiVerified">Hub Movement Ledger</div></div>
+        <div class="kpi-card"><div class="kpi-label" data-i18n="kpiExposure">Basic Payroll Sum</div><div class="kpi-value" id="kpiPayroll">৳0</div><div class="kpi-meta" data-i18n="kpiExposureSub">Recruitment + Transfer Basic</div></div>
+      </section>
 
-        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-          <h3 class="font-bold text-slate-900 mb-2">System Continuity & Workflow</h3>
-          <ul class="text-sm text-slate-600 space-y-1.5 list-disc pl-5">
-            <li><b>HR & Admin:</b> Driver/Helper recruitment o Transfer Employee entry, edit, ebong Bangla Appointment Letter print korte parbe.</li>
-            <li><b>Head Office:</b> Recruitment o Transfer queue theke direct <b>Salary ID</b> assign/update korte parbe (protita change Audit Log-e record hobe).</li>
-            <li><b>Admin:</b> Delete, JSON Backup/Restore, CSV Export, ebong full permission control.</li>
-          </ul>
+      <!-- OVERVIEW -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="layout-split">
+          <div class="card">
+            <div class="card-header"><h2 data-i18n="radarTitle">Bangladesh 8-Division Network Map</h2><span class="radar-pulse"><i></i> RADAR ACTIVE</span></div>
+            <div class="radar-stage">
+              <div class="radar-grid-overlay"></div>
+              <div class="radar-sweep"></div>
+              <div class="radar-canvas">
+                <div class="bd-map-frame">
+                  <img src="bd-map_2.svg" alt="Bangladesh Network Map" class="bd-map-img" />
+                  <svg viewBox="0 0 440 610" class="radar-overlay-svg" preserveAspectRatio="xMidYMid meet">
+                    <g id="radarLinks"></g>
+                    <g id="radarNodes"></g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="division-grid" id="divisionTiles"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2 data-i18n="divSummaryTitle">Division Telemetry Ledger</h2><span class="badge" id="activeFilterBadge">ALL DIVISIONS</span></div>
+            <div class="table-wrap" style="max-height:510px;">
+              <table>
+                <thead><tr><th data-i18n="thDivision">Division</th><th data-i18n="thReports">Recruits</th><th data-i18n="thPolice">Transfers</th><th data-i18n="thCost">Pending ID</th><th class="no-print">Action</th></tr></thead>
+                <tbody id="divisionSummaryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="highway-telemetry-card">
+          <div class="highway-sky-meta">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="badge" data-i18n="highwayBadge">HIGHWAY FLEET TELEMETRY</span>
+              <strong style="font-size:14px;" data-i18n="highwayTitle">Steadfast HR Fleet Onboarding &amp; Hub Transfer Dispatch</strong>
+            </div>
+            <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--sf-emerald-glow);" id="highwayStatusText">Savar Fleet Management • Active Hub Transfers</div>
+          </div>
+          <div class="highway-stage" aria-label="Steadfast delivery vehicle running on highway">
+            <div class="highway-cityline"></div>
+            <div class="highway-road-lines"></div>
+            <div class="highway-van-track van-2">
+              <svg width="118" height="44" viewBox="0 0 128 48">
+                <rect x="6" y="10" width="76" height="24" rx="5" fill="#00b87c" />
+                <path d="M82 16 L108 16 L118 27 L118 34 L82 34 Z" fill="#0ea5e9" />
+                <rect x="88" y="19" width="16" height="8" rx="2" fill="#e6fff6" />
+                <g class="wheel-spin"><circle cx="30" cy="36" r="7" fill="#0f172a" stroke="#28f5b2" stroke-width="2" /></g>
+                <g class="wheel-spin"><circle cx="100" cy="36" r="7" fill="#0f172a" stroke="#28f5b2" stroke-width="2" /></g>
+              </svg>
+            </div>
+            <div class="highway-van-track">
+              <svg width="152" height="52" viewBox="0 0 156 54">
+                <ellipse cx="78" cy="48" rx="64" ry="4" fill="rgba(0,0,0,0.45)" />
+                <rect x="8" y="10" width="94" height="28" rx="6" fill="#00b87c" stroke="#28f5b2" stroke-width="1.2" />
+                <rect x="18" y="16" width="22" height="16" rx="3" fill="#ffffff" />
+                <path d="M24 20 L32 24 L24 29 Z" fill="#00b87c" />
+                <text x="46" y="27" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800">STEADFAST</text>
+                <path d="M102 17 L134 17 L146 30 L146 38 L102 38 Z" fill="#1e293b" stroke="#00d68f" stroke-width="1.2" />
+                <path d="M109 21 L129 21 L137 29 L109 29 Z" fill="#bae6fd" />
+                <circle cx="144" cy="33" r="3" fill="#fef08a" />
+                <g class="wheel-spin"><circle cx="36" cy="40" r="8.5" fill="#0b1117" stroke="#f8fafc" stroke-width="2.2" /><circle cx="36" cy="40" r="3" fill="#00d68f" /></g>
+                <g class="wheel-spin"><circle cx="122" cy="40" r="8.5" fill="#0b1117" stroke="#f8fafc" stroke-width="2.2" /><circle cx="122" cy="40" r="3" fill="#00d68f" /></g>
+              </svg>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- RECRUITMENT -->
-      <section id="tab-recruitment" class="tab-panel hidden space-y-6">
-        <div id="rec-form-card" class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-          <div class="flex items-center justify-between mb-4">
-            <h2 id="rec-form-title" class="text-lg font-bold text-slate-900">নতুন নিয়োগ এন্ট্রি (Driver & Helper)</h2>
-            <button type="button" id="rec-cancel-edit" onclick="cancelRecEdit()" class="hidden text-xs bg-slate-200 hover:bg-slate-300 px-3 py-1.5 rounded-lg">Cancel Edit</button>
-          </div>
-          <form id="rec-form" class="grid grid-cols-1 md:grid-cols-3 gap-4 bn-font">
-            <input type="hidden" id="rec-edit-id" />
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">পদবি (Role) *</label>
-              <select id="rec-role" required class="w-full px-3 py-2 border rounded-lg text-sm">
-                <option value="Driver">ড্রাইভার (Driver)</option>
-                <option value="Helper">হেল্পার (Helper)</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">যোগদানের তারিখ *</label>
-              <input type="date" id="rec-joining-date" required class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">যোগদান হাব / ওয়্যারহাউস *</label>
-              <input type="text" id="rec-hub" required placeholder="যেমন: সাভার ওয়্যারহাউস" class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">নাম (বাংলায়) *</label>
-              <input type="text" id="rec-name" required class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">পিতার নাম *</label>
-              <input type="text" id="rec-father" required class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">মাতার নাম *</label>
-              <input type="text" id="rec-mother" required class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div class="md:col-span-3">
-              <label class="block text-xs font-semibold text-slate-700 mb-1">স্থায়ী ঠিকানা *</label>
-              <input type="text" id="rec-perm-addr" required class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div class="md:col-span-3">
-              <label class="block text-xs font-semibold text-slate-700 mb-1">বর্তমান ঠিকানা *</label>
-              <input type="text" id="rec-pres-addr" required class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">মোবাইল নম্বর *</label>
-              <input type="text" id="rec-phone" required class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">অভিভাবকের ফোন ও সম্পর্ক *</label>
-              <input type="text" id="rec-guardian-phone" required class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">জাতীয় পরিচয়পত্র নম্বর (NID) *</label>
-              <input type="text" id="rec-nid" required class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">জন্ম তারিখ *</label>
-              <input type="date" id="rec-dob" required class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">পূর্বের চাকরির বিবরণ / অভিজ্ঞতা</label>
-              <input type="text" id="rec-exp" class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">শিক্ষাগত যোগ্যতা *</label>
-              <input type="text" id="rec-edu" required class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">বৈবাহিক অবস্থা</label>
-              <select id="rec-marital" class="w-full px-3 py-2 border rounded-lg text-sm">
-                <option value="বিবাহিত">বিবাহিত</option>
-                <option value="অবিবাহিত">অবিবাহিত</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">সূত্র / রেফারেন্স</label>
-              <input type="text" id="rec-ref" class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">মূল বেতন (Basic Salary)</label>
-              <input type="text" id="rec-salary" placeholder="১৫,০০০" class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div class="md:col-span-3 flex justify-end pt-2">
-              <button type="submit" id="rec-submit-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-lg text-sm shadow">Save Recruitment Entry</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-          <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-bold text-slate-900">Recruitment List</h3>
-            <div class="flex flex-wrap gap-2">
-              <select id="rec-status-filter" onchange="renderRecruitmentTable()" class="px-3 py-1.5 border rounded-lg text-sm">
-                <option value="ALL">All Status</option>
-                <option value="PENDING">Pending ID</option>
-                <option value="ASSIGNED">ID Assigned</option>
-              </select>
-              <input type="text" id="rec-search" oninput="renderRecruitmentTable()" placeholder="Search name, phone, NID, ID..." class="px-3 py-1.5 border rounded-lg text-sm w-60" />
+      <!-- RECRUITMENT (DRIVER & HELPER) -->
+      <section class="tab-panel" id="tab-recruitment">
+        <div class="card">
+          <div class="card-header">
+            <h2 id="recFormHeading" data-i18n="recFormTitle">Recruitment — Driver &amp; Helper Onboarding</h2>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button type="button" class="btn sm" id="recCancelEditBtn" style="display:none;" onclick="cancelRecruitmentEdit()">Cancel Edit</button>
+              <span class="badge info" data-i18n="perUserBadge">Scoped to Your Account</span>
             </div>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left">
-              <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b">
-                <tr>
-                  <th class="px-4 py-3">SL</th>
-                  <th class="px-4 py-3">Role</th>
-                  <th class="px-4 py-3">Joining Date</th>
-                  <th class="px-4 py-3">Name</th>
-                  <th class="px-4 py-3">Phone</th>
-                  <th class="px-4 py-3">NID</th>
-                  <th class="px-4 py-3">Hub</th>
-                  <th class="px-4 py-3">Salary ID</th>
-                  <th class="px-4 py-3 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="rec-tbody" class="divide-y divide-slate-100 bn-font"></tbody>
+          <div class="form-grid" data-perm="incidents_write">
+            <input type="hidden" id="recEditId" />
+            <div class="field"><label>Role (পদবি)</label><select id="recRole"><option value="Driver">Driver (ড্রাইভার)</option><option value="Helper">Helper (হেল্পার)</option></select></div>
+            <div class="field"><label>Division</label><select id="recDivision"></select></div>
+            <div class="field"><label>Joining Date</label><input id="recJoiningDate" type="date" /></div>
+            <div class="field"><label>Joining Hub / Warehouse</label><input id="recHub" placeholder="e.g. Savar Warehouse" /></div>
+            <div class="field"><label>Name (Bangla / English)</label><input id="recName" placeholder="Candidate Name" /></div>
+            <div class="field"><label>Father's Name</label><input id="recFather" placeholder="Father Name" /></div>
+            <div class="field"><label>Mother's Name</label><input id="recMother" placeholder="Mother Name" /></div>
+            <div class="field"><label>Mobile Number</label><input id="recPhone" placeholder="01XXXXXXXXX" /></div>
+            <div class="field"><label>Guardian Phone &amp; Relation</label><input id="recGuardianPhone" placeholder="01XXXXXXXXX (Father)" /></div>
+            <div class="field"><label>NID Number</label><input id="recNid" placeholder="NID" /></div>
+            <div class="field"><label>Date of Birth</label><input id="recDob" type="date" /></div>
+            <div class="field"><label>Education</label><input id="recEdu" placeholder="e.g. SSC / 8th" /></div>
+            <div class="field"><label>Experience</label><input id="recExp" placeholder="e.g. 5 years" /></div>
+            <div class="field"><label>Marital Status</label><select id="recMarital"><option value="Married">Married (বিবাহিত)</option><option value="Single">Single (অবিবাহিত)</option></select></div>
+            <div class="field"><label>Reference / Source</label><input id="recRef" placeholder="Reference" /></div>
+            <div class="field"><label>Basic Salary (BDT)</label><input id="recSalary" type="number" min="0" placeholder="15000" /></div>
+            <div class="field form-span-2"><label>Permanent Address</label><input id="recPermAddr" placeholder="Village, Post, Thana, District" /></div>
+            <div class="field form-span-2"><label>Present Address</label><input id="recPresAddr" placeholder="Current Address" /></div>
+            <div class="field" style="justify-content:flex-end;"><button type="button" class="btn primary" id="recSubmitBtn" onclick="saveRecruitment()">Save Recruitment</button></div>
+          </div>
+          <div class="table-toolbar">
+            <input id="searchRecruitment" placeholder="Search name, role, phone, NID, Salary ID..." oninput="renderTables()" style="max-width:340px;" />
+            <span class="badge" id="recCountBadge">0 Records</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>SL</th><th>Role</th><th>Division</th><th>Joining Date</th><th>Name</th><th>Phone</th><th>NID</th><th>Hub</th><th>Salary ID</th><th>Basic</th><th>Action</th></tr></thead>
+              <tbody id="recruitmentBody"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- TRANSFER -->
-      <section id="tab-transfer" class="tab-panel hidden space-y-6">
-        <div id="tr-form-card" class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-          <div class="flex items-center justify-between mb-4">
-            <h2 id="tr-form-title" class="text-lg font-bold text-slate-900">Transfer Employee Entry</h2>
-            <button type="button" id="tr-cancel-edit" onclick="cancelTrEdit()" class="hidden text-xs bg-slate-200 hover:bg-slate-300 px-3 py-1.5 rounded-lg">Cancel Edit</button>
-          </div>
-          <form id="tr-form" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            <input type="hidden" id="tr-edit-id" />
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Joining Date *</label>
-              <input type="date" id="tr-date" required class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Name *</label>
-              <input type="text" id="tr-name" required class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Phone Number *</label>
-              <input type="text" id="tr-phone" required class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">NID *</label>
-              <input type="text" id="tr-nid" required class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Birth of Date</label>
-              <input type="date" id="tr-dob" class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Designation *</label>
-              <select id="tr-desig" class="w-full px-3 py-2 border rounded-lg text-sm">
-                <option value="Driver">Driver</option>
-                <option value="Helper">Helper</option>
-                <option value="Checker">Checker</option>
-                <option value="Fleet Management">Fleet Management</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">License Type</label>
-              <select id="tr-license" class="w-full px-3 py-2 border rounded-lg text-sm">
-                <option value="Light">Light</option>
-                <option value="Medium">Medium</option>
-                <option value="Heavy">Heavy</option>
-                <option value="N/A">N/A</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Basic Salary *</label>
-              <input type="number" id="tr-basic" required class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Joining Hub *</label>
-              <input type="text" id="tr-join-hub" required value="Savar Fleet Management" class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Transfer Hub *</label>
-              <input type="text" id="tr-hub" required class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Family Member Number</label>
-              <input type="text" id="tr-family" class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Remarks</label>
-              <input type="text" id="tr-remarks" class="w-full px-3 py-2 border rounded-lg text-sm" />
-            </div>
-            <div class="md:col-span-3 lg:col-span-4 flex justify-end pt-2">
-              <button type="submit" id="tr-submit-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-lg text-sm shadow">Save Transfer Entry</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-          <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-bold text-slate-900">Transfer Employee List</h3>
-            <div class="flex flex-wrap gap-2">
-              <select id="tr-status-filter" onchange="renderTransferTable()" class="px-3 py-1.5 border rounded-lg text-sm">
-                <option value="ALL">All Status</option>
-                <option value="PENDING">Pending ID</option>
-                <option value="ASSIGNED">ID Assigned</option>
-              </select>
-              <input type="text" id="tr-search" oninput="renderTransferTable()" placeholder="Search name, hub, NID, ID..." class="px-3 py-1.5 border rounded-lg text-sm w-60" />
-              <button onclick="exportCSV()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium px-3 py-1.5 rounded-lg">Export CSV</button>
+      <!-- TRANSFER EMPLOYEE -->
+      <section class="tab-panel" id="tab-transfer">
+        <div class="card">
+          <div class="card-header">
+            <h2 id="trFormHeading" data-i18n="transferTitle">Transfer Employee Ledger</h2>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button type="button" class="btn sm" id="trCancelEditBtn" style="display:none;" onclick="cancelTransferEdit()">Cancel Edit</button>
+              <span class="badge info" data-i18n="perUserBadge">Scoped to Your Account</span>
             </div>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-xs text-left">
-              <thead class="bg-slate-50 text-slate-600 uppercase border-b">
-                <tr>
-                  <th class="px-3 py-3">SL</th>
-                  <th class="px-3 py-3">Date</th>
-                  <th class="px-3 py-3">Name</th>
-                  <th class="px-3 py-3">Phone</th>
-                  <th class="px-3 py-3">Salary ID</th>
-                  <th class="px-3 py-3">NID</th>
-                  <th class="px-3 py-3">Role / License</th>
-                  <th class="px-3 py-3">Basic</th>
-                  <th class="px-3 py-3">Transfer Hub</th>
-                  <th class="px-3 py-3">Remarks</th>
-                  <th class="px-3 py-3 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="tr-tbody" class="divide-y divide-slate-100"></tbody>
+          <div class="form-grid" data-perm="police_bills_write">
+            <input type="hidden" id="trEditId" />
+            <div class="field"><label>Division</label><select id="trDivision"></select></div>
+            <div class="field"><label>Joining Date</label><input id="trDate" type="date" /></div>
+            <div class="field"><label>Name</label><input id="trName" placeholder="Employee Name" /></div>
+            <div class="field"><label>Phone Number</label><input id="trPhone" placeholder="01XXXXXXXXX" /></div>
+            <div class="field"><label>NID</label><input id="trNid" placeholder="NID Number" /></div>
+            <div class="field"><label>Birth of Date</label><input id="trDob" type="date" /></div>
+            <div class="field"><label>Designation</label><select id="trDesig"><option value="Driver">Driver</option><option value="Helper">Helper</option><option value="Checker">Checker</option><option value="Fleet Management">Fleet Management</option></select></div>
+            <div class="field"><label>License Type</label><select id="trLicense"><option value="Light">Light</option><option value="Medium">Medium</option><option value="Heavy">Heavy</option><option value="N/A">N/A</option></select></div>
+            <div class="field"><label>Basic Salary (BDT)</label><input id="trBasic" type="number" min="0" placeholder="15000" /></div>
+            <div class="field"><label>Joining Hub</label><input id="trJoinHub" value="Savar Fleet Management" /></div>
+            <div class="field"><label>Transfer Hub</label><input id="trHub" placeholder="e.g. Mirpur Warehouse" /></div>
+            <div class="field"><label>Family Member Number</label><input id="trFamily" placeholder="01XXXXXXXXX" /></div>
+            <div class="field form-span-2"><label>Remarks</label><input id="trRemarks" placeholder="Transfer note / ID status" /></div>
+            <div class="field" style="justify-content:flex-end;"><button type="button" class="btn primary" id="trSubmitBtn" onclick="saveTransfer()">Save Transfer</button></div>
+          </div>
+          <div class="table-toolbar">
+            <input id="searchTransfer" placeholder="Search name, hub, NID, Salary ID..." oninput="renderTables()" style="max-width:340px;" />
+            <span class="badge" id="trCountBadge">0 Records</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>SL</th><th>Date</th><th>Name</th><th>Phone</th><th>Salary ID</th><th>NID</th><th>Designation / License</th><th>Basic</th><th>Joining → Transfer Hub</th><th>Remarks</th><th>Action</th></tr></thead>
+              <tbody id="transferBody"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- LETTER -->
-      <section id="tab-letter" class="tab-panel hidden space-y-4">
-        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 no-print">
-          <div class="flex items-center gap-3 flex-wrap">
-            <label class="text-sm font-semibold text-slate-700">Select Candidate:</label>
-            <select id="letter-select" onchange="generateLetter()" class="px-3 py-2 border rounded-lg text-sm bn-font min-w-[260px]"></select>
+      <!-- SALARY ID & DUES QUEUE -->
+      <section class="tab-panel" id="tab-driver-dues">
+        <div class="card">
+          <div class="card-header"><h2 data-i18n="duesTitle">Salary ID Assignment Queue &amp; HR Dues</h2><span class="badge warn" id="pendingIdBadge">0 Pending ID</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Source</th><th>Name</th><th>Role / Designation</th><th>Hub</th><th>Phone</th><th>Salary ID</th><th>Action</th></tr></thead>
+              <tbody id="salaryQueueBody"></tbody>
+            </table>
           </div>
-          <button onclick="printLetter()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2 rounded-lg text-sm shadow">Print / Save PDF</button>
         </div>
+      </section>
 
-        <div id="print-area" class="bg-white shadow-lg border border-slate-200 mx-auto max-w-[210mm] p-10 bn-font text-[14px] leading-relaxed text-slate-900">
-          <div class="border-b-2 border-emerald-700 pb-4 mb-6 flex items-center justify-between">
-            <div>
-              <h1 class="text-3xl font-bold text-emerald-700 tracking-tight">SteadFast <span class="text-slate-800 font-semibold">Courier Ltd.</span></h1>
-              <p class="text-xs text-slate-600 mt-0.5">ধানমন্ডি, ঢাকা-১২০৯ | ওয়েবসাইট: www.steadfast.com.bd</p>
+      <!-- JOINING LETTERS (BANGLA) -->
+      <section class="tab-panel" id="tab-outstation">
+        <div class="card">
+          <div class="card-header">
+            <h2 data-i18n="letterTitle">Bangla Joining Letter &amp; Rules (Driver / Helper)</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;" class="no-print">
+              <select id="letterCandidateSelect" onchange="renderLetterPreview()" style="max-width:300px;"></select>
+              <button type="button" class="btn primary sm" onclick="printLetterPreview()">Print / Save Letter</button>
             </div>
-            <div class="w-12 h-12 rounded-lg bg-emerald-700 text-white flex items-center justify-center font-bold text-xl">SF</div>
           </div>
-          <div id="letter-content"></div>
+          <div id="letterPreviewBox" style="background:#ffffff;color:#0f172a;border-radius:14px;padding:28px;border:1px solid #cbd5e1;font-family:var(--font-bn);line-height:1.7;"></div>
+        </div>
+      </section>
+
+      <!-- RBAC -->
+      <section class="tab-panel" id="tab-permissions">
+        <div class="card">
+          <div class="card-header"><h2 data-i18n="permMatrixTitle">User Permission Matrix (Admin RBAC)</h2><span class="badge">ADMIN ONLY</span></div>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="field"><label>Select User (Email / UUID List)</label><select id="rbacUserSelect" onchange="onSelectRbacUser()"><option value="">-- Load users or paste UUID below --</option></select></div>
+            <div class="field"><label>Target User Email (optional)</label><input id="rbacUserEmail" placeholder="e.g. staff@gmail.com" /></div>
+          </div>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="field"><label>Target User UUID</label><input id="rbacUserId" placeholder="e.g. e76432c9-4ff5-4d9b-bada-ccd5d9e88aa0" /></div>
+            <div class="field"><label>Role</label><select id="rbacRole"><option value="local">local</option><option value="user">user</option><option value="manager">manager</option><option value="admin">admin</option></select></div>
+          </div>
+          <div class="perm-matrix" id="permCheckboxes"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+            <button type="button" class="btn cyan" onclick="refreshRbacUserList()">Refresh User List</button>
+            <button type="button" class="btn primary" onclick="saveRbacPermissions()">Save User Permissions</button>
+            <button type="button" class="btn" onclick="loadRbacPermissions()">Load User Permissions</button>
+          </div>
         </div>
       </section>
 
       <!-- AUDIT LOG -->
-      <section id="tab-audit" class="tab-panel hidden">
-        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-          <div class="p-4 border-b border-slate-200 flex items-center justify-between">
-            <h3 class="font-bold text-slate-900">Audit & Activity Trail</h3>
-            <button id="clear-audit-btn" onclick="clearAudit()" class="text-xs bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg hidden">Clear Log</button>
+      <section class="tab-panel" id="tab-audit-log">
+        <div class="card">
+          <div class="card-header"><h2 data-i18n="auditTitle">Activity &amp; Audit Log</h2><span class="badge" id="auditBadge">0 Events</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>User</th><th>Action</th><th>Module</th><th>Detail</th><th>Action</th></tr></thead><tbody id="auditBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- SECURITY & BACKUP -->
+      <section class="tab-panel" id="tab-security-backup">
+        <div class="card">
+          <div class="card-header"><h2 data-i18n="secTitle">Security, Supabase Cloud &amp; Backup</h2><span class="badge danger" id="securityVaultBadge">LOCKED</span></div>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="field"><label>Supabase Project URL</label><input id="cfgUrl" /></div>
+            <div class="field"><label>Supabase Publishable / anon Key</label><input id="cfgKey" /></div>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-xs text-left">
-              <thead class="bg-slate-50 text-slate-600 uppercase border-b">
-                <tr>
-                  <th class="px-4 py-3">Time</th>
-                  <th class="px-4 py-3">User</th>
-                  <th class="px-4 py-3">Role</th>
-                  <th class="px-4 py-3">Action</th>
-                  <th class="px-4 py-3">Details</th>
-                </tr>
-              </thead>
-              <tbody id="audit-tbody" class="divide-y divide-slate-100"></tbody>
-            </table>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn primary" onclick="saveSupabaseConfig()">Save Config</button>
+            <button type="button" class="btn" onclick="resetSupabaseDefaults()">Reset Supabase Defaults</button>
+            <button type="button" class="btn cyan" onclick="syncCloudNow()">Sync to Cloud</button>
+            <button type="button" class="btn" onclick="exportJsonBackup()">Export JSON Backup</button>
+            <label class="btn" style="cursor:pointer;">Import JSON<input type="file" accept=".json" style="display:none;" onchange="importJsonBackup(event)" /></label>
+            <button type="button" class="btn danger" onclick="clearCurrentUserData()">Wipe My Data</button>
           </div>
         </div>
       </section>
 
-      <!-- PERMISSIONS & BACKUP -->
-      <section id="tab-permissions" class="tab-panel hidden space-y-6">
-        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-          <h2 class="text-lg font-bold text-slate-900 mb-3">Role-Based Permission Matrix</h2>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm border border-slate-200">
-              <thead class="bg-slate-50 text-slate-700">
-                <tr>
-                  <th class="p-3 border text-left">Capability</th>
-                  <th class="p-3 border text-center">Admin</th>
-                  <th class="p-3 border text-center">HR & Admin</th>
-                  <th class="p-3 border text-center">Head Office</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td class="p-3 border">Add / Edit Recruitment & Transfer</td><td class="p-3 border text-center text-emerald-600 font-bold">✓</td><td class="p-3 border text-center text-emerald-600 font-bold">✓</td><td class="p-3 border text-center text-red-500">✕</td></tr>
-                <tr><td class="p-3 border">Assign / Edit Salary ID</td><td class="p-3 border text-center text-emerald-600 font-bold">✓</td><td class="p-3 border text-center text-slate-400">View</td><td class="p-3 border text-center text-emerald-600 font-bold">✓</td></tr>
-                <tr><td class="p-3 border">Print Bangla Appointment Letters</td><td class="p-3 border text-center text-emerald-600 font-bold">✓</td><td class="p-3 border text-center text-emerald-600 font-bold">✓</td><td class="p-3 border text-center text-emerald-600 font-bold">✓</td></tr>
-                <tr><td class="p-3 border">Delete Records & Backup Restore</td><td class="p-3 border text-center text-emerald-600 font-bold">✓</td><td class="p-3 border text-center text-red-500">✕</td><td class="p-3 border text-center text-red-500">✕</td></tr>
-              </tbody>
-            </table>
-          </div>
+      <div class="print-signature-block">
+        <div class="sig-box">
+          <div><strong>Prepared By:</strong> <span id="sigPreparedName">-</span></div>
+          <div style="color:#475569;font-size:8.5pt;margin-top:2px;">Signature &amp; Date</div>
         </div>
-
-        <div id="backup-card" class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="sig-box">
+          <div><strong>Authorized Signature</strong></div>
+          <div style="color:#475569;font-size:8.5pt;margin-top:2px;">Head of HR &amp; Admin • Steadfast Courier Ltd.</div>
+        </div>
+      </div>
+      <footer class="site-footer">
+        <div class="footer-brand">
+          <div class="sf-logo-badge sm"><img src="185943_2.png" alt="Steadfast Courier Ltd. Logo" /></div>
           <div>
-            <h3 class="font-bold text-slate-900">JSON Backup & Restore</h3>
-            <p class="text-xs text-slate-500">Recruitment, Transfer, ebong Audit Log-er full snapshot export/import korun.</p>
-          </div>
-          <div class="flex gap-2">
-            <button onclick="exportJSON()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-4 py-2 rounded-lg">Export JSON</button>
-            <label class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-lg cursor-pointer">
-              Import JSON
-              <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
-            </label>
+            <p>© 2026 Steadfast Courier Ltd.</p>
+            <div class="footer-sub" data-i18n="footerSub">HR &amp; Admin Department • 8-Division Telemetry • Per-User Encrypted Vault</div>
           </div>
         </div>
-      </section>
+        <div class="footer-links">
+          <button type="button" class="footer-pill" onclick="switchTab('overview')" data-i18n="navOverview">Network Map</button>
+          <button type="button" class="footer-pill" onclick="switchTab('recruitment')" data-i18n="navRecruitment">Recruitment</button>
+          <button type="button" class="footer-pill" onclick="openReportExportModal('download')" data-i18n="downloadReportBtn">Download Report</button>
+          <button type="button" class="footer-pill" onclick="openManualModal()" data-i18n="manualBtn">User Manual</button>
+          <button type="button" class="footer-pill" onclick="openReportExportModal('print')" data-i18n="printPdf">A4 Print / PDF</button>
+        </div>
+        <div class="footer-credit">Developed By <a href="https://www.linkedin.com/in/md-abdur-rakib-shuvo-22451229b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">Md Shuvo</a></div>
+      </footer>
     </main>
   </div>
 
+  <!-- REPORT EXPORT MODAL -->
+  <div class="modal-backdrop" id="reportExportModal">
+    <div class="modal-card">
+      <div class="card-header">
+        <h2 id="exportModalTitle">Download / Print Section Report</h2>
+        <button type="button" class="btn sm" onclick="closeReportExportModal()">✕</button>
+      </div>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="field">
+          <label>Work Section</label>
+          <select id="expSectionSelect">
+            <option value="recruitment">Recruitment (Driver &amp; Helper)</option>
+            <option value="transfer_employees">Transfer Employee</option>
+            <option value="audit_logs">Activity &amp; Audit Log</option>
+            <option value="all">All Sections Combined</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Division Filter</label>
+          <select id="expDivisionSelect">
+            <option value="all">All 8 Divisions</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="field"><label>From Date</label><input id="expDateFrom" type="date" /></div>
+        <div class="field"><label>To Date</label><input id="expDateTo" type="date" /></div>
+      </div>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="field"><label>Prepared By (Name)</label><input id="expPreparedBy" placeholder="Auto-filled from logged-in officer" /></div>
+        <div class="field"><label>Authorized Signatory Title</label><input id="expAuthTitle" value="Authorized Signature — HR &amp; Admin Dept." /></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;">
+        <button type="button" class="btn" onclick="closeReportExportModal()">Cancel</button>
+        <button type="button" class="btn cyan" onclick="executeReportExport('html')">Download Formatted Report (.HTML)</button>
+        <button type="button" class="btn" onclick="executeReportExport('csv')">Download Section (.CSV)</button>
+        <button type="button" class="btn primary" onclick="executeReportExport('print')">Print / Save A4 PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANUAL MODAL -->
+  <div class="modal-backdrop" id="manualModal">
+    <div class="modal-card">
+      <div class="card-header"><h2 id="manualTitle">ইউজার ম্যানুয়াল</h2><button type="button" class="btn sm" onclick="closeManualModal()">✕</button></div>
+      <div id="manualBody" style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.7;"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:18px;"><button type="button" class="btn primary" onclick="closeManualModal()" data-i18n="manualGotIt">বুঝেছি, শুরু করুন</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toastBox"></div>
+
   <script>
-    const USERS = {
-      admin: { pass: 'admin123', name: 'MD Abdur Rakib Shuvo', role: 'Admin' },
-      hr: { pass: 'hr123', name: 'HR & Admin Officer', role: 'HR' },
-      headoffice: { pass: 'ho123', name: 'Head Office HR', role: 'HeadOffice' }
-    };
+    const ADMIN_UID = "e76432c9-4ff5-4d9b-bada-ccd5d9e88aa0";
+    const ADMIN_EMAIL = "shuvohr3309@gmail.com";
+    const DEFAULT_SB_URL = "https://gdnpkvrfmkwdiiphkqmg.supabase.co";
+    const DEFAULT_SB_KEY = "sb_publishable_6Cuia2r1KdEVqLcEyse3Mw_vz3mW0wA";
+    const PORTAL_REDIRECT_URL = "https://shuvohr3309-beep.github.io/Steadfast-Courier-Ltd/";
+    const PERSISTED_SESSION_KEY = "sf_persisted_session_v1";
+    const LOCAL_PERMS_KEY = "sf_local_user_perms_v1";
+    const THEME_STORAGE_KEY = "sf_theme";
+    const LOGO_ASSET_PATH = "185943_2.png";
+    const MAP_ASSET_PATH = "bd-map_2.svg";
+    const LOCK_MSG = "Locked for Admin / No Permission";
 
-    const KEYS = {
-      rec: 'sf_hr_portal_rec_v2',
-      tr: 'sf_hr_portal_tr_v2',
-      audit: 'sf_hr_portal_audit_v2'
-    };
-
-    let currentUser = null;
-
-    const seedRec = [
-      {
-        id: 101, role: 'Driver', joiningDate: '2026-12-26', hub: 'সাভার ওয়্যারহাউস',
-        name: 'মোঃ সুমন', father: 'মোঃ আমজাদ হোসেন', mother: 'জহুরা বেগম',
-        permAddr: 'গ্রাম: কহিলাতলী, ডাকঘর: জামির্ত্তা-১৮২২, থানা: সিংগাইর, জেলা: মানিকগঞ্জ',
-        presAddr: 'গ্রাম: কহিলাতলী, ডাকঘর: জামির্ত্তা-১৮২২, থানা: সিংগাইর, জেলা: মানিকগঞ্জ',
-        phone: '০১৮১১৯৬১৯৩৬', guardianPhone: '০১৯৩১১২৬৫৮১ (বাবা)', nid: '5086138319',
-        dob: '1988-12-10', exp: '১৭ বছর', edu: '৮ম', marital: 'বিবাহিত', ref: 'নাই',
-        salary: '১৫,০০০', salaryId: ''
-      }
+    const DIVISIONS = [
+      { id: "dhaka", en: "Dhaka", bn: "ঢাকা", x: 222, y: 318 },
+      { id: "chattogram", en: "Chattogram", bn: "চট্টগ্রাম", x: 344, y: 458 },
+      { id: "sylhet", en: "Sylhet", bn: "সিলেট", x: 356, y: 224 },
+      { id: "rajshahi", en: "Rajshahi", bn: "রাজশাহী", x: 112, y: 268 },
+      { id: "khulna", en: "Khulna", bn: "খুলনা", x: 138, y: 446 },
+      { id: "barishal", en: "Barishal", bn: "বরিশাল", x: 226, y: 484 },
+      { id: "rangpur", en: "Rangpur", bn: "রংপুর", x: 136, y: 122 },
+      { id: "mymensingh", en: "Mymensingh", bn: "ময়মনসিংহ", x: 242, y: 214 }
     ];
-
-    const seedTr = [
-      {
-        id: 201, date: '2025-12-06', name: 'Md Sumon', phone: '1952856339', salaryId: '',
-        nid: '3762279812', dob: '2003-01-01', desig: 'Driver', license: 'Light',
-        basic: '15000', joinHub: 'Savar Fleet Management', hub: 'Mirpur Warehouse', family: '', remarks: ''
+    const PERMISSION_KEYS = [
+      "incidents_read", "incidents_write", "police_bills_read", "police_bills_write",
+      "driver_dues_read", "driver_dues_write", "outstation_expenses_read", "outstation_expenses_write",
+      "audit_read", "manage_permissions", "security_backup"
+    ];
+    const DEFAULT_USER_PERMS = {
+      incidents_read: true, incidents_write: true, police_bills_read: true, police_bills_write: true,
+      driver_dues_read: true, driver_dues_write: true, outstation_expenses_read: true, outstation_expenses_write: true,
+      audit_read: true, manage_permissions: false, security_backup: false
+    };
+    const WRITE_PERM_MAP = {
+      recruitment: "incidents_write",
+      transfer_employees: "police_bills_write"
+    };
+    const TAB_PERM_MAP = {
+      "recruitment": "incidents_read",
+      "transfer": "police_bills_read",
+      "driver-dues": "driver_dues_read",
+      "outstation": "outstation_expenses_read",
+      "permissions": "manage_permissions",
+      "audit-log": "audit_read",
+      "security-backup": "security_backup"
+    };
+    const I18N = {
+      en: {
+        heroBadge: "ENTERPRISE TELEMETRY", heroSub: "HR & Admin Work Portal",
+        feat1Title: "Per-User Account Isolation", feat1Desc: "Every record is scoped to your authenticated user account and cloud-synced.",
+        feat2Title: "Admin-Controlled Permission Matrix", feat2Desc: "Granular read/write & Security/Backup toggles per user in RBAC.",
+        feat3Title: "Instant EN / BN Bilingual Engine", feat3Desc: "Defaults to English and switches seamlessly to Bangla anytime.",
+        heroFooter: "8 Divisions • Network Map Telemetry", authHeading: "Account Access", authCaption: "Create an account or sign in to continue",
+        createAccount: "Create Account", signIn: "Sign In", lblFullName: "Name", lblEmpId: "ID", lblDesignation: "Designation",
+        lblDept: "Department", lblDivision: "Primary Division", lblEmail: "Work / Gmail Address", lblPassword: "Password",
+        manualBtn: "User Manual", brandSub: "HR & Admin Enterprise", navCore: "Core Operations",
+        navOverview: "Network Map & Overview", navRecruitment: "Recruitment (Driver & Helper)", navTransfer: "Transfer Employee",
+        navDues: "Salary ID & Dues Queue", navOutstation: "Joining Letters (BN)", navGovernance: "Governance & Security",
+        navPermissions: "User Permissions (RBAC)", navAudit: "Activity & Audit Log", navSecurity: "Security & Backup",
+        openManual: "📖 User Manual", pageTitle: "HR & Admin Work Portal", themeBtn: "Theme", exportCsv: "CSV",
+        downloadReportBtn: "Download Report", printPdf: "Print / PDF (A4)", signOut: "Sign Out",
+        kpiReports: "Total Recruitment", kpiActive: "Pending Salary ID", kpiAssignedLbl: "Assigned",
+        kpiTransfers: "Employee Transfers", kpiVerified: "Hub Movement Ledger",
+        kpiExposure: "Basic Payroll Sum", kpiExposureSub: "Recruitment + Transfer Basic",
+        radarTitle: "Bangladesh 8-Division Network Map", highwayBadge: "HIGHWAY FLEET TELEMETRY",
+        highwayTitle: "Steadfast HR Fleet Onboarding & Hub Transfer Dispatch",
+        divSummaryTitle: "Division Telemetry Ledger", thDivision: "Division", thReports: "Recruits", thPolice: "Transfers",
+        thCost: "Pending ID", recFormTitle: "Recruitment — Driver & Helper Onboarding", transferTitle: "Transfer Employee Ledger",
+        duesTitle: "Salary ID Assignment Queue & HR Dues", letterTitle: "Bangla Joining Letter & Rules (Driver / Helper)",
+        perUserBadge: "Scoped to Your Account", permMatrixTitle: "User Permission Matrix (Admin RBAC)",
+        auditTitle: "Activity & Audit Log", secTitle: "Security, Supabase Cloud & Backup",
+        footerSub: "HR & Admin Department • 8-Division Telemetry • Per-User Encrypted Vault",
+        manualTitle: "স্টেডফাস্ট HR পোর্টাল — বাংলা ইউজার ম্যানুয়াল", manualGotIt: "বুঝেছি, শুরু করুন",
+        manualSteps: [
+          "১. অ্যাকাউন্ট তৈরি ও লগইন: আগের Auth/RBAC সিস্টেম অপরিবর্তিত রেখে আপনার নাম, আইডি, পদবি ও ইমেইল দিয়ে লগইন করুন।",
+          "২. রিক্রুটমেন্ট (ড্রাইভার ও হেল্পার): নতুন নিয়োগ এন্ট্রি, এডিট, ডিলিট ও বেতন আইডি (Salary ID) অ্যাসাইন করুন।",
+          "৩. ট্রান্সফার এমপ্লয়ি: Savar Fleet Management ডিফল্ট জয়েনিং হাবসহ ট্রান্সফার রেকর্ড ও CSV এক্সপোর্ট পরিচালনা করুন।",
+          "৪. বাংলা জয়েনিং লেটার: ড্রাইভার (১২–৩০ নিয়মাবলী) ও হেল্পার জয়েনিং লেটার প্রিভিউ ও প্রিন্ট করুন।",
+          "৫. সেকশনভিত্তিক রিপোর্ট ও ক্লাউড ব্যাকআপ: Download Report / Print PDF (A4) এবং JSON/Cloud Sync ব্যবহার করুন।"
+        ]
       },
-      {
-        id: 202, date: '2025-12-11', name: 'Sajib Akon', phone: '1885473806', salaryId: '45885',
-        nid: '3308325368', dob: '2003-03-05', desig: 'Driver', license: 'Light',
-        basic: '15000', joinHub: 'Savar Fleet Management', hub: 'Mirpur Warehouse', family: '', remarks: 'ID Assigned'
+      bn: {
+        heroBadge: "এন্টারপ্রাইজ টেলিমেট্রি", heroSub: "এইচআর ও অ্যাডমিন ওয়ার্ক পোর্টাল",
+        feat1Title: "ইউজারভিত্তিক নিরাপদ ডেটা", feat1Desc: "প্রতিটি রেকর্ড আপনার নিজস্ব অ্যাকাউন্টের সাথে আলাদাভাবে সংরক্ষিত ও সিঙ্ক হয়।",
+        feat2Title: "অ্যাডমিন পারমিশন কন্ট্রোল", feat2Desc: "কোন ইউজার কোন অপশন ব্যবহার করবে তা RBAC ম্যাট্রিক্স থেকে সেট করা যায়।",
+        feat3Title: "তাৎক্ষণিক EN / BN ভাষা পরিবর্তন", feat3Desc: "ডিফল্টভাবে ইংরেজি থাকে; যেকোনো সময় বাংলায় পরিবর্তন করা যায়।",
+        heroFooter: "৮ বিভাগ • নেটওয়ার্ক ম্যাপ টেলিমেট্রি", authHeading: "অ্যাকাউন্ট অ্যাক্সেস", authCaption: "নতুন অ্যাকাউন্ট খুলুন অথবা সাইন ইন করুন",
+        createAccount: "অ্যাকাউন্ট তৈরি করুন", signIn: "সাইন ইন", lblFullName: "নাম", lblEmpId: "আইডি", lblDesignation: "পদবি",
+        lblDept: "ডিপার্টমেন্ট", lblDivision: "মূল বিভাগ", lblEmail: "ইমেইল / জিমেইল", lblPassword: "পাসওয়ার্ড",
+        manualBtn: "ইউজার ম্যানুয়াল", brandSub: "এইচআর ও অ্যাডমিন", navCore: "মূল কার্যক্রম",
+        navOverview: "নেটওয়ার্ক ম্যাপ ও সারসংক্ষেপ", navRecruitment: "নিয়োগ (ড্রাইভার ও হেল্পার)", navTransfer: "ট্রান্সফার এমপ্লয়ি",
+        navDues: "স্যালারি আইডি কিউ", navOutstation: "জয়েনিং লেটার (বাংলা)", navGovernance: "গভর্নেন্স ও সিকিউরিটি",
+        navPermissions: "ইউজার পারমিশন (RBAC)", navAudit: "অ্যাক্টিভিটি ও অডিট লগ", navSecurity: "সিকিউরিটি ও ব্যাকআপ",
+        openManual: "📖 ইউজার ম্যানুয়াল", pageTitle: "এইচআর ও অ্যাডমিন ওয়ার্ক পোর্টাল", themeBtn: "থিম", exportCsv: "সিএসভি",
+        downloadReportBtn: "রিপোর্ট ডাউনলোড", printPdf: "প্রিন্ট / পিডিএফ (A4)", signOut: "সাইন আউট",
+        kpiReports: "মোট নিয়োগ", kpiActive: "পেন্ডিং স্যালারি আইডি", kpiAssignedLbl: "অ্যাসাইনড",
+        kpiTransfers: "ট্রান্সফার এমপ্লয়ি", kpiVerified: "হাব মুভমেন্ট লেজার",
+        kpiExposure: "মোট বেসিক বেতন", kpiExposureSub: "নিয়োগ + ট্রান্সফার বেসিক",
+        radarTitle: "বাংলাদেশ ৮ বিভাগের নেটওয়ার্ক ম্যাপ", highwayBadge: "হাইওয়ে ফ্লিট টেলিমেট্রি",
+        highwayTitle: "স্টেডফাস্ট এইচআর ফ্লিট অনবোর্ডিং ও হাব ট্রান্সফার ডিসপ্যাচ",
+        divSummaryTitle: "বিভাগভিত্তিক সারসংক্ষেপ", thDivision: "বিভাগ", thReports: "নিয়োগ", thPolice: "ট্রান্সফার",
+        thCost: "পেন্ডিং আইডি", recFormTitle: "নিয়োগ — ড্রাইভার ও হেল্পার এন্ট্রি", transferTitle: "ট্রান্সফার এমপ্লয়ি লেজার",
+        duesTitle: "স্যালারি আইডি অ্যাসাইনমেন্ট কিউ", letterTitle: "বাংলা জয়েনিং লেটার ও নিয়মাবলী",
+        perUserBadge: "আপনার অ্যাকাউন্টে সুরক্ষিত", permMatrixTitle: "ইউজার পারমিশন ম্যাট্রিক্স (Admin RBAC)",
+        auditTitle: "অ্যাক্টিভিটি ও অডিট লগ", secTitle: "সিকিউরিটি, সুপাবেজ ক্লাউড ও ব্যাকআপ",
+        footerSub: "এইচআর ও অ্যাডমিন ডিপার্টমেন্ট • ৮ বিভাগ টেলিমেট্রি • ইউজারভিত্তিক নিরাপদ ভল্ট",
+        manualTitle: "স্টেডফাস্ট HR পোর্টাল — বাংলা ইউজার ম্যানুয়াল", manualGotIt: "বুঝেছি, শুরু করুন",
+        manualSteps: [
+          "১. অ্যাকাউন্ট তৈরি ও লগইন: আগের Auth/RBAC সিস্টেম অপরিবর্তিত রেখে আপনার নাম, আইডি, পদবি ও ইমেইল দিয়ে লগইন করুন।",
+          "২. রিক্রুটমেন্ট (ড্রাইভার ও হেল্পার): নতুন নিয়োগ এন্ট্রি, এডিট, ডিলিট ও বেতন আইডি (Salary ID) অ্যাসাইন করুন।",
+          "৩. ট্রান্সফার এমপ্লয়ি: Savar Fleet Management ডিফল্ট জয়েনিং হাবসহ ট্রান্সফার রেকর্ড ও CSV এক্সপোর্ট পরিচালনা করুন।",
+          "৪. বাংলা জয়েনিং লেটার: ড্রাইভার (১২–৩০ নিয়মাবলী) ও হেল্পার জয়েনিং লেটার প্রিভিউ ও প্রিন্ট করুন।",
+          "৫. সেকশনভিত্তিক রিপোর্ট ও ক্লাউড ব্যাকআপ: Download Report / Print PDF (A4) এবং JSON/Cloud Sync ব্যবহার করুন।"
+        ]
       }
-    ];
+    };
 
-    function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
-    }
+    const $ = id => document.getElementById(id);
+    let sbClient = null, currentSession = null, currentUser = null, authMode = "signup", currentLang = localStorage.getItem("sf_lang") || "en", selectedDivision = null;
+    let rbacState = { role: "local", perms: { ...DEFAULT_USER_PERMS } };
+    let vault = { recruitment: [], transfer_employees: [], audit_logs: [] };
+    let manualSignOut = false, pendingExportMode = "print", sessionSyncSeq = 0;
 
-    function loadStore(key, fallback) {
+    const vaultKey = () => `sf_hr_enterprise_vault_v1_${currentUser?.id || "guest_session"}`;
+    const seedRecruitment = () => [{
+      id: "seed-rec-1", owner_id: currentUser?.id || "guest", role: "Driver", division: "dhaka",
+      joining_date: "2026-12-26", hub: "Savar Warehouse", name: "মোঃ সুমন",
+      father: "মোঃ আমজাদ হোসেন", mother: "জহুরা বেগম",
+      perm_addr: "গ্রাম: কহিলাতলী, ডাকঘর: জামির্ত্তা-১৮২২, থানা: সিংগাইর, জেলা: মানিকগঞ্জ",
+      pres_addr: "গ্রাম: কহিলাতলী, ডাকঘর: জামির্ত্তা-১৮২২, থানা: সিংগাইর, জেলা: মানিকগঞ্জ",
+      phone: "০১৮১১৯৬১৯৩৬", guardian_phone: "০১৯৩১১২৬৫৮১ (বাবা)", nid: "5086138319",
+      dob: "1988-12-10", exp: "১৭ বছর", edu: "৮ম", marital: "Married", ref: "নাই",
+      salary: 15000, salary_id: ""
+    }];
+    const seedTransfers = () => [{
+      id: "seed-tr-1", owner_id: currentUser?.id || "guest", division: "dhaka",
+      date: "2025-12-06", name: "Md Sumon", phone: "1952856339", salary_id: "",
+      nid: "3762279812", dob: "2003-01-01", desig: "Driver", license: "Light",
+      basic: 15000, join_hub: "Savar Fleet Management", hub: "Mirpur Warehouse", family: "", remarks: ""
+    }];
+
+    function loadVault() {
       try {
-        const raw = localStorage.getItem(key);
+        const raw = localStorage.getItem(vaultKey());
         if (!raw) {
-          localStorage.setItem(key, JSON.stringify(fallback));
-          return structuredClone(fallback);
+          vault = { recruitment: seedRecruitment(), transfer_employees: seedTransfers(), audit_logs: [] };
+          return;
         }
-        return JSON.parse(raw);
+        vault = Object.assign({ recruitment: [], transfer_employees: [], audit_logs: [] }, JSON.parse(raw || "{}"));
       } catch {
-        return structuredClone(fallback);
+        vault = { recruitment: seedRecruitment(), transfer_employees: seedTransfers(), audit_logs: [] };
       }
     }
+    const saveVault = () => localStorage.setItem(vaultKey(), JSON.stringify(vault));
+    const showToast = msg => { const el = $("toastBox"); el.textContent = msg; el.classList.add("show"); clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove("show"), 3600); };
+    const divLabel = idOrName => { const d = DIVISIONS.find(x => x.id === idOrName || x.en === idOrName || x.bn === idOrName); return d ? (currentLang === "bn" ? d.bn : d.en) : (idOrName || "-"); };
 
-    function saveStore(key, val) {
-      localStorage.setItem(key, JSON.stringify(val));
-      updateStats();
+    function computeLocalUid(email) {
+      const em = String(email || "").trim().toLowerCase();
+      if (!em) return "";
+      if (em === ADMIN_EMAIL) return ADMIN_UID;
+      return "local_" + btoa(unescape(encodeURIComponent(em))).replace(/[^a-zA-Z0-9]/g, "").slice(0, 16);
     }
-
-    function logAudit(action, details) {
-      const logs = loadStore(KEYS.audit, []);
-      logs.unshift({
-        time: new Date().toLocaleString('en-GB'),
-        user: currentUser?.name || 'System',
-        role: currentUser?.role || 'System',
-        action,
-        details
+    const getLocalPermsMap = () => { try { return JSON.parse(localStorage.getItem(LOCAL_PERMS_KEY) || "{}"); } catch { return {}; } };
+    const saveLocalPermsMap = map => localStorage.setItem(LOCAL_PERMS_KEY, JSON.stringify(map || {}));
+    function normalizePermObject(rawPerms, fallbackDefault = false) {
+      const out = {};
+      PERMISSION_KEYS.forEach(k => {
+        out[k] = (rawPerms && Object.prototype.hasOwnProperty.call(rawPerms, k)) ? Boolean(rawPerms[k]) : (fallbackDefault ? Boolean(DEFAULT_USER_PERMS[k]) : false);
       });
-      saveStore(KEYS.audit, logs.slice(0, 300));
-      renderAudit();
+      return out;
     }
-
-    document.getElementById('login-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const u = document.getElementById('login-user').value.trim().toLowerCase();
-      const p = document.getElementById('login-pass').value;
-      if (USERS[u] && USERS[u].pass === p) {
-        currentUser = { username: u, ...USERS[u] };
-        document.getElementById('login-screen').classList.add('hidden');
-        document.getElementById('app-shell').classList.remove('hidden');
-        document.getElementById('nav-user-name').textContent = currentUser.name;
-        document.getElementById('nav-user-role').textContent = currentUser.role;
-        applyPermissions();
-        updateStats();
-        renderRecruitmentTable();
-        renderTransferTable();
-        renderAudit();
-        populateLetterDropdown();
-        logAudit('LOGIN', `Signed in as ${currentUser.role}`);
-      } else {
-        const err = document.getElementById('login-error');
-        err.textContent = 'Invalid username or password!';
-        err.classList.remove('hidden');
+    function findLocalSavedPerm(uid, email) {
+      const map = getLocalPermsMap();
+      const normUid = String(uid || "").trim();
+      const normEmail = String(email || "").trim().toLowerCase();
+      if (normUid && map[normUid]) return map[normUid];
+      if (normEmail && map[normEmail]) return map[normEmail];
+      const derivedUid = computeLocalUid(normEmail);
+      if (derivedUid && map[derivedUid]) return map[derivedUid];
+      for (const [k, val] of Object.entries(map)) {
+        if (normEmail && String(val?.email || "").trim().toLowerCase() === normEmail) return val;
+        if (normUid && String(k).toLowerCase() === normUid.toLowerCase()) return val;
       }
-    });
-
-    function logout() {
-      if (currentUser) logAudit('LOGOUT', `Signed out (${currentUser.role})`);
-      currentUser = null;
-      document.getElementById('app-shell').classList.add('hidden');
-      document.getElementById('login-screen').classList.remove('hidden');
-      document.getElementById('login-form').reset();
+      return null;
     }
-
-    function applyPermissions() {
-      const canEdit = currentUser.role === 'Admin' || currentUser.role === 'HR';
-      const isAdmin = currentUser.role === 'Admin';
-      document.getElementById('rec-form-card').classList.toggle('hidden', !canEdit);
-      document.getElementById('tr-form-card').classList.toggle('hidden', !canEdit);
-      document.getElementById('clear-audit-btn').classList.toggle('hidden', !isAdmin);
-      document.getElementById('backup-card').classList.toggle('hidden', !isAdmin);
+    function getLocalUsersList() {
+      try {
+        const users = JSON.parse(localStorage.getItem("sf_local_users") || "{}");
+        return Object.values(users).map(u => {
+          const email = String(u.email || "").trim().toLowerCase();
+          const uid = computeLocalUid(email);
+          const saved = findLocalSavedPerm(uid, email);
+          return { user_id: uid, email, role: saved?.role || (email === ADMIN_EMAIL ? "admin" : "local"), permissions: saved?.permissions ? normalizePermObject(saved.permissions, false) : { ...DEFAULT_USER_PERMS }, is_local: true };
+        });
+      } catch { return []; }
     }
-
-    function switchTab(tab) {
-      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
-      document.getElementById('tab-' + tab).classList.remove('hidden');
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        const active = btn.dataset.tab === tab;
-        btn.classList.toggle('border-emerald-600', active);
-        btn.classList.toggle('text-emerald-700', active);
-        btn.classList.toggle('font-semibold', active);
-        btn.classList.toggle('border-transparent', !active);
-        btn.classList.toggle('text-slate-600', !active);
+    function applyTheme(theme) {
+      const normalized = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", normalized);
+      try { localStorage.setItem(THEME_STORAGE_KEY, normalized); } catch {}
+      const btn = $("themeToggleBtn");
+      if (btn) btn.textContent = currentLang === "bn" ? (normalized === "light" ? "ডার্ক মোড" : "লাইট মোড") : (normalized === "light" ? "Dark Mode" : "Light Mode");
+    }
+    function initTheme() { let saved = "dark"; try { saved = localStorage.getItem(THEME_STORAGE_KEY) || "dark"; } catch {} applyTheme(saved); }
+    function savePersistedSession(session) { try { if (!session?.user) return; localStorage.setItem(PERSISTED_SESSION_KEY, JSON.stringify({ access_token: session.access_token || "", refresh_token: session.refresh_token || "", user: session.user, saved_at: Date.now() })); } catch {} }
+    function loadPersistedSession() { try { const p = JSON.parse(localStorage.getItem(PERSISTED_SESSION_KEY) || "null"); return p?.user ? p : null; } catch { return null; } }
+    function clearPersistedSession() { try { localStorage.removeItem(PERSISTED_SESSION_KEY); } catch {} }
+    function normalizeSbUrl(u) { const c = String(u || DEFAULT_SB_URL).trim().replace(/\/+$/, ""); return c.startsWith("https://") && c.includes(".supabase.co") ? c : DEFAULT_SB_URL; }
+    const isLegacyJwt = k => typeof k === "string" && k.trim().startsWith("eyJ");
+    function getActiveAccessToken() {
+      if (currentSession?.access_token) return currentSession.access_token;
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || "";
+        if (k.includes("auth-token")) {
+          try { const v = JSON.parse(localStorage.getItem(k) || "null"); if (v?.access_token) return v.access_token; } catch {}
+        }
+      }
+      return "";
+    }
+    async function restSelectUserRoles() {
+      const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
+      const key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
+      const token = getActiveAccessToken() || key;
+      const res = await fetch(`${url}/rest/v1/user_roles?select=user_id,email,role,permissions&order=role.asc`, { headers: { apikey: key, Authorization: `Bearer ${token}`, Accept: "application/json" } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    }
+    function setLanguage(lang) {
+      currentLang = lang === "bn" ? "bn" : "en";
+      localStorage.setItem("sf_lang", currentLang);
+      document.documentElement.setAttribute("data-lang", currentLang);
+      document.documentElement.setAttribute("lang", currentLang);
+      document.querySelectorAll("[data-lang-btn]").forEach(b => b.classList.toggle("active", b.dataset.langBtn === currentLang));
+      const dict = I18N[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (dict[k]) el.textContent = dict[k]; });
+      applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
+      populateDivisionSelects(); updateOfficerIdentityDisplay(); renderRadar(); renderTables(); renderLetterPreview();
+    }
+    function toggleTheme() { const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"; applyTheme(next); showToast(`Theme: ${next.toUpperCase()}`); }
+    function populateDivisionSelects() {
+      ["regDivision", "recDivision", "trDivision"].forEach(id => {
+        const s = $(id); if (!s) return;
+        const prev = s.value;
+        s.innerHTML = DIVISIONS.map(d => `<option value="${d.id}">${currentLang === "bn" ? d.bn : d.en}</option>`).join("");
+        if (prev) s.value = prev;
       });
-      if (tab === 'letter') {
-        populateLetterDropdown();
-        generateLetter();
+      const expDiv = $("expDivisionSelect");
+      if (expDiv) {
+        const prev = expDiv.value || "all";
+        expDiv.innerHTML = `<option value="all">${currentLang === "bn" ? "সব ৮ বিভাগ" : "All 8 Divisions"}</option>` + DIVISIONS.map(d => `<option value="${d.id}">${currentLang === "bn" ? d.bn : d.en}</option>`).join("");
+        expDiv.value = prev;
       }
     }
-
-    function updateStats() {
-      const rec = loadStore(KEYS.rec, seedRec);
-      const tr = loadStore(KEYS.tr, seedTr);
-      const audit = loadStore(KEYS.audit, []);
-      document.getElementById('stat-rec-total').textContent = rec.length;
-      document.getElementById('stat-rec-pending').textContent = rec.filter(r => !r.salaryId).length;
-      document.getElementById('stat-tr-total').textContent = tr.length;
-      document.getElementById('stat-tr-pending').textContent = tr.filter(t => !t.salaryId).length;
-      document.getElementById('stat-audit-total').textContent = audit.length;
+    function switchAuthMode(mode) {
+      authMode = mode;
+      $("authTabSignup").classList.toggle("active", mode === "signup");
+      $("authTabSignin").classList.toggle("active", mode === "signin");
+      $("signupFields").style.display = mode === "signup" ? "block" : "none";
+      $("authSubmitBtn").textContent = I18N[currentLang][mode === "signup" ? "createAccount" : "signIn"];
+      $("authStatusMsg").textContent = "";
+    }
+    function initSupabase() {
+      try {
+        const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
+        const key = (localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
+        localStorage.setItem("sf_sb_url", url); localStorage.setItem("sf_sb_key", key);
+        $("cfgUrl").value = url; $("cfgKey").value = key;
+        if (!window.supabase) { $("authStatusMsg").textContent = "Supabase CDN blocked/offline. Local fallback ready."; return; }
+        sbClient = window.supabase.createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "implicit" } });
+        const cached = !manualSignOut ? loadPersistedSession() : null;
+        if (cached?.user) onSessionChanged(cached, { fromCache: true });
+        sbClient.auth.getSession().then(({ data }) => {
+          if (data?.session?.user) { manualSignOut = false; onSessionChanged(data.session); }
+        }).catch(() => {});
+        sbClient.auth.onAuthStateChange((event, s) => {
+          if (event === "SIGNED_OUT" && manualSignOut) return onSessionChanged(null);
+          if (s?.user) { manualSignOut = false; onSessionChanged(s); }
+        });
+      } catch (err) { $("authStatusMsg").textContent = err.message; }
+    }
+    async function fallbackLocalAuth(email, password, profile) {
+      const users = JSON.parse(localStorage.getItem("sf_local_users") || "{}");
+      const key = email.trim().toLowerCase();
+      const uid = computeLocalUid(key);
+      if (authMode === "signup") {
+        users[key] = { email: key, password, profile };
+        localStorage.setItem("sf_local_users", JSON.stringify(users));
+        localStorage.setItem("sf_profile_meta", JSON.stringify(profile || {}));
+        manualSignOut = false;
+        await onSessionChanged({ access_token: "", user: { id: uid, email: key, user_metadata: profile || {} } });
+        return true;
+      }
+      const found = users[key];
+      if (found && found.password === password) {
+        localStorage.setItem("sf_profile_meta", JSON.stringify(found.profile || {}));
+        manualSignOut = false;
+        await onSessionChanged({ access_token: "", user: { id: uid, email: key, user_metadata: found.profile || {} } });
+        return true;
+      }
+      return false;
+    }
+    async function onSessionChanged(sessionOrUser, opts = {}) {
+      const mySeq = ++sessionSyncSeq;
+      const session = sessionOrUser && "user" in sessionOrUser ? sessionOrUser : (sessionOrUser ? { user: sessionOrUser } : null);
+      currentSession = session; currentUser = session?.user || null;
+      if (currentUser && !opts.fromCache) savePersistedSession(session);
+      $("authGate").classList.toggle("hidden", Boolean(currentUser));
+      const isLocal = !currentUser || String(currentUser.id || "").startsWith("local_") || (!currentSession?.access_token && !isLegacyJwt(localStorage.getItem("sf_sb_key") || ""));
+      $("syncIndicator").textContent = isLocal ? "LOCAL" : "CLOUD";
+      loadVault();
+      await resolvePermissions();
+      if (mySeq !== sessionSyncSeq) return;
+      updateOfficerIdentityDisplay();
+      renderAll();
+    }
+    function getOfficerIdentity() {
+      const meta = JSON.parse(localStorage.getItem("sf_profile_meta") || "{}");
+      const users = JSON.parse(localStorage.getItem("sf_local_users") || "{}");
+      const emailKey = (currentUser?.email || "").trim().toLowerCase();
+      const localProfile = users[emailKey]?.profile || {};
+      const um = currentUser?.user_metadata || {};
+      return {
+        name: um.full_name || localProfile.full_name || meta.full_name || currentUser?.email || (currentLang === "bn" ? "সাইন ইন হয়নি" : "Not Signed In"),
+        desig: um.designation || localProfile.designation || meta.designation || (currentLang === "bn" ? "এইচআর ও অ্যাডমিন এক্সিকিউটিভ" : "HR & Admin Executive"),
+        empId: um.employee_id || localProfile.employee_id || meta.employee_id || "N/A",
+        dept: um.department || localProfile.department || meta.department || (currentLang === "bn" ? "এইচআর ও অ্যাডমিন ডিপার্টমেন্ট" : "HR & Admin Department")
+      };
+    }
+    function updateOfficerIdentityDisplay() {
+      const idn = getOfficerIdentity();
+      $("stripName").textContent = idn.name; $("stripDesignation").textContent = idn.desig; $("stripId").textContent = idn.empId; $("stripDept").textContent = idn.dept;
+      $("printOfficerName").textContent = idn.name; $("printOfficerDesig").textContent = idn.desig; $("printOfficerId").textContent = idn.empId; $("printOfficerDept").textContent = idn.dept;
+      if ($("sigPreparedName")) $("sigPreparedName").textContent = idn.name;
+    }
+    async function submitAuth() {
+      const email = $("authEmail").value.trim().toLowerCase(), password = $("authPassword").value;
+      if (!email || password.length < 6) { $("authStatusMsg").textContent = "Enter valid email and password (min 6 chars)."; return showToast("Enter valid email and password."); }
+      const profile = { full_name: $("regFullName").value.trim(), employee_id: $("regEmpId").value.trim(), designation: $("regDesignation").value.trim(), division: $("regDivision").value, department: "HR & Admin Department" };
+      if (sbClient) {
+        const res = authMode === "signup"
+          ? await sbClient.auth.signUp({ email, password, options: { data: profile, emailRedirectTo: PORTAL_REDIRECT_URL } })
+          : await sbClient.auth.signInWithPassword({ email, password });
+        if (!res.error) {
+          localStorage.setItem("sf_profile_meta", JSON.stringify(profile));
+          manualSignOut = false;
+          await onSessionChanged(res.data?.session || { access_token: "", user: { ...res.data.user, user_metadata: { ...(res.data.user?.user_metadata || {}), ...profile } } });
+          $("authStatusMsg").textContent = "";
+          showToast(authMode === "signup" ? "Account created!" : "Signed in successfully.");
+          return;
+        }
+      }
+      const ok = await fallbackLocalAuth(email, password, profile);
+      if (!ok) { $("authStatusMsg").textContent = "Invalid credentials."; return showToast("Invalid credentials."); }
+      showToast("Signed in (local vault).");
+    }
+    async function signOutUser() {
+      manualSignOut = true; clearPersistedSession();
+      if (sbClient) await sbClient.auth.signOut().catch(() => {});
+      currentSession = null; currentUser = null;
+      rbacState = { role: "local", perms: { ...DEFAULT_USER_PERMS } };
+      $("syncIndicator").textContent = "LOCAL";
+      updateOfficerIdentityDisplay();
+      $("authGate").classList.remove("hidden");
+      showToast("Signed out.");
+    }
+    function applyNavLockIndicators() {
+      document.querySelectorAll(".nav-btn[data-perm]").forEach(btn => {
+        const ok = Boolean(currentUser && rbacState.perms[btn.dataset.perm]);
+        btn.classList.toggle("locked-perm", !ok);
+        let tag = btn.querySelector(".perm-lock-tag");
+        if (!ok && !tag) { tag = document.createElement("span"); tag.className = "perm-lock-tag"; tag.style.cssText = "font-size:10px;margin-left:auto;"; tag.textContent = "🔒"; btn.appendChild(tag); }
+        else if (ok && tag) tag.remove();
+      });
+    }
+    async function resolvePermissions() {
+      let role = "local", perms = { ...DEFAULT_USER_PERMS };
+      const email = (currentUser?.email || "").trim().toLowerCase();
+      const uid = String(currentUser?.id || "");
+      if (currentUser && (uid === ADMIN_UID || email === ADMIN_EMAIL)) {
+        role = "admin"; perms = Object.fromEntries(PERMISSION_KEYS.map(k => [k, true]));
+      } else if (currentUser) {
+        const localSaved = findLocalSavedPerm(uid, email);
+        if (localSaved) { role = localSaved.role || "local"; perms = role === "admin" ? Object.fromEntries(PERMISSION_KEYS.map(k => [k, true])) : normalizePermObject(localSaved.permissions, false); }
+      }
+      rbacState = { role, perms };
+      const idn = getOfficerIdentity();
+      $("sidebarRoleBadge").textContent = role.toUpperCase();
+      $("sidebarUserInfo").textContent = currentUser ? `${idn.name}${idn.empId !== "N/A" ? " • " + idn.empId : ""}` : "Not signed in";
+      const canSec = Boolean(currentUser && perms.security_backup);
+      $("navSecurityLock").textContent = canSec ? "🔓" : "🔒";
+      $("securityVaultBadge").textContent = canSec ? "CLOUD OK" : "LOCKED";
+      $("securityVaultBadge").classList.toggle("danger", !canSec);
+      document.querySelectorAll("[data-perm]").forEach(el => {
+        if (el.classList.contains("nav-btn")) return;
+        const ok = Boolean(currentUser && perms[el.dataset.perm]);
+        el.style.display = ok ? "" : "none";
+        if ("disabled" in el) el.disabled = !ok;
+      });
+      applyNavLockIndicators();
+    }
+    function buildPermissionCheckboxes() { $("permCheckboxes").innerHTML = PERMISSION_KEYS.map(k => `<label class="perm-item"><span>${k}</span><input type="checkbox" id="perm_${k}" ${DEFAULT_USER_PERMS[k] ? "checked" : ""} /></label>`).join(""); }
+    function populateRbacSelect(rows) {
+      const merged = [...(rows || []), ...getLocalUsersList()];
+      $("rbacUserSelect").innerHTML = `<option value="">-- Select a user (${merged.length}) --</option>` + merged.map(u => `<option value="${u.user_id}" data-email="${u.email || ""}">${u.email || u.user_id} [${u.role || "local"}]</option>`).join("");
+    }
+    async function refreshRbacUserList() { let rows = []; if (sbClient) { try { rows = await restSelectUserRoles(); } catch {} } populateRbacSelect(rows); showToast("User list refreshed."); }
+    function onSelectRbacUser() { const s = $("rbacUserSelect"); if (!s.value) return; $("rbacUserId").value = s.value; $("rbacUserEmail").value = s.options[s.selectedIndex]?.dataset?.email || ""; loadRbacPermissions(); }
+    async function loadRbacPermissions() {
+      const saved = findLocalSavedPerm($("rbacUserId").value.trim(), $("rbacUserEmail").value.trim().toLowerCase());
+      $("rbacRole").value = saved?.role || "local";
+      const p = saved?.permissions ? normalizePermObject(saved.permissions, false) : DEFAULT_USER_PERMS;
+      PERMISSION_KEYS.forEach(k => { const cb = $(`perm_${k}`); if (cb) cb.checked = Boolean(p[k]); });
+      showToast("Permissions loaded.");
+    }
+    async function saveRbacPermissions() {
+      if (!rbacState.perms.manage_permissions) return showToast(LOCK_MSG);
+      let uid = $("rbacUserId").value.trim(); const em = $("rbacUserEmail").value.trim().toLowerCase();
+      if (!uid && !em) return showToast("Enter target UUID or email.");
+      if (!uid) uid = computeLocalUid(em);
+      const permissions = Object.fromEntries(PERMISSION_KEYS.map(k => [k, Boolean($(`perm_${k}`)?.checked)]));
+      const role = $("rbacRole").value;
+      const map = getLocalPermsMap();
+      const entry = { role, permissions, email: em, updated_at: Date.now() };
+      map[uid] = entry; if (em) map[em] = entry;
+      saveLocalPermsMap(map);
+      appendAudit("RBAC_UPDATE", "permissions", `Updated ${em || uid} (${role})`);
+      saveVault(); await resolvePermissions(); renderAll(); showToast("Permissions saved.");
+    }
+    function appendAudit(action, moduleName, detail) {
+      vault.audit_logs.unshift({ id: crypto.randomUUID(), time: new Date().toISOString(), user: currentUser?.email || "local", action, module: moduleName, detail });
+      if (vault.audit_logs.length > 300) vault.audit_logs.length = 300;
     }
 
     // Recruitment CRUD
-    document.getElementById('rec-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const data = loadStore(KEYS.rec, seedRec);
-      const editId = Number(document.getElementById('rec-edit-id').value);
-      const payload = {
-        role: document.getElementById('rec-role').value,
-        joiningDate: document.getElementById('rec-joining-date').value,
-        hub: document.getElementById('rec-hub').value,
-        name: document.getElementById('rec-name').value,
-        father: document.getElementById('rec-father').value,
-        mother: document.getElementById('rec-mother').value,
-        permAddr: document.getElementById('rec-perm-addr').value,
-        presAddr: document.getElementById('rec-pres-addr').value,
-        phone: document.getElementById('rec-phone').value,
-        guardianPhone: document.getElementById('rec-guardian-phone').value,
-        nid: document.getElementById('rec-nid').value,
-        dob: document.getElementById('rec-dob').value,
-        exp: document.getElementById('rec-exp').value || 'নাই',
-        edu: document.getElementById('rec-edu').value,
-        marital: document.getElementById('rec-marital').value,
-        ref: document.getElementById('rec-ref').value || 'নাই',
-        salary: document.getElementById('rec-salary').value || 'আলোচনা সাপেক্ষে'
+    function saveRecruitment() {
+      if (!currentUser) return showToast("Sign in first.");
+      if (!rbacState.perms.incidents_write) return showToast(LOCK_MSG);
+      const editId = $("recEditId").value;
+      const rec = {
+        id: editId || crypto.randomUUID(), owner_id: currentUser.id,
+        role: $("recRole").value, division: $("recDivision").value,
+        joining_date: $("recJoiningDate").value || new Date().toISOString().slice(0, 10),
+        hub: $("recHub").value.trim() || "Savar Warehouse",
+        name: $("recName").value.trim(), father: $("recFather").value.trim(), mother: $("recMother").value.trim(),
+        phone: $("recPhone").value.trim(), guardian_phone: $("recGuardianPhone").value.trim(),
+        nid: $("recNid").value.trim(), dob: $("recDob").value, edu: $("recEdu").value.trim(),
+        exp: $("recExp").value.trim() || "N/A", marital: $("recMarital").value, ref: $("recRef").value.trim() || "N/A",
+        salary: Number($("recSalary").value || 0), perm_addr: $("recPermAddr").value.trim(), pres_addr: $("recPresAddr").value.trim(),
+        salary_id: editId ? (vault.recruitment.find(x => x.id === editId)?.salary_id || "") : ""
       };
+      if (!rec.name && !rec.phone) return showToast("Enter candidate name or phone.");
       if (editId) {
-        const idx = data.findIndex(r => r.id === editId);
-        if (idx !== -1) {
-          data[idx] = { ...data[idx], ...payload };
-          saveStore(KEYS.rec, data);
-          logAudit('REC_UPDATE', `Updated ${payload.role}: ${payload.name}`);
-          toast('Recruitment record updated');
-        }
-        cancelRecEdit();
+        const idx = vault.recruitment.findIndex(x => x.id === editId);
+        if (idx !== -1) vault.recruitment[idx] = rec;
+        appendAudit("UPDATE", "recruitment", `${rec.role}: ${rec.name}`);
+        cancelRecruitmentEdit();
       } else {
-        data.unshift({ id: Date.now(), salaryId: '', ...payload });
-        saveStore(KEYS.rec, data);
-        logAudit('REC_CREATE', `Added ${payload.role}: ${payload.name}`);
-        toast('Recruitment entry saved');
-        e.target.reset();
+        vault.recruitment.unshift(rec);
+        appendAudit("CREATE", "recruitment", `${rec.role}: ${rec.name}`);
+        ["recHub", "recName", "recFather", "recMother", "recPhone", "recGuardianPhone", "recNid", "recEdu", "recExp", "recRef", "recSalary", "recPermAddr", "recPresAddr"].forEach(id => $(id).value = "");
       }
-      renderRecruitmentTable();
-      populateLetterDropdown();
-    });
-
-    function editRec(id) {
-      const r = loadStore(KEYS.rec, seedRec).find(x => x.id === id);
-      if (!r) return;
-      document.getElementById('rec-edit-id').value = r.id;
-      document.getElementById('rec-role').value = r.role;
-      document.getElementById('rec-joining-date').value = r.joiningDate;
-      document.getElementById('rec-hub').value = r.hub;
-      document.getElementById('rec-name').value = r.name;
-      document.getElementById('rec-father').value = r.father;
-      document.getElementById('rec-mother').value = r.mother;
-      document.getElementById('rec-perm-addr').value = r.permAddr;
-      document.getElementById('rec-pres-addr').value = r.presAddr;
-      document.getElementById('rec-phone').value = r.phone;
-      document.getElementById('rec-guardian-phone').value = r.guardianPhone;
-      document.getElementById('rec-nid').value = r.nid;
-      document.getElementById('rec-dob').value = r.dob;
-      document.getElementById('rec-exp').value = r.exp;
-      document.getElementById('rec-edu').value = r.edu;
-      document.getElementById('rec-marital').value = r.marital;
-      document.getElementById('rec-ref').value = r.ref;
-      document.getElementById('rec-salary').value = r.salary;
-      document.getElementById('rec-form-title').textContent = `Edit Recruitment — ${r.name}`;
-      document.getElementById('rec-submit-btn').textContent = 'Update Recruitment';
-      document.getElementById('rec-cancel-edit').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      saveVault(); renderAll(); showToast("Recruitment saved.");
     }
-
-    function cancelRecEdit() {
-      document.getElementById('rec-form').reset();
-      document.getElementById('rec-edit-id').value = '';
-      document.getElementById('rec-form-title').textContent = 'নতুন নিয়োগ এন্ট্রি (Driver & Helper)';
-      document.getElementById('rec-submit-btn').textContent = 'Save Recruitment Entry';
-      document.getElementById('rec-cancel-edit').classList.add('hidden');
+    function editRecruitment(id) {
+      const r = vault.recruitment.find(x => x.id === id); if (!r) return;
+      $("recEditId").value = r.id; $("recRole").value = r.role; $("recDivision").value = r.division;
+      $("recJoiningDate").value = r.joining_date; $("recHub").value = r.hub; $("recName").value = r.name;
+      $("recFather").value = r.father; $("recMother").value = r.mother; $("recPhone").value = r.phone;
+      $("recGuardianPhone").value = r.guardian_phone; $("recNid").value = r.nid; $("recDob").value = r.dob;
+      $("recEdu").value = r.edu; $("recExp").value = r.exp; $("recMarital").value = r.marital;
+      $("recRef").value = r.ref; $("recSalary").value = r.salary; $("recPermAddr").value = r.perm_addr; $("recPresAddr").value = r.pres_addr;
+      $("recSubmitBtn").textContent = "Update Recruitment"; $("recCancelEditBtn").style.display = "inline-flex";
+      switchTab("recruitment");
     }
-
-    function renderRecruitmentTable() {
-      const q = (document.getElementById('rec-search')?.value || '').toLowerCase();
-      const status = document.getElementById('rec-status-filter')?.value || 'ALL';
-      const canAssign = currentUser?.role === 'Admin' || currentUser?.role === 'HeadOffice';
-      const canEdit = currentUser?.role === 'Admin' || currentUser?.role === 'HR';
-      const canDelete = currentUser?.role === 'Admin';
-      const rows = loadStore(KEYS.rec, seedRec).filter(r => {
-        const matchQ = (r.name + r.phone + r.nid + r.hub + r.salaryId).toLowerCase().includes(q);
-        const matchS = status === 'ALL' || (status === 'PENDING' ? !r.salaryId : !!r.salaryId);
-        return matchQ && matchS;
-      });
-      document.getElementById('rec-tbody').innerHTML = rows.map((r, i) => `
-        <tr class="hover:bg-slate-50">
-          <td class="px-4 py-3">${i + 1}</td>
-          <td class="px-4 py-3"><span class="px-2 py-0.5 rounded text-xs font-semibold ${r.role === 'Driver' ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-purple-700'}">${r.role}</span></td>
-          <td class="px-4 py-3">${r.joiningDate}</td>
-          <td class="px-4 py-3 font-medium">${r.name}</td>
-          <td class="px-4 py-3">${r.phone}</td>
-          <td class="px-4 py-3">${r.nid}</td>
-          <td class="px-4 py-3">${r.hub}</td>
-          <td class="px-4 py-3">${r.salaryId ? `<span class="font-bold text-emerald-700">${r.salaryId}</span>` : `<span class="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded">Pending</span>`}</td>
-          <td class="px-4 py-3 text-right space-x-1 whitespace-nowrap">
-            ${canAssign ? `<button onclick="assignRecId(${r.id})" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-2.5 py-1 rounded">Assign ID</button>` : ''}
-            ${canEdit ? `<button onclick="editRec(${r.id})" class="bg-sky-600 hover:bg-sky-700 text-white text-xs px-2.5 py-1 rounded">Edit</button>` : ''}
-            <button onclick="openLetterFor(${r.id})" class="bg-slate-800 hover:bg-slate-700 text-white text-xs px-2.5 py-1 rounded">Letter</button>
-            ${canDelete ? `<button onclick="deleteRec(${r.id})" class="bg-red-600 hover:bg-red-700 text-white text-xs px-2.5 py-1 rounded">Del</button>` : ''}
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function assignRecId(id) {
-      const data = loadStore(KEYS.rec, seedRec);
-      const item = data.find(r => r.id === id);
-      if (!item) return;
-      const val = prompt(`Assign Salary ID for ${item.name} (${item.role}):`, item.salaryId || '');
-      if (val !== null) {
-        item.salaryId = val.trim();
-        saveStore(KEYS.rec, data);
-        logAudit('ASSIGN_ID_REC', `${item.name} → Salary ID: ${item.salaryId || 'CLEARED'}`);
-        renderRecruitmentTable();
-        toast('Salary ID updated');
-      }
-    }
-
-    function deleteRec(id) {
-      if (!confirm('Delete this recruitment record?')) return;
-      const data = loadStore(KEYS.rec, seedRec);
-      const target = data.find(r => r.id === id);
-      saveStore(KEYS.rec, data.filter(r => r.id !== id));
-      logAudit('REC_DELETE', `Deleted ${target?.name || id}`);
-      renderRecruitmentTable();
-      populateLetterDropdown();
-      toast('Record deleted');
-    }
+    function cancelRecruitmentEdit() { $("recEditId").value = ""; $("recSubmitBtn").textContent = "Save Recruitment"; $("recCancelEditBtn").style.display = "none"; }
 
     // Transfer CRUD
-    document.getElementById('tr-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const data = loadStore(KEYS.tr, seedTr);
-      const editId = Number(document.getElementById('tr-edit-id').value);
-      const payload = {
-        date: document.getElementById('tr-date').value,
-        name: document.getElementById('tr-name').value,
-        phone: document.getElementById('tr-phone').value,
-        nid: document.getElementById('tr-nid').value,
-        dob: document.getElementById('tr-dob').value,
-        desig: document.getElementById('tr-desig').value,
-        license: document.getElementById('tr-license').value,
-        basic: document.getElementById('tr-basic').value,
-        joinHub: document.getElementById('tr-join-hub').value,
-        hub: document.getElementById('tr-hub').value,
-        family: document.getElementById('tr-family').value,
-        remarks: document.getElementById('tr-remarks').value
+    function saveTransfer() {
+      if (!currentUser) return showToast("Sign in first.");
+      if (!rbacState.perms.police_bills_write) return showToast(LOCK_MSG);
+      const editId = $("trEditId").value;
+      const tr = {
+        id: editId || crypto.randomUUID(), owner_id: currentUser.id, division: $("trDivision").value,
+        date: $("trDate").value || new Date().toISOString().slice(0, 10),
+        name: $("trName").value.trim(), phone: $("trPhone").value.trim(), nid: $("trNid").value.trim(),
+        dob: $("trDob").value, desig: $("trDesig").value, license: $("trLicense").value,
+        basic: Number($("trBasic").value || 0), join_hub: $("trJoinHub").value.trim() || "Savar Fleet Management",
+        hub: $("trHub").value.trim(), family: $("trFamily").value.trim(), remarks: $("trRemarks").value.trim(),
+        salary_id: editId ? (vault.transfer_employees.find(x => x.id === editId)?.salary_id || "") : ""
       };
+      if (!tr.name && !tr.hub) return showToast("Enter employee name or transfer hub.");
       if (editId) {
-        const idx = data.findIndex(t => t.id === editId);
-        if (idx !== -1) {
-          data[idx] = { ...data[idx], ...payload };
-          saveStore(KEYS.tr, data);
-          logAudit('TR_UPDATE', `Updated transfer: ${payload.name} → ${payload.hub}`);
-          toast('Transfer record updated');
-        }
-        cancelTrEdit();
+        const idx = vault.transfer_employees.findIndex(x => x.id === editId);
+        if (idx !== -1) vault.transfer_employees[idx] = tr;
+        appendAudit("UPDATE", "transfer_employees", `${tr.name} → ${tr.hub}`);
+        cancelTransferEdit();
       } else {
-        data.unshift({ id: Date.now(), salaryId: '', ...payload });
-        saveStore(KEYS.tr, data);
-        logAudit('TR_CREATE', `Added transfer: ${payload.name} → ${payload.hub}`);
-        toast('Transfer entry saved');
-        e.target.reset();
-        document.getElementById('tr-join-hub').value = 'Savar Fleet Management';
+        vault.transfer_employees.unshift(tr);
+        appendAudit("CREATE", "transfer_employees", `${tr.name} → ${tr.hub}`);
+        ["trName", "trPhone", "trNid", "trBasic", "trHub", "trFamily", "trRemarks"].forEach(id => $(id).value = "");
+        $("trJoinHub").value = "Savar Fleet Management";
       }
-      renderTransferTable();
-    });
-
-    function editTr(id) {
-      const t = loadStore(KEYS.tr, seedTr).find(x => x.id === id);
-      if (!t) return;
-      document.getElementById('tr-edit-id').value = t.id;
-      document.getElementById('tr-date').value = t.date;
-      document.getElementById('tr-name').value = t.name;
-      document.getElementById('tr-phone').value = t.phone;
-      document.getElementById('tr-nid').value = t.nid;
-      document.getElementById('tr-dob').value = t.dob;
-      document.getElementById('tr-desig').value = t.desig;
-      document.getElementById('tr-license').value = t.license;
-      document.getElementById('tr-basic').value = t.basic;
-      document.getElementById('tr-join-hub').value = t.joinHub;
-      document.getElementById('tr-hub').value = t.hub;
-      document.getElementById('tr-family').value = t.family;
-      document.getElementById('tr-remarks').value = t.remarks;
-      document.getElementById('tr-form-title').textContent = `Edit Transfer — ${t.name}`;
-      document.getElementById('tr-submit-btn').textContent = 'Update Transfer';
-      document.getElementById('tr-cancel-edit').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      saveVault(); renderAll(); showToast("Transfer saved.");
     }
-
-    function cancelTrEdit() {
-      document.getElementById('tr-form').reset();
-      document.getElementById('tr-edit-id').value = '';
-      document.getElementById('tr-join-hub').value = 'Savar Fleet Management';
-      document.getElementById('tr-form-title').textContent = 'Transfer Employee Entry';
-      document.getElementById('tr-submit-btn').textContent = 'Save Transfer Entry';
-      document.getElementById('tr-cancel-edit').classList.add('hidden');
+    function editTransfer(id) {
+      const t = vault.transfer_employees.find(x => x.id === id); if (!t) return;
+      $("trEditId").value = t.id; $("trDivision").value = t.division; $("trDate").value = t.date;
+      $("trName").value = t.name; $("trPhone").value = t.phone; $("trNid").value = t.nid; $("trDob").value = t.dob;
+      $("trDesig").value = t.desig; $("trLicense").value = t.license; $("trBasic").value = t.basic;
+      $("trJoinHub").value = t.join_hub; $("trHub").value = t.hub; $("trFamily").value = t.family; $("trRemarks").value = t.remarks;
+      $("trSubmitBtn").textContent = "Update Transfer"; $("trCancelEditBtn").style.display = "inline-flex";
+      switchTab("transfer");
     }
+    function cancelTransferEdit() { $("trEditId").value = ""; $("trSubmitBtn").textContent = "Save Transfer"; $("trCancelEditBtn").style.display = "none"; }
 
-    function renderTransferTable() {
-      const q = (document.getElementById('tr-search')?.value || '').toLowerCase();
-      const status = document.getElementById('tr-status-filter')?.value || 'ALL';
-      const canAssign = currentUser?.role === 'Admin' || currentUser?.role === 'HeadOffice';
-      const canEdit = currentUser?.role === 'Admin' || currentUser?.role === 'HR';
-      const canDelete = currentUser?.role === 'Admin';
-      const rows = loadStore(KEYS.tr, seedTr).filter(t => {
-        const matchQ = (t.name + t.phone + t.nid + t.hub + t.salaryId + t.remarks).toLowerCase().includes(q);
-        const matchS = status === 'ALL' || (status === 'PENDING' ? !t.salaryId : !!t.salaryId);
-        return matchQ && matchS;
-      });
-      document.getElementById('tr-tbody').innerHTML = rows.map((t, i) => `
-        <tr class="hover:bg-slate-50">
-          <td class="px-3 py-2.5">${i + 1}</td>
-          <td class="px-3 py-2.5">${t.date}</td>
-          <td class="px-3 py-2.5 font-semibold">${t.name}</td>
-          <td class="px-3 py-2.5">${t.phone}</td>
-          <td class="px-3 py-2.5">${t.salaryId ? `<span class="font-bold text-emerald-700">${t.salaryId}</span>` : `<span class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded">Pending</span>`}</td>
-          <td class="px-3 py-2.5">${t.nid}</td>
-          <td class="px-3 py-2.5">${t.desig} (${t.license})</td>
-          <td class="px-3 py-2.5">${t.basic}</td>
-          <td class="px-3 py-2.5">${t.hub}</td>
-          <td class="px-3 py-2.5">${t.remarks || '-'}</td>
-          <td class="px-3 py-2.5 text-right space-x-1 whitespace-nowrap">
-            ${canAssign ? `<button onclick="assignTrId(${t.id})" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2 py-1 rounded">Assign ID</button>` : ''}
-            ${canEdit ? `<button onclick="editTr(${t.id})" class="bg-sky-600 hover:bg-sky-700 text-white px-2 py-1 rounded">Edit</button>` : ''}
-            ${canDelete ? `<button onclick="deleteTr(${t.id})" class="bg-red-600 hover:bg-red-700 text-white px-2 py-1 rounded">Del</button>` : ''}
-          </td>
-        </tr>
-      `).join('');
+    function assignSalaryId(bucket, id) {
+      if (!currentUser) return showToast("Sign in first.");
+      const list = vault[bucket] || [];
+      const item = list.find(x => x.id === id); if (!item) return;
+      const nextId = prompt(`Assign Salary ID for ${item.name}:`, item.salary_id || "");
+      if (nextId === null) return;
+      item.salary_id = nextId.trim();
+      appendAudit("ASSIGN_SALARY_ID", bucket, `${item.name} → ${item.salary_id || "CLEARED"}`);
+      saveVault(); renderAll(); showToast("Salary ID updated.");
     }
-
-    function assignTrId(id) {
-      const data = loadStore(KEYS.tr, seedTr);
-      const item = data.find(t => t.id === id);
-      if (!item) return;
-      const val = prompt(`Assign Salary ID for ${item.name}:`, item.salaryId || '');
-      if (val !== null) {
-        item.salaryId = val.trim();
-        saveStore(KEYS.tr, data);
-        logAudit('ASSIGN_ID_TR', `${item.name} → Salary ID: ${item.salaryId || 'CLEARED'}`);
-        renderTransferTable();
-        toast('Salary ID updated');
+    function deleteRecord(bucket, id) {
+      if (!currentUser) return showToast("Sign in first.");
+      if (bucket === "audit_logs" && !rbacState.perms.manage_permissions) return showToast(LOCK_MSG);
+      if (WRITE_PERM_MAP[bucket] && !rbacState.perms[WRITE_PERM_MAP[bucket]]) return showToast(LOCK_MSG);
+      vault[bucket] = (vault[bucket] || []).filter(r => r.id !== id);
+      appendAudit("DELETE", bucket, `Removed ${String(id).slice(0, 8)}`);
+      saveVault(); renderAll(); showToast("Record deleted.");
+    }
+    function openLetterForCandidate(id) {
+      switchTab("outstation");
+      $("letterCandidateSelect").value = id;
+      renderLetterPreview();
+    }
+    function renderLetterPreview() {
+      const sel = $("letterCandidateSelect"); if (!sel) return;
+      const list = vault.recruitment || [];
+      if (!list.length) {
+        sel.innerHTML = `<option value="">No candidates</option>`;
+        $("letterPreviewBox").innerHTML = `<p style="color:#64748b;">Add a Driver or Helper in Recruitment to preview Bangla Joining Letter.</p>`;
+        return;
       }
+      const prev = sel.value;
+      sel.innerHTML = list.map(r => `<option value="${r.id}">${r.name} — ${r.role}</option>`).join("");
+      if (prev && list.some(r => r.id === prev)) sel.value = prev;
+      const r = list.find(x => x.id === sel.value) || list[0];
+      const isDriver = r.role === "Driver";
+      const docs = isDriver
+        ? ["ক) জীবন বৃত্তান্ত", "খ) বিদ্যুৎ বিলের কপি", "গ) NID কপি", "ঘ) ছবি (২ কপি)", "ঙ) শিক্ষাগত সনদ", "চ) ড্রাইভিং লাইসেন্স", "ছ) অভিভাবকের NID", "জ) অভিভাবকের ছবি", "ঝ) লিগ্যাল ডকুমেন্ট", "ঞ) অভিজ্ঞতা সনদ"]
+        : ["ক) জীবন বৃত্তান্ত", "খ) বিদ্যুৎ বিলের কপি", "গ) NID / জন্ম নিবন্ধন", "ঘ) ছবি (২ কপি)", "ঙ) শিক্ষাগত সনদ", "চ) অভিভাবকের NID", "ছ) অভিভাবকের ছবি", "জ) লিগ্যাল ডকুমেন্ট"];
+      const rules = isDriver
+        ? `<h4 style="margin:14px 0 6px;text-decoration:underline;">ড্রাইভার নিয়মাবলী (১২–৩০)</h4><p style="font-size:12.5px;">১২. কর্তৃপক্ষের নির্দেশ পালন ও গোপন তথ্য সুরক্ষা। ১৩. সময়ানুবর্তিতা ও মাসিক বেতন (৳${Number(r.salary || 0).toLocaleString()})। ১৪. লোডিং/আনলোডিং পার্সেল নিরাপত্তা। ১৭. ৩০ দিনের লিখিত নোটিশে অব্যাহতি। ১৮–২২. ফুয়েল, মাইলেজ, ট্রিপ শিট ও প্রি-ট্রিপ চেক। ২৩–২৪. চুরি/ক্ষতি হলে জরিমানা। ২৭–৩০. ট্রাফিক আইন, মাদক নিষিদ্ধ ও বিনা অনুমতিতে অনুপস্থিতিতে ১ দিনের বেতন কর্তন।</p>`
+        : `<h4 style="margin:14px 0 6px;text-decoration:underline;">হেল্পার নিয়মাবলী (১২–২০)</h4><p style="font-size:12.5px;">১২–১৪. পার্সেল গণনা, লোডিং/আনলোডিং ও গোপনতা রক্ষা। ১৬. ৩০ দিনের লিখিত নোটিশে অব্যাহতি। ১৭–২০. নিরাপত্তা, পরিচ্ছন্নতা ও নিয়ম ভঙ্গে জরিমানা/বেতন কর্তন।</p>`;
+      $("letterPreviewBox").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #007a52;padding-bottom:10px;margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:10px;"><img src="185943_2.png" style="height:40px;" alt="SF" /><div><strong style="font-size:18px;color:#007a52;">SteadFast Courier Ltd.</strong><div style="font-size:12px;">ধানমন্ডি, ঢাকা-১২০৯</div></div></div>
+          <div style="font-size:12px;">Salary ID: <strong>${r.salary_id || "Pending"}</strong></div>
+        </div>
+        <p><strong>বিষয়:</strong> ${isDriver ? "অস্থায়ী ড্রাইভার" : "অস্থায়ী হেল্পার"} পদে যোগদান প্রসঙ্গে। (হাব: ${r.hub})</p>
+        <p style="margin-top:8px;">উপরোক্ত বিষয় সাপেক্ষে আমি <strong>${r.joining_date}</strong> তারিখে যোগদান করতে ইচ্ছুক।</p>
+        <p style="margin-top:8px;"><strong>কাগজপত্র:</strong> ${docs.join(" • ")}</p>
+        <p style="margin-top:8px;"><strong>প্রার্থী:</strong> ${r.name} | <strong>পিতা:</strong> ${r.father} | <strong>NID:</strong> ${r.nid} | <strong>ফোন:</strong> ${r.phone}</p>
+        ${rules}
+      `;
     }
-
-    function deleteTr(id) {
-      if (!confirm('Delete this transfer record?')) return;
-      const data = loadStore(KEYS.tr, seedTr);
-      const target = data.find(t => t.id === id);
-      saveStore(KEYS.tr, data.filter(t => t.id !== id));
-      logAudit('TR_DELETE', `Deleted ${target?.name || id}`);
-      renderTransferTable();
-      toast('Record deleted');
-    }
-
-    function exportCSV() {
-      const rows = loadStore(KEYS.tr, seedTr);
-      const csv = ['SL,Joining Date,Name,Phone Number,Salary ID,NID,DOB,Designation,License Type,Basic,Joining Hub,Transfer Hub,Family Number,Remarks'];
-      rows.forEach((t, i) => {
-        csv.push([i + 1, t.date, t.name, t.phone, t.salaryId, t.nid, t.dob, t.desig, t.license, t.basic, t.joinHub, t.hub, t.family, t.remarks].map(v => `"${v || ''}"`).join(','));
-      });
-      const blob = new Blob([csv.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'Steadfast_Transfer_Employees.csv';
-      a.click();
-      logAudit('EXPORT_CSV', `Exported ${rows.length} transfer records`);
-    }
-
-    function exportJSON() {
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        recruitment: loadStore(KEYS.rec, seedRec),
-        transfer: loadStore(KEYS.tr, seedTr),
-        audit: loadStore(KEYS.audit, [])
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'Steadfast_HR_Portal_Backup.json';
-      a.click();
-      logAudit('BACKUP_EXPORT', 'Exported full JSON snapshot');
-    }
-
-    function importJSON(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (Array.isArray(parsed.recruitment)) saveStore(KEYS.rec, parsed.recruitment);
-          if (Array.isArray(parsed.transfer)) saveStore(KEYS.tr, parsed.transfer);
-          if (Array.isArray(parsed.audit)) saveStore(KEYS.audit, parsed.audit);
-          renderRecruitmentTable();
-          renderTransferTable();
-          renderAudit();
-          populateLetterDropdown();
-          logAudit('BACKUP_IMPORT', `Restored from ${file.name}`);
-          toast('Backup restored');
-        } catch {
-          alert('Invalid JSON backup file.');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function renderAudit() {
-      const logs = loadStore(KEYS.audit, []);
-      document.getElementById('audit-tbody').innerHTML = logs.map(l => `
-        <tr>
-          <td class="px-4 py-2.5 whitespace-nowrap text-slate-500">${l.time}</td>
-          <td class="px-4 py-2.5 font-medium">${l.user}</td>
-          <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">${l.role}</span></td>
-          <td class="px-4 py-2.5 font-semibold text-emerald-700">${l.action}</td>
-          <td class="px-4 py-2.5">${l.details}</td>
-        </tr>
-      `).join('');
-    }
-
-    function clearAudit() {
-      if (!confirm('Clear all audit logs?')) return;
-      saveStore(KEYS.audit, []);
-      renderAudit();
-    }
-
-    // Bangla Appointment / Joining Letter
-    function populateLetterDropdown() {
-      const sel = document.getElementById('letter-select');
-      const data = loadStore(KEYS.rec, seedRec);
-      sel.innerHTML = data.map(r => `<option value="${r.id}">${r.name} — (${r.role === 'Driver' ? 'ড্রাইভার' : 'হেল্পার'})</option>`).join('');
-    }
-
-    function openLetterFor(id) {
-      switchTab('letter');
-      document.getElementById('letter-select').value = id;
-      generateLetter();
-    }
-
-    function printLetter() {
-      const id = Number(document.getElementById('letter-select').value);
-      const r = loadStore(KEYS.rec, seedRec).find(x => x.id === id);
-      logAudit('PRINT_LETTER', `Printed ${r?.role || ''} letter for ${r?.name || id}`);
+    function printLetterPreview() {
+      const idn = getOfficerIdentity();
+      $("printReportSectionTitle").textContent = "Bangla Joining Letter & Rules";
+      $("printTimestamp").textContent = `Printed: ${new Date().toLocaleString()}`;
+      if ($("sigPreparedName")) $("sigPreparedName").textContent = idn.name;
       window.print();
     }
 
-    function generateLetter() {
-      const id = Number(document.getElementById('letter-select').value);
-      const r = loadStore(KEYS.rec, seedRec).find(x => x.id === id) || loadStore(KEYS.rec, seedRec)[0];
-      if (!r) return;
-      const isDriver = r.role === 'Driver';
-      const roleBn = isDriver ? 'অস্থায়ী ড্রাইভার' : 'অস্থায়ী হেল্পার';
-      const docs = isDriver
-        ? ['ক) জীবন বৃত্তান্ত।','খ) বাসা/বাড়ির বিদ্যুৎ বিলের কপি।','গ) জাতীয় পরিচয়পত্রের কপি।','ঘ) নিজের পাসপোর্ট সাইজ ছবি (২ কপি)।','ঙ) শিক্ষাগত যোগ্যতা সার্টিফিকেট।','চ) বৈধ ড্রাইভিং লাইসেন্স এর ফটোকপি।','ছ) অভিভাবকের জাতীয় পরিচয়পত্রের কপি।','জ) অভিভাবকের পাসপোর্ট সাইজ ছবি (১ কপি)।','ঝ) লিগ্যাল ডকুমেন্ট।','ঞ) অভিজ্ঞতা সনদ কপি।']
-        : ['ক) জীবন বৃত্তান্ত।','খ) বাসা/বাড়ির বিদ্যুৎ বিলের কপি।','গ) জাতীয় পরিচয়পত্র / জন্ম নিবন্ধনের কপি।','ঘ) নিজের পাসপোর্ট সাইজ ছবি (২ কপি)।','ঙ) শিক্ষাগত যোগ্যতা সার্টিফিকেট।','চ) অভিভাবকের জাতীয় পরিচয়পত্রের কপি।','ছ) অভিভাবকের পাসপোর্ট সাইজ ছবি (১ কপি)।','জ) লিগ্যাল ডকুমেন্ট।'];
-
-      const rules = isDriver
-        ? `
-          <h3 class="text-lg font-bold text-center underline mb-3">ড্রাইভার নিয়মাবলী ও দায়িত্বসমূহ</h3>
-          <ol class="space-y-1.5 text-[13px]">
-            <li><b>১২.</b> কর্তৃপক্ষ কর্তৃক প্রদত্ত প্রতিষ্ঠান-সংক্রান্ত যাবতীয় কার্যাবলী ও দায়িত্ব সততার সঙ্গে পালন করতে হবে। অপারেশন অফিসার/সুপারভাইজারের নির্দেশ অনুযায়ী অতিরিক্ত দায়িত্বও পালন করতে হবে। অফিসের গোপন তথ্য বা ডেলিভারি রেকর্ড বাইরে শেয়ার করা সম্পূর্ণ নিষিদ্ধ।</li>
-            <li><b>১৩.</b> যোগদানের তারিখ থেকে কোম্পানির নিয়ম অনুযায়ী মাসিক বেতন প্রদান করা হবে। দেরি, অনুপস্থিতি বা অসদাচরণের ক্ষেত্রে নীতিমালা অনুযায়ী ব্যবস্থা গ্রহণ করা হবে।</li>
-            <li><b>১৪.</b> লোডিং ও আনলোডিংয়ের সময় পার্সেল যেন কোনোভাবে ক্ষতিগ্রস্ত না হয়, তা নিশ্চিত করতে হবে। লোডিং তালিকার সঙ্গে মিলিয়ে পার্সেল গ্রহণ ও হস্তান্তর করতে হবে।</li>
-            <li><b>১৫.</b> গাড়ি চালানো পারদর্শিতা, নিয়মিত ডিউটি এবং আচরণগত মূল্যায়ন করা হবে।</li>
-            <li><b>১৬.</b> অফিস নির্ধারিত সময় অনুযায়ী ডিউটিতে উপস্থিত থাকতে হবে এবং শালীন আচরণ বজায় রাখতে হবে।</li>
-            <li><b>১৭.</b> চাকরি থেকে অব্যাহতি নিতে হলে ৩০ দিন পূর্বে লিখিতভাবে জানাতে হবে, অন্যথায় বেতন প্রদান করা হবে না। সুনির্দিষ্ট অভিযোগে ০১ মাসের লিখিত নোটিশে বা তাৎক্ষণিকভাবে নিয়োগ বাতিল করা যাবে।</li>
-            <li><b>১৮.</b> প্রতিদিন ফুয়েল ও মাইলেজ হিসাব সঠিকভাবে রাখতে হবে।</li>
-            <li><b>১৯.</b> অপ্রয়োজনীয় অতিরিক্ত সময় ইঞ্জিন চালানো যাবে না; ফুয়েল অপচয় বা চুরিতে জড়িত থাকলে চাকরিচ্যুত বা আইনানুগ ব্যবস্থা নেওয়া হবে।</li>
-            <li><b>২০.</b> নির্ধারিত রুট অনুযায়ী পার্সেল পরিবহন করতে হবে; রুট পরিবর্তন বা অতিরিক্ত ট্রিপে অপারেশন টিমের অনুমতি নিতে হবে।</li>
-            <li><b>২১.</b> ডিউটি শুরুর পূর্বে তেল, পানি, ব্রেক, টায়ার, হেডলাইট, হর্ন পরীক্ষা করতে হবে; ত্রুটি হলে সাথে সাথে জানাতে হবে।</li>
-            <li><b>২২.</b> প্রতিদিন ট্রিপ শিট, ডেলিভারি চালান, ফুয়েল স্লিপ ও রুট লগবুক পূরণ করে স্বাক্ষর নিতে হবে।</li>
-            <li><b>২৩.</b> গাড়ি থেকে পার্সেল চুরি বা হারিয়ে গেলে সমপরিমাণ মূল্য জরিমানা পরিশোধ করতে হবে, অন্যথায় চাকরিচ্যুত ও আইনানুগ ব্যবস্থা।</li>
-            <li><b>২৪.</b> গাড়ির যন্ত্রাংশ, কাগজপত্র বা ইলেকট্রনিক ডিভাইস (সিম, মেমোরি কার্ড, ক্যামেরা) হারালে বা নষ্ট হলে আইনানুগ ব্যবস্থা নেওয়া হবে।</li>
-            <li><b>২৫.</b> কোম্পানির প্রয়োজনে যেকোনো সময় যেকোনো জায়গায় কাজ করতে হবে।</li>
-            <li><b>২৬.</b> চাবি বুঝে নেওয়ার পর গাড়ি ও মালামালের দায়িত্ব নিতে হবে; ট্রিপ শেষে সুপারভাইজারকে চাবি, টুলস ও পেপারস বুঝে দিতে হবে।</li>
-            <li><b>২৭.</b> নির্ধারিত গতিসীমা ও ট্রাফিক আইন মেনে চলতে হবে; অবহেলা বা আইন ভঙ্গের জরিমানা সংশ্লিষ্ট ড্রাইভার বহন করবেন।</li>
-            <li><b>২৮.</b> অফিস, বাসা বা গাড়ির ভিতরে মাদকদ্রব্য সেবন, বহন বা সংরক্ষণ সম্পূর্ণ নিষিদ্ধ।</li>
-            <li><b>২৯.</b> ডিউটির সময় তন্দ্রাচ্ছন্ন বা শারীরিক/মানসিকভাবে অযোগ্য অবস্থায় গাড়ি চালানো যাবে না।</li>
-            <li><b>৩০.</b> অনুমতি ছাড়া কর্মস্থল ত্যাগ করলে প্রতিবারের জন্য ১ (এক) দিনের মূল বেতন কর্তন করা হবে।</li>
-          </ol>
-        `
-        : `
-          <h3 class="text-lg font-bold text-center underline mb-3">হেল্পার নিয়মাবলী ও দায়িত্বসমূহ</h3>
-          <ol class="space-y-1.5 text-[13px]">
-            <li><b>১২.</b> কর্তৃপক্ষের নির্দেশ অনুযায়ী দায়িত্ব সততার সঙ্গে পালন করতে হবে। অফিসের গোপন তথ্য বা ডেলিভারি রেকর্ড বাইরে শেয়ার করা নিষিদ্ধ।</li>
-            <li><b>১৩.</b> যোগদানের তারিখ থেকে মাসিক বেতন (${r.salary} টাকা) প্রদান করা হবে। দেরি বা অনুপস্থিতিতে নীতিমালা অনুযায়ী ব্যবস্থা নেওয়া হবে।</li>
-            <li><b>১৪.</b> লোডিং ও আনলোডিংয়ের সময় পার্সেল যেন ক্ষতিগ্রস্ত না হয় তা নিশ্চিত করতে হবে এবং তালিকা মিলিয়ে গণনা ও হস্তান্তর করতে হবে।</li>
-            <li><b>১৫.</b> নিয়মিত ডিউটি, সময়ানুবর্তিতা ও আচরণের ওপর ভিত্তি করে মূল্যায়ন করা হবে।</li>
-            <li><b>১৬.</b> অব্যাহতির জন্য ৩০ দিন পূর্বে লিখিতভাবে জানাতে হবে; অভিযোগে ০১ মাসের নোটিশে বা তাৎক্ষণিকভাবে নিয়োগ বাতিল করা যাবে।</li>
-            <li><b>১৭.</b> পার্সেল চুরি বা হারিয়ে গেলে সমপরিমাণ জরিমানা, অন্যথায় চাকরিচ্যুত ও আইনানুগ ব্যবস্থা।</li>
-            <li><b>১৮.</b> গাড়ির পরিষ্কার-পরিচ্ছন্নতা, চাবি/টুলস ও মালামালের নিরাপত্তায় ড্রাইভারকে সহযোগিতা করতে হবে।</li>
-            <li><b>১৯.</b> অফিস, বাসা বা গাড়ির ভিতরে মাদকদ্রব্য সেবন, বহন বা সংরক্ষণ নিষিদ্ধ।</li>
-            <li><b>২০.</b> প্রয়োজনে যেকোনো হাব/রুটে কাজ করতে হবে; অনুমতি ছাড়া কর্মস্থল ত্যাগ করলে ১ দিনের মূল বেতন কর্তন করা হবে।</li>
-          </ol>
-        `;
-
-      document.getElementById('letter-content').innerHTML = `
-        <div class="mb-4">
-          <p>বরাবর,</p>
-          <p class="font-semibold">চেয়ারম্যান / ব্যবস্থাপনা পরিচালক</p>
-          <p>স্টেড ফাস্ট কুরিয়ার লিমিটেড।</p>
-          <p>ধানমন্ডি, ঢাকা-১২০৯।</p>
-        </div>
-        <p class="font-bold mb-1">বিষয়: ${roleBn} পদের যোগদান প্রসঙ্গে।</p>
-        <p class="text-sm mb-3"><b>${r.hub} নিয়োগ।</b> &nbsp;|&nbsp; যোগদান হাব: ${r.hub} &nbsp;|&nbsp; সূত্র: ${r.ref} &nbsp;|&nbsp; বেতন আইডি: ${r.salaryId || 'পেন্ডিং'}</p>
-        <h2 class="text-xl font-bold text-center underline my-3">${isDriver ? 'ড্রাইভার' : 'হেল্পার'} যোগদান পত্র</h2>
-        <p class="mb-2">উপরোক্ত বিষয় সাপেক্ষে আমি <b>${r.joiningDate}</b> ইং তারিখে স্বীয় কাজে যোগদান করতে ইচ্ছুক।</p>
-        <p class="font-semibold mb-1">এতদ্বারা নিম্নোক্ত কাগজপত্র প্রদান করা হলোঃ</p>
-        <ul class="grid grid-cols-2 gap-x-6 gap-y-1 text-[13px] mb-3">${docs.map(d => `<li>${d}</li>`).join('')}</ul>
-        <p class="mb-4">অতএব, অনুগ্রহপূর্বক আমার যোগদানপত্র গ্রহণ করার জন্য আবেদন জানাচ্ছি।</p>
-        <h3 class="text-base font-bold underline mb-2">ব্যক্তিগত তথ্য</h3>
-        <div class="space-y-1 text-[13px] mb-6">
-          <p><b>১. নাম:</b> ${r.name}</p>
-          <p><b>২. পিতার নাম:</b> ${r.father} &nbsp;&nbsp;&nbsp; <b>মাতার নাম:</b> ${r.mother}</p>
-          <p><b>৩. স্থায়ী ঠিকানা:</b> ${r.permAddr}</p>
-          <p><b>৪. বর্তমান ঠিকানা:</b> ${r.presAddr}</p>
-          <p><b>৫. মোবাইল নম্বর:</b> ${r.phone}</p>
-          <p><b>৬. অভিভাবকের ফোন:</b> ${r.guardianPhone}</p>
-          <p><b>৭. জাতীয় পরিচয়পত্র নম্বর:</b> ${r.nid}</p>
-          <p><b>৮. জন্ম তারিখ:</b> ${r.dob}</p>
-          <p><b>৯. পূর্বের চাকরির সংক্ষিপ্ত বিবরণ:</b> ${r.exp}</p>
-          <p><b>১০. শিক্ষাগত যোগ্যতা:</b> ${r.edu}</p>
-          <p><b>১১. বৈবাহিক অবস্থা:</b> ${r.marital}</p>
-        </div>
-        <div class="page-break pt-6">${rules}</div>
-        <div class="mt-16 pt-6 flex justify-between items-end text-[13px]">
-          <div class="space-y-1">
-            <p class="font-semibold border-t border-slate-800 pt-1 px-2">আবেদনকারী</p>
-            <p>নামঃ ${r.name}</p>
-            <p>স্বাক্ষরঃ ____________________</p>
-            <p>তারিখঃ ${r.joiningDate}</p>
-          </div>
-          <div class="text-center">
-            <p class="font-semibold border-t border-slate-800 pt-1 px-8">Approved by</p>
-            <p class="text-xs text-slate-500">HR & Admin Department</p>
-          </div>
-        </div>
-      `;
+    function switchTab(tab) {
+      const reqPerm = TAB_PERM_MAP[tab];
+      if (reqPerm && (!currentUser || !rbacState.perms[reqPerm])) { applyNavLockIndicators(); return showToast(LOCK_MSG); }
+      if (tab === "permissions") refreshRbacUserList();
+      if (tab === "outstation") renderLetterPreview();
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tab}`));
     }
+    function openReportExportModal(mode = "print") {
+      pendingExportMode = mode;
+      const idn = getOfficerIdentity();
+      $("expDivisionSelect").value = selectedDivision || "all";
+      $("expPreparedBy").value = idn.name;
+      $("reportExportModal").classList.add("open");
+    }
+    function closeReportExportModal() { $("reportExportModal").classList.remove("open"); }
+    function getFilteredSectionRows(sectionKey, divisionFilter, dateFrom, dateTo) {
+      const inRange = raw => {
+        if (!dateFrom && !dateTo) return true;
+        const d = String(raw || "").slice(0, 10);
+        if (!d) return false;
+        if (dateFrom && d < dateFrom) return false;
+        if (dateTo && d > dateTo) return false;
+        return true;
+      };
+      const matchDiv = r => divisionFilter === "all" || !r.division || r.division === divisionFilter;
+      const keys = sectionKey === "all" ? ["recruitment", "transfer_employees", "audit_logs"] : [sectionKey];
+      const out = {};
+      keys.forEach(k => { out[k] = (vault[k] || []).filter(r => matchDiv(r) && inRange(r.joining_date || r.date || r.time)); });
+      return out;
+    }
+    function executeReportExport(action) {
+      const sectionKey = $("expSectionSelect").value, divisionFilter = $("expDivisionSelect").value;
+      const dateFrom = $("expDateFrom").value, dateTo = $("expDateTo").value;
+      const sections = getFilteredSectionRows(sectionKey, divisionFilter, dateFrom, dateTo);
+      if (action === "csv") {
+        const rows = [["Section", "Name", "Role/Desig", "Hub", "Salary_ID", "Basic"]];
+        (sections.recruitment || []).forEach(r => rows.push(["Recruitment", r.name, r.role, r.hub, r.salary_id || "", r.salary || 0]));
+        (sections.transfer_employees || []).forEach(t => rows.push(["Transfer", t.name, t.desig, `${t.join_hub}->${t.hub}`, t.salary_id || "", t.basic || 0]));
+        const csv = rows.map(r => r.map(v => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\n");
+        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = `steadfast-hr-${sectionKey}-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+        closeReportExportModal(); return showToast("CSV downloaded.");
+      }
+      if (action === "html") {
+        const idn = getOfficerIdentity();
+        const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Steadfast HR Report</title><style>body{font-family:Arial,sans-serif;padding:24px}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #cbd5e1;padding:6px 8px;font-size:12px}</style></head><body><h2>Steadfast Courier Ltd. — HR & Admin Report</h2><p>Prepared by: ${idn.name} (${idn.empId})</p><table><thead><tr><th>Section</th><th>Name</th><th>Role/Hub</th><th>Salary ID</th><th>Basic</th></tr></thead><tbody>${(sections.recruitment||[]).map(r=>`<tr><td>Recruitment</td><td>${r.name}</td><td>${r.role} / ${r.hub}</td><td>${r.salary_id||"Pending"}</td><td>${r.salary||0}</td></tr>`).join("")}${(sections.transfer_employees||[]).map(t=>`<tr><td>Transfer</td><td>${t.name}</td><td>${t.desig} / ${t.join_hub} → ${t.hub}</td><td>${t.salary_id||"Pending"}</td><td>${t.basic||0}</td></tr>`).join("")}</tbody></table></body></html>`;
+        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8;" })); a.download = `steadfast-hr-${sectionKey}-${new Date().toISOString().slice(0, 10)}.html`; a.click();
+        closeReportExportModal(); return showToast("HTML report downloaded.");
+      }
+      closeReportExportModal(); window.print();
+    }
+    function selectDivision(id) { selectedDivision = selectedDivision === id ? null : id; $("activeFilterBadge").textContent = selectedDivision ? divLabel(selectedDivision).toUpperCase() : "ALL DIVISIONS"; renderRadar(); }
+    function renderRadar() {
+      const dhaka = DIVISIONS[0];
+      $("radarLinks").innerHTML = DIVISIONS.slice(1).map(d => `<line x1="${dhaka.x}" y1="${dhaka.y}" x2="${d.x}" y2="${d.y}" stroke="rgba(40,245,178,0.48)" stroke-width="1.8" stroke-dasharray="5 6"><animate attributeName="stroke-dashoffset" from="22" to="0" dur="2.1s" repeatCount="indefinite" /></line>`).join("");
+      $("radarNodes").innerHTML = DIVISIONS.map(d => {
+        const active = selectedDivision === d.id, label = currentLang === "bn" ? d.bn : d.en, boxW = Math.max(66, label.length * 7.8 + 16);
+        return `<g class="radar-node-group" onclick="selectDivision('${d.id}')"><circle cx="${d.x}" cy="${d.y}" r="${active ? 19 : 13}" fill="rgba(0,214,143,0.24)"></circle><circle cx="${d.x}" cy="${d.y}" r="6.5" fill="${active ? "#0ea5e9" : "#00d68f"}" stroke="#ffffff" stroke-width="1.8" /><rect x="${d.x - boxW / 2}" y="${d.y - 31}" width="${boxW}" height="19" rx="9" class="radar-node-label-bg" /><text x="${d.x}" y="${d.y - 18}" text-anchor="middle" fill="#f2fbf7" font-size="11.2" font-weight="800">${label}</text></g>`;
+      }).join("");
+      $("divisionTiles").innerHTML = DIVISIONS.map(d => `<div class="div-tile ${selectedDivision === d.id ? "active" : ""}" onclick="selectDivision('${d.id}')"><span>${currentLang === "bn" ? d.bn : d.en}</span><span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">${(vault.recruitment || []).filter(r => r.division === d.id).length}</span></div>`).join("");
+      const list = selectedDivision ? DIVISIONS.filter(d => d.id === selectedDivision) : DIVISIONS;
+      $("divisionSummaryBody").innerHTML = list.map(d => {
+        const recC = (vault.recruitment || []).filter(r => r.division === d.id).length;
+        const trC = (vault.transfer_employees || []).filter(t => t.division === d.id).length;
+        const pend = (vault.recruitment || []).filter(r => r.division === d.id && !r.salary_id).length + (vault.transfer_employees || []).filter(t => t.division === d.id && !t.salary_id).length;
+        return `<tr><td><strong>${currentLang === "bn" ? d.bn : d.en}</strong></td><td>${recC}</td><td>${trC}</td><td>${pend}</td><td class="no-print"><button class="btn sm" onclick="selectDivision('${d.id}')">Focus</button></td></tr>`;
+      }).join("");
+    }
+    function renderTables() {
+      const qRec = ($("searchRecruitment")?.value || "").toLowerCase();
+      const recRows = (vault.recruitment || []).filter(r => !qRec || JSON.stringify(r).toLowerCase().includes(qRec));
+      $("recCountBadge").textContent = `${recRows.length} Records`;
+      $("recruitmentBody").innerHTML = recRows.length ? recRows.map((r, i) => `<tr><td>${i + 1}</td><td><span class="badge info">${r.role}</span></td><td>${divLabel(r.division)}</td><td>${r.joining_date || "-"}</td><td><strong>${r.name}</strong></td><td>${r.phone || "-"}</td><td>${r.nid || "-"}</td><td>${r.hub || "-"}</td><td>${r.salary_id ? `<span class="badge">${r.salary_id}</span>` : `<span class="badge warn">Pending</span>`}</td><td>৳${Number(r.salary || 0).toLocaleString()}</td><td style="white-space:nowrap;"><button class="btn sm" onclick="assignSalaryId('recruitment','${r.id}')">ID</button> <button class="btn sm" onclick="editRecruitment('${r.id}')">Edit</button> <button class="btn sm cyan" onclick="openLetterForCandidate('${r.id}')">Letter</button> <button class="btn sm danger" onclick="deleteRecord('recruitment','${r.id}')">✕</button></td></tr>`).join("") : `<tr><td colspan="11" class="empty-cell">No recruitment records yet.</td></tr>`;
+
+      const qTr = ($("searchTransfer")?.value || "").toLowerCase();
+      const trRows = (vault.transfer_employees || []).filter(t => !qTr || JSON.stringify(t).toLowerCase().includes(qTr));
+      $("trCountBadge").textContent = `${trRows.length} Records`;
+      $("transferBody").innerHTML = trRows.length ? trRows.map((t, i) => `<tr><td>${i + 1}</td><td>${t.date || "-"}</td><td><strong>${t.name}</strong></td><td>${t.phone || "-"}</td><td>${t.salary_id ? `<span class="badge">${t.salary_id}</span>` : `<span class="badge warn">Pending</span>`}</td><td>${t.nid || "-"}</td><td>${t.desig} (${t.license})</td><td>৳${Number(t.basic || 0).toLocaleString()}</td><td>${t.join_hub} → ${t.hub}</td><td>${t.remarks || "-"}</td><td style="white-space:nowrap;"><button class="btn sm" onclick="assignSalaryId('transfer_employees','${t.id}')">ID</button> <button class="btn sm" onclick="editTransfer('${t.id}')">Edit</button> <button class="btn sm danger" onclick="deleteRecord('transfer_employees','${t.id}')">✕</button></td></tr>`).join("") : `<tr><td colspan="11" class="empty-cell">No transfer records yet.</td></tr>`;
+
+      const queue = [
+        ...(vault.recruitment || []).map(r => ({ bucket: "recruitment", source: "Recruitment", name: r.name, role: r.role, hub: r.hub, phone: r.phone, salary_id: r.salary_id, id: r.id })),
+        ...(vault.transfer_employees || []).map(t => ({ bucket: "transfer_employees", source: "Transfer", name: t.name, role: t.desig, hub: `${t.join_hub} → ${t.hub}`, phone: t.phone, salary_id: t.salary_id, id: t.id }))
+      ];
+      $("pendingIdBadge").textContent = `${queue.filter(q => !q.salary_id).length} Pending ID`;
+      $("salaryQueueBody").innerHTML = queue.length ? queue.map(q => `<tr><td><span class="badge info">${q.source}</span></td><td><strong>${q.name}</strong></td><td>${q.role}</td><td>${q.hub}</td><td>${q.phone || "-"}</td><td>${q.salary_id ? `<span class="badge">${q.salary_id}</span>` : `<span class="badge warn">Pending</span>`}</td><td><button class="btn sm primary" onclick="assignSalaryId('${q.bucket}','${q.id}')">Assign ID</button></td></tr>`).join("") : `<tr><td colspan="7" class="empty-cell">Queue is empty.</td></tr>`;
+
+      $("auditBadge").textContent = `${vault.audit_logs.length} Events`;
+      $("auditBody").innerHTML = vault.audit_logs.length ? vault.audit_logs.map(a => `<tr><td style="font-family:var(--font-mono);font-size:11.5px;">${new Date(a.time).toLocaleString()}</td><td>${a.user}</td><td><span class="badge info">${a.action}</span></td><td>${a.module}</td><td>${a.detail}</td><td><button class="btn sm danger" onclick="deleteRecord('audit_logs','${a.id || ""}')">✕</button></td></tr>`).join("") : `<tr><td colspan="6" class="empty-cell">No audit events yet.</td></tr>`;
+    }
+    function renderAll() {
+      const rec = vault.recruitment || [], tr = vault.transfer_employees || [];
+      const drivers = rec.filter(r => r.role === "Driver").length, helpers = rec.filter(r => r.role === "Helper").length;
+      const allItems = [...rec, ...tr];
+      const pending = allItems.filter(x => !x.salary_id).length;
+      const payroll = rec.reduce((s, r) => s + Number(r.salary || 0), 0) + tr.reduce((s, t) => s + Number(t.basic || 0), 0);
+      $("kpiRecruitment").textContent = rec.length; $("kpiRoleMix").textContent = `Driver ${drivers} • Helper ${helpers}`;
+      $("kpiPendingId").textContent = pending; $("kpiAssignedId").textContent = allItems.length - pending;
+      $("kpiTransfers").textContent = tr.length; $("kpiPayroll").textContent = `৳${payroll.toLocaleString()}`;
+      $("cntRecruitment").textContent = rec.length; $("cntTransfer").textContent = tr.length;
+      $("cntDues").textContent = pending; $("cntOutstation").textContent = rec.length; $("cntAudit").textContent = vault.audit_logs.length;
+      applyNavLockIndicators(); renderRadar(); renderTables(); renderLetterPreview();
+    }
+    function openManualModal() { const dict = I18N[currentLang]; $("manualTitle").textContent = dict.manualTitle; $("manualBody").innerHTML = dict.manualSteps.map(s => `<div style="padding:12px 14px;border-radius:12px;background:var(--bg-surface-2);border:1px solid var(--border-subtle);">${s}</div>`).join(""); $("manualModal").classList.add("open"); }
+    function closeManualModal() { $("manualModal").classList.remove("open"); }
+    function saveSupabaseConfig() { if (!rbacState.perms.security_backup) return showToast(LOCK_MSG); localStorage.setItem("sf_sb_url", normalizeSbUrl($("cfgUrl").value)); localStorage.setItem("sf_sb_key", $("cfgKey").value.trim()); initSupabase(); showToast("Supabase config saved."); }
+    function resetSupabaseDefaults() { if (!rbacState.perms.security_backup) return showToast(LOCK_MSG); localStorage.removeItem("sf_sb_url"); localStorage.removeItem("sf_sb_key"); initSupabase(); showToast("Reset to defaults."); }
+    async function syncCloudNow() {
+      if (!currentUser || String(currentUser.id || "").startsWith("local_")) return showToast("Sign in with cloud account to sync.");
+      const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
+      const key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
+      const token = getActiveAccessToken() || key;
+      const res = await fetch(`${url}/rest/v1/accident_vaults?on_conflict=owner_id`, {
+        method: "POST",
+        headers: { apikey: key, Authorization: `Bearer ${token}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify({ owner_id: currentUser.id, daily_reports: vault.recruitment, police_bills: vault.transfer_employees, driver_dues: [], outstation_expenses: [], updated_at: new Date().toISOString() })
+      });
+      showToast(res.ok ? "Synced to Supabase." : `Sync note: HTTP ${res.status}`);
+    }
+    function exportJsonBackup() { if (!rbacState.perms.security_backup) return showToast(LOCK_MSG); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ user: currentUser?.email, exported_at: new Date().toISOString(), vault }, null, 2)], { type: "application/json" })); a.download = `steadfast-hr-vault-${new Date().toISOString().slice(0, 10)}.json`; a.click(); }
+    function importJsonBackup(event) {
+      if (!rbacState.perms.security_backup) return showToast(LOCK_MSG);
+      const file = event.target.files?.[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { try { const parsed = JSON.parse(reader.result); vault = Object.assign({ recruitment: [], transfer_employees: [], audit_logs: [] }, parsed.vault || parsed); saveVault(); renderAll(); showToast("JSON backup imported."); } catch { showToast("Invalid JSON."); } };
+      reader.readAsText(file);
+    }
+    function clearCurrentUserData() { if (!rbacState.perms.security_backup) return showToast(LOCK_MSG); vault = { recruitment: [], transfer_employees: [], audit_logs: [] }; saveVault(); renderAll(); showToast("Vault wiped."); }
+    function exportAllCSV() {
+      const rows = [["Module", "Division", "Name", "Role/Hub", "Salary_ID", "Basic"]];
+      (vault.recruitment || []).forEach(r => rows.push(["Recruitment", r.division, r.name, `${r.role} (${r.hub})`, r.salary_id || "", r.salary || 0]));
+      (vault.transfer_employees || []).forEach(t => rows.push(["Transfer", t.division, t.name, `${t.join_hub}->${t.hub}`, t.salary_id || "", t.basic || 0]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = `steadfast-hr-report-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    initTheme(); buildPermissionCheckboxes(); populateDivisionSelects(); setLanguage(currentLang); loadVault(); updateOfficerIdentityDisplay(); renderAll(); initSupabase();
+    setInterval(() => { const now = new Date().toLocaleTimeString(currentLang === "bn" ? "bn-BD" : "en-US"); $("liveTelemetryLine").textContent = currentLang === "bn" ? `ঢাকা হাব • ${now} • ৮ বিভাগ সক্রিয় • ইউজারভিত্তিক নিরাপদ ভল্ট` : `Dhaka Hub • ${now} • 8 Divisions Online • Encrypted Per-User Vault`; }, 1000);
   </script>
 </body>
 </html>
