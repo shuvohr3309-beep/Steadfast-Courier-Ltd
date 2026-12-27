@@ -21,7 +21,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -51,7 +51,7 @@
       --shadow-emerald: 0 12px 32px rgba(0, 184, 124, 0.28);
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
       --font-en: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-bn: "Hind Siliguri", "Plus Jakarta Sans", sans-serif;
+      --font-bn: "Hind Siliguri", "Noto Sans Bengali", "SolaimanLipi", "Plus Jakarta Sans", sans-serif;
       --font-mono: "JetBrains Mono", monospace;
     }
     html[data-theme="light"] {
@@ -131,6 +131,9 @@
     textarea { min-height: 76px; resize: vertical; }
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); }
+    .route-hint { font-size: 11px; font-weight: 700; margin-top: 2px; min-height: 15px; }
+    .route-hint.rec { color: var(--sf-emerald-glow); }
+    .route-hint.tr { color: #fcd34d; }
     .auth-gate {
       position: fixed; inset: 0; z-index: 1500;
       display: flex; align-items: stretch; justify-content: center;
@@ -284,10 +287,7 @@
       bottom: 24px; transform: scale(0.76); opacity: 0.82;
       animation: vanDrive 15s linear -5s infinite;
     }
-    @keyframes vanDrive {
-      0% { left: -160px; }
-      100% { left: calc(100% + 40px); }
-    }
+    @keyframes vanDrive { 0% { left: -160px; } 100% { left: calc(100% + 40px); } }
     .wheel-spin { transform-box: fill-box; transform-origin: center; animation: wheelRot 0.45s linear infinite; }
     @keyframes wheelRot { to { transform: rotate(360deg); } }
     .division-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 12px; }
@@ -312,13 +312,105 @@
     .footer-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--bg-surface-3); border: 1px solid var(--border-subtle); color: var(--text-primary); cursor: pointer; }
     .footer-credit { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); }
     .footer-credit a { color: var(--sf-emerald-glow); text-decoration: none; font-weight: 800; border-bottom: 1px dashed rgba(40, 245, 178, 0.5); }
+
+    /* APPOINTMENT LETTER A4 LETTERHEAD STYLES */
+    .lh-controls {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end;
+      padding: 12px 14px; border-radius: var(--radius-md);
+      background: var(--bg-surface-2); border: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+    .lh-controls .field { min-width: 115px; flex: 0 1 auto; }
+    .lh-controls .field input[type="number"] { padding: 7px 10px; font-size: 12px; width: 96px; }
+    .appt-preview-scroll {
+      overflow-x: auto; padding: 14px; border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.45); border: 1px solid var(--border-subtle);
+    }
+    .appt-sheet {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto 18px;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: "Hind Siliguri", "Noto Sans Bengali", "SolaimanLipi", Arial, sans-serif;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      box-sizing: border-box;
+    }
+    .appt-sheet:last-child { margin-bottom: 0; }
+    .appt-lh-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: fill; z-index: 0; pointer-events: none; user-select: none;
+    }
+    .appt-content {
+      position: relative; z-index: 2;
+      height: 100%; display: flex; flex-direction: column;
+      padding: var(--lh-top, 38mm) 16mm var(--lh-bottom, 22mm) 16mm;
+      box-sizing: border-box;
+    }
+    .appt-fallback-head {
+      display: none; align-items: center; justify-content: space-between;
+      border-bottom: 2px solid #007a52; padding-bottom: 6px; margin-bottom: 10px;
+    }
+    .appt-sheet.no-lh-img .appt-fallback-head { display: flex; }
+    .appt-to-block { font-size: 10.5pt; line-height: 1.42; margin-bottom: 6px; }
+    .appt-subject { font-size: 11pt; font-weight: 700; margin: 4px 0 2px; color: #0f172a; }
+    .appt-sub-hub { font-size: 10.2pt; font-weight: 700; margin-bottom: 4px; color: #1e293b; }
+    .appt-main-title {
+      text-align: center; font-size: 12.5pt; font-weight: 700;
+      text-decoration: underline; margin: 6px 0 8px; color: #0f172a;
+    }
+    .appt-meta-row {
+      display: flex; justify-content: space-between; gap: 12px;
+      font-size: 10.3pt; font-weight: 600; margin-bottom: 7px;
+      padding-bottom: 4px; border-bottom: 1px dashed #cbd5e1;
+    }
+    .appt-para { font-size: 10.1pt; line-height: 1.45; margin-bottom: 6px; text-align: justify; }
+    .appt-doc-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2.5px 14px;
+      font-size: 9.7pt; line-height: 1.42; margin: 4px 0 8px 6px;
+    }
+    .appt-section-title {
+      font-size: 11pt; font-weight: 700; text-decoration: underline;
+      margin: 8px 0 5px; color: #0f172a;
+    }
+    .appt-personal-table { width: 100%; border-collapse: collapse; font-size: 9.8pt; line-height: 1.42; }
+    .appt-personal-table td { border: none; padding: 2.5px 4px; vertical-align: top; color: #0f172a; }
+    .appt-personal-table td.p-lbl { width: 39%; font-weight: 600; white-space: nowrap; }
+    .appt-personal-table td.p-sep { width: 12px; text-align: center; }
+    .appt-p1-date { margin-top: auto; padding-top: 8px; text-align: right; font-size: 10.2pt; font-weight: 600; }
+    .appt-rules-heading {
+      text-align: center; font-size: 12.2pt; font-weight: 700;
+      text-decoration: underline; margin-bottom: 7px; color: #0f172a;
+    }
+    .appt-rules-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 3px; }
+    .appt-rules-list li {
+      font-size: 9pt; line-height: 1.38; text-align: justify; color: #0f172a;
+      display: grid; grid-template-columns: 22px 1fr; gap: 3px;
+    }
+    .appt-rules-list li .r-num { font-weight: 700; }
+    .appt-sign-row {
+      margin-top: auto; padding-top: 12px;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+      font-size: 9.8pt; line-height: 1.48;
+    }
+    .appt-sign-col { min-width: 195px; }
+    .appt-sign-col.right { text-align: center; }
+    .appt-sign-line { border-top: 1.2px solid #0f172a; padding-top: 4px; margin-top: 26px; font-weight: 700; }
+    .appt-meta-badge { font-size: 8.5pt; color: #475569; text-align: right; margin-bottom: 4px; font-weight: 600; }
+
+    #appointmentPrintRoot { display: none; }
+
     .print-report-header { display: none; }
     .print-signature-block { display: none; }
     .modal-backdrop { position: fixed; inset: 0; z-index: 1800; display: none; place-items: center; padding: 14px; background: rgba(3, 9, 14, 0.84); backdrop-filter: blur(12px); }
     .modal-backdrop.open { display: grid; }
     .modal-card { width: 100%; max-width: 820px; max-height: 90dvh; overflow-y: auto; padding: 24px; border-radius: var(--radius-lg); background: var(--bg-elevated); border: 1px solid var(--border-strong); }
-    .toast { position: fixed; right: 16px; left: 16px; bottom: 16px; margin: 0 auto; z-index: 2500; max-width: 440px; padding: 13px 18px; border-radius: var(--radius-md); background: var(--bg-elevated); border: 1px solid var(--sf-emerald-bright); font-size: 13px; font-weight: 700; display: none; }
-    .toast.show { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .toast { position: fixed; right: 16px; left: 16px; bottom: 16px; margin: 0 auto; z-index: 2500; max-width: 480px; padding: 13px 18px; border-radius: var(--radius-md); background: var(--bg-elevated); border: 1px solid var(--sf-emerald-bright); font-size: 13px; font-weight: 700; display: none; }
+    .toast.show { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center; }
     @media (max-width: 1080px) {
       .app-shell { grid-template-columns: 1fr; }
       .sidebar { position: relative; height: auto; border-right: none; border-bottom: 1px solid var(--border-subtle); }
@@ -333,19 +425,59 @@
     }
     @page { size: A4 portrait; margin: 12mm; }
     @media print {
-      .sidebar, .topbar, .kpi-grid, .officer-strip, #tab-overview, .site-footer, .telemetry-bar, .ambient-layer, .toast, .no-print, .form-grid, .table-toolbar, .auth-gate, .modal-backdrop, .highway-telemetry-card { display: none !important; }
+      body:not(.printing-appointment) .sidebar,
+      body:not(.printing-appointment) .topbar,
+      body:not(.printing-appointment) .kpi-grid,
+      body:not(.printing-appointment) .officer-strip,
+      body:not(.printing-appointment) #tab-overview,
+      body:not(.printing-appointment) .site-footer,
+      body:not(.printing-appointment) .telemetry-bar,
+      body:not(.printing-appointment) .ambient-layer,
+      body:not(.printing-appointment) .toast,
+      body:not(.printing-appointment) .no-print,
+      body:not(.printing-appointment) .form-grid,
+      body:not(.printing-appointment) .table-toolbar,
+      body:not(.printing-appointment) .auth-gate,
+      body:not(.printing-appointment) .modal-backdrop,
+      body:not(.printing-appointment) .highway-telemetry-card,
+      body:not(.printing-appointment) .lh-controls { display: none !important; }
       html, body { background: #fff !important; color: #0f172a !important; }
-      .main-area { padding: 0 !important; gap: 10px !important; }
-      .card { background: #fff !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
-      .tab-panel { display: none !important; }
-      .tab-panel.active:not(#tab-overview) { display: block !important; }
-      .print-report-header { display: block !important; border-bottom: 2px solid #00b87c; padding-bottom: 10px; margin-bottom: 14px; }
+      body:not(.printing-appointment) .main-area { padding: 0 !important; gap: 10px !important; }
+      body:not(.printing-appointment) .card { background: #fff !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
+      body:not(.printing-appointment) .tab-panel { display: none !important; }
+      body:not(.printing-appointment) .tab-panel.active:not(#tab-overview) { display: block !important; }
+      body:not(.printing-appointment) .print-report-header { display: block !important; border-bottom: 2px solid #00b87c; padding-bottom: 10px; margin-bottom: 14px; }
       .print-logo-box { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 3px; }
       .print-logo-box img { width: 100%; height: 100%; object-fit: contain; }
       .print-meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 8px 10px; border-radius: 6px; font-size: 9.5pt; }
-      .print-signature-block { display: grid !important; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 40px; page-break-inside: avoid; }
+      body:not(.printing-appointment) .print-signature-block { display: grid !important; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 40px; page-break-inside: avoid; }
       .sig-box { border-top: 1.5px solid #0f172a; padding-top: 6px; font-size: 9.5pt; color: #0f172a; }
-      th:last-child, td:last-child { display: none; }
+      body:not(.printing-appointment) th:last-child,
+      body:not(.printing-appointment) td:last-child { display: none; }
+
+      /* DEDICATED FULL-BLEED A4 APPOINTMENT LETTER PRINT MODE */
+      body.printing-appointment .app-shell,
+      body.printing-appointment .auth-gate,
+      body.printing-appointment .modal-backdrop,
+      body.printing-appointment .telemetry-bar,
+      body.printing-appointment .ambient-layer,
+      body.printing-appointment .toast { display: none !important; }
+      body.printing-appointment #appointmentPrintRoot { display: block !important; margin: 0 !important; padding: 0 !important; }
+      body.printing-appointment .appt-sheet {
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden !important;
+      }
+      body.printing-appointment .appt-sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
     }
   </style>
 </head>
@@ -377,7 +509,7 @@
         </div>
         <div style="font-size:11.5px;color:var(--text-secondary);display:flex;justify-content:space-between;">
           <span data-i18n="heroFooter">8 Divisions • Network Map Telemetry</span>
-          <span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">v5.1 HR-PRO</span>
+          <span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">v5.2 HR-PRO</span>
         </div>
       </div>
       <div class="auth-panel">
@@ -415,6 +547,7 @@
       </div>
     </div>
   </section>
+
   <div class="app-shell" id="appShell">
     <aside class="sidebar">
       <div class="brand-card">
@@ -430,7 +563,7 @@
         <button class="nav-btn" data-tab="recruitment" data-perm="incidents_read"><span data-i18n="navRecruitment">Recruitment (Driver &amp; Helper)</span><span class="nav-count" id="cntRecruitment">0</span></button>
         <button class="nav-btn" data-tab="transfer" data-perm="police_bills_read"><span data-i18n="navTransfer">Transfer Employee</span><span class="nav-count" id="cntTransfer">0</span></button>
         <button class="nav-btn" data-tab="driver-dues" data-perm="driver_dues_read"><span data-i18n="navDues">Salary ID &amp; Dues Queue</span><span class="nav-count" id="cntDues">0</span></button>
-        <button class="nav-btn" data-tab="outstation" data-perm="outstation_expenses_read"><span data-i18n="navOutstation">Joining Letters (BN)</span><span class="nav-count" id="cntOutstation">0</span></button>
+        <button class="nav-btn" data-tab="outstation" data-perm="outstation_expenses_read"><span data-i18n="navOutstation">Appointment Letters (BN)</span><span class="nav-count" id="cntOutstation">0</span></button>
       </nav>
       <div class="nav-section-title" data-i18n="navGovernance">Governance &amp; Security</div>
       <nav class="nav-list">
@@ -444,6 +577,7 @@
         <button type="button" class="btn sm" onclick="openManualModal()" data-i18n="openManual">📖 User Manual</button>
       </div>
     </aside>
+
     <main class="main-area">
       <div class="print-report-header">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
@@ -467,6 +601,7 @@
           <div><strong>Department:</strong> <span id="printOfficerDept">HR &amp; Admin Department</span></div>
         </div>
       </div>
+
       <header class="topbar">
         <div class="topbar-left">
           <h1 id="pageTitle" data-i18n="pageTitle">HR &amp; Admin Work Portal</h1>
@@ -481,12 +616,14 @@
           <button type="button" class="btn sm danger" onclick="signOutUser()" data-i18n="signOut">Sign Out</button>
         </div>
       </header>
+
       <section class="officer-strip">
         <div class="officer-item"><div class="o-lbl" data-i18n="lblFullName">Name</div><div class="o-val" id="stripName">Not Signed In</div></div>
         <div class="officer-item"><div class="o-lbl" data-i18n="lblDesignation">Designation</div><div class="o-val" id="stripDesignation">HR &amp; Admin Executive</div></div>
         <div class="officer-item"><div class="o-lbl" data-i18n="lblEmpId">ID</div><div class="o-val" id="stripId">N/A</div></div>
         <div class="officer-item"><div class="o-lbl" data-i18n="lblDept">Department</div><div class="o-val" id="stripDept">HR &amp; Admin Department</div></div>
       </section>
+
       <section class="kpi-grid">
         <div class="kpi-card"><div class="kpi-label" data-i18n="kpiReports">Total Recruitment</div><div class="kpi-value" id="kpiRecruitment">0</div><div class="kpi-meta" id="kpiRoleMix">Driver 0 • Helper 0</div></div>
         <div class="kpi-card"><div class="kpi-label" data-i18n="kpiActive">Pending Salary ID</div><div class="kpi-value" id="kpiPendingId">0</div><div class="kpi-meta"><span data-i18n="kpiAssignedLbl">Assigned</span>: <strong id="kpiAssignedId">0</strong></div></div>
@@ -567,40 +704,66 @@
         <div class="card">
           <div class="card-header">
             <h2 id="recFormHeading" data-i18n="recFormTitle">Recruitment — Driver &amp; Helper Onboarding</h2>
-            <div style="display:flex;gap:8px;align-items:center;">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <button type="button" class="btn sm" id="recCancelEditBtn" style="display:none;" onclick="cancelRecruitmentEdit()">Cancel Edit</button>
               <span class="badge info" data-i18n="perUserBadge">Scoped to Your Account</span>
             </div>
           </div>
           <div class="form-grid" data-perm="incidents_write">
             <input type="hidden" id="recEditId" />
-            <div class="field"><label>Role (পদবি)</label><select id="recRole"><option value="Driver">Driver (ড্রাইভার)</option><option value="Helper">Helper (হেল্পার)</option></select></div>
+            <div class="field"><label>Role (পদবি)</label><select id="recRole" onchange="onRecRoleChange()"><option value="Driver">Driver (ড্রাইভার)</option><option value="Helper">Helper (হেল্পার)</option></select></div>
             <div class="field"><label>Division</label><select id="recDivision"></select></div>
             <div class="field"><label>Joining Date</label><input id="recJoiningDate" type="date" /></div>
-            <div class="field"><label>Joining Hub / Warehouse</label><input id="recHub" placeholder="e.g. Savar Warehouse" /></div>
-            <div class="field"><label>Name (Bangla / English)</label><input id="recName" placeholder="Candidate Name" /></div>
+            <div class="field">
+              <label>Joining Hub / Warehouse</label>
+              <input id="recHub" list="hubSuggestions" value="Savar Warehouse" placeholder="Savar Warehouse / Other Hub" oninput="updateRouteHint()" />
+              <datalist id="hubSuggestions">
+                <option value="Savar Warehouse"></option>
+                <option value="সাভার ওয়্যারহাউস"></option>
+                <option value="Mirpur Warehouse"></option>
+                <option value="Uttara Warehouse"></option>
+                <option value="Gazipur Warehouse"></option>
+                <option value="Dhaka Hub"></option>
+                <option value="Chattogram Hub"></option>
+                <option value="Sylhet Hub"></option>
+                <option value="Rajshahi Hub"></option>
+                <option value="Khulna Hub"></option>
+                <option value="Barishal Hub"></option>
+                <option value="Rangpur Hub"></option>
+                <option value="Mymensingh Hub"></option>
+              </datalist>
+              <div id="recRouteHint" class="route-hint rec">→ Auto-route: Recruitment Report (Savar Warehouse)</div>
+            </div>
+            <div class="field"><label>Name (Bangla / English)</label><input id="recName" placeholder="Candidate Name (বাংলায় লিখলে লেটারে বাংলায় আসবে)" /></div>
             <div class="field"><label>Father's Name</label><input id="recFather" placeholder="Father Name" /></div>
             <div class="field"><label>Mother's Name</label><input id="recMother" placeholder="Mother Name" /></div>
             <div class="field"><label>Mobile Number</label><input id="recPhone" placeholder="01XXXXXXXXX" /></div>
-            <div class="field"><label>Guardian Phone &amp; Relation</label><input id="recGuardianPhone" placeholder="01XXXXXXXXX (Father)" /></div>
+            <div class="field"><label>Guardian Phone &amp; Relation</label><input id="recGuardianPhone" placeholder="01XXXXXXXXX (বাবা)" /></div>
             <div class="field"><label>NID Number</label><input id="recNid" placeholder="NID" /></div>
             <div class="field"><label>Date of Birth</label><input id="recDob" type="date" /></div>
-            <div class="field"><label>Education</label><input id="recEdu" placeholder="e.g. SSC / 8th" /></div>
-            <div class="field"><label>Experience</label><input id="recExp" placeholder="e.g. 5 years" /></div>
+            <div class="field"><label>License Type</label><select id="recLicense"><option value="Light">Light</option><option value="Medium">Medium</option><option value="Heavy">Heavy</option><option value="N/A">N/A</option></select></div>
+            <div class="field"><label>Education</label><input id="recEdu" placeholder="e.g. ৮ম / SSC" /></div>
+            <div class="field"><label>Experience</label><input id="recExp" placeholder="e.g. ১৭ বছর" /></div>
             <div class="field"><label>Marital Status</label><select id="recMarital"><option value="Married">Married (বিবাহিত)</option><option value="Single">Single (অবিবাহিত)</option></select></div>
-            <div class="field"><label>Reference / Source</label><input id="recRef" placeholder="Reference" /></div>
+            <div class="field"><label>Reference / Source (সূত্র)</label><input id="recRef" placeholder="নাই / Reference" /></div>
             <div class="field"><label>Basic Salary (BDT)</label><input id="recSalary" type="number" min="0" placeholder="15000" /></div>
-            <div class="field form-span-2"><label>Permanent Address</label><input id="recPermAddr" placeholder="Village, Post, Thana, District" /></div>
-            <div class="field form-span-2"><label>Present Address</label><input id="recPresAddr" placeholder="Current Address" /></div>
-            <div class="field" style="justify-content:flex-end;"><button type="button" class="btn primary" id="recSubmitBtn" onclick="saveRecruitment()">Save Recruitment</button></div>
+            <div class="field form-span-2"><label>Permanent Address (স্থায়ী ঠিকানা)</label><input id="recPermAddr" placeholder="গ্রাম: ..., ডাকঘর: ..., থানা: ..., জেলা: ..." /></div>
+            <div class="field form-span-2"><label>Present Address (বর্তমান ঠিকানা)</label><input id="recPresAddr" placeholder="গ্রাম: ..., ডাকঘর: ..., থানা: ..., জেলা: ..." /></div>
+            <div class="field" style="justify-content:flex-end;">
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:11.5px;margin-bottom:3px;">
+                <input type="checkbox" id="recAutoPreview" checked style="width:15px;height:15px;accent-color:var(--sf-emerald-bright);" />
+                Save করার পর Appointment Letter খুলবে
+              </label>
+              <button type="button" class="btn primary" id="recSubmitBtn" onclick="saveRecruitment()">Save Entry</button>
+            </div>
           </div>
           <div class="table-toolbar">
             <input id="searchRecruitment" placeholder="Search name, role, phone, NID, Salary ID..." oninput="renderTables()" style="max-width:340px;" />
-            <span class="badge" id="recCountBadge">0 Records</span>
+            <span class="badge" id="recCountBadge">0 Records (Savar Warehouse)</span>
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>SL</th><th>Role</th><th>Division</th><th>Joining Date</th><th>Name</th><th>Phone</th><th>NID</th><th>Hub</th><th>Salary ID</th><th>Basic</th><th>Action</th></tr></thead>
+              <thead><tr><th>SL</th><th>Role</th><th>Division</th><th>Joining Date</th><th>Name</th><th>Phone</th><th>NID</th><th>Hub</th><th>Salary ID</th><th>Basic</th><th>Action / Letter</th></tr></thead>
               <tbody id="recruitmentBody"></tbody>
             </table>
           </div>
@@ -612,7 +775,7 @@
         <div class="card">
           <div class="card-header">
             <h2 id="trFormHeading" data-i18n="transferTitle">Transfer Employee Ledger</h2>
-            <div style="display:flex;gap:8px;align-items:center;">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <button type="button" class="btn sm" id="trCancelEditBtn" style="display:none;" onclick="cancelTransferEdit()">Cancel Edit</button>
               <span class="badge info" data-i18n="perUserBadge">Scoped to Your Account</span>
             </div>
@@ -640,7 +803,7 @@
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>SL</th><th>Date</th><th>Name</th><th>Phone</th><th>Salary ID</th><th>NID</th><th>Designation / License</th><th>Basic</th><th>Joining → Transfer Hub</th><th>Remarks</th><th>Action</th></tr></thead>
+              <thead><tr><th>SL</th><th>Date</th><th>Name</th><th>Phone</th><th>Salary ID</th><th>NID</th><th>Designation / License</th><th>Basic</th><th>Joining → Transfer Hub</th><th>Remarks</th><th>Action / Letter</th></tr></thead>
               <tbody id="transferBody"></tbody>
             </table>
           </div>
@@ -660,17 +823,43 @@
         </div>
       </section>
 
-      <!-- JOINING LETTERS (BANGLA) -->
+      <!-- APPOINTMENT LETTERS (BANGLA A4 LETTERHEAD) -->
       <section class="tab-panel" id="tab-outstation">
         <div class="card">
           <div class="card-header">
-            <h2 data-i18n="letterTitle">Bangla Joining Letter &amp; Rules (Driver / Helper)</h2>
+            <h2 data-i18n="letterTitle">Bangla Appointment Letter &amp; Rules (A4 Letterhead)</h2>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;" class="no-print">
-              <select id="letterCandidateSelect" onchange="renderLetterPreview()" style="max-width:300px;"></select>
-              <button type="button" class="btn primary sm" onclick="printLetterPreview()">Print / Save Letter</button>
+              <select id="letterCandidateSelect" onchange="renderLetterPreview()" style="min-width:250px;max-width:360px;"></select>
+              <button type="button" class="btn primary sm" onclick="printSelectedAppointment()">🖨 Print A4 Letter</button>
+              <button type="button" class="btn cyan sm" onclick="downloadSelectedAppointment()">⬇ Download Letter (.HTML)</button>
             </div>
           </div>
-          <div id="letterPreviewBox" style="background:#ffffff;color:#0f172a;border-radius:14px;padding:28px;border:1px solid #cbd5e1;font-family:var(--font-bn);line-height:1.7;"></div>
+
+          <div class="lh-controls no-print">
+            <div class="field">
+              <label>Letterhead Status</label>
+              <div id="lhStatusBadge" class="badge info">File: letterhead.png</div>
+            </div>
+            <div class="field">
+              <label>Top Padding (mm)</label>
+              <input type="number" id="lhTopMm" min="5" max="90" value="38" onchange="updateLetterheadPadding()" />
+            </div>
+            <div class="field">
+              <label>Bottom Padding (mm)</label>
+              <input type="number" id="lhBottomMm" min="5" max="70" value="22" onchange="updateLetterheadPadding()" />
+            </div>
+            <div class="field">
+              <label>Custom Letterhead Pad (Optional)</label>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <label class="btn sm" style="cursor:pointer;">📁 Upload Pad<input type="file" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="handleLetterheadUpload(event)" /></label>
+                <button type="button" class="btn sm danger" onclick="clearCustomLetterhead()">Reset to letterhead.png</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="appt-preview-scroll">
+            <div id="letterPreviewBox"></div>
+          </div>
         </div>
       </section>
 
@@ -732,6 +921,7 @@
           <div style="color:#475569;font-size:8.5pt;margin-top:2px;">Head of HR &amp; Admin • Steadfast Courier Ltd.</div>
         </div>
       </div>
+
       <footer class="site-footer">
         <div class="footer-brand">
           <div class="sf-logo-badge sm"><img src="185943_2.png" alt="Steadfast Courier Ltd. Logo" /></div>
@@ -752,6 +942,9 @@
     </main>
   </div>
 
+  <!-- DEDICATED FULL-BLEED A4 APPOINTMENT LETTER PRINT CONTAINER -->
+  <div id="appointmentPrintRoot" aria-hidden="true"></div>
+
   <!-- REPORT EXPORT MODAL -->
   <div class="modal-backdrop" id="reportExportModal">
     <div class="modal-card">
@@ -763,8 +956,8 @@
         <div class="field">
           <label>Work Section</label>
           <select id="expSectionSelect">
-            <option value="recruitment">Recruitment (Driver &amp; Helper)</option>
-            <option value="transfer_employees">Transfer Employee</option>
+            <option value="recruitment">Recruitment (Savar Warehouse)</option>
+            <option value="transfer_employees">Transfer Employee (Other Hubs)</option>
             <option value="audit_logs">Activity &amp; Audit Log</option>
             <option value="all">All Sections Combined</option>
           </select>
@@ -814,6 +1007,9 @@
     const THEME_STORAGE_KEY = "sf_theme";
     const LOGO_ASSET_PATH = "185943_2.png";
     const MAP_ASSET_PATH = "bd-map_2.svg";
+    const LETTERHEAD_ASSET_PATH = "letterhead.png"; // Put your blank A4 letterhead pad image in the same folder as index.html with this exact name
+    const CUSTOM_LH_STORAGE_KEY = "sf_custom_letterhead_data_v1";
+    const LH_PADDING_STORAGE_KEY = "sf_letterhead_padding_v1";
     const LOCK_MSG = "Locked for Admin / No Permission";
 
     const DIVISIONS = [
@@ -849,6 +1045,66 @@
       "audit-log": "audit_read",
       "security-backup": "security_backup"
     };
+
+    // EXACT DRIVER RULES (১২–৩০) FROM DOC-20261227-WA0004_2.pdf
+    const DRIVER_DOCS_BN = [
+      "ক) জীবন বৃত্তান্ত।",
+      "খ) বাসা/বাড়ির বিদ্যুৎ বিলের কপি",
+      "গ) জাতীয় পরিচয়পত্রের কপি।",
+      "ঘ) নিজের পাসপোর্ট সাইজ ছবি (২ কপি)",
+      "ঙ) শিক্ষাগত যোগ্যতা সার্টিফিকেট",
+      "চ) বৈধ ড্রাইভিং লাইসেন্স এর ফটোকপি।",
+      "ছ) অভিভাবকের জাতীয় পরিচয়পত্রের কপি।",
+      "জ) অভিভাবকের পাসপোর্ট সাইজ ছবি (১ কপি)",
+      "ঝ) লিগ্যাল ডকুমেন্ট",
+      "ঞ) অভিজ্ঞতা সনদ কপি"
+    ];
+    const DRIVER_RULES_BN = [
+      { n: "১২.", t: "কর্তৃপক্ষ কর্তৃক প্রদত্ত প্রতিষ্ঠান-সংক্রান্ত যাবতীয় কার্যাবলী ও দায়িত্ব সততার সঙ্গে পালন করতে হবে। অপারেশন অফিসার/সুপারভাইজারের নির্দেশ অনুযায়ী প্রয়োজনবোধে অতিরিক্ত দায়িত্বও পালন করতে হবে। অফিসের গোপন তথ্য বা ডেলিভারি রেকর্ড কোনোভাবেই বাইরের কারো সঙ্গে শেয়ার করা সম্পূর্ণ নিষিদ্ধ।" },
+      { n: "১৩.", t: "যোগদানের তারিখ থেকে কোম্পানির নিয়ম অনুযায়ী মাসিক বেতন প্রদান করা হবে। দেরি, অনুপস্থিতি বা অসদাচরণের ক্ষেত্রে কোম্পানির নীতিমালা অনুযায়ী ব্যবস্থা গ্রহণ করা হবে।" },
+      { n: "১৪.", t: "লোডিং ও আনলোডিংয়ের সময় পার্সেল যেন কোনোভাবে ক্ষতিগ্রস্ত না হয়, তা নিশ্চিত করতে হবে। লোডিং তালিকার সঙ্গে মিলিয়ে পার্সেল গ্রহণ ও হস্তান্তর করতে হবে।" },
+      { n: "১৫.", t: "গাড়ি চালানো পারদর্শিতা নিয়মিত ডিউটি এবং আচরণগত মূল্যায়ন করা হবে।" },
+      { n: "১৬.", t: "অফিস নির্ধারিত সময় অনুযায়ী ডিউটিতে উপস্থিত থাকতে হবে। দায়িত্ব পালনের সময় শালীন আচরণ বজায় রাখতে হবে।" },
+      { n: "১৭.", t: "চাকরি থেকে অব্যাহতি নিতে হলে অবশ্যই ৩০ দিন পূর্বে লিখিতভাবে কর্তৃপক্ষকে অবহিত করতে হবে, অন্যথায় বেতন প্রদান করা হবে না। একইভাবে, সুনির্দিষ্ট অভিযোগের ভিত্তিতে স্টেডফাস্ট কর্তৃপক্ষ ০১ (এক) মাসের লিখিত নোটিশ প্রদান সাপেক্ষে বা তাৎক্ষণিকভাবে চাকরি অব্যাহতি বা নিয়োগ বাতিল করতে পারবে।" },
+      { n: "১৮.", t: "প্রতিদিন ফুয়েল এর হিসাব এবং মাইলেজ হিসাব সঠিকভাবে রাখতে হবে।" },
+      { n: "১৯.", t: "অপ্রয়োজনীয় অতিরিক্ত সময় ইঞ্জিন চালানো যাবে না এবং হিসাব বা তার বেশি ফুয়েল অপচয় তেল চুরি করলে / জড়িত থাকলে চাকুরিচ্যুত বা আইনানুগ ব্যবস্থা গ্রহণ করা হবে।" },
+      { n: "২০.", t: "নির্ধারিত রুট অনুযায়ী পার্সেল/ডকুমেন্ট পরিবহন করতে হবে এবং সময়মতো লোডিং ও আনলোডিং সম্পন্ন করতে হবে। রুট পরিবর্তন বা অতিরিক্ত ট্রিপের প্রয়োজন হলে অপারেশন টিমের অনুমতি নিতে হবে।" },
+      { n: "২১.", t: "প্রতিদিন ডিউটি শুরু পূর্বে গাড়ির তেল, পানি, ব্রেক, টায়ার, হেডলাইট, হর্ন ইত্যাদি পরীক্ষা করতে হবে। কোনো ত্রুটি ধরা পড়লে সাথে সাথে সুপারভাইজারকে বা কোম্পানিতে জানাতে হবে।" },
+      { n: "২২.", t: "প্রতিদিন ট্রিপ শিট, ডেলিভারি চালান, ফুয়েল স্লিপ ও রুট লগবুক যথাযথভাবে পূরণ করতে হবে। অফিসে জমা দেওয়ার আগে দায়িত্বপ্রাপ্ত অফিসারের স্বাক্ষর নিতে হবে।" },
+      { n: "২৩.", t: "গাড়ি থেকে পার্সেল চুরি/হারিয়ে গেলে সমপরিমাণ মূল্য জরিমানা পরিশোধ করতে হবে অন্যথায় আইনানুগ ব্যবস্থা সহ চাকরিচ্যুত করা হবে।" },
+      { n: "২৪.", t: "গাড়ির যেকোনো যন্ত্রাংশ, কাগজপত্র বা ইলেকট্রনিক ডিভাইস (যেমন সিম কার্ড, মেমোরি কার্ড, ক্যামেরা ইত্যাদি) হারিয়ে গেলে বা নষ্ট হলে সংশ্লিষ্ট ব্যক্তির বিরুদ্ধে প্রচলিত সাইবার নিরাপত্তা আইন অনুযায়ী প্রয়োজনীয় আইনানুগ ব্যবস্থা গ্রহণ করা হবে।" },
+      { n: "২৫.", t: "কোম্পানির প্রয়োজনে যেকোনো সময় যেকোনো জায়গায় কাজ করতে হবে।" },
+      { n: "২৬.", t: "চাবি বুঝে নেয়ার পর গাড়ি সহ সবকিছু মালামালের দায়িত্ব নিতে হবে। ট্রিপ শেষ করার পর দায়িত্বরত সুপারভাইজারকে চাবি সহ গাড়ি, টুলস ও পেপারস বুঝে দিতে হবে।" },
+      { n: "২৭.", t: "কোম্পানির নির্ধারিত গতিসীমা এবং বাংলাদেশের প্রচলিত ট্রাফিক আইন মেনে গাড়ি চালাতে হবে। ব্যক্তিগত অবহেলা বা আইন ভঙ্গের কারণে মামলা, জরিমানা বা ক্ষয়ক্ষতির দায় সংশ্লিষ্ট ড্রাইভার বহন করবেন।" },
+      { n: "২৮.", t: "কোম্পানির অফিস, বাসা বা গাড়ির ভিতরে কোনো প্রকার মাদকদ্রব্য সেবন, বহন বা সংরক্ষণ সম্পূর্ণ নিষিদ্ধ। প্রমাণিত হলে চাকরিচ্যুতি এবং আইনানুগ ব্যবস্থা গ্রহণ করা হবে।" },
+      { n: "২৯.", t: "ডিউটির সময় কোনো অবস্থাতেই তন্দ্রাচ্ছন্ন বা শারীরিক ও মানসিকভাবে অযোগ্য অবস্থায় গাড়ি চালানো যাবে না।" },
+      { n: "৩০.", t: "ডিউটির সময় যথাযথ কর্তৃপক্ষের অনুমতি ছাড়া কর্মস্থল ত্যাগ করলে প্রতিবারের জন্য ১ (এক) দিনের মূল বেতনের সমপরিমাণ অর্থ কর্তন করা হবে।" }
+    ];
+
+    // SEPARATE HELPER CHECKLIST & RULES (No Driving License / No Fuel / No Key-Driving)
+    const HELPER_DOCS_BN = [
+      "ক) জীবন বৃত্তান্ত।",
+      "খ) বাসা/বাড়ির বিদ্যুৎ বিলের কপি",
+      "গ) জাতীয় পরিচয়পত্রের / জন্ম নিবন্ধনের কপি।",
+      "ঘ) নিজের পাসপোর্ট সাইজ ছবি (২ কপি)",
+      "ঙ) শিক্ষাগত যোগ্যতা সার্টিফিকেট",
+      "চ) অভিভাবকের জাতীয় পরিচয়পত্রের কপি।",
+      "ছ) অভিভাবকের পাসপোর্ট সাইজ ছবি (১ কপি)",
+      "জ) লিগ্যাল ডকুমেন্ট"
+    ];
+    const HELPER_RULES_BN = [
+      { n: "১২.", t: "কর্তৃপক্ষ কর্তৃক প্রদত্ত প্রতিষ্ঠান-সংক্রান্ত যাবতীয় কার্যাবলী ও দায়িত্ব সততার সঙ্গে পালন করতে হবে। ড্রাইভার, অপারেশন অফিসার বা সুপারভাইজারের নির্দেশ অনুযায়ী প্রয়োজনবোধে অতিরিক্ত দায়িত্বও পালন করতে হবে। অফিসের গোপন তথ্য বা ডেলিভারি রেকর্ড কোনোভাবেই বাইরের কারো সঙ্গে শেয়ার করা সম্পূর্ণ নিষিদ্ধ।" },
+      { n: "১৩.", t: "যোগদানের তারিখ থেকে কোম্পানির নিয়ম অনুযায়ী মাসিক বেতন প্রদান করা হবে। দেরি, অনুপস্থিতি বা অসদাচরণের ক্ষেত্রে কোম্পানির নীতিমালা অনুযায়ী ব্যবস্থা গ্রহণ করা হবে।" },
+      { n: "১৪.", t: "পার্সেল লোডিং ও আনলোডিংয়ের সময় যেন কোনোভাবে ক্ষতিগ্রস্ত, ভেজা বা হারিয়ে না যায় তা নিশ্চিত করতে হবে। লোডিং তালিকার সঙ্গে মিলিয়ে পার্সেল গণনা, গ্রহণ ও হস্তান্তর করতে হবে।" },
+      { n: "১৫.", t: "অফিস নির্ধারিত সময় অনুযায়ী ডিউটিতে উপস্থিত থাকতে হবে এবং দায়িত্ব পালনের সময় শালীন আচরণ বজায় রাখতে হবে। নিয়মিত ডিউটি ও কাজের দক্ষতা মূল্যায়ন করা হবে।" },
+      { n: "১৬.", t: "চাকরি থেকে অব্যাহতি নিতে হলে অবশ্যই ৩০ দিন পূর্বে লিখিতভাবে কর্তৃপক্ষকে অবহিত করতে হবে, অন্যথায় বেতন প্রদান করা হবে না। একইভাবে, সুনির্দিষ্ট অভিযোগের ভিত্তিতে স্টেডফাস্ট কর্তৃপক্ষ ০১ (এক) মাসের লিখিত নোটিশ প্রদান সাপেক্ষে বা তাৎক্ষণিকভাবে চাকরি অব্যাহতি বা নিয়োগ বাতিল করতে পারবে।" },
+      { n: "১৭.", t: "ডিউটি চলাকালীন গাড়ি বা ওয়্যারহাউস থেকে পার্সেল চুরি বা হারিয়ে গেলে সমপরিমাণ মূল্য জরিমানা পরিশোধ করতে হবে অন্যথায় আইনানুগ ব্যবস্থা সহ চাকরিচ্যুত করা হবে।" },
+      { n: "১৮.", t: "কোম্পানির যেকোনো মালামাল, কাগজপত্র বা ইলেকট্রনিক ডিভাইস (যেমন সিম কার্ড, স্ক্যানার, ক্যামেরা ইত্যাদি) হারিয়ে গেলে বা নষ্ট হলে সংশ্লিষ্ট ব্যক্তির বিরুদ্ধে প্রচলিত আইন অনুযায়ী প্রয়োজনীয় ব্যবস্থা গ্রহণ করা হবে।" },
+      { n: "১৯.", t: "কোম্পানির প্রয়োজনে যেকোনো সময় যেকোনো ওয়্যারহাউস, হাব বা রুটে কাজ করতে হবে এবং গাড়ির পরিষ্কার-পরিচ্ছন্নতা ও নিরাপত্তায় ড্রাইভারকে সহযোগিতা করতে হবে।" },
+      { n: "২০.", t: "কোম্পানির অফিস, বাসা বা গাড়ির ভিতরে কোনো প্রকার মাদকদ্রব্য সেবন, বহন বা সংরক্ষণ সম্পূর্ণ নিষিদ্ধ। প্রমাণিত হলে চাকরিচ্যুতি এবং আইনানুগ ব্যবস্থা গ্রহণ করা হবে।" },
+      { n: "২১.", t: "ডিউটির সময় যথাযথ কর্তৃপক্ষের অনুমতি ছাড়া কর্মস্থল ত্যাগ করলে প্রতিবারের জন্য ১ (এক) দিনের মূল বেতনের সমপরিমাণ অর্থ কর্তন করা হবে।" }
+    ];
+
     const I18N = {
       en: {
         heroBadge: "ENTERPRISE TELEMETRY", heroSub: "HR & Admin Work Portal",
@@ -860,7 +1116,7 @@
         lblDept: "Department", lblDivision: "Primary Division", lblEmail: "Work / Gmail Address", lblPassword: "Password",
         manualBtn: "User Manual", brandSub: "HR & Admin Enterprise", navCore: "Core Operations",
         navOverview: "Network Map & Overview", navRecruitment: "Recruitment (Driver & Helper)", navTransfer: "Transfer Employee",
-        navDues: "Salary ID & Dues Queue", navOutstation: "Joining Letters (BN)", navGovernance: "Governance & Security",
+        navDues: "Salary ID & Dues Queue", navOutstation: "Appointment Letters (BN)", navGovernance: "Governance & Security",
         navPermissions: "User Permissions (RBAC)", navAudit: "Activity & Audit Log", navSecurity: "Security & Backup",
         openManual: "📖 User Manual", pageTitle: "HR & Admin Work Portal", themeBtn: "Theme", exportCsv: "CSV",
         downloadReportBtn: "Download Report", printPdf: "Print / PDF (A4)", signOut: "Sign Out",
@@ -871,17 +1127,17 @@
         highwayTitle: "Steadfast HR Fleet Onboarding & Hub Transfer Dispatch",
         divSummaryTitle: "Division Telemetry Ledger", thDivision: "Division", thReports: "Recruits", thPolice: "Transfers",
         thCost: "Pending ID", recFormTitle: "Recruitment — Driver & Helper Onboarding", transferTitle: "Transfer Employee Ledger",
-        duesTitle: "Salary ID Assignment Queue & HR Dues", letterTitle: "Bangla Joining Letter & Rules (Driver / Helper)",
+        duesTitle: "Salary ID Assignment Queue & HR Dues", letterTitle: "Bangla Appointment Letter & Rules (A4 Letterhead)",
         perUserBadge: "Scoped to Your Account", permMatrixTitle: "User Permission Matrix (Admin RBAC)",
         auditTitle: "Activity & Audit Log", secTitle: "Security, Supabase Cloud & Backup",
         footerSub: "HR & Admin Department • 8-Division Telemetry • Per-User Encrypted Vault",
         manualTitle: "স্টেডফাস্ট HR পোর্টাল — বাংলা ইউজার ম্যানুয়াল", manualGotIt: "বুঝেছি, শুরু করুন",
         manualSteps: [
-          "১. অ্যাকাউন্ট তৈরি ও লগইন: আগের Auth/RBAC সিস্টেম অপরিবর্তিত রেখে আপনার নাম, আইডি, পদবি ও ইমেইল দিয়ে লগইন করুন।",
-          "২. রিক্রুটমেন্ট (ড্রাইভার ও হেল্পার): নতুন নিয়োগ এন্ট্রি, এডিট, ডিলিট ও বেতন আইডি (Salary ID) অ্যাসাইন করুন।",
-          "৩. ট্রান্সফার এমপ্লয়ি: Savar Fleet Management ডিফল্ট জয়েনিং হাবসহ ট্রান্সফার রেকর্ড ও CSV এক্সপোর্ট পরিচালনা করুন।",
-          "৪. বাংলা জয়েনিং লেটার: ড্রাইভার (১২–৩০ নিয়মাবলী) ও হেল্পার জয়েনিং লেটার প্রিভিউ ও প্রিন্ট করুন।",
-          "৫. সেকশনভিত্তিক রিপোর্ট ও ক্লাউড ব্যাকআপ: Download Report / Print PDF (A4) এবং JSON/Cloud Sync ব্যবহার করুন।"
+          "১. লেটারহেড প্যাড সেটআপ: index.html যেই ফোল্ডারে আছে সেই একই ফোল্ডারে আপনার লেটারহেড প্যাডটি letterhead.png নামে রাখুন (অথবা Appointment Letters ট্যাব থেকে Upload Pad করুন)।",
+          "২. অটো রাউটিং: Joining Hub যদি Savar Warehouse / সাভার ওয়্যারহাউস হয়, তবে এন্ট্রি সরাসরি Recruitment রিপোর্টে যাবে। অন্য যেকোনো হাব হলে অটোমেটিক Transfer Employee রিপোর্টে চলে যাবে (Joining Hub: Savar Fleet Management)।",
+          "৩. ড্রাইভার ও হেল্পার আলাদা শর্ত: ড্রাইভারের জন্য PDF অনুযায়ী ১২–৩০ নিয়মাবলী ও ক–ঞ কাগজপত্র, এবং হেল্পারের জন্য ড্রাইভিং লাইসেন্স/ফুয়েলমুক্ত আলাদা নিয়মাবলী সেট করা আছে।",
+          "৪. আলাদা প্রিন্ট ও ডাউনলোড: Recruitment ও Transfer উভয় টেবিলের প্রতিটি Driver ও Helper রো-এর পাশে Letter, Print এবং Download বাটন রয়েছে।",
+          "৫. Auth, RBAC, Cloud Sync ও ব্যাকআপ: আগের সব সিস্টেম সম্পূর্ণ অক্ষুণ্ণ রয়েছে।"
         ]
       },
       bn: {
@@ -894,7 +1150,7 @@
         lblDept: "ডিপার্টমেন্ট", lblDivision: "মূল বিভাগ", lblEmail: "ইমেইল / জিমেইল", lblPassword: "পাসওয়ার্ড",
         manualBtn: "ইউজার ম্যানুয়াল", brandSub: "এইচআর ও অ্যাডমিন", navCore: "মূল কার্যক্রম",
         navOverview: "নেটওয়ার্ক ম্যাপ ও সারসংক্ষেপ", navRecruitment: "নিয়োগ (ড্রাইভার ও হেল্পার)", navTransfer: "ট্রান্সফার এমপ্লয়ি",
-        navDues: "স্যালারি আইডি কিউ", navOutstation: "জয়েনিং লেটার (বাংলা)", navGovernance: "গভর্নেন্স ও সিকিউরিটি",
+        navDues: "স্যালারি আইডি কিউ", navOutstation: "অ্যাপয়েন্টমেন্ট লেটার (বাংলা)", navGovernance: "গভর্নেন্স ও সিকিউরিটি",
         navPermissions: "ইউজার পারমিশন (RBAC)", navAudit: "অ্যাক্টিভিটি ও অডিট লগ", navSecurity: "সিকিউরিটি ও ব্যাকআপ",
         openManual: "📖 ইউজার ম্যানুয়াল", pageTitle: "এইচআর ও অ্যাডমিন ওয়ার্ক পোর্টাল", themeBtn: "থিম", exportCsv: "সিএসভি",
         downloadReportBtn: "রিপোর্ট ডাউনলোড", printPdf: "প্রিন্ট / পিডিএফ (A4)", signOut: "সাইন আউট",
@@ -905,17 +1161,17 @@
         highwayTitle: "স্টেডফাস্ট এইচআর ফ্লিট অনবোর্ডিং ও হাব ট্রান্সফার ডিসপ্যাচ",
         divSummaryTitle: "বিভাগভিত্তিক সারসংক্ষেপ", thDivision: "বিভাগ", thReports: "নিয়োগ", thPolice: "ট্রান্সফার",
         thCost: "পেন্ডিং আইডি", recFormTitle: "নিয়োগ — ড্রাইভার ও হেল্পার এন্ট্রি", transferTitle: "ট্রান্সফার এমপ্লয়ি লেজার",
-        duesTitle: "স্যালারি আইডি অ্যাসাইনমেন্ট কিউ", letterTitle: "বাংলা জয়েনিং লেটার ও নিয়মাবলী",
+        duesTitle: "স্যালারি আইডি অ্যাসাইনমেন্ট কিউ", letterTitle: "বাংলা অ্যাপয়েন্টমেন্ট লেটার ও নিয়মাবলী (A4 প্যাড)",
         perUserBadge: "আপনার অ্যাকাউন্টে সুরক্ষিত", permMatrixTitle: "ইউজার পারমিশন ম্যাট্রিক্স (Admin RBAC)",
         auditTitle: "অ্যাক্টিভিটি ও অডিট লগ", secTitle: "সিকিউরিটি, সুপাবেজ ক্লাউড ও ব্যাকআপ",
         footerSub: "এইচআর ও অ্যাডমিন ডিপার্টমেন্ট • ৮ বিভাগ টেলিমেট্রি • ইউজারভিত্তিক নিরাপদ ভল্ট",
         manualTitle: "স্টেডফাস্ট HR পোর্টাল — বাংলা ইউজার ম্যানুয়াল", manualGotIt: "বুঝেছি, শুরু করুন",
         manualSteps: [
-          "১. অ্যাকাউন্ট তৈরি ও লগইন: আগের Auth/RBAC সিস্টেম অপরিবর্তিত রেখে আপনার নাম, আইডি, পদবি ও ইমেইল দিয়ে লগইন করুন।",
-          "২. রিক্রুটমেন্ট (ড্রাইভার ও হেল্পার): নতুন নিয়োগ এন্ট্রি, এডিট, ডিলিট ও বেতন আইডি (Salary ID) অ্যাসাইন করুন।",
-          "৩. ট্রান্সফার এমপ্লয়ি: Savar Fleet Management ডিফল্ট জয়েনিং হাবসহ ট্রান্সফার রেকর্ড ও CSV এক্সপোর্ট পরিচালনা করুন।",
-          "৪. বাংলা জয়েনিং লেটার: ড্রাইভার (১২–৩০ নিয়মাবলী) ও হেল্পার জয়েনিং লেটার প্রিভিউ ও প্রিন্ট করুন।",
-          "৫. সেকশনভিত্তিক রিপোর্ট ও ক্লাউড ব্যাকআপ: Download Report / Print PDF (A4) এবং JSON/Cloud Sync ব্যবহার করুন।"
+          "১. লেটারহেড প্যাড সেটআপ: index.html যেই ফোল্ডারে আছে সেই একই ফোল্ডারে আপনার লেটারহেড প্যাডটি letterhead.png নামে রাখুন (অথবা Appointment Letters ট্যাব থেকে Upload Pad করুন)।",
+          "২. অটো রাউটিং: Joining Hub যদি Savar Warehouse / সাভার ওয়্যারহাউস হয়, তবে এন্ট্রি সরাসরি Recruitment রিপোর্টে যাবে। অন্য যেকোনো হাব হলে অটোমেটিক Transfer Employee রিপোর্টে চলে যাবে (Joining Hub: Savar Fleet Management)।",
+          "৩. ড্রাইভার ও হেল্পার আলাদা শর্ত: ড্রাইভারের জন্য PDF অনুযায়ী ১২–৩০ নিয়মাবলী ও ক–ঞ কাগজপত্র, এবং হেল্পারের জন্য ড্রাইভিং লাইসেন্স/ফুয়েলমুক্ত আলাদা নিয়মাবলী সেট করা আছে।",
+          "৪. আলাদা প্রিন্ট ও ডাউনলোড: Recruitment ও Transfer উভয় টেবিলের প্রতিটি Driver ও Helper রো-এর পাশে Letter, Print এবং Download বাটন রয়েছে।",
+          "৫. Auth, RBAC, Cloud Sync ও ব্যাকআপ: আগের সব সিস্টেম সম্পূর্ণ অক্ষুণ্ণ রয়েছে।"
         ]
       }
     };
@@ -925,8 +1181,140 @@
     let rbacState = { role: "local", perms: { ...DEFAULT_USER_PERMS } };
     let vault = { recruitment: [], transfer_employees: [], audit_logs: [] };
     let manualSignOut = false, pendingExportMode = "print", sessionSyncSeq = 0;
+    let _editingTransferExtra = null;
 
     const vaultKey = () => `sf_hr_enterprise_vault_v1_${currentUser?.id || "guest_session"}`;
+    const escHtml = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+    // Bangla conversion utilities
+    const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+    function toBanglaDigits(val) {
+      return String(val ?? "").replace(/\d/g, d => BN_DIGITS[Number(d)]);
+    }
+    function formatDateBn(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return "............";
+      const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (iso) return `${toBanglaDigits(iso[3])}/${toBanglaDigits(iso[2])}/${toBanglaDigits(iso[1])}`;
+      return toBanglaDigits(s);
+    }
+    function maritalToBn(m) {
+      const s = String(m || "").toLowerCase();
+      if (s.includes("married") || s.includes("বিবাহিত")) return "বিবাহিত";
+      if (s.includes("single") || s.includes("unmarried") || s.includes("অবিবাহিত")) return "অবিবাহিত";
+      return m || "............";
+    }
+    function hubToBn(hub) {
+      const raw = String(hub || "").trim();
+      if (!raw) return "সাভার ওয়্যারহাউস";
+      if (/[\u0980-\u09FF]/.test(raw)) return raw;
+      const lower = raw.toLowerCase();
+      if (lower.includes("savar warehouse") || lower.includes("saver warehouse")) return "সাভার ওয়্যারহাউস";
+      if (lower.includes("savar fleet")) return "সাভার ফ্লিট ম্যানেজমেন্ট";
+      if (lower.includes("mirpur warehouse")) return "মিরপুর ওয়্যারহাউস";
+      if (lower.includes("uttara warehouse")) return "উত্তরা ওয়্যারহাউস";
+      if (lower.includes("gazipur warehouse")) return "গাজীপুর ওয়্যারহাউস";
+      if (lower.includes("dhaka hub")) return "ঢাকা হাব";
+      if (lower.includes("chattogram hub")) return "চট্টগ্রাম হাব";
+      if (lower.includes("sylhet hub")) return "সিলেট হাব";
+      if (lower.includes("rajshahi hub")) return "রাজশাহী হাব";
+      if (lower.includes("khulna hub")) return "খুলনা হাব";
+      if (lower.includes("barishal hub")) return "বরিশাল হাব";
+      if (lower.includes("rangpur hub")) return "রংপুর হাব";
+      if (lower.includes("mymensingh hub")) return "ময়মনসিংহ হাব";
+      return raw;
+    }
+
+    // Savar Warehouse Auto-Routing Check
+    function isSavarWarehouseHub(hubName) {
+      const h = String(hubName || "").trim().toLowerCase().replace(/\s+/g, " ");
+      if (!h) return false;
+      return (
+        h === "savar warehouse" ||
+        h === "saver warehouse" ||
+        h === "savar" ||
+        h === "saver" ||
+        h === "সাভার ওয়্যারহাউস" ||
+        h === "সাভার ওয়ারহাউস" ||
+        h === "সাভার ওয়োরহাউস" ||
+        h === "সাভার" ||
+        (h.includes("savar") && h.includes("ware")) ||
+        (h.includes("saver") && h.includes("ware")) ||
+        (h.includes("সাভার") && (h.includes("ওয়্যার") || h.includes("ওয়ার") || h.includes("ওয়্যারহাউস")))
+      );
+    }
+    function isDriverOrHelperRole(role) {
+      const r = String(role || "").trim().toLowerCase();
+      return r === "driver" || r === "helper" || r.includes("ড্রাইভার") || r.includes("হেল্পার");
+    }
+    function isHelperRole(role) {
+      const r = String(role || "").trim().toLowerCase();
+      return r === "helper" || r.includes("হেল্পার");
+    }
+
+    // Letterhead Asset & Padding helpers
+    function getLetterheadSrc() {
+      try {
+        const custom = localStorage.getItem(CUSTOM_LH_STORAGE_KEY);
+        if (custom && custom.startsWith("data:image/")) return custom;
+      } catch {}
+      return LETTERHEAD_ASSET_PATH;
+    }
+    function getLetterheadPadding() {
+      try {
+        const p = JSON.parse(localStorage.getItem(LH_PADDING_STORAGE_KEY) || "null");
+        if (p && Number(p.top) > 0 && Number(p.bottom) > 0) return { top: Number(p.top), bottom: Number(p.bottom) };
+      } catch {}
+      return { top: 38, bottom: 22 };
+    }
+    function applyLetterheadUiState() {
+      const pad = getLetterheadPadding();
+      if ($("lhTopMm")) $("lhTopMm").value = pad.top;
+      if ($("lhBottomMm")) $("lhBottomMm").value = pad.bottom;
+      document.documentElement.style.setProperty("--lh-top", `${pad.top}mm`);
+      document.documentElement.style.setProperty("--lh-bottom", `${pad.bottom}mm`);
+      const badge = $("lhStatusBadge");
+      if (badge) {
+        const custom = localStorage.getItem(CUSTOM_LH_STORAGE_KEY);
+        if (custom) { badge.textContent = "Custom Pad Uploaded"; badge.className = "badge"; }
+        else { badge.textContent = `File: ${LETTERHEAD_ASSET_PATH}`; badge.className = "badge info"; }
+      }
+    }
+    function updateLetterheadPadding() {
+      const top = Math.max(5, Math.min(90, Number($("lhTopMm").value || 38)));
+      const bottom = Math.max(5, Math.min(70, Number($("lhBottomMm").value || 22)));
+      localStorage.setItem(LH_PADDING_STORAGE_KEY, JSON.stringify({ top, bottom }));
+      applyLetterheadUiState();
+      renderLetterPreview();
+    }
+    function handleLetterheadUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      if (file.size > 3.2 * 1024 * 1024) {
+        event.target.value = "";
+        return showToast("Image too large (max 3MB). Compress it or place as letterhead.png in folder.");
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          localStorage.setItem(CUSTOM_LH_STORAGE_KEY, String(reader.result || ""));
+          applyLetterheadUiState();
+          renderLetterPreview();
+          showToast("Custom letterhead pad saved & applied.");
+        } catch {
+          showToast("Browser storage full. Save file as letterhead.png in index.html folder instead.");
+        }
+      };
+      reader.readAsDataURL(file);
+      event.target.value = "";
+    }
+    function clearCustomLetterhead() {
+      localStorage.removeItem(CUSTOM_LH_STORAGE_KEY);
+      applyLetterheadUiState();
+      renderLetterPreview();
+      showToast(`Reset to folder file: ${LETTERHEAD_ASSET_PATH}`);
+    }
+
     const seedRecruitment = () => [{
       id: "seed-rec-1", owner_id: currentUser?.id || "guest", role: "Driver", division: "dhaka",
       joining_date: "2026-12-26", hub: "Savar Warehouse", name: "মোঃ সুমন",
@@ -934,7 +1322,7 @@
       perm_addr: "গ্রাম: কহিলাতলী, ডাকঘর: জামির্ত্তা-১৮২২, থানা: সিংগাইর, জেলা: মানিকগঞ্জ",
       pres_addr: "গ্রাম: কহিলাতলী, ডাকঘর: জামির্ত্তা-১৮২২, থানা: সিংগাইর, জেলা: মানিকগঞ্জ",
       phone: "০১৮১১৯৬১৯৩৬", guardian_phone: "০১৯৩১১২৬৫৮১ (বাবা)", nid: "5086138319",
-      dob: "1988-12-10", exp: "১৭ বছর", edu: "৮ম", marital: "Married", ref: "নাই",
+      dob: "1988-12-10", license: "Light", exp: "১৭ বছর", edu: "৮ম", marital: "Married", ref: "নাই",
       salary: 15000, salary_id: ""
     }];
     const seedTransfers = () => [{
@@ -957,7 +1345,7 @@
       }
     }
     const saveVault = () => localStorage.setItem(vaultKey(), JSON.stringify(vault));
-    const showToast = msg => { const el = $("toastBox"); el.textContent = msg; el.classList.add("show"); clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove("show"), 3600); };
+    const showToast = msg => { const el = $("toastBox"); el.textContent = msg; el.classList.add("show"); clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove("show"), 4200); };
     const divLabel = idOrName => { const d = DIVISIONS.find(x => x.id === idOrName || x.en === idOrName || x.bn === idOrName); return d ? (currentLang === "bn" ? d.bn : d.en) : (idOrName || "-"); };
 
     function computeLocalUid(email) {
@@ -1040,7 +1428,7 @@
       const dict = I18N[currentLang];
       document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (dict[k]) el.textContent = dict[k]; });
       applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
-      populateDivisionSelects(); updateOfficerIdentityDisplay(); renderRadar(); renderTables(); renderLetterPreview();
+      populateDivisionSelects(); updateOfficerIdentityDisplay(); updateRouteHint(); renderRadar(); renderTables(); renderLetterPreview();
     }
     function toggleTheme() { const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"; applyTheme(next); showToast(`Theme: ${next.toUpperCase()}`); }
     function populateDivisionSelects() {
@@ -1055,6 +1443,28 @@
         const prev = expDiv.value || "all";
         expDiv.innerHTML = `<option value="all">${currentLang === "bn" ? "সব ৮ বিভাগ" : "All 8 Divisions"}</option>` + DIVISIONS.map(d => `<option value="${d.id}">${currentLang === "bn" ? d.bn : d.en}</option>`).join("");
         expDiv.value = prev;
+      }
+    }
+    function onRecRoleChange() {
+      const role = $("recRole")?.value || "Driver";
+      const lic = $("recLicense");
+      if (lic) lic.value = role === "Helper" ? "N/A" : (lic.value === "N/A" ? "Light" : lic.value);
+    }
+    function updateRouteHint() {
+      const hint = $("recRouteHint");
+      const hub = $("recHub")?.value || "";
+      if (!hint) return;
+      if (isSavarWarehouseHub(hub)) {
+        hint.className = "route-hint rec";
+        hint.textContent = currentLang === "bn"
+          ? "→ অটো-রাউট: Recruitment রিপোর্টে সেভ হবে (সাভার ওয়্যারহাউস)"
+          : "→ Auto-route: Recruitment Report (Savar Warehouse)";
+      } else {
+        hint.className = "route-hint tr";
+        const target = hub.trim() || "Other Hub";
+        hint.textContent = currentLang === "bn"
+          ? `→ অটো-রাউট: Transfer রিপোর্টে সেভ হবে (Savar Fleet Management → ${target})`
+          : `→ Auto-route: Transfer Report (Savar Fleet Management → ${target})`;
       }
     }
     function switchAuthMode(mode) {
@@ -1207,7 +1617,7 @@
     function buildPermissionCheckboxes() { $("permCheckboxes").innerHTML = PERMISSION_KEYS.map(k => `<label class="perm-item"><span>${k}</span><input type="checkbox" id="perm_${k}" ${DEFAULT_USER_PERMS[k] ? "checked" : ""} /></label>`).join(""); }
     function populateRbacSelect(rows) {
       const merged = [...(rows || []), ...getLocalUsersList()];
-      $("rbacUserSelect").innerHTML = `<option value="">-- Select a user (${merged.length}) --</option>` + merged.map(u => `<option value="${u.user_id}" data-email="${u.email || ""}">${u.email || u.user_id} [${u.role || "local"}]</option>`).join("");
+      $("rbacUserSelect").innerHTML = `<option value="">-- Select a user (${merged.length}) --</option>` + merged.map(u => `<option value="${escHtml(u.user_id)}" data-email="${escHtml(u.email || "")}">${escHtml(u.email || u.user_id)} [${escHtml(u.role || "local")}]</option>`).join("");
     }
     async function refreshRbacUserList() { let rows = []; if (sbClient) { try { rows = await restSelectUserRoles(); } catch {} } populateRbacSelect(rows); showToast("User list refreshed."); }
     function onSelectRbacUser() { const s = $("rbacUserSelect"); if (!s.value) return; $("rbacUserId").value = s.value; $("rbacUserEmail").value = s.options[s.selectedIndex]?.dataset?.email || ""; loadRbacPermissions(); }
@@ -1237,62 +1647,120 @@
       if (vault.audit_logs.length > 300) vault.audit_logs.length = 300;
     }
 
-    // Recruitment CRUD
+    // RECRUITMENT CRUD WITH AUTO-ROUTING (Savar Warehouse -> Recruitment, Others -> Transfer)
+    function clearRecruitmentForm() {
+      ["recName", "recFather", "recMother", "recPhone", "recGuardianPhone", "recNid", "recEdu", "recExp", "recRef", "recSalary", "recPermAddr", "recPresAddr"].forEach(id => { if ($(id)) $(id).value = ""; });
+      $("recHub").value = "Savar Warehouse";
+      onRecRoleChange();
+      updateRouteHint();
+    }
     function saveRecruitment() {
       if (!currentUser) return showToast("Sign in first.");
       if (!rbacState.perms.incidents_write) return showToast(LOCK_MSG);
       const editId = $("recEditId").value;
+      const hubVal = $("recHub").value.trim() || "Savar Warehouse";
+      const roleVal = $("recRole").value;
+      const routeToRecruitment = isSavarWarehouseHub(hubVal);
+      const existingRec = editId ? vault.recruitment.find(x => x.id === editId) : null;
       const rec = {
         id: editId || crypto.randomUUID(), owner_id: currentUser.id,
-        role: $("recRole").value, division: $("recDivision").value,
+        role: roleVal, division: $("recDivision").value,
         joining_date: $("recJoiningDate").value || new Date().toISOString().slice(0, 10),
-        hub: $("recHub").value.trim() || "Savar Warehouse",
+        hub: hubVal,
         name: $("recName").value.trim(), father: $("recFather").value.trim(), mother: $("recMother").value.trim(),
         phone: $("recPhone").value.trim(), guardian_phone: $("recGuardianPhone").value.trim(),
-        nid: $("recNid").value.trim(), dob: $("recDob").value, edu: $("recEdu").value.trim(),
-        exp: $("recExp").value.trim() || "N/A", marital: $("recMarital").value, ref: $("recRef").value.trim() || "N/A",
-        salary: Number($("recSalary").value || 0), perm_addr: $("recPermAddr").value.trim(), pres_addr: $("recPresAddr").value.trim(),
-        salary_id: editId ? (vault.recruitment.find(x => x.id === editId)?.salary_id || "") : ""
+        nid: $("recNid").value.trim(), dob: $("recDob").value,
+        license: $("recLicense").value || (roleVal === "Helper" ? "N/A" : "Light"),
+        edu: $("recEdu").value.trim(), exp: $("recExp").value.trim() || "নাই",
+        marital: $("recMarital").value, ref: $("recRef").value.trim() || "নাই",
+        salary: Number($("recSalary").value || 0),
+        perm_addr: $("recPermAddr").value.trim(), pres_addr: $("recPresAddr").value.trim(),
+        salary_id: existingRec?.salary_id || ""
       };
       if (!rec.name && !rec.phone) return showToast("Enter candidate name or phone.");
-      if (editId) {
-        const idx = vault.recruitment.findIndex(x => x.id === editId);
-        if (idx !== -1) vault.recruitment[idx] = rec;
-        appendAudit("UPDATE", "recruitment", `${rec.role}: ${rec.name}`);
-        cancelRecruitmentEdit();
+
+      let targetBucket = "recruitment";
+      let targetId = rec.id;
+
+      if (routeToRecruitment) {
+        if (editId && existingRec) {
+          const idx = vault.recruitment.findIndex(x => x.id === editId);
+          if (idx !== -1) vault.recruitment[idx] = rec;
+          appendAudit("UPDATE", "recruitment", `${rec.role}: ${rec.name} (${rec.hub})`);
+          cancelRecruitmentEdit();
+        } else {
+          vault.recruitment.unshift(rec);
+          appendAudit("CREATE", "recruitment", `${rec.role}: ${rec.name} (Savar Warehouse)`);
+          clearRecruitmentForm();
+        }
+        showToast("Saved to Recruitment Report (Savar Warehouse).");
       } else {
-        vault.recruitment.unshift(rec);
-        appendAudit("CREATE", "recruitment", `${rec.role}: ${rec.name}`);
-        ["recHub", "recName", "recFather", "recMother", "recPhone", "recGuardianPhone", "recNid", "recEdu", "recExp", "recRef", "recSalary", "recPermAddr", "recPresAddr"].forEach(id => $(id).value = "");
+        // AUTO-ROUTE TO TRANSFER EMPLOYEE REPORT (Non-Savar Warehouse)
+        targetBucket = "transfer_employees";
+        if (editId && existingRec) {
+          vault.recruitment = vault.recruitment.filter(x => x.id !== editId);
+          cancelRecruitmentEdit();
+        }
+        const transferRecord = {
+          id: rec.id, owner_id: currentUser.id, division: rec.division,
+          date: rec.joining_date, name: rec.name, phone: rec.phone,
+          salary_id: rec.salary_id || "", nid: rec.nid, dob: rec.dob,
+          desig: rec.role, license: rec.license, basic: rec.salary,
+          join_hub: "Savar Fleet Management", hub: rec.hub,
+          family: rec.guardian_phone, remarks: "Auto-routed from Recruitment (Non-Savar Hub)",
+          // Preserve complete Bangla appointment letter personal details
+          father: rec.father, mother: rec.mother, perm_addr: rec.perm_addr,
+          pres_addr: rec.pres_addr, guardian_phone: rec.guardian_phone,
+          edu: rec.edu, exp: rec.exp, marital: rec.marital, ref: rec.ref,
+          source_type: "auto_transfer"
+        };
+        vault.transfer_employees.unshift(transferRecord);
+        appendAudit("AUTO_TRANSFER", "transfer_employees", `${rec.role}: ${rec.name} → ${rec.hub}`);
+        clearRecruitmentForm();
+        showToast(`Non-Savar hub! Auto-routed to Transfer Report → ${rec.hub}`);
       }
-      saveVault(); renderAll(); showToast("Recruitment saved.");
+
+      saveVault(); renderAll();
+      if ($("recAutoPreview")?.checked) {
+        openLetterForRecord(targetBucket, targetId);
+      }
     }
     function editRecruitment(id) {
       const r = vault.recruitment.find(x => x.id === id); if (!r) return;
       $("recEditId").value = r.id; $("recRole").value = r.role; $("recDivision").value = r.division;
       $("recJoiningDate").value = r.joining_date; $("recHub").value = r.hub; $("recName").value = r.name;
-      $("recFather").value = r.father; $("recMother").value = r.mother; $("recPhone").value = r.phone;
-      $("recGuardianPhone").value = r.guardian_phone; $("recNid").value = r.nid; $("recDob").value = r.dob;
-      $("recEdu").value = r.edu; $("recExp").value = r.exp; $("recMarital").value = r.marital;
-      $("recRef").value = r.ref; $("recSalary").value = r.salary; $("recPermAddr").value = r.perm_addr; $("recPresAddr").value = r.pres_addr;
-      $("recSubmitBtn").textContent = "Update Recruitment"; $("recCancelEditBtn").style.display = "inline-flex";
+      $("recFather").value = r.father || ""; $("recMother").value = r.mother || ""; $("recPhone").value = r.phone || "";
+      $("recGuardianPhone").value = r.guardian_phone || ""; $("recNid").value = r.nid || ""; $("recDob").value = r.dob || "";
+      $("recLicense").value = r.license || (r.role === "Helper" ? "N/A" : "Light");
+      $("recEdu").value = r.edu || ""; $("recExp").value = r.exp || ""; $("recMarital").value = r.marital || "Married";
+      $("recRef").value = r.ref || ""; $("recSalary").value = r.salary || 0;
+      $("recPermAddr").value = r.perm_addr || ""; $("recPresAddr").value = r.pres_addr || "";
+      $("recSubmitBtn").textContent = "Update Entry"; $("recCancelEditBtn").style.display = "inline-flex";
+      updateRouteHint();
       switchTab("recruitment");
     }
-    function cancelRecruitmentEdit() { $("recEditId").value = ""; $("recSubmitBtn").textContent = "Save Recruitment"; $("recCancelEditBtn").style.display = "none"; }
+    function cancelRecruitmentEdit() {
+      $("recEditId").value = "";
+      $("recSubmitBtn").textContent = "Save Entry";
+      $("recCancelEditBtn").style.display = "none";
+      updateRouteHint();
+    }
 
-    // Transfer CRUD
+    // TRANSFER CRUD (preserves appointment letter details when editing)
     function saveTransfer() {
       if (!currentUser) return showToast("Sign in first.");
       if (!rbacState.perms.police_bills_write) return showToast(LOCK_MSG);
       const editId = $("trEditId").value;
+      const existing = editId ? vault.transfer_employees.find(x => x.id === editId) : null;
       const tr = {
+        ...(existing || {}),
         id: editId || crypto.randomUUID(), owner_id: currentUser.id, division: $("trDivision").value,
         date: $("trDate").value || new Date().toISOString().slice(0, 10),
         name: $("trName").value.trim(), phone: $("trPhone").value.trim(), nid: $("trNid").value.trim(),
         dob: $("trDob").value, desig: $("trDesig").value, license: $("trLicense").value,
         basic: Number($("trBasic").value || 0), join_hub: $("trJoinHub").value.trim() || "Savar Fleet Management",
         hub: $("trHub").value.trim(), family: $("trFamily").value.trim(), remarks: $("trRemarks").value.trim(),
-        salary_id: editId ? (vault.transfer_employees.find(x => x.id === editId)?.salary_id || "") : ""
+        salary_id: existing?.salary_id || ""
       };
       if (!tr.name && !tr.hub) return showToast("Enter employee name or transfer hub.");
       if (editId) {
@@ -1306,18 +1774,25 @@
         ["trName", "trPhone", "trNid", "trBasic", "trHub", "trFamily", "trRemarks"].forEach(id => $(id).value = "");
         $("trJoinHub").value = "Savar Fleet Management";
       }
+      _editingTransferExtra = null;
       saveVault(); renderAll(); showToast("Transfer saved.");
     }
     function editTransfer(id) {
       const t = vault.transfer_employees.find(x => x.id === id); if (!t) return;
-      $("trEditId").value = t.id; $("trDivision").value = t.division; $("trDate").value = t.date;
-      $("trName").value = t.name; $("trPhone").value = t.phone; $("trNid").value = t.nid; $("trDob").value = t.dob;
-      $("trDesig").value = t.desig; $("trLicense").value = t.license; $("trBasic").value = t.basic;
-      $("trJoinHub").value = t.join_hub; $("trHub").value = t.hub; $("trFamily").value = t.family; $("trRemarks").value = t.remarks;
+      _editingTransferExtra = t;
+      $("trEditId").value = t.id; $("trDivision").value = t.division || "dhaka"; $("trDate").value = t.date || "";
+      $("trName").value = t.name || ""; $("trPhone").value = t.phone || ""; $("trNid").value = t.nid || ""; $("trDob").value = t.dob || "";
+      $("trDesig").value = t.desig || "Driver"; $("trLicense").value = t.license || "Light"; $("trBasic").value = t.basic || 0;
+      $("trJoinHub").value = t.join_hub || "Savar Fleet Management"; $("trHub").value = t.hub || ""; $("trFamily").value = t.family || ""; $("trRemarks").value = t.remarks || "";
       $("trSubmitBtn").textContent = "Update Transfer"; $("trCancelEditBtn").style.display = "inline-flex";
       switchTab("transfer");
     }
-    function cancelTransferEdit() { $("trEditId").value = ""; $("trSubmitBtn").textContent = "Save Transfer"; $("trCancelEditBtn").style.display = "none"; }
+    function cancelTransferEdit() {
+      _editingTransferExtra = null;
+      $("trEditId").value = "";
+      $("trSubmitBtn").textContent = "Save Transfer";
+      $("trCancelEditBtn").style.display = "none";
+    }
 
     function assignSalaryId(bucket, id) {
       if (!currentUser) return showToast("Sign in first.");
@@ -1337,48 +1812,323 @@
       appendAudit("DELETE", bucket, `Removed ${String(id).slice(0, 8)}`);
       saveVault(); renderAll(); showToast("Record deleted.");
     }
-    function openLetterForCandidate(id) {
+
+    // NORMALIZE CANDIDATE OBJECT FOR APPOINTMENT LETTER (FROM EITHER RECRUITMENT OR TRANSFER)
+    function resolveCandidateRecord(bucket, id) {
+      if (bucket === "transfer_employees") {
+        const t = (vault.transfer_employees || []).find(x => x.id === id);
+        if (!t) return null;
+        return {
+          bucket, id: t.id, role: t.desig || "Driver", division: t.division || "dhaka",
+          joining_date: t.date || "", hub: t.hub || "Mirpur Warehouse", join_hub: t.join_hub || "Savar Fleet Management",
+          name: t.name || "", father: t.father || "", mother: t.mother || "",
+          perm_addr: t.perm_addr || "", pres_addr: t.pres_addr || "",
+          phone: t.phone || "", guardian_phone: t.guardian_phone || t.family || "",
+          nid: t.nid || "", dob: t.dob || "", license: t.license || "N/A",
+          exp: t.exp || "নাই", edu: t.edu || "", marital: t.marital || "",
+          ref: t.ref || "নাই", salary: t.basic || 0, salary_id: t.salary_id || ""
+        };
+      }
+      const r = (vault.recruitment || []).find(x => x.id === id);
+      if (!r) return null;
+      return { ...r, bucket: "recruitment", role: r.role || "Driver" };
+    }
+    function getAllLetterCandidates() {
+      const recList = (vault.recruitment || [])
+        .filter(r => isDriverOrHelperRole(r.role))
+        .map(r => ({ value: `recruitment::${r.id}`, bucket: "recruitment", id: r.id, name: r.name, role: r.role, hub: r.hub || "Savar Warehouse" }));
+      const trList = (vault.transfer_employees || [])
+        .filter(t => isDriverOrHelperRole(t.desig))
+        .map(t => ({ value: `transfer_employees::${t.id}`, bucket: "transfer_employees", id: t.id, name: t.name, role: t.desig, hub: t.hub || "Other Hub" }));
+      return { recList, trList, all: [...recList, ...trList] };
+    }
+
+    // BUILD EXACT 2-PAGE A4 BANGLA APPOINTMENT LETTER HTML
+    function buildAppointmentLetterPagesHtml(r, lhSrcOverride) {
+      const isHelper = isHelperRole(r.role);
+      const lhSrc = lhSrcOverride !== undefined ? lhSrcOverride : getLetterheadSrc();
+      const pad = getLetterheadPadding();
+      const padStyle = `--lh-top:${pad.top}mm;--lh-bottom:${pad.bottom}mm;`;
+      const joiningDateBn = formatDateBn(r.joining_date);
+      const dobBn = formatDateBn(r.dob);
+      const hubBn = hubToBn(r.hub);
+      const roleTitleBn = isHelper ? "হেল্পার" : "ড্রাইভার";
+      const docs = isHelper ? HELPER_DOCS_BN : DRIVER_DOCS_BN;
+      const rules = isHelper ? HELPER_RULES_BN : DRIVER_RULES_BN;
+      const refBn = r.ref && String(r.ref).trim() ? escHtml(r.ref) : "নাই";
+      const phoneBn = r.phone ? escHtml(toBanglaDigits(r.phone)) : "............";
+      const guardianBn = r.guardian_phone ? escHtml(toBanglaDigits(r.guardian_phone)) : "............";
+      const nidBn = r.nid ? escHtml(toBanglaDigits(r.nid)) : "............";
+      const expBn = r.exp ? escHtml(toBanglaDigits(r.exp)) : "নাই";
+      const eduBn = r.edu ? escHtml(toBanglaDigits(r.edu)) : "............";
+      const maritalBn = escHtml(maritalToBn(r.marital));
+      const salaryIdBadge = r.salary_id ? `স্যালারি আইডি: ${escHtml(toBanglaDigits(r.salary_id))}` : "স্যালারি আইডি: পেন্ডিং";
+      const routeTag = r.bucket === "transfer_employees"
+        ? `ট্রান্সফার নিয়োগ (${escHtml(hubToBn(r.join_hub || "Savar Fleet Management"))} → ${escHtml(hubBn)})`
+        : `${escHtml(hubBn)} নিয়োগ।`;
+
+      const lhImgHtml = lhSrc
+        ? `<img src="${escHtml(lhSrc)}" class="appt-lh-img" alt="" onerror="this.style.display='none';this.parentElement.classList.add('no-lh-img');" />`
+        : "";
+      const fallbackClass = lhSrc ? "" : " no-lh-img";
+
+      const fallbackHeader = `
+        <div class="appt-fallback-head">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="${escHtml(LOGO_ASSET_PATH)}" alt="SteadFast" style="height:38px;object-fit:contain;" onerror="this.style.display='none';" />
+            <div>
+              <div style="font-size:16pt;font-weight:800;color:#007a52;line-height:1.1;">SteadFast Courier Ltd.</div>
+              <div style="font-size:8.5pt;color:#475569;">ধানমন্ডি, ঢাকা-১২০৯ • এইচআর ও অ্যাডমিন ডিপার্টমেন্ট</div>
+            </div>
+          </div>
+          <div style="font-size:8.5pt;color:#334155;font-weight:700;">${salaryIdBadge}</div>
+        </div>
+      `;
+
+      const rulesTitle = isHelper ? "হেল্পার নিয়মাবলী ও দায়িত্বসমূহ" : "ড্রাইভার নিয়মাবলী ও দায়িত্বসমূহ";
+
+      const page1 = `
+        <div class="appt-sheet${fallbackClass}" style="${padStyle}">
+          ${lhImgHtml}
+          <div class="appt-content">
+            ${fallbackHeader}
+            <div class="appt-meta-badge">${salaryIdBadge}</div>
+            <div class="appt-to-block">
+              বরাবর<br />
+              চেয়ারম্যান / ব্যবস্থাপনা পরিচালক<br />
+              স্টেড ফাস্ট কুরিয়ার লিমিটেড।<br />
+              ধানমন্ডি, ঢাকা-১২০৯
+            </div>
+            <div class="appt-subject">বিষয়: অস্থায়ী ${roleTitleBn} পদের যোগদান প্রসঙ্গে।</div>
+            <div class="appt-sub-hub">${routeTag}</div>
+            <div class="appt-main-title">${roleTitleBn} যোগদান পত্র</div>
+            <div class="appt-meta-row">
+              <span>যোগদান হাব : ${escHtml(hubBn)}</span>
+              <span>সূত্র: ${refBn}</span>
+            </div>
+            <p class="appt-para">উপরোক্ত বিষয় সাপেক্ষে আমি <strong>${joiningDateBn}</strong> ইং তারিখে স্বীয় কাজে যোগদান করতে ইচ্ছুক।</p>
+            <p class="appt-para" style="margin-bottom:3px;"><strong>এতদ্বারা নিম্নোক্ত কাগজপত্র প্রদান করা হলোঃ</strong></p>
+            <div class="appt-doc-grid">
+              ${docs.map(d => `<div>${escHtml(d)}</div>`).join("")}
+            </div>
+            <p class="appt-para" style="margin-top:4px;">অতএব, অনুগ্রহপূর্বক আমার যোগদানপত্র গ্রহণ করার জন্য আবেদন জানাচ্ছি।</p>
+            <div class="appt-section-title">ব্যক্তিগত তথ্য</div>
+            <table class="appt-personal-table">
+              <tbody>
+                <tr><td class="p-lbl">১. নাম</td><td class="p-sep">:</td><td><strong>${escHtml(r.name || "............")}</strong></td></tr>
+                <tr><td class="p-lbl">২. পিতার নাম</td><td class="p-sep">:</td><td>${escHtml(r.father || "............")}</td></tr>
+                <tr><td class="p-lbl" style="padding-left:14px;">মাতার নাম</td><td class="p-sep">:</td><td>${escHtml(r.mother || "............")}</td></tr>
+                <tr><td class="p-lbl">৩. স্থায়ী ঠিকানা</td><td class="p-sep">:</td><td>${escHtml(r.perm_addr || "............")}</td></tr>
+                <tr><td class="p-lbl">৪. বর্তমান ঠিকানা</td><td class="p-sep">:</td><td>${escHtml(r.pres_addr || "............")}</td></tr>
+                <tr><td class="p-lbl">৫. মোবাইল নম্বর</td><td class="p-sep">:</td><td>${phoneBn}</td></tr>
+                <tr><td class="p-lbl">৬. অভিভাবকের ফোন</td><td class="p-sep">:</td><td>${guardianBn}</td></tr>
+                <tr><td class="p-lbl">৭. জাতীয় পরিচয়পত্র নম্বর</td><td class="p-sep">:</td><td>${nidBn}</td></tr>
+                <tr><td class="p-lbl">৮. জন্ম তারিখ</td><td class="p-sep">:</td><td>${dobBn} ইং</td></tr>
+                <tr><td class="p-lbl">৯. পূর্বের চাকরির সংক্ষিপ্ত বিবরণ</td><td class="p-sep">:</td><td>${expBn}</td></tr>
+                <tr><td class="p-lbl">১০. শিক্ষাগত যোগ্যতা</td><td class="p-sep">:</td><td>${eduBn}</td></tr>
+                <tr><td class="p-lbl">১১. বৈবাহিক অবস্থাঃ</td><td class="p-sep">:</td><td>${maritalBn}</td></tr>
+              </tbody>
+            </table>
+            <div class="appt-p1-date">তারিখ: ${joiningDateBn}</div>
+          </div>
+        </div>
+      `;
+
+      const page2 = `
+        <div class="appt-sheet${fallbackClass}" style="${padStyle}">
+          ${lhImgHtml}
+          <div class="appt-content">
+            ${fallbackHeader}
+            <div class="appt-meta-badge">${escHtml(roleTitleBn)} • ${escHtml(r.name || "")} • ${salaryIdBadge}</div>
+            <div class="appt-rules-heading">${rulesTitle}</div>
+            <ul class="appt-rules-list">
+              ${rules.map(rule => `<li><span class="r-num">${escHtml(rule.n)}</span><span>${escHtml(rule.t)}</span></li>`).join("")}
+            </ul>
+            <div class="appt-sign-row">
+              <div class="appt-sign-col">
+                <div style="font-weight:700;text-decoration:underline;margin-bottom:4px;">আবেদনকারী</div>
+                <div>নামঃ ${escHtml(r.name || "........................")}</div>
+                <div>স্বাক্ষরঃ ........................</div>
+                <div>তারিখঃ ${joiningDateBn}</div>
+              </div>
+              <div class="appt-sign-col right">
+                <div class="appt-sign-line">Approved by</div>
+                <div style="font-size:8.6pt;color:#475569;">HR &amp; Admin Department • SteadFast Courier Ltd.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      return page1 + page2;
+    }
+
+    function openLetterForRecord(bucket, id) {
       switchTab("outstation");
-      $("letterCandidateSelect").value = id;
+      const sel = $("letterCandidateSelect");
+      if (sel) {
+        sel.value = `${bucket}::${id}`;
+      }
       renderLetterPreview();
     }
+    // Backward compatibility alias
+    function openLetterForCandidate(id) { openLetterForRecord("recruitment", id); }
+
     function renderLetterPreview() {
+      applyLetterheadUiState();
       const sel = $("letterCandidateSelect"); if (!sel) return;
-      const list = vault.recruitment || [];
-      if (!list.length) {
-        sel.innerHTML = `<option value="">No candidates</option>`;
-        $("letterPreviewBox").innerHTML = `<p style="color:#64748b;">Add a Driver or Helper in Recruitment to preview Bangla Joining Letter.</p>`;
+      const { recList, trList, all } = getAllLetterCandidates();
+      if (!all.length) {
+        sel.innerHTML = `<option value="">No Driver / Helper records</option>`;
+        $("letterPreviewBox").innerHTML = `<div style="padding:36px;text-align:center;color:#e2e8f0;font-family:var(--font-bn);">কোনো Driver বা Helper এন্ট্রি পাওয়া যায়নি। Recruitment অথবা Transfer ট্যাবে এন্ট্রি করুন।</div>`;
         return;
       }
       const prev = sel.value;
-      sel.innerHTML = list.map(r => `<option value="${r.id}">${r.name} — ${r.role}</option>`).join("");
-      if (prev && list.some(r => r.id === prev)) sel.value = prev;
-      const r = list.find(x => x.id === sel.value) || list[0];
-      const isDriver = r.role === "Driver";
-      const docs = isDriver
-        ? ["ক) জীবন বৃত্তান্ত", "খ) বিদ্যুৎ বিলের কপি", "গ) NID কপি", "ঘ) ছবি (২ কপি)", "ঙ) শিক্ষাগত সনদ", "চ) ড্রাইভিং লাইসেন্স", "ছ) অভিভাবকের NID", "জ) অভিভাবকের ছবি", "ঝ) লিগ্যাল ডকুমেন্ট", "ঞ) অভিজ্ঞতা সনদ"]
-        : ["ক) জীবন বৃত্তান্ত", "খ) বিদ্যুৎ বিলের কপি", "গ) NID / জন্ম নিবন্ধন", "ঘ) ছবি (২ কপি)", "ঙ) শিক্ষাগত সনদ", "চ) অভিভাবকের NID", "ছ) অভিভাবকের ছবি", "জ) লিগ্যাল ডকুমেন্ট"];
-      const rules = isDriver
-        ? `<h4 style="margin:14px 0 6px;text-decoration:underline;">ড্রাইভার নিয়মাবলী (১২–৩০)</h4><p style="font-size:12.5px;">১২. কর্তৃপক্ষের নির্দেশ পালন ও গোপন তথ্য সুরক্ষা। ১৩. সময়ানুবর্তিতা ও মাসিক বেতন (৳${Number(r.salary || 0).toLocaleString()})। ১৪. লোডিং/আনলোডিং পার্সেল নিরাপত্তা। ১৭. ৩০ দিনের লিখিত নোটিশে অব্যাহতি। ১৮–২২. ফুয়েল, মাইলেজ, ট্রিপ শিট ও প্রি-ট্রিপ চেক। ২৩–২৪. চুরি/ক্ষতি হলে জরিমানা। ২৭–৩০. ট্রাফিক আইন, মাদক নিষিদ্ধ ও বিনা অনুমতিতে অনুপস্থিতিতে ১ দিনের বেতন কর্তন।</p>`
-        : `<h4 style="margin:14px 0 6px;text-decoration:underline;">হেল্পার নিয়মাবলী (১২–২০)</h4><p style="font-size:12.5px;">১২–১৪. পার্সেল গণনা, লোডিং/আনলোডিং ও গোপনতা রক্ষা। ১৬. ৩০ দিনের লিখিত নোটিশে অব্যাহতি। ১৭–২০. নিরাপত্তা, পরিচ্ছন্নতা ও নিয়ম ভঙ্গে জরিমানা/বেতন কর্তন।</p>`;
-      $("letterPreviewBox").innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #007a52;padding-bottom:10px;margin-bottom:14px;">
-          <div style="display:flex;align-items:center;gap:10px;"><img src="185943_2.png" style="height:40px;" alt="SF" /><div><strong style="font-size:18px;color:#007a52;">SteadFast Courier Ltd.</strong><div style="font-size:12px;">ধানমন্ডি, ঢাকা-১২০৯</div></div></div>
-          <div style="font-size:12px;">Salary ID: <strong>${r.salary_id || "Pending"}</strong></div>
-        </div>
-        <p><strong>বিষয়:</strong> ${isDriver ? "অস্থায়ী ড্রাইভার" : "অস্থায়ী হেল্পার"} পদে যোগদান প্রসঙ্গে। (হাব: ${r.hub})</p>
-        <p style="margin-top:8px;">উপরোক্ত বিষয় সাপেক্ষে আমি <strong>${r.joining_date}</strong> তারিখে যোগদান করতে ইচ্ছুক।</p>
-        <p style="margin-top:8px;"><strong>কাগজপত্র:</strong> ${docs.join(" • ")}</p>
-        <p style="margin-top:8px;"><strong>প্রার্থী:</strong> ${r.name} | <strong>পিতা:</strong> ${r.father} | <strong>NID:</strong> ${r.nid} | <strong>ফোন:</strong> ${r.phone}</p>
-        ${rules}
-      `;
+      let htmlOpts = "";
+      if (recList.length) {
+        htmlOpts += `<optgroup label="Recruitment (Savar Warehouse)">` +
+          recList.map(c => `<option value="${escHtml(c.value)}">${escHtml(c.name)} — ${escHtml(c.role)} (${escHtml(c.hub)})</option>`).join("") +
+          `</optgroup>`;
+      }
+      if (trList.length) {
+        htmlOpts += `<optgroup label="Transfer (Other Hubs)">` +
+          trList.map(c => `<option value="${escHtml(c.value)}">${escHtml(c.name)} — ${escHtml(c.role)} (${escHtml(c.hub)})</option>`).join("") +
+          `</optgroup>`;
+      }
+      sel.innerHTML = htmlOpts;
+      if (prev && all.some(c => c.value === prev)) sel.value = prev;
+      else sel.value = all[0].value;
+
+      const [bucket, id] = sel.value.split("::");
+      const record = resolveCandidateRecord(bucket, id);
+      if (!record) return;
+      $("letterPreviewBox").innerHTML = buildAppointmentLetterPagesHtml(record);
     }
-    function printLetterPreview() {
-      const idn = getOfficerIdentity();
-      $("printReportSectionTitle").textContent = "Bangla Joining Letter & Rules";
-      $("printTimestamp").textContent = `Printed: ${new Date().toLocaleString()}`;
-      if ($("sigPreparedName")) $("sigPreparedName").textContent = idn.name;
+
+    // WAIT FOR IMAGES & FONTS THEN PRINT FULL-BLEED A4 LETTER
+    async function printAppointmentLetter(bucket, id) {
+      const record = resolveCandidateRecord(bucket, id);
+      if (!record) return showToast("Candidate record not found.");
+      const root = $("appointmentPrintRoot");
+      root.innerHTML = buildAppointmentLetterPagesHtml(record);
+
+      // Inject temporary @page { size: A4 portrait; margin: 0mm; } so letterhead fills entire A4 edge-to-edge
+      let pageStyle = $("dynamicApptPageStyle");
+      if (!pageStyle) {
+        pageStyle = document.createElement("style");
+        pageStyle.id = "dynamicApptPageStyle";
+        document.head.appendChild(pageStyle);
+      }
+      pageStyle.textContent = "@page { size: A4 portrait; margin: 0mm; }";
+      document.body.classList.add("printing-appointment");
+
+      // Wait for fonts & letterhead image to finish loading (max 1.2s fallback)
+      try {
+        if (document.fonts?.ready) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]);
+        const imgs = Array.from(root.querySelectorAll("img"));
+        await Promise.all(imgs.map(img => img.complete ? Promise.resolve() : new Promise(res => { img.addEventListener("load", res, { once: true }); img.addEventListener("error", res, { once: true }); setTimeout(res, 1200); })));
+      } catch {}
+
+      const cleanup = () => {
+        document.body.classList.remove("printing-appointment");
+        const st = $("dynamicApptPageStyle");
+        if (st) st.remove();
+        root.innerHTML = "";
+      };
+      window.addEventListener("afterprint", cleanup, { once: true });
       window.print();
+    }
+    function printSelectedAppointment() {
+      const val = $("letterCandidateSelect")?.value || "";
+      if (!val.includes("::")) return showToast("Select a Driver or Helper first.");
+      const [bucket, id] = val.split("::");
+      printAppointmentLetter(bucket, id);
+    }
+    // Backward compatibility alias
+    function printLetterPreview() { printSelectedAppointment(); }
+
+    // AUTO DOWNLOAD STANDALONE 2-PAGE A4 BANGLA HTML APPOINTMENT LETTER
+    function downloadAppointmentLetter(bucket, id) {
+      const record = resolveCandidateRecord(bucket, id);
+      if (!record) return showToast("Candidate record not found.");
+      const pad = getLetterheadPadding();
+      const pagesHtml = buildAppointmentLetterPagesHtml(record);
+      const roleWord = isHelperRole(record.role) ? "Helper" : "Driver";
+      const safeName = String(record.name || "Candidate").replace(/[\\/:*?"<>|\s]+/g, "_");
+      const dateSlug = String(record.joining_date || new Date().toISOString().slice(0, 10)).slice(0, 10);
+      const filename = `Appointment-${roleWord}-${safeName}-${dateSlug}.html`;
+
+      const standaloneDoc = `<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escHtml(roleWord)} Appointment Letter — ${escHtml(record.name || "")}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #1e293b; font-family: "Hind Siliguri", "Noto Sans Bengali", "SolaimanLipi", Arial, sans-serif; padding: 16px 0 32px; color: #0f172a; }
+    .toolbar { position: sticky; top: 10px; z-index: 99; max-width: 210mm; margin: 0 auto 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #0f172a; color: #f8fafc; padding: 10px 16px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.35); font-size: 13px; }
+    .toolbar button { background: #00b87c; color: #031a12; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 800; cursor: pointer; font-family: inherit; }
+    .appt-sheet { position: relative; width: 210mm; height: 297mm; margin: 0 auto 16px; background: #ffffff; overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,0.35); -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .appt-sheet:last-child { margin-bottom: 0; }
+    .appt-lh-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; z-index: 0; pointer-events: none; }
+    .appt-content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; padding: ${pad.top}mm 16mm ${pad.bottom}mm 16mm; }
+    .appt-fallback-head { display: none; align-items: center; justify-content: space-between; border-bottom: 2px solid #007a52; padding-bottom: 6px; margin-bottom: 10px; }
+    .appt-sheet.no-lh-img .appt-fallback-head { display: flex; }
+    .appt-meta-badge { font-size: 8.5pt; color: #475569; text-align: right; margin-bottom: 4px; font-weight: 600; }
+    .appt-to-block { font-size: 10.5pt; line-height: 1.42; margin-bottom: 6px; }
+    .appt-subject { font-size: 11pt; font-weight: 700; margin: 4px 0 2px; }
+    .appt-sub-hub { font-size: 10.2pt; font-weight: 700; margin-bottom: 4px; color: #1e293b; }
+    .appt-main-title { text-align: center; font-size: 12.5pt; font-weight: 700; text-decoration: underline; margin: 6px 0 8px; }
+    .appt-meta-row { display: flex; justify-content: space-between; gap: 12px; font-size: 10.3pt; font-weight: 600; margin-bottom: 7px; padding-bottom: 4px; border-bottom: 1px dashed #cbd5e1; }
+    .appt-para { font-size: 10.1pt; line-height: 1.45; margin-bottom: 6px; text-align: justify; }
+    .appt-doc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5px 14px; font-size: 9.7pt; line-height: 1.42; margin: 4px 0 8px 6px; }
+    .appt-section-title { font-size: 11pt; font-weight: 700; text-decoration: underline; margin: 8px 0 5px; }
+    .appt-personal-table { width: 100%; border-collapse: collapse; font-size: 9.8pt; line-height: 1.42; }
+    .appt-personal-table td { border: none; padding: 2.5px 4px; vertical-align: top; }
+    .appt-personal-table td.p-lbl { width: 39%; font-weight: 600; white-space: nowrap; }
+    .appt-personal-table td.p-sep { width: 12px; text-align: center; }
+    .appt-p1-date { margin-top: auto; padding-top: 8px; text-align: right; font-size: 10.2pt; font-weight: 600; }
+    .appt-rules-heading { text-align: center; font-size: 12.2pt; font-weight: 700; text-decoration: underline; margin-bottom: 7px; }
+    .appt-rules-list { list-style: none; display: flex; flex-direction: column; gap: 3px; }
+    .appt-rules-list li { font-size: 9pt; line-height: 1.38; text-align: justify; display: grid; grid-template-columns: 22px 1fr; gap: 3px; }
+    .appt-rules-list li .r-num { font-weight: 700; }
+    .appt-sign-row { margin-top: auto; padding-top: 12px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; font-size: 9.8pt; line-height: 1.48; }
+    .appt-sign-col { min-width: 195px; }
+    .appt-sign-col.right { text-align: center; }
+    .appt-sign-line { border-top: 1.2px solid #0f172a; padding-top: 4px; margin-top: 26px; font-weight: 700; }
+    @page { size: A4 portrait; margin: 0mm; }
+    @media print {
+      body { background: #fff !important; padding: 0 !important; }
+      .toolbar { display: none !important; }
+      .appt-sheet { margin: 0 !important; box-shadow: none !important; page-break-after: always; break-after: page; }
+      .appt-sheet:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span><strong>${escHtml(record.name || "")}</strong> — ${escHtml(roleWord)} Appointment Letter (2 Pages, A4)</span>
+    <button onclick="window.print()">🖨 Print / Save as PDF (A4)</button>
+  </div>
+  ${pagesHtml}
+</body>
+</html>`;
+
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([standaloneDoc], { type: "text/html;charset=utf-8;" }));
+      a.download = filename;
+      a.click();
+      appendAudit("DOWNLOAD_LETTER", bucket, `${roleWord}: ${record.name}`);
+      saveVault();
+      showToast(`Downloaded: ${filename}`);
+    }
+    function downloadSelectedAppointment() {
+      const val = $("letterCandidateSelect")?.value || "";
+      if (!val.includes("::")) return showToast("Select a Driver or Helper first.");
+      const [bucket, id] = val.split("::");
+      downloadAppointmentLetter(bucket, id);
     }
 
     function switchTab(tab) {
@@ -1418,19 +2168,22 @@
       const sections = getFilteredSectionRows(sectionKey, divisionFilter, dateFrom, dateTo);
       if (action === "csv") {
         const rows = [["Section", "Name", "Role/Desig", "Hub", "Salary_ID", "Basic"]];
-        (sections.recruitment || []).forEach(r => rows.push(["Recruitment", r.name, r.role, r.hub, r.salary_id || "", r.salary || 0]));
-        (sections.transfer_employees || []).forEach(t => rows.push(["Transfer", t.name, t.desig, `${t.join_hub}->${t.hub}`, t.salary_id || "", t.basic || 0]));
+        (sections.recruitment || []).forEach(r => rows.push(["Recruitment (Savar Warehouse)", r.name, r.role, r.hub, r.salary_id || "", r.salary || 0]));
+        (sections.transfer_employees || []).forEach(t => rows.push(["Transfer (Other Hub)", t.name, t.desig, `${t.join_hub}->${t.hub}`, t.salary_id || "", t.basic || 0]));
         const csv = rows.map(r => r.map(v => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\n");
         const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = `steadfast-hr-${sectionKey}-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
         closeReportExportModal(); return showToast("CSV downloaded.");
       }
       if (action === "html") {
         const idn = getOfficerIdentity();
-        const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Steadfast HR Report</title><style>body{font-family:Arial,sans-serif;padding:24px}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #cbd5e1;padding:6px 8px;font-size:12px}</style></head><body><h2>Steadfast Courier Ltd. — HR & Admin Report</h2><p>Prepared by: ${idn.name} (${idn.empId})</p><table><thead><tr><th>Section</th><th>Name</th><th>Role/Hub</th><th>Salary ID</th><th>Basic</th></tr></thead><tbody>${(sections.recruitment||[]).map(r=>`<tr><td>Recruitment</td><td>${r.name}</td><td>${r.role} / ${r.hub}</td><td>${r.salary_id||"Pending"}</td><td>${r.salary||0}</td></tr>`).join("")}${(sections.transfer_employees||[]).map(t=>`<tr><td>Transfer</td><td>${t.name}</td><td>${t.desig} / ${t.join_hub} → ${t.hub}</td><td>${t.salary_id||"Pending"}</td><td>${t.basic||0}</td></tr>`).join("")}</tbody></table></body></html>`;
+        const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Steadfast HR Report</title><style>body{font-family:Arial,sans-serif;padding:24px}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #cbd5e1;padding:6px 8px;font-size:12px}</style></head><body><h2>Steadfast Courier Ltd. — HR & Admin Report</h2><p>Prepared by: ${escHtml(idn.name)} (${escHtml(idn.empId)})</p><table><thead><tr><th>Section</th><th>Name</th><th>Role/Hub</th><th>Salary ID</th><th>Basic</th></tr></thead><tbody>${(sections.recruitment||[]).map(r=>`<tr><td>Recruitment</td><td>${escHtml(r.name)}</td><td>${escHtml(r.role)} / ${escHtml(r.hub)}</td><td>${escHtml(r.salary_id||"Pending")}</td><td>${Number(r.salary||0)}</td></tr>`).join("")}${(sections.transfer_employees||[]).map(t=>`<tr><td>Transfer</td><td>${escHtml(t.name)}</td><td>${escHtml(t.desig)} / ${escHtml(t.join_hub)} → ${escHtml(t.hub)}</td><td>${escHtml(t.salary_id||"Pending")}</td><td>${Number(t.basic||0)}</td></tr>`).join("")}</tbody></table></body></html>`;
         const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8;" })); a.download = `steadfast-hr-${sectionKey}-${new Date().toISOString().slice(0, 10)}.html`; a.click();
         closeReportExportModal(); return showToast("HTML report downloaded.");
       }
-      closeReportExportModal(); window.print();
+      closeReportExportModal();
+      $("printTimestamp").textContent = `Printed: ${new Date().toLocaleString()}`;
+      $("printDateRangeLabel").textContent = (dateFrom || dateTo) ? `Date Filter: ${dateFrom || "Start"} to ${dateTo || "Today"}` : "Date Filter: All Dates";
+      window.print();
     }
     function selectDivision(id) { selectedDivision = selectedDivision === id ? null : id; $("activeFilterBadge").textContent = selectedDivision ? divLabel(selectedDivision).toUpperCase() : "ALL DIVISIONS"; renderRadar(); }
     function renderRadar() {
@@ -1452,23 +2205,28 @@
     function renderTables() {
       const qRec = ($("searchRecruitment")?.value || "").toLowerCase();
       const recRows = (vault.recruitment || []).filter(r => !qRec || JSON.stringify(r).toLowerCase().includes(qRec));
-      $("recCountBadge").textContent = `${recRows.length} Records`;
-      $("recruitmentBody").innerHTML = recRows.length ? recRows.map((r, i) => `<tr><td>${i + 1}</td><td><span class="badge info">${r.role}</span></td><td>${divLabel(r.division)}</td><td>${r.joining_date || "-"}</td><td><strong>${r.name}</strong></td><td>${r.phone || "-"}</td><td>${r.nid || "-"}</td><td>${r.hub || "-"}</td><td>${r.salary_id ? `<span class="badge">${r.salary_id}</span>` : `<span class="badge warn">Pending</span>`}</td><td>৳${Number(r.salary || 0).toLocaleString()}</td><td style="white-space:nowrap;"><button class="btn sm" onclick="assignSalaryId('recruitment','${r.id}')">ID</button> <button class="btn sm" onclick="editRecruitment('${r.id}')">Edit</button> <button class="btn sm cyan" onclick="openLetterForCandidate('${r.id}')">Letter</button> <button class="btn sm danger" onclick="deleteRecord('recruitment','${r.id}')">✕</button></td></tr>`).join("") : `<tr><td colspan="11" class="empty-cell">No recruitment records yet.</td></tr>`;
+      $("recCountBadge").textContent = `${recRows.length} Records (Savar Warehouse)`;
+      $("recruitmentBody").innerHTML = recRows.length ? recRows.map((r, i) => `<tr><td>${i + 1}</td><td><span class="badge info">${escHtml(r.role)}</span></td><td>${escHtml(divLabel(r.division))}</td><td>${escHtml(r.joining_date || "-")}</td><td><strong>${escHtml(r.name)}</strong></td><td>${escHtml(r.phone || "-")}</td><td>${escHtml(r.nid || "-")}</td><td>${escHtml(r.hub || "-")}</td><td>${r.salary_id ? `<span class="badge">${escHtml(r.salary_id)}</span>` : `<span class="badge warn">Pending</span>`}</td><td>৳${Number(r.salary || 0).toLocaleString()}</td><td style="white-space:nowrap;"><button class="btn sm" onclick="assignSalaryId('recruitment','${escHtml(r.id)}')">ID</button> <button class="btn sm" onclick="editRecruitment('${escHtml(r.id)}')">Edit</button> <button class="btn sm cyan" title="Preview Bangla Appointment Letter" onclick="openLetterForRecord('recruitment','${escHtml(r.id)}')">Letter</button> <button class="btn sm primary" title="Direct A4 Print" onclick="printAppointmentLetter('recruitment','${escHtml(r.id)}')">Print</button> <button class="btn sm" title="Download Appointment Letter" onclick="downloadAppointmentLetter('recruitment','${escHtml(r.id)}')">DL</button> <button class="btn sm danger" onclick="deleteRecord('recruitment','${escHtml(r.id)}')">✕</button></td></tr>`).join("") : `<tr><td colspan="11" class="empty-cell">No Savar Warehouse recruitment records yet.</td></tr>`;
 
       const qTr = ($("searchTransfer")?.value || "").toLowerCase();
       const trRows = (vault.transfer_employees || []).filter(t => !qTr || JSON.stringify(t).toLowerCase().includes(qTr));
       $("trCountBadge").textContent = `${trRows.length} Records`;
-      $("transferBody").innerHTML = trRows.length ? trRows.map((t, i) => `<tr><td>${i + 1}</td><td>${t.date || "-"}</td><td><strong>${t.name}</strong></td><td>${t.phone || "-"}</td><td>${t.salary_id ? `<span class="badge">${t.salary_id}</span>` : `<span class="badge warn">Pending</span>`}</td><td>${t.nid || "-"}</td><td>${t.desig} (${t.license})</td><td>৳${Number(t.basic || 0).toLocaleString()}</td><td>${t.join_hub} → ${t.hub}</td><td>${t.remarks || "-"}</td><td style="white-space:nowrap;"><button class="btn sm" onclick="assignSalaryId('transfer_employees','${t.id}')">ID</button> <button class="btn sm" onclick="editTransfer('${t.id}')">Edit</button> <button class="btn sm danger" onclick="deleteRecord('transfer_employees','${t.id}')">✕</button></td></tr>`).join("") : `<tr><td colspan="11" class="empty-cell">No transfer records yet.</td></tr>`;
+      $("transferBody").innerHTML = trRows.length ? trRows.map((t, i) => {
+        const letterBtns = isDriverOrHelperRole(t.desig)
+          ? ` <button class="btn sm cyan" title="Preview Bangla Appointment Letter" onclick="openLetterForRecord('transfer_employees','${escHtml(t.id)}')">Letter</button> <button class="btn sm primary" title="Direct A4 Print" onclick="printAppointmentLetter('transfer_employees','${escHtml(t.id)}')">Print</button> <button class="btn sm" title="Download Appointment Letter" onclick="downloadAppointmentLetter('transfer_employees','${escHtml(t.id)}')">DL</button>`
+          : "";
+        return `<tr><td>${i + 1}</td><td>${escHtml(t.date || "-")}</td><td><strong>${escHtml(t.name)}</strong></td><td>${escHtml(t.phone || "-")}</td><td>${t.salary_id ? `<span class="badge">${escHtml(t.salary_id)}</span>` : `<span class="badge warn">Pending</span>`}</td><td>${escHtml(t.nid || "-")}</td><td>${escHtml(t.desig)} (${escHtml(t.license)})</td><td>৳${Number(t.basic || 0).toLocaleString()}</td><td>${escHtml(t.join_hub)} → ${escHtml(t.hub)}</td><td>${escHtml(t.remarks || "-")}</td><td style="white-space:nowrap;"><button class="btn sm" onclick="assignSalaryId('transfer_employees','${escHtml(t.id)}')">ID</button> <button class="btn sm" onclick="editTransfer('${escHtml(t.id)}')">Edit</button>${letterBtns} <button class="btn sm danger" onclick="deleteRecord('transfer_employees','${escHtml(t.id)}')">✕</button></td></tr>`;
+      }).join("") : `<tr><td colspan="11" class="empty-cell">No transfer records yet.</td></tr>`;
 
       const queue = [
         ...(vault.recruitment || []).map(r => ({ bucket: "recruitment", source: "Recruitment", name: r.name, role: r.role, hub: r.hub, phone: r.phone, salary_id: r.salary_id, id: r.id })),
         ...(vault.transfer_employees || []).map(t => ({ bucket: "transfer_employees", source: "Transfer", name: t.name, role: t.desig, hub: `${t.join_hub} → ${t.hub}`, phone: t.phone, salary_id: t.salary_id, id: t.id }))
       ];
       $("pendingIdBadge").textContent = `${queue.filter(q => !q.salary_id).length} Pending ID`;
-      $("salaryQueueBody").innerHTML = queue.length ? queue.map(q => `<tr><td><span class="badge info">${q.source}</span></td><td><strong>${q.name}</strong></td><td>${q.role}</td><td>${q.hub}</td><td>${q.phone || "-"}</td><td>${q.salary_id ? `<span class="badge">${q.salary_id}</span>` : `<span class="badge warn">Pending</span>`}</td><td><button class="btn sm primary" onclick="assignSalaryId('${q.bucket}','${q.id}')">Assign ID</button></td></tr>`).join("") : `<tr><td colspan="7" class="empty-cell">Queue is empty.</td></tr>`;
+      $("salaryQueueBody").innerHTML = queue.length ? queue.map(q => `<tr><td><span class="badge info">${escHtml(q.source)}</span></td><td><strong>${escHtml(q.name)}</strong></td><td>${escHtml(q.role)}</td><td>${escHtml(q.hub)}</td><td>${escHtml(q.phone || "-")}</td><td>${q.salary_id ? `<span class="badge">${escHtml(q.salary_id)}</span>` : `<span class="badge warn">Pending</span>`}</td><td><button class="btn sm primary" onclick="assignSalaryId('${escHtml(q.bucket)}','${escHtml(q.id)}')">Assign ID</button></td></tr>`).join("") : `<tr><td colspan="7" class="empty-cell">Queue is empty.</td></tr>`;
 
       $("auditBadge").textContent = `${vault.audit_logs.length} Events`;
-      $("auditBody").innerHTML = vault.audit_logs.length ? vault.audit_logs.map(a => `<tr><td style="font-family:var(--font-mono);font-size:11.5px;">${new Date(a.time).toLocaleString()}</td><td>${a.user}</td><td><span class="badge info">${a.action}</span></td><td>${a.module}</td><td>${a.detail}</td><td><button class="btn sm danger" onclick="deleteRecord('audit_logs','${a.id || ""}')">✕</button></td></tr>`).join("") : `<tr><td colspan="6" class="empty-cell">No audit events yet.</td></tr>`;
+      $("auditBody").innerHTML = vault.audit_logs.length ? vault.audit_logs.map(a => `<tr><td style="font-family:var(--font-mono);font-size:11.5px;">${new Date(a.time).toLocaleString()}</td><td>${escHtml(a.user)}</td><td><span class="badge info">${escHtml(a.action)}</span></td><td>${escHtml(a.module)}</td><td>${escHtml(a.detail)}</td><td><button class="btn sm danger" onclick="deleteRecord('audit_logs','${escHtml(a.id || "")}')">✕</button></td></tr>`).join("") : `<tr><td colspan="6" class="empty-cell">No audit events yet.</td></tr>`;
     }
     function renderAll() {
       const rec = vault.recruitment || [], tr = vault.transfer_employees || [];
@@ -1476,11 +2234,12 @@
       const allItems = [...rec, ...tr];
       const pending = allItems.filter(x => !x.salary_id).length;
       const payroll = rec.reduce((s, r) => s + Number(r.salary || 0), 0) + tr.reduce((s, t) => s + Number(t.basic || 0), 0);
+      const letterTotal = getAllLetterCandidates().all.length;
       $("kpiRecruitment").textContent = rec.length; $("kpiRoleMix").textContent = `Driver ${drivers} • Helper ${helpers}`;
       $("kpiPendingId").textContent = pending; $("kpiAssignedId").textContent = allItems.length - pending;
       $("kpiTransfers").textContent = tr.length; $("kpiPayroll").textContent = `৳${payroll.toLocaleString()}`;
       $("cntRecruitment").textContent = rec.length; $("cntTransfer").textContent = tr.length;
-      $("cntDues").textContent = pending; $("cntOutstation").textContent = rec.length; $("cntAudit").textContent = vault.audit_logs.length;
+      $("cntDues").textContent = pending; $("cntOutstation").textContent = letterTotal; $("cntAudit").textContent = vault.audit_logs.length;
       applyNavLockIndicators(); renderRadar(); renderTables(); renderLetterPreview();
     }
     function openManualModal() { const dict = I18N[currentLang]; $("manualTitle").textContent = dict.manualTitle; $("manualBody").innerHTML = dict.manualSteps.map(s => `<div style="padding:12px 14px;border-radius:12px;background:var(--bg-surface-2);border:1px solid var(--border-subtle);">${s}</div>`).join(""); $("manualModal").classList.add("open"); }
@@ -1517,7 +2276,7 @@
     }
 
     document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
-    initTheme(); buildPermissionCheckboxes(); populateDivisionSelects(); setLanguage(currentLang); loadVault(); updateOfficerIdentityDisplay(); renderAll(); initSupabase();
+    initTheme(); buildPermissionCheckboxes(); populateDivisionSelects(); applyLetterheadUiState(); setLanguage(currentLang); loadVault(); updateOfficerIdentityDisplay(); updateRouteHint(); renderAll(); initSupabase();
     setInterval(() => { const now = new Date().toLocaleTimeString(currentLang === "bn" ? "bn-BD" : "en-US"); $("liveTelemetryLine").textContent = currentLang === "bn" ? `ঢাকা হাব • ${now} • ৮ বিভাগ সক্রিয় • ইউজারভিত্তিক নিরাপদ ভল্ট` : `Dhaka Hub • ${now} • 8 Divisions Online • Encrypted Per-User Vault`; }, 1000);
   </script>
 </body>
