@@ -163,7 +163,6 @@
     .app-shell { position: relative; z-index: 1; display: grid; grid-template-columns: 286px minmax(0, 1fr); width: 100%; min-height: 100dvh; }
     .sidebar { position: sticky; top: 0; height: 100dvh; overflow-y: auto; background: var(--bg-surface); backdrop-filter: blur(18px); border-right: 1px solid var(--border-subtle); padding: 18px 14px; display: flex; flex-direction: column; gap: 14px; }
     .brand-card { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-md); background: linear-gradient(135deg, rgba(0, 184, 124, 0.18), rgba(14, 165, 233, 0.08)); border: 1px solid var(--border-strong); }
-    /* Strict White Logo Badge — preserves exact Steadfast logo shape & proportions */
     .sf-logo-badge {
       width: 48px; height: 48px; border-radius: 12px;
       background: #ffffff; border: 1px solid rgba(15, 35, 30, 0.14);
@@ -179,6 +178,7 @@
     .nav-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10.5px 12px; border-radius: var(--radius-sm); border: 1px solid transparent; background: transparent; color: var(--text-secondary); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-align: left; }
     .nav-btn:hover { background: rgba(255, 255, 255, 0.045); color: var(--text-primary); }
     .nav-btn.active { background: linear-gradient(90deg, rgba(0, 184, 124, 0.22), rgba(14, 165, 233, 0.07)); border-color: var(--border-strong); color: var(--text-primary); box-shadow: inset 3px 0 0 var(--sf-emerald-bright); }
+    .nav-btn.locked-perm { opacity: 0.62; border-style: dashed; border-color: rgba(244, 63, 94, 0.35); color: #fda4af; }
     .nav-count { font-family: var(--font-mono); font-size: 10.5px; padding: 2px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); color: var(--text-secondary); }
     .sidebar-footer { margin-top: auto; padding: 13px; border-radius: var(--radius-md); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px; }
     .officer-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; padding: 14px 18px; border-radius: var(--radius-lg); background: linear-gradient(135deg, rgba(0, 184, 124, 0.12), rgba(14, 165, 233, 0.06)); border: 1px solid var(--border-strong); box-shadow: var(--shadow-sm); }
@@ -202,7 +202,6 @@
     .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
     .card-header h2 { font-size: 16px; font-weight: 800; }
     .layout-split { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.98fr); gap: 18px; }
-    /* Premium Bangladesh 8-Division Radar Network Map */
     .radar-stage {
       position: relative; border-radius: var(--radius-md); overflow: hidden;
       min-height: clamp(360px, 52vh, 520px);
@@ -250,7 +249,6 @@
     .radar-pulse { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--sf-emerald-glow); }
     .radar-pulse i { width: 9px; height: 9px; border-radius: 50%; background: var(--sf-emerald-glow); animation: pulseDot 1.6s ease-in-out infinite; }
     @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.55; } }
-    /* Highway Delivery Vehicle Telemetry Animation Section */
     .highway-telemetry-card {
       position: relative; overflow: hidden; border-radius: var(--radius-md);
       border: 1px solid var(--border-strong);
@@ -520,7 +518,6 @@
             </div>
           </div>
         </div>
-        <!-- Live Highway Delivery Vehicle Telemetry Animation -->
         <div class="highway-telemetry-card">
           <div class="highway-sky-meta">
             <div style="display:flex;align-items:center;gap:10px;">
@@ -764,9 +761,11 @@
     const DEFAULT_SB_KEY = "sb_publishable_6Cuia2r1KdEVqLcEyse3Mw_vz3mW0wA";
     const PORTAL_REDIRECT_URL = "https://shuvohr3309-beep.github.io/Steadfast-Courier-Ltd/";
     const PERSISTED_SESSION_KEY = "sf_persisted_session_v1";
+    const LOCAL_PERMS_KEY = "sf_local_user_perms_v1";
     const THEME_STORAGE_KEY = "sf_theme";
     const LOGO_ASSET_PATH = "185943_2.png";
     const MAP_ASSET_PATH = "bd-map_2.svg";
+    const LOCK_MSG = "Locked for Admin / No Permission";
     const DIVISIONS = [
       { id: "dhaka", en: "Dhaka", bn: "ঢাকা", x: 222, y: 318 },
       { id: "chattogram", en: "Chattogram", bn: "চট্টগ্রাম", x: 344, y: 458 },
@@ -790,6 +789,15 @@
     const WRITE_PERM_MAP = {
       daily_reports: "incidents_write", police_bills: "police_bills_write",
       driver_dues: "driver_dues_write", outstation_expenses: "outstation_expenses_write"
+    };
+    const TAB_PERM_MAP = {
+      "daily-report": "incidents_read",
+      "police-bills": "police_bills_read",
+      "driver-dues": "driver_dues_read",
+      "outstation": "outstation_expenses_read",
+      "permissions": "manage_permissions",
+      "audit-log": "audit_read",
+      "security-backup": "security_backup"
     };
     const I18N = {
       en: {
@@ -876,6 +884,32 @@
     const saveVault = () => localStorage.setItem(vaultKey(), JSON.stringify(vault));
     const showToast = msg => { const el = $("toastBox"); el.textContent = msg; el.classList.add("show"); clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove("show"), 3600); };
     const divLabel = idOrName => { const d = DIVISIONS.find(x => x.id === idOrName || x.en === idOrName || x.bn === idOrName); return d ? (currentLang === "bn" ? d.bn : d.en) : (idOrName || "-"); };
+    function getLocalPermsMap() {
+      try { return JSON.parse(localStorage.getItem(LOCAL_PERMS_KEY) || "{}"); } catch { return {}; }
+    }
+    function saveLocalPermsMap(map) {
+      localStorage.setItem(LOCAL_PERMS_KEY, JSON.stringify(map || {}));
+    }
+    function getLocalUsersList() {
+      try {
+        const users = JSON.parse(localStorage.getItem("sf_local_users") || "{}");
+        const permsMap = getLocalPermsMap();
+        return Object.values(users).map(u => {
+          const email = String(u.email || "").toLowerCase();
+          const uid = email === ADMIN_EMAIL ? ADMIN_UID : ("local_" + btoa(unescape(encodeURIComponent(email))).replace(/[^a-zA-Z0-9]/g, "").slice(0, 16));
+          const saved = permsMap[uid] || permsMap[email];
+          return {
+            user_id: uid,
+            email,
+            role: saved?.role || (email === ADMIN_EMAIL ? "admin" : "local"),
+            permissions: saved?.permissions || { ...DEFAULT_USER_PERMS },
+            is_local: true
+          };
+        });
+      } catch {
+        return [];
+      }
+    }
     function applyTheme(theme) {
       const normalized = theme === "light" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", normalized);
@@ -1073,12 +1107,15 @@
     }
     function getOfficerIdentity() {
       const meta = JSON.parse(localStorage.getItem("sf_profile_meta") || "{}");
+      const users = JSON.parse(localStorage.getItem("sf_local_users") || "{}");
+      const emailKey = (currentUser?.email || "").trim().toLowerCase();
+      const localProfile = users[emailKey]?.profile || {};
       const um = currentUser?.user_metadata || {};
       return {
-        name: um.full_name || meta.full_name || currentUser?.email || (currentLang === "bn" ? "সাইন ইন হয়নি" : "Not Signed In"),
-        desig: um.designation || meta.designation || (currentLang === "bn" ? "অ্যাক্সিডেন্ট এক্সিকিউটিভ" : "Accident Executive"),
-        empId: um.employee_id || meta.employee_id || "N/A",
-        dept: um.department || meta.department || (currentLang === "bn" ? "অ্যাক্সিডেন্ট ডিপার্টমেন্ট" : "Accident Department")
+        name: um.full_name || localProfile.full_name || meta.full_name || currentUser?.email || (currentLang === "bn" ? "সাইন ইন হয়নি" : "Not Signed In"),
+        desig: um.designation || localProfile.designation || meta.designation || (currentLang === "bn" ? "অ্যাক্সিডেন্ট এক্সিকিউটিভ" : "Accident Executive"),
+        empId: um.employee_id || localProfile.employee_id || meta.employee_id || "N/A",
+        dept: um.department || localProfile.department || meta.department || (currentLang === "bn" ? "অ্যাক্সিডেন্ট ডিপার্টমেন্ট" : "Accident Department")
       };
     }
     function updateOfficerIdentityDisplay() {
@@ -1147,14 +1184,35 @@
       $("authGate").classList.remove("hidden");
       showToast("Signed out.");
     }
+    function applyNavLockIndicators() {
+      document.querySelectorAll(".nav-btn[data-perm]").forEach(btn => {
+        const k = btn.dataset.perm;
+        const ok = Boolean(currentUser && rbacState.perms[k]);
+        btn.classList.toggle("locked-perm", !ok);
+        let lockTag = btn.querySelector(".perm-lock-tag");
+        if (!ok) {
+          if (!lockTag) {
+            lockTag = document.createElement("span");
+            lockTag.className = "perm-lock-tag";
+            lockTag.style.fontSize = "10px";
+            lockTag.style.marginLeft = "auto";
+            lockTag.textContent = "🔒";
+            btn.appendChild(lockTag);
+          }
+        } else if (lockTag) {
+          lockTag.remove();
+        }
+      });
+    }
     async function resolvePermissions() {
       let role = "local", perms = { ...DEFAULT_USER_PERMS };
       const email = (currentUser?.email || "").trim().toLowerCase();
-      const isAdminAccount = Boolean(currentUser && (currentUser.id === ADMIN_UID || email === ADMIN_EMAIL));
+      const uid = String(currentUser?.id || "");
+      const isAdminAccount = Boolean(currentUser && (uid === ADMIN_UID || email === ADMIN_EMAIL));
       if (isAdminAccount) {
         role = "admin";
         perms = Object.fromEntries(PERMISSION_KEYS.map(k => [k, true]));
-      } else if (currentUser && sbClient && !String(currentUser.id || "").startsWith("local_") && currentSession?.access_token) {
+      } else if (currentUser && sbClient && !uid.startsWith("local_") && currentSession?.access_token) {
         const { data, error } = await sbClient.from("user_roles").select("role, permissions").eq("user_id", currentUser.id).single().catch(() => ({}));
         if (!error && data) {
           const dbRole = String(data.role || "").trim().toLowerCase();
@@ -1165,48 +1223,80 @@
         } else {
           role = "local";
         }
-      } else {
-        role = "local";
+      } else if (currentUser) {
+        const localMap = getLocalPermsMap();
+        const saved = localMap[uid] || localMap[email];
+        if (saved) {
+          role = saved.role || "local";
+          perms = role === "admin"
+            ? Object.fromEntries(PERMISSION_KEYS.map(k => [k, true]))
+            : { ...DEFAULT_USER_PERMS, ...(saved.permissions || {}) };
+        } else {
+          role = "local";
+        }
       }
       rbacState = { role, perms };
-      const meta = JSON.parse(localStorage.getItem("sf_profile_meta") || "{}");
+      const idn = getOfficerIdentity();
       $("sidebarRoleBadge").textContent = role.toUpperCase();
-      $("sidebarUserInfo").textContent = currentUser ? `${meta.full_name || currentUser.email}${meta.employee_id ? " • " + meta.employee_id : ""}` : "Not signed in";
+      $("sidebarUserInfo").textContent = currentUser ? `${idn.name}${idn.empId && idn.empId !== "N/A" ? " • " + idn.empId : ""}` : "Not signed in";
       const canSec = Boolean(currentUser && perms.security_backup);
       const canRbac = Boolean(currentUser && perms.manage_permissions);
-      $("navSecurityBackup").style.display = canSec ? "flex" : "none";
-      $("navPermissions").style.display = canRbac ? "flex" : "none";
       $("navSecurityLock").textContent = canSec ? "🔓" : "🔒";
       $("securityVaultBadge").textContent = canSec ? "CLOUD OK" : "LOCKED";
       $("securityVaultBadge").classList.toggle("danger", !canSec);
       document.querySelectorAll("[data-perm]").forEach(el => {
+        if (el.classList.contains("nav-btn")) return;
         const k = el.dataset.perm;
-        if (k === "security_backup" || k === "manage_permissions") return;
-        const ok = Boolean(perms[k]);
-        if (el.classList.contains("nav-btn")) el.style.display = ok ? "flex" : "none";
-        else { el.style.display = ok ? "" : "none"; if ("disabled" in el) el.disabled = !ok; }
+        const ok = Boolean(currentUser && perms[k]);
+        el.style.display = ok ? "" : "none";
+        if ("disabled" in el) el.disabled = !ok;
       });
+      applyNavLockIndicators();
     }
     function buildPermissionCheckboxes() {
       $("permCheckboxes").innerHTML = PERMISSION_KEYS.map(k => `<label class="perm-item"><span>${k}</span><input type="checkbox" id="perm_${k}" ${DEFAULT_USER_PERMS[k] ? "checked" : ""} /></label>`).join("");
     }
     function populateRbacSelect(rows) {
-      $("rbacUserSelect").innerHTML = `<option value="">-- Select a user (${(rows || []).length}) --</option>` + (rows || []).map(u => `<option value="${u.user_id}" data-email="${u.email || ""}">${u.email ? `${u.email} [${u.role || "local"}]` : `${u.user_id} [${u.role || "local"}]`}</option>`).join("");
+      const merged = [];
+      const seen = new Set();
+      (rows || []).forEach(r => {
+        const key = String(r.user_id || r.email || "").toLowerCase();
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        merged.push(r);
+      });
+      getLocalUsersList().forEach(r => {
+        const key = String(r.user_id || r.email || "").toLowerCase();
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        merged.push(r);
+      });
+      $("rbacUserSelect").innerHTML = `<option value="">-- Select a user (${merged.length}) --</option>` + merged.map(u => {
+        const tag = u.is_local ? "local-device" : (u.role || "local");
+        return `<option value="${u.user_id}" data-email="${u.email || ""}" data-local="${u.is_local ? "1" : "0"}">${u.email ? `${u.email} [${tag}]` : `${u.user_id} [${tag}]`}</option>`;
+      }).join("");
     }
     async function refreshRbacUserList() {
-      if (!sbClient) return showToast("Supabase client not initialized.");
-      const { data, error } = await sbClient.from("user_roles").select("user_id, email, role").order("role", { ascending: true });
-      if (!error && Array.isArray(data)) {
-        populateRbacSelect(data);
-        showToast(`Loaded ${data.length} user(s).`);
-        return;
+      let cloudRows = [];
+      let cloudErr = null;
+      if (sbClient) {
+        const { data, error } = await sbClient.from("user_roles").select("user_id, email, role").order("role", { ascending: true });
+        if (!error && Array.isArray(data)) {
+          cloudRows = data;
+        } else {
+          try {
+            cloudRows = await restSelectUserRoles();
+          } catch (err) {
+            cloudErr = error?.message || err.message || err;
+          }
+        }
       }
-      try {
-        const rows = await restSelectUserRoles();
-        populateRbacSelect(rows);
-        showToast(`Loaded ${rows.length} user(s) via REST.`);
-      } catch (err) {
-        showToast("Could not load user list: " + (error?.message || err.message || err));
+      populateRbacSelect(cloudRows);
+      const localCount = getLocalUsersList().length;
+      if (cloudErr && !cloudRows.length) {
+        showToast(`Loaded ${localCount} local user(s). (Cloud: ${cloudErr})`);
+      } else {
+        showToast(`Loaded ${cloudRows.length} cloud + ${localCount} local user(s).`);
       }
     }
     function onSelectRbacUser() {
@@ -1214,21 +1304,52 @@
       $("rbacUserId").value = s.value; $("rbacUserEmail").value = s.options[s.selectedIndex]?.dataset?.email || ""; loadRbacPermissions();
     }
     async function loadRbacPermissions() {
-      const uid = $("rbacUserId").value.trim(), email = $("rbacUserEmail").value.trim();
-      if (!sbClient || (!uid && !email)) return showToast("Select a user or enter UUID / Email.");
+      const uid = $("rbacUserId").value.trim(), email = $("rbacUserEmail").value.trim().toLowerCase();
+      if (!uid && !email) return showToast("Select a user or enter UUID / Email.");
+      if (uid.startsWith("local_") || !sbClient) {
+        const map = getLocalPermsMap();
+        const saved = map[uid] || map[email];
+        $("rbacRole").value = saved?.role || "local";
+        PERMISSION_KEYS.forEach(k => { const cb = $(`perm_${k}`); if (cb) cb.checked = Boolean((saved?.permissions || DEFAULT_USER_PERMS)[k]); });
+        return showToast("Loaded local user permissions.");
+      }
       const q = sbClient.from("user_roles").select("user_id, email, role, permissions");
       const { data, error } = await (uid ? q.eq("user_id", uid) : q.eq("email", email)).single();
-      if (error || !data) return showToast("Role record not found.");
+      if (error || !data) {
+        const map = getLocalPermsMap();
+        const saved = map[uid] || map[email];
+        if (saved) {
+          $("rbacRole").value = saved.role || "local";
+          PERMISSION_KEYS.forEach(k => { const cb = $(`perm_${k}`); if (cb) cb.checked = Boolean(saved.permissions?.[k]); });
+          return showToast("Loaded local permissions.");
+        }
+        return showToast("Role record not found.");
+      }
       $("rbacUserId").value = data.user_id || uid; $("rbacUserEmail").value = data.email || email || ""; $("rbacRole").value = data.role || "local";
       PERMISSION_KEYS.forEach(k => { const cb = $(`perm_${k}`); if (cb) cb.checked = Boolean(data.permissions?.[k]); });
       showToast("Loaded permissions.");
     }
     async function saveRbacPermissions() {
-      if (!rbacState.perms.manage_permissions) return showToast("Admin permission required.");
-      const uid = $("rbacUserId").value.trim(); if (!uid || !sbClient) return showToast("Enter target user UUID.");
+      if (!rbacState.perms.manage_permissions) return showToast(LOCK_MSG);
+      const uid = $("rbacUserId").value.trim();
+      const em = $("rbacUserEmail").value.trim().toLowerCase();
+      if (!uid && !em) return showToast("Enter target user UUID or email.");
       const permissions = Object.fromEntries(PERMISSION_KEYS.map(k => [k, Boolean($(`perm_${k}`)?.checked)]));
-      const payload = { user_id: uid, role: $("rbacRole").value, permissions };
-      const em = $("rbacUserEmail").value.trim(); if (em) payload.email = em;
+      const role = $("rbacRole").value;
+      if (uid.startsWith("local_") || !sbClient) {
+        const map = getLocalPermsMap();
+        const entry = { role, permissions, email: em };
+        if (uid) map[uid] = entry;
+        if (em) map[em] = entry;
+        saveLocalPermsMap(map);
+        appendAudit("RBAC_LOCAL_UPDATE", "permissions", `Updated local user ${em || uid} (${role})`);
+        saveVault();
+        await resolvePermissions();
+        refreshRbacUserList();
+        return showToast("Local user permissions saved.");
+      }
+      const payload = { user_id: uid, role, permissions };
+      if (em) payload.email = em;
       const { error } = await sbClient.from("user_roles").upsert(payload);
       if (error) return showToast(error.message);
       appendAudit("RBAC_UPDATE", "permissions", `Updated ${em || uid} (${payload.role})`);
@@ -1241,7 +1362,7 @@
     function addRecord(bucket) {
       if (!currentUser) return showToast("Sign in first.");
       const req = WRITE_PERM_MAP[bucket];
-      if (req && !rbacState.perms[req]) return showToast("You do not have write permission for this module.");
+      if (req && !rbacState.perms[req]) return showToast(LOCK_MSG);
       if (bucket === "daily_reports") {
         const rec = { id: crypto.randomUUID(), owner_id: currentUser.id, division: $("drDivision").value, date: $("drDate").value, time: $("drTime").value.trim(), vehicle: $("drVehicle").value.trim(), hub: $("drHub").value.trim(), driver: $("drDriver").value.trim(), phone: $("drPhone").value.trim(), route: $("drRoute").value.trim(), location: $("drLocation").value.trim(), severity: $("drSeverity").value, status: $("drStatus").value, fine: Number($("drFine").value || 0), details: $("drDetails").value.trim() };
         if (!rec.vehicle && !rec.driver) return showToast("Enter vehicle or driver.");
@@ -1268,15 +1389,17 @@
     }
     function deleteRecord(bucket, id) {
       if (!currentUser) return showToast("Sign in first.");
-      if (bucket === "audit_logs" && !rbacState.perms.manage_permissions) return showToast("Only Admin can delete audit logs.");
-      if (WRITE_PERM_MAP[bucket] && !rbacState.perms[WRITE_PERM_MAP[bucket]]) return showToast("No delete permission.");
+      if (bucket === "audit_logs" && !rbacState.perms.manage_permissions) return showToast(LOCK_MSG);
+      if (WRITE_PERM_MAP[bucket] && !rbacState.perms[WRITE_PERM_MAP[bucket]]) return showToast(LOCK_MSG);
       vault[bucket] = vault[bucket].filter(r => r.id !== id);
       appendAudit("DELETE", bucket, `Removed ${id.slice(0, 8)}`);
       saveVault(); renderAll(); showToast("Record deleted.");
     }
     function switchTab(tab) {
-      if (tab === "security-backup" && !rbacState.perms.security_backup) return showToast("Locked for Admin.");
-      if (tab === "permissions" && !rbacState.perms.manage_permissions) return showToast("Locked for Admin.");
+      const reqPerm = TAB_PERM_MAP[tab];
+      if (reqPerm && (!currentUser || !rbacState.perms[reqPerm])) {
+        return showToast(LOCK_MSG);
+      }
       if (tab === "permissions") refreshRbacUserList();
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tab}`));
@@ -1534,8 +1657,8 @@
       $("manualModal").classList.add("open");
     }
     function closeManualModal() { $("manualModal").classList.remove("open"); }
-    function saveSupabaseConfig() { if (!rbacState.perms.security_backup) return showToast("Admin permission required."); localStorage.setItem("sf_sb_url", normalizeSbUrl($("cfgUrl").value)); localStorage.setItem("sf_sb_key", $("cfgKey").value.trim()); initSupabase(); showToast("Supabase configuration saved."); }
-    function resetSupabaseDefaults() { if (!rbacState.perms.security_backup) return showToast("Admin permission required."); localStorage.removeItem("sf_sb_url"); localStorage.removeItem("sf_sb_key"); initSupabase(); showToast("Reset to default Supabase config."); }
+    function saveSupabaseConfig() { if (!rbacState.perms.security_backup) return showToast(LOCK_MSG); localStorage.setItem("sf_sb_url", normalizeSbUrl($("cfgUrl").value)); localStorage.setItem("sf_sb_key", $("cfgKey").value.trim()); initSupabase(); showToast("Supabase configuration saved."); }
+    function resetSupabaseDefaults() { if (!rbacState.perms.security_backup) return showToast(LOCK_MSG); localStorage.removeItem("sf_sb_url"); localStorage.removeItem("sf_sb_key"); initSupabase(); showToast("Reset to default Supabase config."); }
     async function syncCloudNow() {
       if (!currentUser || String(currentUser.id || "").startsWith("local_")) return showToast("Sign in with Supabase cloud account to sync.");
       const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
@@ -1570,15 +1693,15 @@
         showToast(`Cloud sync note: ${err.message || err}`);
       }
     }
-    function exportJsonBackup() { if (!rbacState.perms.security_backup) return showToast("Admin permission required."); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ user: currentUser?.email, exported_at: new Date().toISOString(), vault }, null, 2)], { type: "application/json" })); a.download = `steadfast-vault-${new Date().toISOString().slice(0, 10)}.json`; a.click(); }
+    function exportJsonBackup() { if (!rbacState.perms.security_backup) return showToast(LOCK_MSG); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ user: currentUser?.email, exported_at: new Date().toISOString(), vault }, null, 2)], { type: "application/json" })); a.download = `steadfast-vault-${new Date().toISOString().slice(0, 10)}.json`; a.click(); }
     function importJsonBackup(event) {
-      if (!rbacState.perms.security_backup) return showToast("Admin permission required.");
+      if (!rbacState.perms.security_backup) return showToast(LOCK_MSG);
       const file = event.target.files?.[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = () => { try { const parsed = JSON.parse(reader.result); vault = Object.assign({ daily_reports: [], police_bills: [], driver_dues: [], outstation_expenses: [], audit_logs: [] }, parsed.vault || parsed); saveVault(); renderAll(); showToast("JSON backup imported."); } catch { showToast("Invalid JSON file."); } };
       reader.readAsText(file);
     }
-    function clearCurrentUserData() { if (!rbacState.perms.security_backup) return showToast("Admin permission required."); vault = { daily_reports: [], police_bills: [], driver_dues: [], outstation_expenses: [], audit_logs: [] }; saveVault(); renderAll(); showToast("Current user vault wiped."); }
+    function clearCurrentUserData() { if (!rbacState.perms.security_backup) return showToast(LOCK_MSG); vault = { daily_reports: [], police_bills: [], driver_dues: [], outstation_expenses: [], audit_logs: [] }; saveVault(); renderAll(); showToast("Current user vault wiped."); }
     function exportAllCSV() {
       const rows = [["Module", "Division", "Primary", "Amount"]];
       vault.daily_reports.forEach(r => rows.push(["DailyReport", r.division, r.vehicle || r.driver, r.fine || 0]));
