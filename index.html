@@ -154,6 +154,8 @@
     .route-hint { font-size: 11px; font-weight: 700; margin-top: 2px; min-height: 15px; }
     .route-hint.rec { color: var(--sf-emerald-glow); }
     .route-hint.tr { color: #fcd34d; }
+
+    /* Auth Gate + Creative Corporate Hoodie Animation Theme */
     .auth-gate {
       position: fixed; inset: 0; z-index: 1500; display: flex; align-items: stretch; justify-content: center;
       padding: 0; overflow-y: auto;
@@ -162,10 +164,39 @@
     }
     .auth-gate.hidden { display: none; }
     .auth-shell { width: 100%; min-height: 100dvh; display: grid; grid-template-columns: 1.05fr 1fr; border-radius: 0; border: none; background: var(--bg-surface); box-shadow: var(--shadow-lg); }
-    .auth-hero { padding: clamp(22px, 4vw, 44px); background: linear-gradient(155deg, rgba(0, 184, 124, 0.22), rgba(30, 36, 43, 0.92) 55%, rgba(6, 13, 18, 0.98)); border-right: 1px solid var(--border-subtle); display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
-    .auth-features { display: grid; gap: 12px; }
-    .auth-feat { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.07); }
-    .auth-feat-dot { width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: var(--sf-emerald-glow); box-shadow: 0 0 12px var(--sf-emerald-glow); flex-shrink: 0; }
+    .auth-hero {
+      position: relative; overflow: hidden;
+      padding: clamp(22px, 4vw, 44px);
+      background: linear-gradient(155deg, rgba(0, 184, 124, 0.24), rgba(14, 34, 46, 0.94) 55%, rgba(6, 13, 18, 0.99));
+      border-right: 1px solid var(--border-subtle);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    }
+    .hoodie-stage {
+      position: relative; width: 100%; min-height: 230px; border-radius: var(--radius-lg);
+      border: 1px solid rgba(40, 245, 178, 0.35);
+      background: radial-gradient(circle at 50% 25%, rgba(0, 214, 143, 0.22), rgba(6, 18, 28, 0.94) 72%);
+      overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 14px;
+      box-shadow: inset 0 0 38px rgba(0, 184, 124, 0.14);
+    }
+    .hoodie-aura {
+      position: absolute; width: 220px; height: 220px; border-radius: 50%; top: 18px;
+      background: radial-gradient(circle, rgba(40, 245, 178, 0.28), transparent 70%);
+      animation: auraPulse 3.2s ease-in-out infinite; pointer-events: none;
+    }
+    @keyframes auraPulse { 0%, 100% { transform: scale(0.95); opacity: 0.65; } 50% { transform: scale(1.12); opacity: 1; } }
+    .hoodie-crew-svg { position: relative; z-index: 2; width: min(100%, 360px); height: auto; }
+    .hoodie-char-a { animation: crewBobA 3.4s ease-in-out infinite; transform-origin: center bottom; }
+    .hoodie-char-b { animation: crewBobB 3.9s ease-in-out infinite; transform-origin: center bottom; }
+    @keyframes crewBobA { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+    @keyframes crewBobB { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(5px); } }
+    .hoodie-wave { animation: waveArm 2.1s ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
+    @keyframes waveArm { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-16deg); } }
+    .hoodie-caption {
+      position: relative; z-index: 3; margin-top: 8px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
+      font-size: 11.5px; font-weight: 700; color: var(--sf-emerald-glow);
+    }
+
     .auth-panel { padding: clamp(20px, 4vw, 40px); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
     .auth-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: var(--radius-md); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); }
@@ -233,17 +264,20 @@
     .radar-pulse { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--sf-emerald-glow); }
     .radar-pulse i { width: 9px; height: 9px; border-radius: 50%; background: var(--sf-emerald-glow); animation: pulseDot 1.6s ease-in-out infinite; }
     @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.55; } }
+
+    /* Highway Telemetry + Steadfast Green Box & White Cabin Truck Design */
     .highway-telemetry-card { position: relative; overflow: hidden; border-radius: var(--radius-md); border: 1px solid var(--border-strong); background: linear-gradient(180deg, #071924 0%, #0d2b38 58%, #132129 58%, #0a1217 100%); padding: 16px 18px 12px; }
     .highway-sky-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; z-index: 2; position: relative; }
-    .highway-stage { position: relative; width: 100%; height: 132px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(0, 214, 143, 0.25); background: linear-gradient(180deg, rgba(6, 22, 34, 0.92) 0%, rgba(12, 46, 58, 0.88) 64%, #1e262c 64%, #141a1f 100%); }
-    .highway-cityline { position: absolute; left: 0; right: 0; bottom: 47px; height: 34px; opacity: 0.35; background-image: repeating-linear-gradient(90deg, rgba(0, 214, 143, 0.35) 0 18px, transparent 18px 26px, rgba(14, 165, 233, 0.32) 26px 40px, transparent 40px 54px); }
-    .highway-road-lines { position: absolute; left: 0; right: 0; bottom: 20px; height: 4px; background-image: repeating-linear-gradient(90deg, rgba(40, 245, 178, 0.9) 0 36px, transparent 36px 68px); background-size: 136px 4px; animation: roadMove 0.85s linear infinite; }
-    @keyframes roadMove { from { background-position: 0 0; } to { background-position: -136px 0; } }
-    .highway-van-track { position: absolute; bottom: 13px; left: -150px; animation: vanDrive 11s linear infinite; display: flex; align-items: center; gap: 8px; }
-    .highway-van-track.van-2 { bottom: 24px; transform: scale(0.76); opacity: 0.82; animation: vanDrive 15s linear -5s infinite; }
-    @keyframes vanDrive { 0% { left: -160px; } 100% { left: calc(100% + 40px); } }
+    .highway-stage { position: relative; width: 100%; height: 138px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(0, 214, 143, 0.25); background: linear-gradient(180deg, rgba(244, 249, 247, 0.94) 0%, rgba(226, 241, 236, 0.92) 64%, #1e2429 64%, #12171b 100%); }
+    .highway-cityline { position: absolute; left: 0; right: 0; bottom: 48px; height: 34px; opacity: 0.26; background-image: repeating-linear-gradient(90deg, rgba(0, 122, 82, 0.35) 0 18px, transparent 18px 26px, rgba(14, 165, 233, 0.28) 26px 40px, transparent 40px 54px); }
+    .highway-road-lines { position: absolute; left: 0; right: 0; bottom: 21px; height: 4px; background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0 34px, transparent 34px 66px); background-size: 132px 4px; animation: roadMove 0.85s linear infinite; }
+    @keyframes roadMove { from { background-position: 0 0; } to { background-position: -132px 0; } }
+    .highway-van-track { position: absolute; bottom: 11px; left: -180px; animation: vanDrive 11s linear infinite; display: flex; align-items: center; gap: 8px; }
+    .highway-van-track.van-2 { bottom: 25px; transform: scale(0.76); opacity: 0.88; animation: vanDrive 15s linear -5s infinite; }
+    @keyframes vanDrive { 0% { left: -190px; } 100% { left: calc(100% + 40px); } }
     .wheel-spin { transform-box: fill-box; transform-origin: center; animation: wheelRot 0.45s linear infinite; }
     @keyframes wheelRot { to { transform: rotate(360deg); } }
+
     .division-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 12px; }
     .div-tile { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 700; }
     .div-tile:hover, .div-tile.active { border-color: var(--sf-emerald-bright); background: rgba(0, 184, 124, 0.16); }
@@ -255,7 +289,7 @@
     th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: middle; }
     th { background: var(--bg-surface-2); color: var(--text-secondary); font-size: 11px; font-weight: 800; text-transform: uppercase; position: sticky; top: 0; }
     .empty-cell { text-align: center; padding: 28px 14px; color: var(--text-muted); font-size: 13px; }
-    .entry-tag { display: block; font-size: 10px; color: var(--sf-emerald-glow); font-family: var(--font-mono); margin-top: 2px; }
+    .entry-tag { display: block; font-size: 10.5px; color: var(--sf-emerald-glow); font-family: var(--font-mono); margin-top: 2px; font-weight: 700; }
     .perm-section-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sf-emerald-glow); margin: 14px 0 6px; }
     .perm-matrix { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin-top: 6px; }
     .perm-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); font-size: 12.5px; font-weight: 700; transition: border-color 0.2s ease; }
@@ -265,13 +299,13 @@
     .footer-brand { display: flex; align-items: center; gap: 12px; }
     .footer-brand p { font-size: 13px; font-weight: 700; }
     .footer-sub { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
-    .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .footer-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--bg-surface-3); border: 1px solid var(--border-subtle); color: var(--text-primary); cursor: pointer; }
     .footer-credit { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); }
     .footer-credit a { color: var(--sf-emerald-glow); text-decoration: none; font-weight: 800; border-bottom: 1px dashed rgba(40, 245, 178, 0.5); }
     .lh-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; padding: 12px 14px; border-radius: var(--radius-md); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); margin-bottom: 14px; }
     .lh-controls .field { min-width: 115px; flex: 0 1 auto; }
     .lh-controls .field input[type="number"] { padding: 7px 10px; font-size: 12px; width: 96px; }
+
+    /* Letterhead Appointment Letter Formats (Driver & Helper Separate) */
     .appt-preview-scroll { overflow-x: auto; padding: 14px; border-radius: var(--radius-md); background: rgba(15, 23, 42, 0.45); border: 1px solid var(--border-subtle); }
     .appt-sheet { position: relative; width: 210mm; height: 297mm; margin: 0 auto 18px; background: #ffffff; color: #0f172a; font-family: "Hind Siliguri", "Noto Sans Bengali", "SolaimanLipi", Arial, sans-serif; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35); overflow: hidden; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; box-sizing: border-box; }
     .appt-sheet:last-child { margin-bottom: 0; }
@@ -282,6 +316,7 @@
     .appt-sheet.plain-white-page .appt-content { padding: 18mm 16mm 18mm 16mm; }
     .appt-fallback-head { display: none; align-items: center; justify-content: space-between; border-bottom: 2px solid #007a52; padding-bottom: 6px; margin-bottom: 10px; }
     .appt-sheet.no-lh-img:not(.plain-white-page) .appt-fallback-head { display: flex; }
+    .appt-format-tag { display: inline-block; font-size: 8.5pt; font-weight: 700; color: #007a52; border: 1px solid #007a52; padding: 1px 8px; border-radius: 999px; margin-bottom: 4px; }
     .appt-to-block { font-size: 10.5pt; line-height: 1.42; margin-bottom: 6px; }
     .appt-subject { font-size: 11pt; font-weight: 700; margin: 4px 0 2px; color: #0f172a; }
     .appt-sub-hub { font-size: 10.2pt; font-weight: 700; margin-bottom: 4px; color: #1e293b; }
@@ -297,7 +332,7 @@
     .appt-p1-date { margin-top: auto; padding-top: 8px; text-align: right; font-size: 10.2pt; font-weight: 600; }
     .appt-rules-heading { text-align: center; font-size: 12.2pt; font-weight: 700; text-decoration: underline; margin-bottom: 7px; color: #0f172a; }
     .appt-rules-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 3px; }
-    .appt-rules-list li { font-size: 9pt; line-height: 1.38; text-align: justify; color: #0f172a; display: grid; grid-template-columns: 22px 1fr; gap: 3px; }
+    .appt-rules-list li { font-size: 9pt; line-height: 1.38; text-align: justify; color: #0f172a; display: grid; grid-template-columns: 24px 1fr; gap: 3px; }
     .appt-rules-list li .r-num { font-weight: 700; }
     .appt-sign-row { margin-top: auto; padding-top: 12px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; font-size: 9.8pt; line-height: 1.48; }
     .appt-sign-col { min-width: 195px; }
@@ -362,10 +397,54 @@
               <p style="font-size:12.5px;color:var(--text-secondary);" data-i18n="heroSub">HR &amp; Admin Work Portal</p>
             </div>
           </div>
-          <div class="auth-features" style="margin-top:24px;">
-            <div class="auth-feat"><div class="auth-feat-dot"></div><div><div style="font-size:13px;font-weight:800;" data-i18n="feat1Title">Admin Approval Gate</div><div style="font-size:12px;color:var(--text-secondary);" data-i18n="feat1Desc">New accounts go to Admin queue; sign-in unlocks after Admin approval &amp; permission setup.</div></div></div>
-            <div class="auth-feat"><div class="auth-feat-dot"></div><div><div style="font-size:13px;font-weight:800;" data-i18n="feat2Title">Head Office ID-Only Mode</div><div style="font-size:12px;color:var(--text-secondary);" data-i18n="feat2Desc">Head Office can only edit ID numbers; Entry attribution shows who added each record.</div></div></div>
-            <div class="auth-feat"><div class="auth-feat-dot"></div><div><div style="font-size:13px;font-weight:800;" data-i18n="feat3Title">Instant EN / BN Bilingual Engine</div><div style="font-size:12px;color:var(--text-secondary);" data-i18n="feat3Desc">Defaults to English and switches seamlessly to Bangla anytime.</div></div></div>
+          <div class="hoodie-stage" style="margin-top:22px;" aria-label="Steadfast HR released corporate hoodie employees animation">
+            <div class="hoodie-aura"></div>
+            <svg class="hoodie-crew-svg" viewBox="0 0 360 176" role="img">
+              <ellipse cx="180" cy="164" rx="142" ry="8" fill="rgba(0,0,0,0.45)" />
+              <g class="hoodie-char-a">
+                <rect x="44" y="92" width="76" height="68" rx="22" fill="#009e6b" stroke="#28f5b2" stroke-width="1.5" />
+                <path d="M56 96 Q82 76 108 96 L102 114 L62 114 Z" fill="#007a52" />
+                <rect x="77" y="114" width="10" height="36" rx="4" fill="#006644" />
+                <rect x="64" y="128" width="36" height="16" rx="6" fill="#005237" />
+                <text x="82" y="124" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="800">STEADFAST</text>
+                <circle cx="82" cy="64" r="21" fill="#f1c29b" />
+                <path d="M61 62 Q82 34 103 62 Q94 49 82 50 Q70 49 61 62 Z" fill="#0f172a" />
+                <circle cx="75" cy="65" r="2.2" fill="#0f172a" />
+                <circle cx="89" cy="65" r="2.2" fill="#0f172a" />
+                <path d="M77 73 Q82 77 87 73" stroke="#7c2d12" stroke-width="2" fill="none" stroke-linecap="round" />
+                <g class="hoodie-wave">
+                  <path d="M116 106 Q138 92 146 74" stroke="#00b87c" stroke-width="14" stroke-linecap="round" fill="none" />
+                  <circle cx="148" cy="71" r="7" fill="#f1c29b" />
+                </g>
+              </g>
+              <g class="hoodie-char-b">
+                <rect x="142" y="84" width="82" height="76" rx="24" fill="#00b87c" stroke="#28f5b2" stroke-width="1.8" />
+                <path d="M156 88 Q183 66 210 88 L203 108 L163 108 Z" fill="#007a52" />
+                <rect x="178" y="108" width="10" height="42" rx="4" fill="#006644" />
+                <rect x="163" y="124" width="40" height="18" rx="6" fill="#005237" />
+                <text x="183" y="119" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="800">HR TEAM</text>
+                <circle cx="183" cy="54" r="22" fill="#e5b38a" />
+                <path d="M161 52 Q183 22 205 52 Q194 38 183 39 Q172 38 161 52 Z" fill="#1e293b" />
+                <circle cx="176" cy="55" r="2.3" fill="#0f172a" />
+                <circle cx="190" cy="55" r="2.3" fill="#0f172a" />
+                <path d="M178 64 Q183 68 188 64" stroke="#7c2d12" stroke-width="2" fill="none" stroke-linecap="round" />
+              </g>
+              <g class="hoodie-char-a">
+                <rect x="242" y="94" width="76" height="66" rx="22" fill="#008c5e" stroke="#28f5b2" stroke-width="1.5" />
+                <path d="M254 98 Q280 78 306 98 L300 116 L260 116 Z" fill="#006644" />
+                <rect x="275" y="116" width="10" height="34" rx="4" fill="#005237" />
+                <text x="280" y="132" text-anchor="middle" fill="#e6fff6" font-size="7" font-weight="800">STEADFAST</text>
+                <circle cx="280" cy="66" r="20.5" fill="#f1c29b" />
+                <path d="M260 64 Q280 37 300 64 Q291 51 280 52 Q269 51 260 64 Z" fill="#0f172a" />
+                <circle cx="273" cy="67" r="2.2" fill="#0f172a" />
+                <circle cx="287" cy="67" r="2.2" fill="#0f172a" />
+                <path d="M275 75 Q280 79 285 75" stroke="#7c2d12" stroke-width="2" fill="none" stroke-linecap="round" />
+              </g>
+            </svg>
+            <div class="hoodie-caption">
+              <span class="release-dot"></span>
+              <span>Steadfast Corporate Hoodie Crew • HR Released</span>
+            </div>
           </div>
         </div>
         <div style="font-size:11.5px;color:var(--text-secondary);display:flex;justify-content:space-between;">
@@ -479,7 +558,7 @@
           <span class="release-pill"><span class="release-dot"></span> HR &amp; ADMIN RELEASED • v5.8</span>
           <div>
             <div style="font-size:13.5px;font-weight:800;">Cross-Device Approval Queue + Shared HRM Ledger + Entry ID Attribution</div>
-            <div style="font-size:11.5px;color:var(--text-secondary);">Page 1: letterhead.jpg • Page 2: Pure White • All Users Collaborate • Entry By ID Shown</div>
+            <div style="font-size:11.5px;color:var(--text-secondary);">Page 1: letterhead.jpg • Page 2: Pure White • Separate Driver &amp; Helper Formats • Entry By ID Shown</div>
           </div>
         </div>
         <div class="release-chips">
@@ -541,26 +620,31 @@
             <div class="highway-cityline"></div>
             <div class="highway-road-lines"></div>
             <div class="highway-van-track van-2">
-              <svg width="118" height="44" viewBox="0 0 128 48">
-                <rect x="6" y="10" width="76" height="24" rx="5" fill="#00b87c" />
-                <path d="M82 16 L108 16 L118 27 L118 34 L82 34 Z" fill="#0ea5e9" />
-                <rect x="88" y="19" width="16" height="8" rx="2" fill="#e6fff6" />
-                <g class="wheel-spin"><circle cx="30" cy="36" r="7" fill="#0f172a" stroke="#28f5b2" stroke-width="2" /></g>
-                <g class="wheel-spin"><circle cx="100" cy="36" r="7" fill="#0f172a" stroke="#28f5b2" stroke-width="2" /></g>
+              <svg width="142" height="48" viewBox="0 0 168 54">
+                <rect x="6" y="8" width="106" height="32" rx="4" fill="#00a86b" />
+                <polygon points="10,16 20,16 14,28 24,28 10,38 15,27 6,27" fill="#e6fff6" />
+                <rect x="30" y="15" width="70" height="4" rx="2" fill="#e6fff6" opacity="0.85" />
+                <text x="68" y="31" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800">steadfast</text>
+                <path d="M114 14 L148 14 L160 28 L160 40 L114 40 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <path d="M122 18 L143 18 L151 28 L122 28 Z" fill="#0f172a" />
+                <g class="wheel-spin"><circle cx="38" cy="42" r="8.5" fill="#0f172a" stroke="#ffffff" stroke-width="2" /><circle cx="38" cy="42" r="3" fill="#e2e8f0" /></g>
+                <g class="wheel-spin"><circle cx="136" cy="42" r="8.5" fill="#0f172a" stroke="#ffffff" stroke-width="2" /><circle cx="136" cy="42" r="3" fill="#e2e8f0" /></g>
               </svg>
             </div>
             <div class="highway-van-track">
-              <svg width="152" height="52" viewBox="0 0 156 54">
-                <ellipse cx="78" cy="48" rx="64" ry="4" fill="rgba(0,0,0,0.45)" />
-                <rect x="8" y="10" width="94" height="28" rx="6" fill="#00b87c" stroke="#28f5b2" stroke-width="1.2" />
-                <rect x="18" y="16" width="22" height="16" rx="3" fill="#ffffff" />
-                <path d="M24 20 L32 24 L24 29 Z" fill="#00b87c" />
-                <text x="46" y="27" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800">STEADFAST</text>
-                <path d="M102 17 L134 17 L146 30 L146 38 L102 38 Z" fill="#1e293b" stroke="#00d68f" stroke-width="1.2" />
-                <path d="M109 21 L129 21 L137 29 L109 29 Z" fill="#bae6fd" />
-                <circle cx="144" cy="33" r="3" fill="#fef08a" />
-                <g class="wheel-spin"><circle cx="36" cy="40" r="8.5" fill="#0b1117" stroke="#f8fafc" stroke-width="2.2" /><circle cx="36" cy="40" r="3" fill="#00d68f" /></g>
-                <g class="wheel-spin"><circle cx="122" cy="40" r="8.5" fill="#0b1117" stroke="#f8fafc" stroke-width="2.2" /><circle cx="122" cy="40" r="3" fill="#00d68f" /></g>
+              <svg width="184" height="58" viewBox="0 0 198 62">
+                <ellipse cx="98" cy="55" rx="82" ry="4" fill="rgba(0,0,0,0.45)" />
+                <rect x="6" y="8" width="126" height="36" rx="4" fill="#00a86b" stroke="#28f5b2" stroke-width="1.2" />
+                <g transform="translate(13,15) scale(0.95)">
+                  <polygon points="8,2 22,2 14,16 26,16 6,30 13,15 3,15" fill="#ffffff" />
+                </g>
+                <rect x="42" y="17" width="82" height="4.5" rx="2.2" fill="#e6fff6" opacity="0.9" />
+                <text x="86" y="36" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" letter-spacing="0.4">steadfast</text>
+                <path d="M134 15 L174 15 L189 31 L189 44 L134 44 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+                <path d="M144 20 L169 20 L179 31 L144 31 Z" fill="#0f172a" />
+                <rect x="183" y="35" width="5" height="6" rx="1.5" fill="#fef08a" />
+                <g class="wheel-spin"><circle cx="44" cy="47" r="9.5" fill="#0f172a" stroke="#ffffff" stroke-width="2.4" /><circle cx="44" cy="47" r="3.5" fill="#e2e8f0" /></g>
+                <g class="wheel-spin"><circle cx="162" cy="47" r="9.5" fill="#0f172a" stroke="#ffffff" stroke-width="2.4" /><circle cx="162" cy="47" r="3.5" fill="#e2e8f0" /></g>
               </svg>
             </div>
           </div>
@@ -614,7 +698,7 @@
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>SL</th><th>Role</th><th>Division</th><th>Joining Date</th><th>Name / Entry By</th><th>Phone</th><th>NID</th><th>Hub</th><th>ID (HO)</th><th>Basic</th><th>Action / Letter</th></tr></thead>
+              <thead><tr><th>SL</th><th>Role</th><th>Division</th><th>Joining Date</th><th>Name / Entry User ID</th><th>Phone</th><th>NID</th><th>Hub</th><th>ID (HO)</th><th>Basic</th><th>Action / Letter</th></tr></thead>
               <tbody id="recruitmentBody"></tbody>
             </table>
           </div>
@@ -652,7 +736,7 @@
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>SL</th><th>Date</th><th>Name / Entry By</th><th>Phone</th><th>ID (HO)</th><th>NID</th><th>Designation / License</th><th>Basic</th><th>Joining → Transfer Hub</th><th>Remarks</th><th>Action / Letter</th></tr></thead>
+              <thead><tr><th>SL</th><th>Date</th><th>Name / Entry User ID</th><th>Phone</th><th>ID (HO)</th><th>NID</th><th>Designation / License</th><th>Basic</th><th>Joining → Transfer Hub</th><th>Remarks</th><th>Action / Letter</th></tr></thead>
               <tbody id="transferBody"></tbody>
             </table>
           </div>
@@ -664,7 +748,7 @@
           <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">Head Office / ID Editor can only update the ID number below; all employee details and letters remain locked from editing.</p>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Source</th><th>Name / Entry By</th><th>Role / Designation</th><th>Hub</th><th>Phone</th><th>ID Number (Edit Only)</th><th>Action</th></tr></thead>
+              <thead><tr><th>Source</th><th>Name / Entry User ID</th><th>Role / Designation</th><th>Hub</th><th>Phone</th><th>ID Number (Edit Only)</th><th>Action</th></tr></thead>
               <tbody id="salaryQueueBody"></tbody>
             </table>
           </div>
@@ -769,14 +853,10 @@
       <footer class="site-footer">
         <div class="footer-brand">
           <div class="sf-logo-badge sm"><img src="185943_2.png" alt="Steadfast Courier Ltd. Logo" /></div>
-          <div><p>© 2026 Steadfast Courier Ltd.</p><div class="footer-sub" data-i18n="footerSub">HR &amp; Admin Department • 8-Division Telemetry • Shared HRM Workspace</div></div>
-        </div>
-        <div class="footer-links">
-          <button type="button" class="footer-pill" onclick="switchTab('overview')" data-i18n="navOverview">Network Map</button>
-          <button type="button" class="footer-pill" onclick="switchTab('recruitment')" data-i18n="navRecruitment">Recruitment</button>
-          <button type="button" class="footer-pill" onclick="openReportExportModal('download')" data-i18n="downloadReportBtn">Download Report</button>
-          <button type="button" class="footer-pill" onclick="openManualModal()" data-i18n="manualBtn">User Manual</button>
-          <button type="button" class="footer-pill" onclick="openReportExportModal('print')" data-i18n="printPdf">A4 Print / PDF</button>
+          <div>
+            <p>© 2026 Steadfast Courier Ltd.</p>
+            <div class="footer-sub">HR &amp; Admin Department</div>
+          </div>
         </div>
         <div class="footer-credit">Developed By <a href="https://www.linkedin.com/in/md-abdur-rakib-shuvo-22451229b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">Md Shuvo</a></div>
       </footer>
@@ -893,47 +973,82 @@
       "audit-log": "audit_read",
       "security-backup": "security_backup"
     };
-    const DRIVER_DOCS_BN = ["ক) জীবন বৃত্তান্ত।", "খ) বাসা/বাড়ির বিদ্যুৎ বিলের কপি", "গ) জাতীয় পরিচয়পত্রের কপি।", "ঘ) নিজের পাসপোর্ট সাইজ ছবি (২ কপি)", "ঙ) শিক্ষাগত যোগ্যতা সার্টিফিকেট", "চ) বৈধ ড্রাইভিং লাইসেন্স এর ফটোকপি।", "ছ) অভিভাবকের জাতীয় পরিচয়পত্রের কপি।", "জ) অভিভাবকের পাসপোর্ট সাইজ ছবি (১ কপি)", "ঝ) লিগ্যাল ডকুমেন্ট", "ঞ) অভিজ্ঞতা সনদ কপি"];
-    const DRIVER_RULES_BN = [
-      { n: "১২.", t: "কর্তৃপক্ষ কর্তৃক প্রদত্ত প্রতিষ্ঠান-সংক্রান্ত যাবতীয় কার্যাবলী ও দায়িত্ব সততার সঙ্গে পালন করতে হবে। অপারেশন অফিসার/সুপারভাইজারের নির্দেশ অনুযায়ী প্রয়োজনবোধে অতিরিক্ত দায়িত্বও পালন করতে হবে। অফিসের গোপন তথ্য বা ডেলিভারি রেকর্ড কোনোভাবেই বাইরের কারো সঙ্গে শেয়ার করা সম্পূর্ণ নিষিদ্ধ।" },
-      { n: "১৩.", t: "যোগদানের তারিখ থেকে কোম্পানির নিয়ম অনুযায়ী মাসিক বেতন প্রদান করা হবে। দেরি, অনুপস্থিতি বা অসদাচরণের ক্ষেত্রে কোম্পানির নীতিমালা অনুযায়ী ব্যবস্থা গ্রহণ করা হবে।" },
-      { n: "১৪.", t: "লোডিং ও আনলোডিংয়ের সময় পার্সেল যেন কোনোভাবে ক্ষতিগ্রস্ত না হয়, তা নিশ্চিত করতে হবে। লোডিং তালিকার সঙ্গে মিলিয়ে পার্সেল গ্রহণ ও হস্তান্তর করতে হবে।" },
-      { n: "১৫.", t: "গাড়ি চালানো পারদর্শিতা নিয়মিত ডিউটি এবং আচরণগত মূল্যায়ন করা হবে।" },
-      { n: "১৬.", t: "অফিস নির্ধারিত সময় অনুযায়ী ডিউটিতে উপস্থিত থাকতে হবে। দায়িত্ব পালনের সময় শালীন আচরণ বজায় রাখতে হবে।" },
-      { n: "১৭.", t: "চাকরি থেকে অব্যাহতি নিতে হলে অবশ্যই ৩০ দিন পূর্বে লিখিতভাবে কর্তৃপক্ষকে অবহিত করতে হবে, অন্যথায় বেতন প্রদান করা হবে না। একইভাবে, সুনির্দিষ্ট অভিযোগের ভিত্তিতে স্টেডফাস্ট কর্তৃপক্ষ ০১ (এক) মাসের লিখিত নোটিশ প্রদান সাপেক্ষে বা তাৎক্ষণিকভাবে চাকরি অব্যাহতি বা নিয়োগ বাতিল করতে পারবে।" },
-      { n: "১৮.", t: "প্রতিদিন ফুয়েল এর হিসাব এবং মাইলেজ হিসাব সঠিকভাবে রাখতে হবে।" },
-      { n: "১৯.", t: "অপ্রয়োজনীয় অতিরিক্ত সময় ইঞ্জিন চালানো যাবে না এবং হিসাব বা তার বেশি ফুয়েল অপচয় তেল চুরি করলে / জড়িত থাকলে চাকুরিচ্যুত বা আইনানুগ ব্যবস্থা গ্রহণ করা হবে।" },
-      { n: "২০.", t: "নির্ধারিত রুট অনুযায়ী পার্সেল/ডকুমেন্ট পরিবহন করতে হবে এবং সময়মতো লোডিং ও আনলোডিং সম্পন্ন করতে হবে। রুট পরিবর্তন বা অতিরিক্ত ট্রিপের প্রয়োজন হলে অপারেশন টিমের অনুমতি নিতে হবে।" },
-      { n: "২১.", t: "প্রতিদিন ডিউটি শুরু পূর্বে গাড়ির তেল, পানি, ব্রেক, টায়ার, হেডলাইট, হর্ন ইত্যাদি পরীক্ষা করতে হবে। কোনো ত্রুটি ধরা পড়লে সাথে সাথে সুপারভাইজারকে বা কোম্পানিতে জানাতে হবে।" },
-      { n: "২২.", t: "প্রতিদিন ট্রিপ শিট, ডেলিভারি চালান, ফুয়েল স্লিপ ও রুট লগবুক যথাযথভাবে পূরণ করতে হবে। অফিসে জমা দেওয়ার আগে দায়িত্বপ্রাপ্ত অফিসারের স্বাক্ষর নিতে হবে।" },
-      { n: "২৩.", t: "গাড়ি থেকে পার্সেল চুরি/হারিয়ে গেলে সমপরিমাণ মূল্য জরিমানা পরিশোধ করতে হবে অন্যথায় আইনানুগ ব্যবস্থা সহ চাকরিচ্যুত করা হবে।" },
-      { n: "২৪.", t: "গাড়ির যেকোনো যন্ত্রাংশ, কাগজপত্র বা ইলেকট্রনিক ডিভাইস (যেমন সিম কার্ড, মেমোরি কার্ড, ক্যামেরা ইত্যাদি) হারিয়ে গেলে বা নষ্ট হলে সংশ্লিষ্ট ব্যক্তির বিরুদ্ধে প্রচলিত সাইবার নিরাপত্তা আইন অনুযায়ী প্রয়োজনীয় আইনানুগ ব্যবস্থা গ্রহণ করা হবে।" },
-      { n: "২৫.", t: "কোম্পানির প্রয়োজনে যেকোনো সময় যেকোনো জায়গায় কাজ করতে হবে।" },
-      { n: "২৬.", t: "চাবি বুঝে নেয়ার পর গাড়ি সহ সবকিছু মালামালের দায়িত্ব নিতে হবে। ট্রিপ শেষ করার পর দায়িত্বরত সুপারভাইজারকে চাবি সহ গাড়ি, টুলস ও পেপারস বুঝে দিতে হবে।" },
-      { n: "২৭.", t: "কোম্পানির নির্ধারিত গতিসীমা এবং বাংলাদেশের প্রচলিত ট্রাফিক আইন মেনে গাড়ি চালাতে হবে। ব্যক্তিগত অবহেলা বা আইন ভঙ্গের কারণে মামলা, জরিমানা বা ক্ষয়ক্ষতির দায় সংশ্লিষ্ট ড্রাইভার বহন করবেন।" },
-      { n: "২৮.", t: "কোম্পানির অফিস, বাসা বা গাড়ির ভিতরে কোনো প্রকার মাদকদ্রব্য সেবন, বহন বা সংরক্ষণ সম্পূর্ণ নিষিদ্ধ। প্রমাণিত হলে চাকরিচ্যুতি এবং আইনানুগ ব্যবস্থা গ্রহণ করা হবে।" },
-      { n: "২৯.", t: "ডিউটির সময় কোনো অবস্থাতেই তন্দ্রাচ্ছন্ন বা শারীরিক ও মানসিকভাবে অযোগ্য অবস্থায় গাড়ি চালানো যাবে না।" },
-      { n: "৩০.", t: "ডিউটির সময় যথাযথ কর্তৃপক্ষের অনুমতি ছাড়া কর্মস্থল ত্যাগ করলে প্রতিবারের জন্য ১ (এক) দিনের মূল বেতনের সমপরিমাণ অর্থ কর্তন করা হবে।" }
-    ];
-    const HELPER_DOCS_BN = ["ক) জীবন বৃত্তান্ত।", "খ) বাসা/বাড়ির বিদ্যুৎ বিলের কপি", "গ) জাতীয় পরিচয়পত্রের / জন্ম নিবন্ধনের কপি।", "ঘ) নিজের পাসপোর্ট সাইজ ছবি (২ কপি)", "ঙ) শিক্ষাগত যোগ্যতা সার্টিফিকেট", "চ) অভিভাবকের জাতীয় পরিচয়পত্রের কপি।", "ছ) অভিভাবকের পাসপোর্ট সাইজ ছবি (১ কপি)", "জ) লিগ্যাল ডকুমেন্ট"];
-    const HELPER_RULES_BN = [
-      { n: "১২.", t: "কর্তৃপক্ষ কর্তৃক প্রদত্ত প্রতিষ্ঠান-সংক্রান্ত যাবতীয় কার্যাবলী ও দায়িত্ব সততার সঙ্গে পালন করতে হবে। ড্রাইভার, অপারেশন অফিসার বা সুপারভাইজারের নির্দেশ অনুযায়ী প্রয়োজনবোধে অতিরিক্ত দায়িত্বও পালন করতে হবে। অফিসের গোপন তথ্য বা ডেলিভারি রেকর্ড কোনোভাবেই বাইরের কারো সঙ্গে শেয়ার করা সম্পূর্ণ নিষিদ্ধ।" },
-      { n: "১৩.", t: "যোগদানের তারিখ থেকে কোম্পানির নিয়ম অনুযায়ী মাসিক বেতন প্রদান করা হবে। দেরি, অনুপস্থিতি বা অসদাচরণের ক্ষেত্রে কোম্পানির নীতিমালা অনুযায়ী ব্যবস্থা গ্রহণ করা হবে।" },
-      { n: "১৪.", t: "পার্সেল লোডিং ও আনলোডিংয়ের সময় যেন কোনোভাবে ক্ষতিগ্রস্ত, ভেজা বা হারিয়ে না যায় তা নিশ্চিত করতে হবে। লোডিং তালিকার সঙ্গে মিলিয়ে পার্সেল গণনা, গ্রহণ ও হস্তান্তর করতে হবে।" },
-      { n: "১৫.", t: "অফিস নির্ধারিত সময় অনুযায়ী ডিউটিতে উপস্থিত থাকতে হবে এবং দায়িত্ব পালনের সময় শালীন আচরণ বজায় রাখতে হবে। নিয়মিত ডিউটি ও কাজের দক্ষতা মূল্যায়ন করা হবে।" },
-      { n: "১৬.", t: "চাকরি থেকে অব্যাহতি নিতে হলে অবশ্যই ৩০ দিন পূর্বে লিখিতভাবে কর্তৃপক্ষকে অবহিত করতে হবে, অন্যথায় বেতন প্রদান করা হবে না। একইভাবে, সুনির্দিষ্ট অভিযোগের ভিত্তিতে স্টেডফাস্ট কর্তৃপক্ষ ০১ (এক) মাসের লিখিত নোটিশ প্রদান সাপেক্ষে বা তাৎক্ষণিকভাবে চাকরি অব্যাহতি বা নিয়োগ বাতিল করতে পারবে।" },
-      { n: "১৭.", t: "ডিউটি চলাকালীন গাড়ি বা ওয়্যারহাউস থেকে পার্সেল চুরি বা হারিয়ে গেলে সমপরিমাণ মূল্য জরিমানা পরিশোধ করতে হবে অন্যথায় আইনানুগ ব্যবস্থা সহ চাকরিচ্যুত করা হবে।" },
-      { n: "১৮.", t: "কোম্পানির যেকোনো মালামাল, কাগজপত্র বা ইলেকট্রনিক ডিভাইস (যেমন সিম কার্ড, স্ক্যানার, ক্যামেরা ইত্যাদি) হারিয়ে গেলে বা নষ্ট হলে সংশ্লিষ্ট ব্যক্তির বিরুদ্ধে প্রচলিত আইন অনুযায়ী প্রয়োজনীয় ব্যবস্থা গ্রহণ করা হবে।" },
-      { n: "১৯.", t: "কোম্পানির প্রয়োজনে যেকোনো সময় যেকোনো ওয়্যারহাউস, হাব বা রুটে কাজ করতে হবে এবং গাড়ির পরিষ্কার-পরিচ্ছন্নতা ও নিরাপত্তায় ড্রাইভারকে সহযোগিতা করতে হবে।" },
-      { n: "২০.", t: "কোম্পানির অফিস, বাসা বা গাড়ির ভিতরে কোনো প্রকার মাদকদ্রব্য সেবন, বহন বা সংরক্ষণ সম্পূর্ণ নিষিদ্ধ। প্রমাণিত হলে চাকরিচ্যুতি এবং আইনানুগ ব্যবস্থা গ্রহণ করা হবে।" },
-      { n: "২১.", t: "ডিউটির সময় যথাযথ কর্তৃপক্ষের অনুমতি ছাড়া কর্মস্থল ত্যাগ করলে প্রতিবারের জন্য ১ (এক) দিনের মূল বেতনের সমপরিমাণ অর্থ কর্তন করা হবে।" }
-    ];
+
+    /* Separate Letter Formats for Driver & Helper (Letterhead Pad) */
+    const LETTER_FORMATS = {
+      driver: {
+        formatTag: "Format A • Driver Letterhead Pad",
+        roleTitleBn: "ড্রাইভার",
+        subjectBn: "বিষয়: অস্থায়ী ড্রাইভার পদের যোগদান প্রসঙ্গে।",
+        headingBn: "ড্রাইভার যোগদান পত্র",
+        rulesHeadingBn: "ড্রাইভার নিয়মাবলী ও দায়িত্বসমূহ",
+        docs: [
+          "ক) জীবন বৃত্তান্ত।",
+          "খ) বাসা/বাড়ির বিদ্যুৎ বিলের কপি",
+          "গ) জাতীয় পরিচয়পত্রের কপি।",
+          "ঘ) নিজের পাসপোর্ট সাইজ ছবি (২ কপি)",
+          "ঙ) শিক্ষাগত যোগ্যতা সার্টিফিকেট",
+          "চ) বৈধ ড্রাইভিং লাইসেন্স এর ফটোকপি।",
+          "ছ) অভিভাবকের জাতীয় পরিচয়পত্রের কপি।",
+          "জ) অভিভাবকের পাসপোর্ট সাইজ ছবি (১ কপি)",
+          "ঝ) লিগ্যাল ডকুমেন্ট",
+          "ঞ) অভিজ্ঞতা সনদ কপি"
+        ],
+        rules: [
+          { n: "১২.", t: "কর্তৃপক্ষ কর্তৃক প্রদত্ত প্রতিষ্ঠান-সংক্রান্ত যাবতীয় কার্যাবলী ও দায়িত্ব সততার সঙ্গে পালন করতে হবে। অপারেশন অফিসার/সুপারভাইজারের নির্দেশ অনুযায়ী প্রয়োজনবোধে অতিরিক্ত দায়িত্বও পালন করতে হবে। অফিসের গোপন তথ্য বা ডেলিভারি রেকর্ড কোনোভাবেই বাইরের কারো সঙ্গে শেয়ার করা সম্পূর্ণ নিষিদ্ধ।" },
+          { n: "১৩.", t: "যোগদানের তারিখ থেকে কোম্পানির নিয়ম অনুযায়ী মাসিক বেতন প্রদান করা হবে। দেরি, অনুপস্থিতি বা অসদাচরণের ক্ষেত্রে কোম্পানির নীতিমালা অনুযায়ী ব্যবস্থা গ্রহণ করা হবে।" },
+          { n: "১৪.", t: "লোডিং ও আনলোডিংয়ের সময় পার্সেল যেন কোনোভাবে ক্ষতিগ্রস্ত না হয়, তা নিশ্চিত করতে হবে। লোডিং তালিকার সঙ্গে মিলিয়ে পার্সেল গ্রহণ ও হস্তান্তর করতে হবে।" },
+          { n: "১৫.", t: "গাড়ি চালানো পারদর্শিতা নিয়মিত ডিউটি এবং আচরণগত মূল্যায়ন করা হবে।" },
+          { n: "১৬.", t: "অফিস নির্ধারিত সময় অনুযায়ী ডিউটিতে উপস্থিত থাকতে হবে। দায়িত্ব পালনের সময় শালীন আচরণ বজায় রাখতে হবে।" },
+          { n: "১৭.", t: "চাকরি থেকে অব্যাহতি নিতে হলে অবশ্যই ৩০ দিন পূর্বে লিখিতভাবে কর্তৃপক্ষকে অবহিত করতে হবে, অন্যথায় বেতন প্রদান করা হবে না। একইভাবে, সুনির্দিষ্ট অভিযোগের ভিত্তিতে স্টেডফাস্ট কর্তৃপক্ষ ০১ (এক) মাসের লিখিত নোটিশ প্রদান সাপেক্ষে বা তাৎক্ষণিকভাবে চাকরি অব্যাহতি বা নিয়োগ বাতিল করতে পারবে।" },
+          { n: "১৮.", t: "প্রতিদিন ফুয়েল এর হিসাব এবং মাইলেজ হিসাব সঠিকভাবে রাখতে হবে।" },
+          { n: "১৯.", t: "অপ্রয়োজনীয় অতিরিক্ত সময় ইঞ্জিন চালানো যাবে না এবং হিসাব বা তার বেশি ফুয়েল অপচয় তেল চুরি করলে / জড়িত থাকলে চাকুরিচ্যুত বা আইনানুগ ব্যবস্থা গ্রহণ করা হবে।" },
+          { n: "২০.", t: "নির্ধারিত রুট অনুযায়ী পার্সেল/ডকুমেন্ট পরিবহন করতে হবে এবং সময়মতো লোডিং ও আনলোডিং সম্পন্ন করতে হবে। রুট পরিবর্তন বা অতিরিক্ত ট্রিপের প্রয়োজন হলে অপারেশন টিমের অনুমতি নিতে হবে।" },
+          { n: "২১.", t: "প্রতিদিন ডিউটি শুরু পূর্বে গাড়ির তেল, পানি, ব্রেক, টায়ার, হেডলাইট, হর্ন ইত্যাদি পরীক্ষা করতে হবে। কোনো ত্রুটি ধরা পড়লে সাথে সাথে সুপারভাইজারকে বা কোম্পানিতে জানাতে হবে।" },
+          { n: "২২.", t: "প্রতিদিন ট্রিপ শিট, ডেলিভারি চালান, ফুয়েল স্লিপ ও রুট লগবুক যথাযথভাবে পূরণ করতে হবে। অফিসে জমা দেওয়ার আগে দায়িত্বপ্রাপ্ত অফিসারের স্বাক্ষর নিতে হবে।" },
+          { n: "২৩.", t: "গাড়ি থেকে পার্সেল চুরি/হারিয়ে গেলে সমপরিমাণ মূল্য জরিমানা পরিশোধ করতে হবে অন্যথায় আইনানুগ ব্যবস্থা সহ চাকরিচ্যুত করা হবে।" },
+          { n: "২৪.", t: "গাড়ির যেকোনো যন্ত্রাংশ, কাগজপত্র বা ইলেকট্রনিক ডিভাইস (যেমন সিম কার্ড, মেমোরি কার্ড, ক্যামেরা ইত্যাদি) হারিয়ে গেলে বা নষ্ট হলে সংশ্লিষ্ট ব্যক্তির বিরুদ্ধে প্রচলিত সাইবার নিরাপত্তা আইন অনুযায়ী প্রয়োজনীয় আইনানুগ ব্যবস্থা গ্রহণ করা হবে।" },
+          { n: "২৫.", t: "কোম্পানির প্রয়োজনে যেকোনো সময় যেকোনো জায়গায় কাজ করতে হবে।" },
+          { n: "২৬.", t: "চাবি বুঝে নেয়ার পর গাড়ি সহ সবকিছু মালামালের দায়িত্ব নিতে হবে। ট্রিপ শেষ করার পর দায়িত্বরত সুপারভাইজারকে চাবি সহ গাড়ি, টুলস ও পেপারস বুঝে দিতে হবে।" },
+          { n: "২৭.", t: "কোম্পানির নির্ধারিত গতিসীমা এবং বাংলাদেশের প্রচলিত ট্রাফিক আইন মেনে গাড়ি চালাতে হবে। ব্যক্তিগত অবহেলা বা আইন ভঙ্গের কারণে মামলা, জরিমানা বা ক্ষয়ক্ষতির দায় সংশ্লিষ্ট ড্রাইভার বহন করবেন।" },
+          { n: "২৮.", t: "কোম্পানির অফিস, বাসা বা গাড়ির ভিতরে কোনো প্রকার মাদকদ্রব্য সেবন, বহন বা সংরক্ষণ সম্পূর্ণ নিষিদ্ধ। প্রমাণিত হলে চাকরিচ্যুতি এবং আইনানুগ ব্যবস্থা গ্রহণ করা হবে।" },
+          { n: "২৯.", t: "ডিউটির সময় কোনো অবস্থাতেই তন্দ্রাচ্ছন্ন বা শারীরিক ও মানসিকভাবে অযোগ্য অবস্থায় গাড়ি চালানো যাবে না।" },
+          { n: "৩০.", t: "ডিউটির সময় যথাযথ কর্তৃপক্ষের অনুমতি ছাড়া কর্মস্থল ত্যাগ করলে প্রতিবারের জন্য ১ (এক) দিনের মূল বেতনের সমপরিমাণ অর্থ কর্তন করা হবে।" }
+        ]
+      },
+      helper: {
+        formatTag: "Format B • Helper Letterhead Pad",
+        roleTitleBn: "হেল্পার",
+        subjectBn: "বিষয়: অস্থায়ী হেল্পার পদের যোগদান প্রসঙ্গে।",
+        headingBn: "হেল্পার যোগদান পত্র",
+        rulesHeadingBn: "হেল্পার নিয়মাবলী ও দায়িত্বসমূহ",
+        docs: [
+          "ক) জীবন বৃত্তান্ত।",
+          "খ) বাসা/বাড়ির বিদ্যুৎ বিলের কপি",
+          "গ) জাতীয় পরিচয়পত্রের / জন্ম নিবন্ধনের কপি।",
+          "ঘ) নিজের পাসপোর্ট সাইজ ছবি (২ কপি)",
+          "ঙ) শিক্ষাগত যোগ্যতা সার্টিফিকেট",
+          "চ) অভিভাবকের জাতীয় পরিচয়পত্রের কপি।",
+          "ছ) অভিভাবকের পাসপোর্ট সাইজ ছবি (১ কপি)",
+          "জ) লিগ্যাল ডকুমেন্ট"
+        ],
+        rules: [
+          { n: "১২.", t: "কর্তৃপক্ষ কর্তৃক প্রদত্ত প্রতিষ্ঠান-সংক্রান্ত যাবতীয় কার্যাবলী ও দায়িত্ব সততার সঙ্গে পালন করতে হবে। ড্রাইভার, অপারেশন অফিসার বা সুপারভাইজারের নির্দেশ অনুযায়ী প্রয়োজনবোধে অতিরিক্ত দায়িত্বও পালন করতে হবে। অফিসের গোপন তথ্য বা ডেলিভারি রেকর্ড কোনোভাবেই বাইরের কারো সঙ্গে শেয়ার করা সম্পূর্ণ নিষিদ্ধ।" },
+          { n: "১৩.", t: "যোগদানের তারিখ থেকে কোম্পানির নিয়ম অনুযায়ী মাসিক বেতন প্রদান করা হবে। দেরি, অনুপস্থিতি বা অসদাচরণের ক্ষেত্রে কোম্পানির নীতিমালা অনুযায়ী ব্যবস্থা গ্রহণ করা হবে।" },
+          { n: "১৪.", t: "পার্সেল লোডিং ও আনলোডিংয়ের সময় যেন কোনোভাবে ক্ষতিগ্রস্ত, ভেজা বা হারিয়ে না যায় তা নিশ্চিত করতে হবে। লোডিং তালিকার সঙ্গে মিলিয়ে পার্সেল গণনা, গ্রহণ ও হস্তান্তর করতে হবে।" },
+          { n: "১৫.", t: "অফিস নির্ধারিত সময় অনুযায়ী ডিউটিতে উপস্থিত থাকতে হবে এবং দায়িত্ব পালনের সময় শালীন আচরণ বজায় রাখতে হবে। নিয়মিত ডিউটি ও কাজের দক্ষতা মূল্যায়ন করা হবে।" },
+          { n: "১৬.", t: "চাকরি থেকে অব্যাহতি নিতে হলে অবশ্যই ৩০ দিন পূর্বে লিখিতভাবে কর্তৃপক্ষকে অবহিত করতে হবে, অন্যথায় বেতন প্রদান করা হবে না। একইভাবে, সুনির্দিষ্ট অভিযোগের ভিত্তিতে স্টেডফাস্ট কর্তৃপক্ষ ০১ (এক) মাসের লিখিত নোটিশ প্রদান সাপেক্ষে বা তাৎক্ষণিকভাবে চাকরি অব্যাহতি বা নিয়োগ বাতিল করতে পারবে।" },
+          { n: "১৭.", t: "ডিউটি চলাকালীন গাড়ি বা ওয়্যারহাউস থেকে পার্সেল চুরি বা হারিয়ে গেলে সমপরিমাণ মূল্য জরিমানা পরিশোধ করতে হবে অন্যথায় আইনানুগ ব্যবস্থা সহ চাকরিচ্যুত করা হবে।" },
+          { n: "১৮.", t: "কোম্পানির যেকোনো মালামাল, কাগজপত্র বা ইলেকট্রনিক ডিভাইস (যেমন সিম কার্ড, স্ক্যানার, ক্যামেরা ইত্যাদি) হারিয়ে গেলে বা নষ্ট হলে সংশ্লিষ্ট ব্যক্তির বিরুদ্ধে প্রচলিত আইন অনুযায়ী প্রয়োজনীয় ব্যবস্থা গ্রহণ করা হবে।" },
+          { n: "১৯.", t: "কোম্পানির প্রয়োজনে যেকোনো সময় যেকোনো ওয়্যারহাউস, হাব বা রুটে কাজ করতে হবে এবং গাড়ির পরিষ্কার-পরিচ্ছন্নতা ও নিরাপত্তায় ড্রাইভারকে সহযোগিতা করতে হবে।" },
+          { n: "২০.", t: "কোম্পানির অফিস, বাসা বা গাড়ির ভিতরে কোনো প্রকার মাদকদ্রব্য সেবন, বহন বা সংরক্ষণ সম্পূর্ণ নিষিদ্ধ। প্রমাণিত হলে চাকরিচ্যুতি এবং আইনানুগ ব্যবস্থা গ্রহণ করা হবে।" },
+          { n: "২১.", t: "ডিউটির সময় যথাযথ কর্তৃপক্ষের অনুমতি ছাড়া কর্মস্থল ত্যাগ করলে প্রতিবারের জন্য ১ (এক) দিনের মূল বেতনের সমপরিমাণ অর্থ কর্তন করা হবে।" }
+        ]
+      }
+    };
     const I18N = {
       en: {
         heroBadge: "ENTERPRISE TELEMETRY", heroSub: "HR & Admin Work Portal",
-        feat1Title: "Admin Approval Gate", feat1Desc: "Approved users can log in with zero work access until Admin sets permissions.",
-        feat2Title: "Head Office ID-Only Mode", feat2Desc: "Head Office can only edit ID numbers; Entry attribution shows who added each record.",
-        feat3Title: "Instant EN / BN Bilingual Engine", feat3Desc: "Defaults to English and switches seamlessly to Bangla anytime.",
         heroFooter: "8 Divisions • Network Map Telemetry", authHeading: "Account Access", authCaption: "Request an account (Admin approval required) or sign in",
         createAccount: "Request Account", signIn: "Sign In", lblFullName: "Name", lblEmpId: "Short ID", lblDesignation: "Designation",
         lblDept: "Department", lblDivision: "Primary Division", lblEmail: "Work / Gmail Address", lblPassword: "Password",
@@ -953,7 +1068,6 @@
         duesTitle: "Head Office — ID Number Edit Only", letterTitle: "Bangla Appointment Letter & Rules (Page 1: letterhead.jpg • Page 2: Plain White)",
         perUserBadge: "Shared HRM Team Ledger", pendingApprovalTitle: "Account Requests & Approval Queue (Approve & Set Permissions First)",
         permMatrixTitle: "User Permission Matrix (Admin RBAC)", auditTitle: "Activity & Audit Log", secTitle: "Security, Supabase Cloud & Backup",
-        footerSub: "HR & Admin Department • 8-Division Telemetry • Shared HRM Workspace",
         manualTitle: "স্টেডফাস্ট HR পোর্টাল — বাংলা ইউজার ম্যানুয়াল", manualGotIt: "বুঝেছি, শুরু করুন",
         manualSteps: [
           "১. Cross-PC Requests: যেকোনো PC/ফোন থেকে Request Account করলে Admin Panel-এ রিকোয়েস্ট দেখা যাবে।",
@@ -964,9 +1078,6 @@
       },
       bn: {
         heroBadge: "এন্টারপ্রাইজ টেলিমেট্রি", heroSub: "এইচআর ও অ্যাডমিন ওয়ার্ক পোর্টাল",
-        feat1Title: "অ্যাডমিন অনুমোদন বাধ্যতামূলক", feat1Desc: "Approve হলে ইউজার শুধু লগইন করতে পারবে; Admin পারমিশন না দিলে কোনো কাজ করতে পারবে না।",
-        feat2Title: "হেড অফিস শুধু ID এডিট", feat2Desc: "Head Office শুধু ID নম্বর এডিট করতে পারবে; প্রতিটি রো-তে এন্ট্রিকারীর শর্ট নাম/ID থাকবে।",
-        feat3Title: "তাৎক্ষণিক EN / BN ভাষা পরিবর্তন", feat3Desc: "ডিফল্টভাবে ইংরেজি থাকে; যেকোনো সময় বাংলায় পরিবর্তন করা যায়।",
         heroFooter: "৮ বিভাগ • নেটওয়ার্ক ম্যাপ টেলিমেট্রি", authHeading: "অ্যাকাউন্ট অ্যাক্সেস", authCaption: "অ্যাকাউন্ট রিকোয়েস্ট করুন (Admin অনুমোদন লাগবে) অথবা সাইন ইন করুন",
         createAccount: "অ্যাকাউন্ট রিকোয়েস্ট", signIn: "সাইন ইন", lblFullName: "নাম", lblEmpId: "শর্ট ID", lblDesignation: "পদবি",
         lblDept: "ডিপার্টমেন্ট", lblDivision: "মূল বিভাগ", lblEmail: "ইমেইল / জিমেইল", lblPassword: "পাসওয়ার্ড",
@@ -986,7 +1097,6 @@
         duesTitle: "হেড অফিস — শুধু ID নম্বর এডিট", letterTitle: "বাংলা অ্যাপয়েন্টমেন্ট লেটার (১ম পেজ: letterhead.jpg • ২য় পেজ: সাদা)",
         perUserBadge: "শেয়ার্ড HRM টিম লেজার", pendingApprovalTitle: "অ্যাকাউন্ট রিকোয়েস্ট ও অনুমোদন কিউ",
         permMatrixTitle: "ইউজার পারমিশন ম্যাট্রিক্স (Admin RBAC)", auditTitle: "অ্যাক্টিভিটি ও অডিট লগ", secTitle: "সিকিউরিটি, সুপাবেজ ক্লাউড ও ব্যাকআপ",
-        footerSub: "এইচআর ও অ্যাডমিন ডিপার্টমেন্ট • ৮ বিভাগ টেলিমেট্রি • শেয়ার্ড HRM ওয়ার্কস্পেস",
         manualTitle: "স্টেডফাস্ট HR পোর্টাল — বাংলা ইউজার ম্যানুয়াল", manualGotIt: "বুঝেছি, শুরু করুন",
         manualSteps: [
           "১. Cross-PC Requests: যেকোনো PC/ফোন থেকে Request Account করলে Admin Panel-এ রিকোয়েস্ট দেখা যাবে।",
@@ -1720,15 +1830,21 @@
       return { recList, trList, all: [...recList, ...trList] };
     }
     function buildAppointmentLetterPagesHtml(r, lhSrcOverride) {
-      const isHelper = isHelperRole(r.role); const lhSrc = lhSrcOverride !== undefined ? lhSrcOverride : getLetterheadSrc(); const pad = getLetterheadPadding(); const padStyle = `--lh-top:${pad.top}mm;--lh-bottom:${pad.bottom}mm;`;
-      const joiningDateBn = formatDateBn(r.joining_date); const dobBn = formatDateBn(r.dob); const hubBn = hubToBn(r.hub); const roleTitleBn = isHelper ? "হেল্পার" : "ড্রাইভার";
-      const docs = isHelper ? HELPER_DOCS_BN : DRIVER_DOCS_BN; const rules = isHelper ? HELPER_RULES_BN : DRIVER_RULES_BN;
+      const isHelper = isHelperRole(r.role);
+      const fmt = isHelper ? LETTER_FORMATS.helper : LETTER_FORMATS.driver;
+      const lhSrc = lhSrcOverride !== undefined ? lhSrcOverride : getLetterheadSrc();
+      const pad = getLetterheadPadding();
+      const padStyle = `--lh-top:${pad.top}mm;--lh-bottom:${pad.bottom}mm;`;
+      const joiningDateBn = formatDateBn(r.joining_date);
+      const dobBn = formatDateBn(r.dob);
+      const hubBn = hubToBn(r.hub);
       const lhImgHtml = lhSrc ? `<img src="${escHtml(lhSrc)}" class="appt-lh-img" alt="" onerror="this.style.display='none';this.parentElement.classList.add('no-lh-img');" />` : "";
       const fallbackClass = lhSrc ? "" : " no-lh-img";
-      const fallbackHeader = `<div class="appt-fallback-head"><div style="display:flex;align-items:center;gap:10px;"><img src="${escHtml(LOGO_ASSET_PATH)}" alt="SteadFast" style="height:38px;object-fit:contain;" onerror="this.style.display='none';" /><div><div style="font-size:16pt;font-weight:800;color:#007a52;line-height:1.1;">SteadFast Courier Ltd.</div><div style="font-size:8.5pt;color:#475569;">ধানমন্ডি, ঢাকা-১২০৯ • এইচআর ও অ্যাডমিন ডিপার্টমেন্ট</div></div></div></div>`;
+      const fallbackHeader = `<div class="appt-fallback-head"><div style="display:flex;align-items:center;gap:10px;"><img src="${escHtml(LOGO_ASSET_PATH)}" alt="SteadFast" style="height:38px;object-fit:contain;" onerror="this.style.display='none';" /><div><div style="font-size:16pt;font-weight:800;color:#007a52;line-height:1.1;">SteadFast Courier Ltd.</div><div style="font-size:8.5pt;color:#475569;">ধানমন্ডি, ঢাকা-১২০৯ • এইচআর ও অ্যাডমিন ডিপার্টমেন্ট</div></div></div><span class="appt-format-tag">${escHtml(fmt.formatTag)}</span></div>`;
       const routeTag = r.bucket === "transfer_employees" ? `ট্রান্সফার নিয়োগ (${escHtml(hubToBn(r.join_hub || "Savar Fleet Management"))} → ${escHtml(hubBn)})` : `${escHtml(hubBn)} নিয়োগ।`;
-      const page1 = `<div class="appt-sheet${fallbackClass}" style="${padStyle}">${lhImgHtml}<div class="appt-content">${fallbackHeader}<div class="appt-to-block">বরাবর<br />চেয়ারম্যান / ব্যবস্থাপনা পরিচালক<br />স্টেড ফাস্ট কুরিয়ার লিমিটেড।<br />ধানমন্ডি, ঢাকা-১২০৯</div><div class="appt-subject">বিষয়: অস্থায়ী ${roleTitleBn} পদের যোগদান প্রসঙ্গে।</div><div class="appt-sub-hub">${routeTag}</div><div class="appt-main-title">${roleTitleBn} যোগদান পত্র</div><div class="appt-meta-row"><span>যোগদান হাব : ${escHtml(hubBn)}</span><span>সূত্র: ${escHtml(r.ref || "নাই")}</span></div><p class="appt-para">উপরোক্ত বিষয় সাপেক্ষে আমি <strong>${joiningDateBn}</strong> ইং তারিখে স্বীয় কাজে যোগদান করতে ইচ্ছুক।</p><p class="appt-para" style="margin-bottom:3px;"><strong>এতদ্বারা নিম্নোক্ত কাগজপত্র প্রদান করা হলোঃ</strong></p><div class="appt-doc-grid">${docs.map(d => `<div>${escHtml(d)}</div>`).join("")}</div><p class="appt-para" style="margin-top:4px;">অতএব, অনুগ্রহপূর্বক আমার যোগদানপত্র গ্রহণ করার জন্য আবেদন জানাচ্ছি।</p><div class="appt-section-title">ব্যক্তিগত তথ্য</div><table class="appt-personal-table"><tbody><tr><td class="p-lbl">১. নাম</td><td class="p-sep">:</td><td><strong>${escHtml(r.name || "............")}</strong></td></tr><tr><td class="p-lbl">২. পিতার নাম</td><td class="p-sep">:</td><td>${escHtml(r.father || "............")}</td></tr><tr><td class="p-lbl" style="padding-left:14px;">মাতার নাম</td><td class="p-sep">:</td><td>${escHtml(r.mother || "............")}</td></tr><tr><td class="p-lbl">৩. স্থায়ী ঠিকানা</td><td class="p-sep">:</td><td>${escHtml(r.perm_addr || "............")}</td></tr><tr><td class="p-lbl">৪. বর্তমান ঠিকানা</td><td class="p-sep">:</td><td>${escHtml(r.pres_addr || "............")}</td></tr><tr><td class="p-lbl">৫. মোবাইল নম্বর</td><td class="p-sep">:</td><td>${escHtml(toBanglaDigits(r.phone || "............"))}</td></tr><tr><td class="p-lbl">৬. অভিভাবকের ফোন</td><td class="p-sep">:</td><td>${escHtml(toBanglaDigits(r.guardian_phone || "............"))}</td></tr><tr><td class="p-lbl">৭. জাতীয় পরিচয়পত্র নম্বর</td><td class="p-sep">:</td><td>${escHtml(toBanglaDigits(r.nid || "............"))}</td></tr><tr><td class="p-lbl">৮. জন্ম তারিখ</td><td class="p-sep">:</td><td>${dobBn} ইং</td></tr><tr><td class="p-lbl">৯. পূর্বের চাকরির সংক্ষিপ্ত বিবরণ</td><td class="p-sep">:</td><td>${escHtml(toBanglaDigits(r.exp || "নাই"))}</td></tr><tr><td class="p-lbl">১০. শিক্ষাগত যোগ্যতা</td><td class="p-sep">:</td><td>${escHtml(toBanglaDigits(r.edu || "............"))}</td></tr><tr><td class="p-lbl">১১. বৈবাহিক অবস্থাঃ</td><td class="p-sep">:</td><td>${escHtml(maritalToBn(r.marital))}</td></tr></tbody></table><div class="appt-p1-date">তারিখ: ${joiningDateBn}</div></div></div>`;
-      const page2 = `<div class="appt-sheet plain-white-page"><div class="appt-content"><div class="appt-rules-heading">${isHelper ? "হেল্পার নিয়মাবলী ও দায়িত্বসমূহ" : "ড্রাইভার নিয়মাবলী ও দায়িত্বসমূহ"}</div><ul class="appt-rules-list">${rules.map(rule => `<li><span class="r-num">${escHtml(rule.n)}</span><span>${escHtml(rule.t)}</span></li>`).join("")}</ul><div class="appt-sign-row"><div class="appt-sign-col"><div style="font-weight:700;text-decoration:underline;margin-bottom:4px;">আবেদনকারী</div><div>নামঃ ${escHtml(r.name || "........................")}</div><div>স্বাক্ষরঃ ........................</div><div>তারিখঃ ${joiningDateBn}</div></div><div class="appt-sign-col right"><div class="appt-sign-line">Approved by</div><div style="font-size:8.6pt;color:#475569;">HR &amp; Admin Department • SteadFast Courier Ltd.</div></div></div></div></div>`;
+      const entryIdNote = r.entry_by ? ` • এন্ট্রি ID: ${escHtml(toBanglaDigits(r.entry_by))}` : "";
+      const page1 = `<div class="appt-sheet${fallbackClass}" style="${padStyle}">${lhImgHtml}<div class="appt-content">${fallbackHeader}<div class="appt-to-block">বরাবর<br />চেয়ারম্যান / ব্যবস্থাপনা পরিচালক<br />স্টেড ফাস্ট কুরিয়ার লিমিটেড।<br />ধানমন্ডি, ঢাকা-১২০৯</div><div class="appt-subject">${escHtml(fmt.subjectBn)}</div><div class="appt-sub-hub">${routeTag}${entryIdNote}</div><div class="appt-main-title">${escHtml(fmt.headingBn)}</div><div class="appt-meta-row"><span>যোগদান হাব : ${escHtml(hubBn)}</span><span>সূত্র: ${escHtml(r.ref || "নাই")}</span></div><p class="appt-para">উপরোক্ত বিষয় সাপেক্ষে আমি <strong>${joiningDateBn}</strong> ইং তারিখে স্বীয় কাজে যোগদান করতে ইচ্ছুক।</p><p class="appt-para" style="margin-bottom:3px;"><strong>এতদ্বারা নিম্নোক্ত কাগজপত্র প্রদান করা হলোঃ</strong></p><div class="appt-doc-grid">${fmt.docs.map(d => `<div>${escHtml(d)}</div>`).join("")}</div><p class="appt-para" style="margin-top:4px;">অতএব, অনুগ্রহপূর্বক আমার যোগদানপত্র গ্রহণ করার জন্য আবেদন জানাচ্ছি।</p><div class="appt-section-title">ব্যক্তিগত তথ্য</div><table class="appt-personal-table"><tbody><tr><td class="p-lbl">১. নাম</td><td class="p-sep">:</td><td><strong>${escHtml(r.name || "............")}</strong></td></tr><tr><td class="p-lbl">২. পিতার নাম</td><td class="p-sep">:</td><td>${escHtml(r.father || "............")}</td></tr><tr><td class="p-lbl" style="padding-left:14px;">মাতার নাম</td><td class="p-sep">:</td><td>${escHtml(r.mother || "............")}</td></tr><tr><td class="p-lbl">৩. স্থায়ী ঠিকানা</td><td class="p-sep">:</td><td>${escHtml(r.perm_addr || "............")}</td></tr><tr><td class="p-lbl">৪. বর্তমান ঠিকানা</td><td class="p-sep">:</td><td>${escHtml(r.pres_addr || "............")}</td></tr><tr><td class="p-lbl">৫. মোবাইল নম্বর</td><td class="p-sep">:</td><td>${escHtml(toBanglaDigits(r.phone || "............"))}</td></tr><tr><td class="p-lbl">৬. অভিভাবকের ফোন</td><td class="p-sep">:</td><td>${escHtml(toBanglaDigits(r.guardian_phone || "............"))}</td></tr><tr><td class="p-lbl">৭. জাতীয় পরিচয়পত্র নম্বর</td><td class="p-sep">:</td><td>${escHtml(toBanglaDigits(r.nid || "............"))}</td></tr><tr><td class="p-lbl">৮. জন্ম তারিখ</td><td class="p-sep">:</td><td>${dobBn} ইং</td></tr><tr><td class="p-lbl">৯. পূর্বের চাকরির সংক্ষিপ্ত বিবরণ</td><td class="p-sep">:</td><td>${escHtml(toBanglaDigits(r.exp || "নাই"))}</td></tr><tr><td class="p-lbl">১০. শিক্ষাগত যোগ্যতা</td><td class="p-sep">:</td><td>${escHtml(toBanglaDigits(r.edu || "............"))}</td></tr><tr><td class="p-lbl">১১. বৈবাহিক অবস্থাঃ</td><td class="p-sep">:</td><td>${escHtml(maritalToBn(r.marital))}</td></tr></tbody></table><div class="appt-p1-date">তারিখ: ${joiningDateBn}</div></div></div>`;
+      const page2 = `<div class="appt-sheet plain-white-page"><div class="appt-content"><div class="appt-rules-heading">${escHtml(fmt.rulesHeadingBn)}</div><ul class="appt-rules-list">${fmt.rules.map(rule => `<li><span class="r-num">${escHtml(rule.n)}</span><span>${escHtml(rule.t)}</span></li>`).join("")}</ul><div class="appt-sign-row"><div class="appt-sign-col"><div style="font-weight:700;text-decoration:underline;margin-bottom:4px;">আবেদনকারী</div><div>নামঃ ${escHtml(r.name || "........................")}</div><div>স্বাক্ষরঃ ........................</div><div>তারিখঃ ${joiningDateBn}</div></div><div class="appt-sign-col right"><div class="appt-sign-line">Approved by</div><div style="font-size:8.6pt;color:#475569;">HR &amp; Admin Department • SteadFast Courier Ltd.</div></div></div></div></div>`;
       return page1 + page2;
     }
     function openLetterForRecord(bucket, id) { if (!rbacState.perms.appointment_letter_read) return showToast(LOCK_MSG); switchTab("outstation"); const sel = $("letterCandidateSelect"); if (sel) sel.value = `${bucket}::${id}`; renderLetterPreview(); }
@@ -1758,7 +1874,7 @@
       const record = resolveCandidateRecord(bucket, id); if (!record) return showToast("Candidate record not found.");
       const pad = getLetterheadPadding(); const pagesHtml = buildAppointmentLetterPagesHtml(record); const roleWord = isHelperRole(record.role) ? "Helper" : "Driver";
       const safeName = String(record.name || "Candidate").replace(/[\\/:*?"<>|\s]+/g, "_"); const filename = `Appointment-${roleWord}-${safeName}-${String(record.joining_date || new Date().toISOString().slice(0, 10)).slice(0, 10)}.html`;
-      const standaloneDoc = `<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>${escHtml(roleWord)} Appointment Letter</title><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"><style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}body{background:#1e293b;font-family:"Hind Siliguri",Arial,sans-serif;padding:16px 0 32px;color:#0f172a}.toolbar{position:sticky;top:10px;z-index:99;max-width:210mm;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;background:#0f172a;color:#f8fafc;padding:10px 16px;border-radius:10px;font-size:13px}.toolbar button{background:#00b87c;color:#031a12;border:none;padding:8px 16px;border-radius:8px;font-weight:800;cursor:pointer}.appt-sheet{position:relative;width:210mm;height:297mm;margin:0 auto 16px;background:#fff;overflow:hidden;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}.appt-sheet:last-child{margin-bottom:0}.appt-lh-img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0}.appt-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:${pad.top}mm 16mm ${pad.bottom}mm 16mm}.appt-sheet.plain-white-page .appt-lh-img,.appt-sheet.plain-white-page .appt-fallback-head{display:none!important}.appt-sheet.plain-white-page .appt-content{padding:18mm 16mm 18mm 16mm}.appt-fallback-head{display:none;align-items:center;justify-content:space-between;border-bottom:2px solid #007a52;padding-bottom:6px;margin-bottom:10px}.appt-sheet.no-lh-img:not(.plain-white-page) .appt-fallback-head{display:flex}.appt-to-block{font-size:10.5pt;line-height:1.42;margin-bottom:6px}.appt-subject{font-size:11pt;font-weight:700;margin:4px 0 2px}.appt-sub-hub{font-size:10.2pt;font-weight:700;margin-bottom:4px;color:#1e293b}.appt-main-title{text-align:center;font-size:12.5pt;font-weight:700;text-decoration:underline;margin:6px 0 8px}.appt-meta-row{display:flex;justify-content:space-between;gap:12px;font-size:10.3pt;font-weight:600;margin-bottom:7px;padding-bottom:4px;border-bottom:1px dashed #cbd5e1}.appt-para{font-size:10.1pt;line-height:1.45;margin-bottom:6px;text-align:justify}.appt-doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5px 14px;font-size:9.7pt;line-height:1.42;margin:4px 0 8px 6px}.appt-section-title{font-size:11pt;font-weight:700;text-decoration:underline;margin:8px 0 5px}.appt-personal-table{width:100%;border-collapse:collapse;font-size:9.8pt;line-height:1.42}.appt-personal-table td{padding:2.5px 4px;vertical-align:top}.appt-personal-table td.p-lbl{width:39%;font-weight:600;white-space:nowrap}.appt-personal-table td.p-sep{width:12px;text-align:center}.appt-p1-date{margin-top:auto;padding-top:8px;text-align:right;font-size:10.2pt;font-weight:600}.appt-rules-heading{text-align:center;font-size:12.2pt;font-weight:700;text-decoration:underline;margin-bottom:7px}.appt-rules-list{list-style:none;display:flex;flex-direction:column;gap:3px}.appt-rules-list li{font-size:9pt;line-height:1.38;text-align:justify;display:grid;grid-template-columns:22px 1fr;gap:3px}.appt-rules-list li .r-num{font-weight:700}.appt-sign-row{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;font-size:9.8pt;line-height:1.48}.appt-sign-col{min-width:195px}.appt-sign-col.right{text-align:center}.appt-sign-line{border-top:1.2px solid #0f172a;padding-top:4px;margin-top:26px;font-weight:700}@page{size:A4 portrait;margin:0mm}@media print{body{background:#fff!important;padding:0!important}.toolbar{display:none!important}.appt-sheet{margin:0!important;box-shadow:none!important;page-break-after:always;break-after:page}.appt-sheet:last-child{page-break-after:auto;break-after:auto}}</style></head><body><div class="toolbar"><span><strong>${escHtml(record.name || "")}</strong> — ${escHtml(roleWord)} Appointment Letter</span><button onclick="window.print()">🖨 Print / Save as PDF</button></div>${pagesHtml}</body></html>`;
+      const standaloneDoc = `<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>${escHtml(roleWord)} Appointment Letter</title><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"><style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}body{background:#1e293b;font-family:"Hind Siliguri",Arial,sans-serif;padding:16px 0 32px;color:#0f172a}.toolbar{position:sticky;top:10px;z-index:99;max-width:210mm;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;background:#0f172a;color:#f8fafc;padding:10px 16px;border-radius:10px;font-size:13px}.toolbar button{background:#00b87c;color:#031a12;border:none;padding:8px 16px;border-radius:8px;font-weight:800;cursor:pointer}.appt-sheet{position:relative;width:210mm;height:297mm;margin:0 auto 16px;background:#fff;overflow:hidden;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}.appt-sheet:last-child{margin-bottom:0}.appt-lh-img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0}.appt-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:${pad.top}mm 16mm ${pad.bottom}mm 16mm}.appt-sheet.plain-white-page .appt-lh-img,.appt-sheet.plain-white-page .appt-fallback-head{display:none!important}.appt-sheet.plain-white-page .appt-content{padding:18mm 16mm 18mm 16mm}.appt-fallback-head{display:none;align-items:center;justify-content:space-between;border-bottom:2px solid #007a52;padding-bottom:6px;margin-bottom:10px}.appt-sheet.no-lh-img:not(.plain-white-page) .appt-fallback-head{display:flex}.appt-format-tag{display:inline-block;font-size:8.5pt;font-weight:700;color:#007a52;border:1px solid #007a52;padding:1px 8px;border-radius:999px;margin-bottom:4px}.appt-to-block{font-size:10.5pt;line-height:1.42;margin-bottom:6px}.appt-subject{font-size:11pt;font-weight:700;margin:4px 0 2px}.appt-sub-hub{font-size:10.2pt;font-weight:700;margin-bottom:4px;color:#1e293b}.appt-main-title{text-align:center;font-size:12.5pt;font-weight:700;text-decoration:underline;margin:6px 0 8px}.appt-meta-row{display:flex;justify-content:space-between;gap:12px;font-size:10.3pt;font-weight:600;margin-bottom:7px;padding-bottom:4px;border-bottom:1px dashed #cbd5e1}.appt-para{font-size:10.1pt;line-height:1.45;margin-bottom:6px;text-align:justify}.appt-doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5px 14px;font-size:9.7pt;line-height:1.42;margin:4px 0 8px 6px}.appt-section-title{font-size:11pt;font-weight:700;text-decoration:underline;margin:8px 0 5px}.appt-personal-table{width:100%;border-collapse:collapse;font-size:9.8pt;line-height:1.42}.appt-personal-table td{padding:2.5px 4px;vertical-align:top}.appt-personal-table td.p-lbl{width:39%;font-weight:600;white-space:nowrap}.appt-personal-table td.p-sep{width:12px;text-align:center}.appt-p1-date{margin-top:auto;padding-top:8px;text-align:right;font-size:10.2pt;font-weight:600}.appt-rules-heading{text-align:center;font-size:12.2pt;font-weight:700;text-decoration:underline;margin-bottom:7px}.appt-rules-list{list-style:none;display:flex;flex-direction:column;gap:3px}.appt-rules-list li{font-size:9pt;line-height:1.38;text-align:justify;display:grid;grid-template-columns:24px 1fr;gap:3px}.appt-rules-list li .r-num{font-weight:700}.appt-sign-row{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;font-size:9.8pt;line-height:1.48}.appt-sign-col{min-width:195px}.appt-sign-col.right{text-align:center}.appt-sign-line{border-top:1.2px solid #0f172a;padding-top:4px;margin-top:26px;font-weight:700}@page{size:A4 portrait;margin:0mm}@media print{body{background:#fff!important;padding:0!important}.toolbar{display:none!important}.appt-sheet{margin:0!important;box-shadow:none!important;page-break-after:always;break-after:page}.appt-sheet:last-child{page-break-after:auto;break-after:auto}}</style></head><body><div class="toolbar"><span><strong>${escHtml(record.name || "")}</strong> — ${escHtml(roleWord)} Appointment Letter</span><button onclick="window.print()">🖨 Print / Save as PDF</button></div>${pagesHtml}</body></html>`;
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([standaloneDoc], { type: "text/html;charset=utf-8;" })); a.download = filename; a.click(); appendAudit("DOWNLOAD_LETTER", bucket, `${roleWord}: ${record.name}`); saveVault(); showToast(`Downloaded: ${filename}`);
     }
     function downloadSelectedAppointment() { const val = $("letterCandidateSelect")?.value || ""; if (!val.includes("::")) return; const [b, id] = val.split("::"); downloadAppointmentLetter(b, id); }
@@ -1770,7 +1886,7 @@
       const sectionKey = $("expSectionSelect").value, divisionFilter = $("expDivisionSelect").value, dateFrom = $("expDateFrom").value, dateTo = $("expDateTo").value;
       const sections = getFilteredSectionRows(sectionKey, divisionFilter, dateFrom, dateTo);
       if (action === "csv") {
-        const rows = [["Section", "Entry_By", "Name", "Role/Desig", "Hub", "ID_HO", "Basic"]];
+        const rows = [["Section", "Entry_User_ID", "Name", "Role/Desig", "Hub", "ID_HO", "Basic"]];
         (sections.recruitment || []).forEach(r => rows.push(["Recruitment (Savar Warehouse)", r.entry_by || "", r.name, r.role, r.hub, r.salary_id || "", r.salary || 0]));
         (sections.transfer_employees || []).forEach(t => rows.push(["Transfer (Other Hub)", t.entry_by || "", t.name, t.desig, `${t.join_hub}->${t.hub}`, t.salary_id || "", t.basic || 0]));
         const csv = rows.map(r => r.map(v => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\n");
@@ -1778,7 +1894,7 @@
       }
       if (action === "html") {
         const idn = getOfficerIdentity();
-        const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Steadfast HR Report</title><style>body{font-family:Arial,sans-serif;padding:24px}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #cbd5e1;padding:6px 8px;font-size:12px}</style></head><body><h2>Steadfast Courier Ltd. — HR & Admin Report</h2><p>Prepared by: ${escHtml(idn.name)} (${escHtml(idn.empId)})</p><table><thead><tr><th>Section</th><th>Entry By</th><th>Name</th><th>Role/Hub</th><th>ID (HO)</th><th>Basic</th></tr></thead><tbody>${(sections.recruitment||[]).map(r=>`<tr><td>Recruitment</td><td>${escHtml(r.entry_by||"")}</td><td>${escHtml(r.name)}</td><td>${escHtml(r.role)} / ${escHtml(r.hub)}</td><td>${escHtml(r.salary_id||"Pending")}</td><td>${Number(r.salary||0)}</td></tr>`).join("")}${(sections.transfer_employees||[]).map(t=>`<tr><td>Transfer</td><td>${escHtml(t.entry_by||"")}</td><td>${escHtml(t.name)}</td><td>${escHtml(t.desig)} / ${escHtml(t.join_hub)} → ${escHtml(t.hub)}</td><td>${escHtml(t.salary_id||"Pending")}</td><td>${Number(t.basic||0)}</td></tr>`).join("")}</tbody></table></body></html>`;
+        const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Steadfast HR Report</title><style>body{font-family:Arial,sans-serif;padding:24px}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #cbd5e1;padding:6px 8px;font-size:12px}</style></head><body><h2>Steadfast Courier Ltd. — HR & Admin Report</h2><p>Prepared by: ${escHtml(idn.name)} (${escHtml(idn.empId)})</p><table><thead><tr><th>Section</th><th>Entry User ID</th><th>Name</th><th>Role/Hub</th><th>ID (HO)</th><th>Basic</th></tr></thead><tbody>${(sections.recruitment||[]).map(r=>`<tr><td>Recruitment</td><td>${escHtml(r.entry_by||"")}</td><td>${escHtml(r.name)}</td><td>${escHtml(r.role)} / ${escHtml(r.hub)}</td><td>${escHtml(r.salary_id||"Pending")}</td><td>${Number(r.salary||0)}</td></tr>`).join("")}${(sections.transfer_employees||[]).map(t=>`<tr><td>Transfer</td><td>${escHtml(t.entry_by||"")}</td><td>${escHtml(t.name)}</td><td>${escHtml(t.desig)} / ${escHtml(t.join_hub)} → ${escHtml(t.hub)}</td><td>${escHtml(t.salary_id||"Pending")}</td><td>${Number(t.basic||0)}</td></tr>`).join("")}</tbody></table></body></html>`;
         const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8;" })); a.download = `steadfast-hr-${sectionKey}-${new Date().toISOString().slice(0, 10)}.html`; a.click(); closeReportExportModal(); return showToast("HTML report downloaded.");
       }
       closeReportExportModal(); $("printTimestamp").textContent = `Printed: ${new Date().toLocaleString()}`; $("printDateRangeLabel").textContent = (dateFrom || dateTo) ? `Date Filter: ${dateFrom || "Start"} to ${dateTo || "Today"}` : "Date Filter: All Dates"; window.print();
@@ -1800,13 +1916,13 @@
       const showAttr = rbacState.perms.entry_attribution_view !== false;
       const qRec = ($("searchRecruitment")?.value || "").toLowerCase(); const recRows = (vault.recruitment || []).filter(r => !qRec || JSON.stringify(r).toLowerCase().includes(qRec));
       $("recCountBadge").textContent = `${recRows.length} Records (Savar Warehouse)`;
-      $("recruitmentBody").innerHTML = recRows.length ? recRows.map((r, i) => `<tr><td>${i + 1}</td><td><span class="badge info">${escHtml(r.role)}</span></td><td>${escHtml(divLabel(r.division))}</td><td>${escHtml(r.joining_date || "-")}</td><td><strong>${escHtml(r.name)}</strong>${showAttr ? `<span class="entry-tag">ID/By: ${escHtml(r.entry_by || "user")}</span>` : ""}</td><td>${escHtml(r.phone || "-")}</td><td>${escHtml(r.nid || "-")}</td><td>${escHtml(r.hub || "-")}</td><td>${r.salary_id ? `<span class="badge">${escHtml(r.salary_id)}</span>` : `<span class="badge warn">Pending</span>`}</td><td>৳${Number(r.salary || 0).toLocaleString()}</td><td style="white-space:nowrap;">${canRecWrite ? `<button class="btn sm" onclick="editRecruitment('${escHtml(r.id)}')">Edit</button>` : ""} <button class="btn sm cyan" onclick="openLetterForRecord('recruitment','${escHtml(r.id)}')">Letter</button> ${canLetterPrint ? `<button class="btn sm primary" onclick="printAppointmentLetter('recruitment','${escHtml(r.id)}')">Print</button> <button class="btn sm" onclick="downloadAppointmentLetter('recruitment','${escHtml(r.id)}')">DL</button>` : ""} ${canRecWrite ? `<button class="btn sm danger" onclick="deleteRecord('recruitment','${escHtml(r.id)}')">✕</button>` : ""}</td></tr>`).join("") : `<tr><td colspan="11" class="empty-cell">No recruitment entries yet.</td></tr>`;
+      $("recruitmentBody").innerHTML = recRows.length ? recRows.map((r, i) => `<tr><td>${i + 1}</td><td><span class="badge info">${escHtml(r.role)}</span></td><td>${escHtml(divLabel(r.division))}</td><td>${escHtml(r.joining_date || "-")}</td><td><strong>${escHtml(r.name)}</strong>${showAttr ? `<span class="entry-tag">Entry ID: ${escHtml(r.entry_by || "user")}</span>` : ""}</td><td>${escHtml(r.phone || "-")}</td><td>${escHtml(r.nid || "-")}</td><td>${escHtml(r.hub || "-")}</td><td>${r.salary_id ? `<span class="badge">${escHtml(r.salary_id)}</span>` : `<span class="badge warn">Pending</span>`}</td><td>৳${Number(r.salary || 0).toLocaleString()}</td><td style="white-space:nowrap;">${canRecWrite ? `<button class="btn sm" onclick="editRecruitment('${escHtml(r.id)}')">Edit</button>` : ""} <button class="btn sm cyan" onclick="openLetterForRecord('recruitment','${escHtml(r.id)}')">Letter</button> ${canLetterPrint ? `<button class="btn sm primary" onclick="printAppointmentLetter('recruitment','${escHtml(r.id)}')">Print</button> <button class="btn sm" onclick="downloadAppointmentLetter('recruitment','${escHtml(r.id)}')">DL</button>` : ""} ${canRecWrite ? `<button class="btn sm danger" onclick="deleteRecord('recruitment','${escHtml(r.id)}')">✕</button>` : ""}</td></tr>`).join("") : `<tr><td colspan="11" class="empty-cell">No recruitment entries yet.</td></tr>`;
       const qTr = ($("searchTransfer")?.value || "").toLowerCase(); const trRows = (vault.transfer_employees || []).filter(t => !qTr || JSON.stringify(t).toLowerCase().includes(qTr));
       $("trCountBadge").textContent = `${trRows.length} Records`;
-      $("transferBody").innerHTML = trRows.length ? trRows.map((t, i) => { const letterBtns = isDriverOrHelperRole(t.desig) ? ` <button class="btn sm cyan" onclick="openLetterForRecord('transfer_employees','${escHtml(t.id)}')">Letter</button>` + (canLetterPrint ? ` <button class="btn sm primary" onclick="printAppointmentLetter('transfer_employees','${escHtml(t.id)}')">Print</button> <button class="btn sm" onclick="downloadAppointmentLetter('transfer_employees','${escHtml(t.id)}')">DL</button>` : "") : ""; return `<tr><td>${i + 1}</td><td>${escHtml(t.date || "-")}</td><td><strong>${escHtml(t.name)}</strong>${showAttr ? `<span class="entry-tag">ID/By: ${escHtml(t.entry_by || "user")}</span>` : ""}</td><td>${escHtml(t.phone || "-")}</td><td>${t.salary_id ? `<span class="badge">${escHtml(t.salary_id)}</span>` : `<span class="badge warn">Pending</span>`}</td><td>${escHtml(t.nid || "-")}</td><td>${escHtml(t.desig)} (${escHtml(t.license)})</td><td>৳${Number(t.basic || 0).toLocaleString()}</td><td>${escHtml(t.join_hub)} → ${escHtml(t.hub)}</td><td>${escHtml(t.remarks || "-")}</td><td style="white-space:nowrap;">${canTrWrite ? `<button class="btn sm" onclick="editTransfer('${escHtml(t.id)}')">Edit</button>` : ""}${letterBtns} ${canTrWrite ? `<button class="btn sm danger" onclick="deleteRecord('transfer_employees','${escHtml(t.id)}')">✕</button>` : ""}</td></tr>`; }).join("") : `<tr><td colspan="11" class="empty-cell">No transfer records yet.</td></tr>`;
+      $("transferBody").innerHTML = trRows.length ? trRows.map((t, i) => { const letterBtns = isDriverOrHelperRole(t.desig) ? ` <button class="btn sm cyan" onclick="openLetterForRecord('transfer_employees','${escHtml(t.id)}')">Letter</button>` + (canLetterPrint ? ` <button class="btn sm primary" onclick="printAppointmentLetter('transfer_employees','${escHtml(t.id)}')">Print</button> <button class="btn sm" onclick="downloadAppointmentLetter('transfer_employees','${escHtml(t.id)}')">DL</button>` : "") : ""; return `<tr><td>${i + 1}</td><td>${escHtml(t.date || "-")}</td><td><strong>${escHtml(t.name)}</strong>${showAttr ? `<span class="entry-tag">Entry ID: ${escHtml(t.entry_by || "user")}</span>` : ""}</td><td>${escHtml(t.phone || "-")}</td><td>${t.salary_id ? `<span class="badge">${escHtml(t.salary_id)}</span>` : `<span class="badge warn">Pending</span>`}</td><td>${escHtml(t.nid || "-")}</td><td>${escHtml(t.desig)} (${escHtml(t.license)})</td><td>৳${Number(t.basic || 0).toLocaleString()}</td><td>${escHtml(t.join_hub)} → ${escHtml(t.hub)}</td><td>${escHtml(t.remarks || "-")}</td><td style="white-space:nowrap;">${canTrWrite ? `<button class="btn sm" onclick="editTransfer('${escHtml(t.id)}')">Edit</button>` : ""}${letterBtns} ${canTrWrite ? `<button class="btn sm danger" onclick="deleteRecord('transfer_employees','${escHtml(t.id)}')">✕</button>` : ""}</td></tr>`; }).join("") : `<tr><td colspan="11" class="empty-cell">No transfer records yet.</td></tr>`;
       const queue = [...(vault.recruitment || []).map(r => ({ bucket: "recruitment", source: "Recruitment", entry_by: r.entry_by, name: r.name, role: r.role, hub: r.hub, phone: r.phone, salary_id: r.salary_id, id: r.id })), ...(vault.transfer_employees || []).map(t => ({ bucket: "transfer_employees", source: "Transfer", entry_by: t.entry_by, name: t.name, role: t.desig, hub: `${t.join_hub} → ${t.hub}`, phone: t.phone, salary_id: t.salary_id, id: t.id }))];
       $("pendingIdBadge").textContent = `${queue.filter(q => !q.salary_id).length} Pending ID`;
-      $("salaryQueueBody").innerHTML = queue.length ? queue.map(q => `<tr><td><span class="badge info">${escHtml(q.source)}</span></td><td><strong>${escHtml(q.name)}</strong>${showAttr ? `<span class="entry-tag">ID/By: ${escHtml(q.entry_by || "user")}</span>` : ""}</td><td>${escHtml(q.role)}</td><td>${escHtml(q.hub)}</td><td>${escHtml(q.phone || "-")}</td><td><input id="ho_id_${escHtml(q.bucket)}_${escHtml(q.id)}" value="${escHtml(q.salary_id || "")}" placeholder="Enter ID" ${canHoId ? "" : "disabled"} style="max-width:150px;padding:6px 9px;" /></td><td><button class="btn sm primary" ${canHoId ? "" : "disabled"} onclick="assignSalaryId('${escHtml(q.bucket)}','${escHtml(q.id)}')">Save ID</button></td></tr>`).join("") : `<tr><td colspan="7" class="empty-cell">Queue is empty.</td></tr>`;
+      $("salaryQueueBody").innerHTML = queue.length ? queue.map(q => `<tr><td><span class="badge info">${escHtml(q.source)}</span></td><td><strong>${escHtml(q.name)}</strong>${showAttr ? `<span class="entry-tag">Entry ID: ${escHtml(q.entry_by || "user")}</span>` : ""}</td><td>${escHtml(q.role)}</td><td>${escHtml(q.hub)}</td><td>${escHtml(q.phone || "-")}</td><td><input id="ho_id_${escHtml(q.bucket)}_${escHtml(q.id)}" value="${escHtml(q.salary_id || "")}" placeholder="Enter ID" ${canHoId ? "" : "disabled"} style="max-width:150px;padding:6px 9px;" /></td><td><button class="btn sm primary" ${canHoId ? "" : "disabled"} onclick="assignSalaryId('${escHtml(q.bucket)}','${escHtml(q.id)}')">Save ID</button></td></tr>`).join("") : `<tr><td colspan="7" class="empty-cell">Queue is empty.</td></tr>`;
       $("auditBadge").textContent = `${vault.audit_logs.length} Events`;
       $("auditBody").innerHTML = vault.audit_logs.length ? vault.audit_logs.map(a => `<tr><td style="font-family:var(--font-mono);font-size:11.5px;">${new Date(a.time).toLocaleString()}</td><td>${escHtml(a.user)}</td><td><span class="badge info">${escHtml(a.action)}</span></td><td>${escHtml(a.module)}</td><td>${escHtml(a.detail)}</td><td>${rbacState.perms.manage_permissions ? `<button class="btn sm danger" onclick="deleteRecord('audit_logs','${escHtml(a.id || "")}')">✕</button>` : "-"}</td></tr>`).join("") : `<tr><td colspan="6" class="empty-cell">No audit events yet.</td></tr>`;
     }
@@ -1836,7 +1952,7 @@
     function exportJsonBackup() { if (!rbacState.perms.security_backup) return showToast(LOCK_MSG); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ user: currentUser?.email, exported_at: new Date().toISOString(), vault }, null, 2)], { type: "application/json" })); a.download = `steadfast-hr-vault-${new Date().toISOString().slice(0, 10)}.json`; a.click(); }
     function importJsonBackup(event) { if (!rbacState.perms.security_backup) return showToast(LOCK_MSG); const file = event.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { try { const parsed = JSON.parse(reader.result); vault = Object.assign({ recruitment: [], transfer_employees: [], audit_logs: [] }, parsed.vault || parsed); saveVault(); renderAll(); showToast("JSON backup imported."); } catch { showToast("Invalid JSON."); } }; reader.readAsText(file); }
     function clearCurrentUserData() { if (!rbacState.perms.security_backup) return showToast(LOCK_MSG); vault = { recruitment: [], transfer_employees: [], audit_logs: [] }; saveVault(); renderAll(); showToast("Shared vault wiped."); }
-    function exportAllCSV() { const rows = [["Module", "Entry_By", "Division", "Name", "Role/Hub", "ID_HO", "Basic"]]; (vault.recruitment || []).forEach(r => rows.push(["Recruitment", r.entry_by || "", r.division, r.name, `${r.role} (${r.hub})`, r.salary_id || "", r.salary || 0])); (vault.transfer_employees || []).forEach(t => rows.push(["Transfer", t.entry_by || "", t.division, t.name, `${t.join_hub}->${t.hub}`, t.salary_id || "", t.basic || 0])); const csv = rows.map(r => r.map(v => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = `steadfast-hr-report-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); }
+    function exportAllCSV() { const rows = [["Module", "Entry_User_ID", "Division", "Name", "Role/Hub", "ID_HO", "Basic"]]; (vault.recruitment || []).forEach(r => rows.push(["Recruitment", r.entry_by || "", r.division, r.name, `${r.role} (${r.hub})`, r.salary_id || "", r.salary || 0])); (vault.transfer_employees || []).forEach(t => rows.push(["Transfer", t.entry_by || "", t.division, t.name, `${t.join_hub}->${t.hub}`, t.salary_id || "", t.basic || 0])); const csv = rows.map(r => r.map(v => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = `steadfast-hr-report-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); }
     document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
     runOneTimeNonAdminPurge();
     initTheme(); buildPermissionCheckboxes(); populateDivisionSelects(); applyLetterheadUiState(); setLanguage(currentLang); loadVault(); updateOfficerIdentityDisplay(); updateRouteHint(); renderAll(); initSupabase();
