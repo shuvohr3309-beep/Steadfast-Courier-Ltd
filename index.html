@@ -94,8 +94,6 @@
       background-size: 240% 100%; animation: telemetryFlow 3.6s linear infinite;
     }
     @keyframes telemetryFlow { 0% { background-position: 0% 50%; } 100% { background-position: 240% 50%; } }
-
-    /* PREMIUM HR & ADMIN RELEASE ANIMATION BANNER */
     .release-banner {
       position: relative; overflow: hidden;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
@@ -118,11 +116,7 @@
     @keyframes badgeFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
     .release-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sf-emerald-glow); box-shadow: 0 0 12px var(--sf-emerald-glow); animation: pulseDot 1.6s ease-in-out infinite; }
     .release-chips { display: flex; flex-wrap: wrap; gap: 6px; position: relative; z-index: 1; }
-    .release-chip {
-      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
-      background: var(--bg-surface-2); border: 1px solid var(--border-subtle); color: var(--text-primary);
-    }
-
+    .release-chip { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--bg-surface-2); border: 1px solid var(--border-subtle); color: var(--text-primary); }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 10px 15px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);
@@ -271,8 +265,6 @@
     .footer-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--bg-surface-3); border: 1px solid var(--border-subtle); color: var(--text-primary); cursor: pointer; }
     .footer-credit { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); }
     .footer-credit a { color: var(--sf-emerald-glow); text-decoration: none; font-weight: 800; border-bottom: 1px dashed rgba(40, 245, 178, 0.5); }
-
-    /* APPOINTMENT LETTER A4 LETTERHEAD STYLES */
     .lh-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; padding: 12px 14px; border-radius: var(--radius-md); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); margin-bottom: 14px; }
     .lh-controls .field { min-width: 115px; flex: 0 1 auto; }
     .lh-controls .field input[type="number"] { padding: 7px 10px; font-size: 12px; width: 96px; }
@@ -307,7 +299,6 @@
     .appt-sign-col { min-width: 195px; }
     .appt-sign-col.right { text-align: center; }
     .appt-sign-line { border-top: 1.2px solid #0f172a; padding-top: 4px; margin-top: 26px; font-weight: 700; }
-
     #appointmentPrintRoot { display: none; }
     .print-report-header { display: none; }
     .print-signature-block { display: none; }
@@ -370,12 +361,12 @@
           <div class="auth-features" style="margin-top:24px;">
             <div class="auth-feat"><div class="auth-feat-dot"></div><div><div style="font-size:13px;font-weight:800;" data-i18n="feat1Title">Admin Approval Gate</div><div style="font-size:12px;color:var(--text-secondary);" data-i18n="feat1Desc">New accounts go to Admin queue; sign-in unlocks after Admin approval &amp; permission setup.</div></div></div>
             <div class="auth-feat"><div class="auth-feat-dot"></div><div><div style="font-size:13px;font-weight:800;" data-i18n="feat2Title">Head Office ID-Only Mode</div><div style="font-size:12px;color:var(--text-secondary);" data-i18n="feat2Desc">Head Office can only edit ID numbers; Entry attribution shows who added each record.</div></div></div>
-            <div class="auth-feat"><div class="auth-feat-dot"></div><div><div style="font-size:13px;font-weight:800;" data-i18n="feat3Title">Instant EN / BN Bilingual Engine</div><div style="font-size:12px;color:var(--text-secondary);" data-i18n="feat3Desc">Defaults to English and switches seamlessly to Bangla anytime.</div></div></div>
+            <div class="auth-feat"><div class="auth-feat-dot"></div><div><div style="font-size:13px;font-weight:800;" data-i18n="feat3Title">Auto Bangla Appointment Letter</div><div style="font-size:12px;color:var(--text-secondary);" data-i18n="feat3Desc">Enter data in English; appointment letters auto-convert to Bangla while reports stay English.</div></div></div>
           </div>
         </div>
         <div style="font-size:11.5px;color:var(--text-secondary);display:flex;justify-content:space-between;">
           <span data-i18n="heroFooter">8 Divisions • Network Map Telemetry</span>
-          <span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">v5.4 HR-RELEASE</span>
+          <span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">v5.5 HR-RELEASE</span>
         </div>
       </div>
       <div class="auth-panel">
@@ -483,19 +474,18 @@
         </div>
       </header>
 
-      <!-- PREMIUM ANIMATED HR & ADMIN RELEASE BANNER -->
       <section class="release-banner" aria-label="HR & Admin Release Status">
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:1;">
-          <span class="release-pill"><span class="release-dot"></span> HR &amp; ADMIN RELEASED • v5.4</span>
+          <span class="release-pill"><span class="release-dot"></span> HR &amp; ADMIN RELEASED • v5.5</span>
           <div>
-            <div style="font-size:13.5px;font-weight:800;">Head Office ID-Only Lock + Admin Approval Gate + Full RBAC Suite</div>
-            <div style="font-size:11.5px;color:var(--text-secondary);">Page 1: letterhead.jpg • Page 2: Pure White • Zero Default Rows • Attribution Badges</div>
+            <div style="font-size:13.5px;font-weight:800;">Strict Admin Approval Gate + Auto Bangla Letter + English Reports</div>
+            <div style="font-size:11.5px;color:var(--text-secondary);">Page 1: letterhead.jpg • Page 2: Pure White • Head Office ID-Only Lock • Attribution Badges</div>
           </div>
         </div>
         <div class="release-chips">
-          <span class="release-chip">✓ Legacy + HR Perms</span>
-          <span class="release-chip">✓ HO ID-Only Edit</span>
-          <span class="release-chip">✓ Approval Queue</span>
+          <span class="release-chip">✓ Approval Required</span>
+          <span class="release-chip">✓ EN→BN Letter</span>
+          <span class="release-chip">✓ EN Report Data</span>
         </div>
       </section>
 
@@ -581,7 +571,7 @@
         </div>
       </section>
 
-      <!-- RECRUITMENT (DRIVER & HELPER) -->
+      <!-- RECRUITMENT -->
       <section class="tab-panel" id="tab-recruitment">
         <div class="card">
           <div class="card-header">
@@ -593,34 +583,34 @@
           </div>
           <div class="form-grid" data-perm="incidents_write">
             <input type="hidden" id="recEditId" />
-            <div class="field"><label>Role (পদবি)</label><select id="recRole" onchange="onRecRoleChange()"><option value="Driver">Driver (ড্রাইভার)</option><option value="Helper">Helper (হেল্পার)</option></select></div>
+            <div class="field"><label>Role</label><select id="recRole" onchange="onRecRoleChange()"><option value="Driver">Driver</option><option value="Helper">Helper</option></select></div>
             <div class="field"><label>Division</label><select id="recDivision"></select></div>
             <div class="field"><label>Joining Date</label><input id="recJoiningDate" type="date" /></div>
             <div class="field">
               <label>Joining Hub / Warehouse</label>
               <input id="recHub" list="hubSuggestions" value="Savar Warehouse" placeholder="Savar Warehouse / Other Hub" oninput="updateRouteHint()" />
               <datalist id="hubSuggestions">
-                <option value="Savar Warehouse"></option><option value="সাভার ওয়্যারহাউস"></option><option value="Mirpur Warehouse"></option><option value="Uttara Warehouse"></option><option value="Gazipur Warehouse"></option><option value="Dhaka Hub"></option><option value="Chattogram Hub"></option><option value="Sylhet Hub"></option><option value="Rajshahi Hub"></option><option value="Khulna Hub"></option><option value="Barishal Hub"></option><option value="Rangpur Hub"></option><option value="Mymensingh Hub"></option>
+                <option value="Savar Warehouse"></option><option value="Mirpur Warehouse"></option><option value="Uttara Warehouse"></option><option value="Gazipur Warehouse"></option><option value="Dhaka Hub"></option><option value="Chattogram Hub"></option><option value="Sylhet Hub"></option><option value="Rajshahi Hub"></option><option value="Khulna Hub"></option><option value="Barishal Hub"></option><option value="Rangpur Hub"></option><option value="Mymensingh Hub"></option>
               </datalist>
               <div id="recRouteHint" class="route-hint rec">→ Auto-route: Recruitment Report (Savar Warehouse)</div>
             </div>
-            <div class="field"><label>Name (Bangla / English)</label><input id="recName" placeholder="Candidate Name (বাংলায় লিখলে লেটারে বাংলায় আসবে)" /></div>
-            <div class="field"><label>Father's Name</label><input id="recFather" placeholder="Father Name" /></div>
-            <div class="field"><label>Mother's Name</label><input id="recMother" placeholder="Mother Name" /></div>
+            <div class="field"><label>Name (English → Auto Bangla Letter)</label><input id="recName" placeholder="e.g. Md Karim Mia" /></div>
+            <div class="field"><label>Father's Name</label><input id="recFather" placeholder="e.g. Abdul Jabbar" /></div>
+            <div class="field"><label>Mother's Name</label><input id="recMother" placeholder="e.g. Salma Begum" /></div>
             <div class="field"><label>Mobile Number</label><input id="recPhone" placeholder="01XXXXXXXXX" /></div>
-            <div class="field"><label>Guardian Phone &amp; Relation</label><input id="recGuardianPhone" placeholder="01XXXXXXXXX (বাবা)" /></div>
+            <div class="field"><label>Guardian Phone &amp; Relation</label><input id="recGuardianPhone" placeholder="01XXXXXXXXX (Father)" /></div>
             <div class="field"><label>NID Number</label><input id="recNid" placeholder="NID" /></div>
             <div class="field"><label>Date of Birth</label><input id="recDob" type="date" /></div>
             <div class="field"><label>License Type</label><select id="recLicense"><option value="Light">Light</option><option value="Medium">Medium</option><option value="Heavy">Heavy</option><option value="N/A">N/A</option></select></div>
-            <div class="field"><label>Education</label><input id="recEdu" placeholder="e.g. ৮ম / SSC" /></div>
-            <div class="field"><label>Experience</label><input id="recExp" placeholder="e.g. ১৭ বছর" /></div>
-            <div class="field"><label>Marital Status</label><select id="recMarital"><option value="Married">Married (বিবাহিত)</option><option value="Single">Single (অবিবাহিত)</option></select></div>
-            <div class="field"><label>Reference / Source (সূত্র)</label><input id="recRef" placeholder="নাই / Reference" /></div>
+            <div class="field"><label>Education</label><input id="recEdu" placeholder="e.g. SSC / Class 8" /></div>
+            <div class="field"><label>Experience</label><input id="recExp" placeholder="e.g. 5 Years" /></div>
+            <div class="field"><label>Marital Status</label><select id="recMarital"><option value="Married">Married</option><option value="Single">Single</option></select></div>
+            <div class="field"><label>Reference / Source</label><input id="recRef" placeholder="e.g. None / Rakib" /></div>
             <div class="field"><label>Basic Salary (BDT)</label><input id="recSalary" type="number" min="0" placeholder="15000" /></div>
-            <div class="field form-span-2"><label>Permanent Address (স্থায়ী ঠিকানা)</label><input id="recPermAddr" placeholder="গ্রাম: ..., ডাকঘর: ..., থানা: ..., জেলা: ..." /></div>
-            <div class="field form-span-2"><label>Present Address (বর্তমান ঠিকানা)</label><input id="recPresAddr" placeholder="গ্রাম: ..., ডাকঘর: ..., থানা: ..., জেলা: ..." /></div>
+            <div class="field form-span-2"><label>Permanent Address</label><input id="recPermAddr" placeholder="e.g. Vill: Dhamrai, PO: Savar, PS: Savar, Dist: Dhaka" /></div>
+            <div class="field form-span-2"><label>Present Address</label><input id="recPresAddr" placeholder="e.g. House 12, Road 4, Savar, Dhaka" /></div>
             <div class="field" style="justify-content:flex-end;">
-              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:11.5px;margin-bottom:3px;"><input type="checkbox" id="recAutoPreview" checked style="width:15px;height:15px;accent-color:var(--sf-emerald-bright);" />Save করার পর Appointment Letter খুলবে</label>
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:11.5px;margin-bottom:3px;"><input type="checkbox" id="recAutoPreview" checked style="width:15px;height:15px;accent-color:var(--sf-emerald-bright);" />Open Appointment Letter after save</label>
               <button type="button" class="btn primary" id="recSubmitBtn" onclick="saveRecruitment()">Save Entry</button>
             </div>
           </div>
@@ -721,7 +711,7 @@
       <!-- ADMIN APPROVALS & RBAC -->
       <section class="tab-panel" id="tab-permissions">
         <div class="card">
-          <div class="card-header"><h2 data-i18n="pendingApprovalTitle">Pending Account Requests (Approve First)</h2><span class="badge warn" id="pendingUsersBadge">0 Pending</span></div>
+          <div class="card-header"><h2 data-i18n="pendingApprovalTitle">Account Requests &amp; Approval Queue (Approve &amp; Set Permissions First)</h2><span class="badge warn" id="pendingUsersBadge">0 Pending</span></div>
           <div class="table-wrap" style="margin-bottom:20px;">
             <table>
               <thead><tr><th>Name</th><th>Short ID</th><th>Email</th><th>Division</th><th>Status</th><th>Action</th></tr></thead>
@@ -738,22 +728,19 @@
           </div>
           <div class="grid-2" style="margin-bottom:14px;">
             <div class="field"><label>Select User (Email / UUID List)</label><select id="rbacUserSelect" onchange="onSelectRbacUser()"><option value="">-- Load users or paste UUID below --</option></select></div>
-            <div class="field"><label>Target User Email (optional)</label><input id="rbacUserEmail" placeholder="e.g. staff@gmail.com" /></div>
+            <div class="field"><label>Target User Email</label><input id="rbacUserEmail" placeholder="e.g. staff@gmail.com" /></div>
           </div>
           <div class="grid-2" style="margin-bottom:14px;">
             <div class="field"><label>Target User UUID</label><input id="rbacUserId" placeholder="e.g. e76432c9-4ff5-4d9b-bada-ccd5d9e88aa0" /></div>
             <div class="field"><label>Role</label><select id="rbacRole"><option value="user">user (Entry User)</option><option value="head_office">head_office (ID Edit Only)</option><option value="manager">manager</option><option value="admin">admin</option></select></div>
           </div>
-
-          <div class="perm-section-label">Core &amp; Legacy Permissions (Screenshot Compatible)</div>
+          <div class="perm-section-label">Core &amp; Legacy Permissions</div>
           <div class="perm-matrix" id="permCheckboxesCore"></div>
-
-          <div class="perm-section-label">HR &amp; Admin New Requirement Permissions</div>
+          <div class="perm-section-label">HR &amp; Admin Permissions</div>
           <div class="perm-matrix" id="permCheckboxesHr"></div>
-
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
             <button type="button" class="btn cyan" onclick="refreshRbacUserList()">Refresh User List</button>
-            <button type="button" class="btn primary" onclick="saveRbacPermissions()">Save User Permissions</button>
+            <button type="button" class="btn primary" onclick="saveRbacPermissions()">Approve &amp; Save Permissions</button>
             <button type="button" class="btn" onclick="loadRbacPermissions()">Load User Permissions</button>
           </div>
         </div>
@@ -809,9 +796,10 @@
   </div>
 
   <div id="appointmentPrintRoot" aria-hidden="true"></div>
+
   <div class="modal-backdrop" id="reportExportModal">
     <div class="modal-card">
-      <div class="card-header"><h2 id="exportModalTitle">Download / Print Section Report</h2><button type="button" class="btn sm" onclick="closeReportExportModal()">✕</button></div>
+      <div class="card-header"><h2 id="exportModalTitle">Download / Print Section Report (English Data)</h2><button type="button" class="btn sm" onclick="closeReportExportModal()">✕</button></div>
       <div class="grid-2" style="margin-bottom:12px;">
         <div class="field"><label>Work Section</label><select id="expSectionSelect"><option value="recruitment">Recruitment (Savar Warehouse)</option><option value="transfer_employees">Transfer Employee (Other Hubs)</option><option value="audit_logs">Activity &amp; Audit Log</option><option value="all">All Sections Combined</option></select></div>
         <div class="field"><label>Division Filter</label><select id="expDivisionSelect"><option value="all">All 8 Divisions</option></select></div>
@@ -832,6 +820,7 @@
       </div>
     </div>
   </div>
+
   <div class="modal-backdrop" id="manualModal">
     <div class="modal-card">
       <div class="card-header"><h2 id="manualTitle">ইউজার ম্যানুয়াল</h2><button type="button" class="btn sm" onclick="closeManualModal()">✕</button></div>
@@ -839,6 +828,7 @@
       <div style="display:flex;justify-content:flex-end;margin-top:18px;"><button type="button" class="btn primary" onclick="closeManualModal()" data-i18n="manualGotIt">বুঝেছি, শুরু করুন</button></div>
     </div>
   </div>
+
   <div class="toast" id="toastBox"></div>
 
   <script>
@@ -867,7 +857,6 @@
       { id: "mymensingh", en: "Mymensingh", bn: "ময়মনসিংহ", x: 242, y: 214 }
     ];
 
-    // Legacy keys from screenshot + new HR & Admin requirement keys
     const CORE_PERMISSION_KEYS = [
       "incidents_read", "incidents_write",
       "police_bills_read", "police_bills_write",
@@ -908,6 +897,7 @@
       appointment_letter_read: true, appointment_letter_print: false,
       user_approval_manage: false, entry_attribution_view: true
     };
+
     const WRITE_PERM_MAP = { recruitment: "incidents_write", transfer_employees: "police_bills_write" };
     const TAB_PERM_MAP = {
       "recruitment": "incidents_read", "transfer": "police_bills_read", "driver-dues": "driver_dues_read",
@@ -956,7 +946,7 @@
         heroBadge: "ENTERPRISE TELEMETRY", heroSub: "HR & Admin Work Portal",
         feat1Title: "Admin Approval Gate", feat1Desc: "New accounts go to Admin queue; sign-in unlocks after Admin approval & permission setup.",
         feat2Title: "Head Office ID-Only Mode", feat2Desc: "Head Office can only edit ID numbers; Entry attribution shows who added each record.",
-        feat3Title: "Instant EN / BN Bilingual Engine", feat3Desc: "Defaults to English and switches seamlessly to Bangla anytime.",
+        feat3Title: "Auto Bangla Appointment Letter", feat3Desc: "Enter data in English; appointment letters auto-convert to Bangla while reports stay English.",
         heroFooter: "8 Divisions • Network Map Telemetry", authHeading: "Account Access", authCaption: "Request an account (Admin approval required) or sign in",
         createAccount: "Request Account", signIn: "Sign In", lblFullName: "Name", lblEmpId: "Short ID", lblDesignation: "Designation",
         lblDept: "Department", lblDivision: "Primary Division", lblEmail: "Work / Gmail Address", lblPassword: "Password",
@@ -974,22 +964,22 @@
         divSummaryTitle: "Division Telemetry Ledger", thDivision: "Division", thReports: "Recruits", thPolice: "Transfers",
         thCost: "Pending ID", recFormTitle: "Recruitment — Driver & Helper Onboarding", transferTitle: "Transfer Employee Ledger",
         duesTitle: "Head Office — ID Number Edit Only", letterTitle: "Bangla Appointment Letter & Rules (Page 1: letterhead.jpg • Page 2: Plain White)",
-        perUserBadge: "Scoped to Your Account", pendingApprovalTitle: "Pending Account Requests (Approve First)",
+        perUserBadge: "Scoped to Your Account", pendingApprovalTitle: "Account Requests & Approval Queue (Approve & Set Permissions First)",
         permMatrixTitle: "User Permission Matrix (Admin RBAC)", auditTitle: "Activity & Audit Log", secTitle: "Security, Supabase Cloud & Backup",
         footerSub: "HR & Admin Department • 8-Division Telemetry • Per-User Encrypted Vault",
         manualTitle: "স্টেডফাস্ট HR পোর্টাল — বাংলা ইউজার ম্যানুয়াল", manualGotIt: "বুঝেছি, শুরু করুন",
         manualSteps: [
-          "১. লেটারহেড প্যাড: index.html-এর ফোল্ডারে letterhead.jpg রাখুন। ১ম পেজে letterhead.jpg থাকবে এবং ২য় পেজ একদম সাদা (plain white) থাকবে।",
-          "২. অ্যাডমিন অনুমোদন: নতুন অ্যাকাউন্ট খুললে সরাসরি সাইন ইন হবে না; Admin Approvals ট্যাব থেকে অনুমোদন ও পারমিশন দিলে সাইন ইন করতে পারবে।",
-          "৩. হেড অফিস ID এডিট: Appointment Letter-এ ID নম্বর নেই। Head Office ID Edit ট্যাব থেকে শুধু ID নম্বর সেট করা যাবে।",
-          "৪. এন্ট্রি পরিচয়: প্রতিটি রো-তে কে এন্ট্রি করেছে তার শর্ট নাম/আইডি দেখা যাবে, এবং শুরুতে কোনো ডিফল্ট ডেটা থাকবে না।"
+          "১. অ্যাডমিন অনুমোদন: নতুন অ্যাকাউন্ট রিকোয়েস্ট করলে সরাসরি লগইন হবে না। Admin Approvals & RBAC ট্যাব থেকে Approve & Save Permissions করলে তবেই সাইন ইন করতে পারবে।",
+          "২. অটো বাংলা অ্যাপয়েন্টমেন্ট লেটার: ফর্মে ইংরেজিতে লিখলেও Appointment Letter-এর সব লেখা ও তথ্য স্বয়ংক্রিয়ভাবে বাংলা অক্ষরে রূপান্তর হবে।",
+          "৩. ইংরেজি রিপোর্ট: CSV, HTML ও A4 রিপোর্ট ডেটা ইংরেজিতেই থাকবে।",
+          "৪. লেটারহেড প্যাড: ১ম পেজে letterhead.jpg এবং ২য় পেজে সাদা কাগজ থাকবে।"
         ]
       },
       bn: {
         heroBadge: "এন্টারপ্রাইজ টেলিমেট্রি", heroSub: "এইচআর ও অ্যাডমিন ওয়ার্ক পোর্টাল",
-        feat1Title: "অ্যাডমিন অনুমোদন বাধ্যতামূলক", feat1Desc: "নতুন অ্যাকাউন্ট খুললে আগে Admin প্যানেলে রিকোয়েস্ট যাবে; অনুমোদনের পর সাইন ইন হবে।",
+        feat1Title: "অ্যাডমিন অনুমোদন বাধ্যতামূলক", feat1Desc: "নতুন অ্যাকাউন্ট খুললে আগে Admin প্যানেলে রিকোয়েস্ট যাবে; অনুমোদন ও পারমিশনের পর সাইন ইন হবে।",
         feat2Title: "হেড অফিস শুধু ID এডিট", feat2Desc: "Head Office শুধু ID নম্বর এডিট করতে পারবে; প্রতিটি রো-তে এন্ট্রিকারীর শর্ট নাম/ID থাকবে।",
-        feat3Title: "তাৎক্ষণিক EN / BN ভাষা পরিবর্তন", feat3Desc: "ডিফল্টভাবে ইংরেজি থাকে; যেকোনো সময় বাংলায় পরিবর্তন করা যায়।",
+        feat3Title: "অটো বাংলা অ্যাপয়েন্টমেন্ট লেটার", feat3Desc: "ইংরেজিতে এন্ট্রি দিলেও লেটার বাংলায় হবে, কিন্তু রিপোর্ট ডেটা ইংরেজিতেই থাকবে।",
         heroFooter: "৮ বিভাগ • নেটওয়ার্ক ম্যাপ টেলিমেট্রি", authHeading: "অ্যাকাউন্ট অ্যাক্সেস", authCaption: "অ্যাকাউন্ট রিকোয়েস্ট করুন (Admin অনুমোদন লাগবে) অথবা সাইন ইন করুন",
         createAccount: "অ্যাকাউন্ট রিকোয়েস্ট", signIn: "সাইন ইন", lblFullName: "নাম", lblEmpId: "শর্ট ID", lblDesignation: "পদবি",
         lblDept: "ডিপার্টমেন্ট", lblDivision: "মূল বিভাগ", lblEmail: "ইমেইল / জিমেইল", lblPassword: "পাসওয়ার্ড",
@@ -1007,15 +997,15 @@
         divSummaryTitle: "বিভাগভিত্তিক সারসংক্ষেপ", thDivision: "বিভাগ", thReports: "নিয়োগ", thPolice: "ট্রান্সফার",
         thCost: "পেন্ডিং ID", recFormTitle: "নিয়োগ — ড্রাইভার ও হেল্পার এন্ট্রি", transferTitle: "ট্রান্সফার এমপ্লয়ি লেজার",
         duesTitle: "হেড অফিস — শুধু ID নম্বর এডিট", letterTitle: "বাংলা অ্যাপয়েন্টমেন্ট লেটার (১ম পেজ: letterhead.jpg • ২য় পেজ: সাদা)",
-        perUserBadge: "আপনার অ্যাকাউন্টে সুরক্ষিত", pendingApprovalTitle: "পেন্ডিং অ্যাকাউন্ট রিকোয়েস্ট (আগে অনুমোদন দিন)",
+        perUserBadge: "আপনার অ্যাকাউন্টে সুরক্ষিত", pendingApprovalTitle: "অ্যাকাউন্ট রিকোয়েস্ট ও অনুমোদন কিউ",
         permMatrixTitle: "ইউজার পারমিশন ম্যাট্রিক্স (Admin RBAC)", auditTitle: "অ্যাক্টিভিটি ও অডিট লগ", secTitle: "সিকিউরিটি, সুপাবেজ ক্লাউড ও ব্যাকআপ",
         footerSub: "এইচআর ও অ্যাডমিন ডিপার্টমেন্ট • ৮ বিভাগ টেলিমেট্রি • ইউজারভিত্তিক নিরাপদ ভল্ট",
         manualTitle: "স্টেডফাস্ট HR পোর্টাল — বাংলা ইউজার ম্যানুয়াল", manualGotIt: "বুঝেছি, শুরু করুন",
         manualSteps: [
-          "১. লেটারহেড প্যাড: index.html-এর ফোল্ডারে letterhead.jpg রাখুন। ১ম পেজে letterhead.jpg থাকবে এবং ২য় পেজ একদম সাদা (plain white) থাকবে।",
-          "২. অ্যাডমিন অনুমোদন: নতুন অ্যাকাউন্ট খুললে সরাসরি সাইন ইন হবে না; Admin Approvals ট্যাব থেকে অনুমোদন ও পারমিশন দিলে সাইন ইন করতে পারবে।",
-          "৩. হেড অফিস ID এডিট: Appointment Letter-এ ID নম্বর নেই। Head Office ID Edit ট্যাব থেকে শুধু ID নম্বর সেট করা যাবে।",
-          "৪. এন্ট্রি পরিচয়: প্রতিটি রো-তে কে এন্ট্রি করেছে তার শর্ট নাম/আইডি দেখা যাবে, এবং শুরুতে কোনো ডিফল্ট ডেটা থাকবে না।"
+          "১. অ্যাডমিন অনুমোদন: নতুন অ্যাকাউন্ট রিকোয়েস্ট করলে সরাসরি লগইন হবে না। Admin Approvals & RBAC ট্যাব থেকে Approve & Save Permissions করলে তবেই সাইন ইন করতে পারবে।",
+          "২. অটো বাংলা অ্যাপয়েন্টমেন্ট লেটার: ফর্মে ইংরেজিতে লিখলেও Appointment Letter-এর সব লেখা ও তথ্য স্বয়ংক্রিয়ভাবে বাংলা অক্ষরে রূপান্তর হবে।",
+          "৩. ইংরেজি রিপোর্ট: CSV, HTML ও A4 রিপোর্ট ডেটা ইংরেজিতেই থাকবে।",
+          "৪. লেটারহেড প্যাড: ১ম পেজে letterhead.jpg এবং ২য় পেজে সাদা কাগজ থাকবে।"
         ]
       }
     };
@@ -1030,10 +1020,98 @@
     const escHtml = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
     const toBanglaDigits = val => String(val ?? "").replace(/\d/g, d => BN_DIGITS[Number(d)]);
-    function formatDateBn(raw) { const s = String(raw || "").trim(); if (!s) return "............"; const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/); return iso ? `${toBanglaDigits(iso[3])}/${toBanglaDigits(iso[2])}/${toBanglaDigits(iso[1])}` : toBanglaDigits(s); }
-    function maritalToBn(m) { const s = String(m || "").toLowerCase(); if (s.includes("married") || s.includes("বিবাহিত")) return "বিবাহিত"; if (s.includes("single") || s.includes("unmarried") || s.includes("অবিবাহিত")) return "অবিবাহিত"; return m || "............"; }
+
+    // AUTO ENGLISH -> BANGLA SCRIPT CONVERTER FOR APPOINTMENT LETTERS ONLY
+    const WORD_DICT_BN = {
+      "savar": "সাভার", "saver": "সাভার", "warehouse": "ওয়্যারহাউস", "dhaka": "ঢাকা",
+      "chattogram": "চট্টগ্রাম", "chittagong": "চট্টগ্রাম", "sylhet": "সিলেট", "rajshahi": "রাজশাহী",
+      "khulna": "খুলনা", "barishal": "বরিশাল", "barisal": "বরিশাল", "rangpur": "রংপুর",
+      "mymensingh": "ময়মনসিংহ", "mirpur": "মিরপুর", "uttara": "উত্তরা", "gazipur": "গাজীপুর",
+      "dhamrai": "ধামরাই", "ashulia": "আশুলিয়া", "fleet": "ফ্লিট", "management": "ম্যানেজমেন্ট",
+      "vill": "গ্রাম", "village": "গ্রাম", "po": "ডাকঘর", "post": "ডাকঘর", "ps": "থানা",
+      "thana": "থানা", "upazila": "উপজেলা", "dist": "জেলা", "district": "জেলা", "zilla": "জেলা",
+      "road": "রোড", "house": "বাড়ি", "sector": "সেক্টর", "block": "ব্লক", "ward": "ওয়ার্ড",
+      "father": "পিতা", "mother": "মাতা", "brother": "ভাই", "sister": "বোন", "husband": "স্বামী",
+      "wife": "স্ত্রী", "uncle": "চাচা", "guardian": "অভিভাবক", "none": "নাই", "nil": "নাই", "na": "নাই",
+      "ssc": "এসএসসি", "hsc": "এইচএসসি", "jsc": "জেএসসি", "pec": "পিইসি", "ba": "বি.এ", "bss": "বি.এস.এস",
+      "diploma": "ডিপ্লোমা", "class": "শ্রেণি", "years": "বছর", "year": "বছর", "months": "মাস", "month": "মাস",
+      "married": "বিবাহিত", "single": "অবিবাহিত", "unmarried": "অবিবাহিত", "driver": "ড্রাইভার", "helper": "হেল্পার",
+      "md": "মোঃ", "mohammad": "মোহাম্মদ", "muhammad": "মুহাম্মদ", "sheikh": "শেখ", "begum": "বেগম", "mia": "মিয়া", "miya": "মিয়া"
+    };
+    const DIGRAPHS_BN = [
+      ["shh", "শ্শ"], ["kh", "খ"], ["gh", "ঘ"], ["ch", "চ"], ["jh", "ঝ"], ["th", "থ"], ["dh", "ধ"],
+      ["ph", "ফ"], ["bh", "ভ"], ["sh", "শ"], ["ng", "ং"], ["ny", "ঞ"]
+    ];
+    const CONSONANTS_BN = {
+      b: "ব", c: "ক", d: "দ", f: "ফ", g: "গ", h: "হ", j: "জ", k: "ক", l: "ল", m: "ম",
+      n: "ন", p: "প", q: "ক", r: "র", s: "স", t: "ট", v: "ভ", w: "ও", x: "ক্স", y: "য়", z: "জ"
+    };
+    const VOWELS_BN = { a: "া", e: "ে", i: "ি", o: "ো", u: "ু" };
+
+    function transliterateWordToBn(token) {
+      if (!token) return "";
+      if (/[\u0980-\u09FF]/.test(token)) return toBanglaDigits(token);
+      const clean = token.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (WORD_DICT_BN[clean]) return WORD_DICT_BN[clean];
+      let s = clean;
+      let out = "";
+      let i = 0;
+      while (i < s.length) {
+        if (/\d/.test(s[i])) { out += BN_DIGITS[Number(s[i])]; i++; continue; }
+        let matchedDigraph = null;
+        for (const [dg, bn] of DIGRAPHS_BN) {
+          if (s.startsWith(dg, i)) { matchedDigraph = [dg, bn]; break; }
+        }
+        if (matchedDigraph) {
+          const [dg, bn] = matchedDigraph;
+          out += bn;
+          i += dg.length;
+          if (s[i] && VOWELS_BN[s[i]]) { out += VOWELS_BN[s[i]]; i++; }
+          continue;
+        }
+        const ch = s[i];
+        if (CONSONANTS_BN[ch]) {
+          out += CONSONANTS_BN[ch];
+          i++;
+          if (s[i] && VOWELS_BN[s[i]]) { out += VOWELS_BN[s[i]]; i++; }
+          continue;
+        }
+        if (i === 0 && VOWELS_BN[ch]) {
+          out += (ch === "a" ? "আ" : ch === "e" ? "এ" : ch === "i" ? "ই" : ch === "o" ? "ও" : "উ");
+          i++;
+          continue;
+        }
+        out += VOWELS_BN[ch] || ch;
+        i++;
+      }
+      return out;
+    }
+
+    function toBanglaScriptAuto(raw) {
+      const text = String(raw ?? "").trim();
+      if (!text) return "............";
+      return text.split(/(\s+|[,:;()/-]+)/).map(part => {
+        if (!part || /^(\s+|[,:;()/-]+)$/.test(part)) return toBanglaDigits(part);
+        return transliterateWordToBn(part);
+      }).join("");
+    }
+
+    function formatDateBn(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return "............";
+      const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      return iso ? `${toBanglaDigits(iso[3])}/${toBanglaDigits(iso[2])}/${toBanglaDigits(iso[1])}` : toBanglaDigits(s);
+    }
+    function maritalToBn(m) {
+      const s = String(m || "").toLowerCase();
+      if (s.includes("married") || s.includes("বিবাহিত")) return "বিবাহিত";
+      if (s.includes("single") || s.includes("unmarried") || s.includes("অবিবাহিত")) return "অবিবাহিত";
+      return toBanglaScriptAuto(m);
+    }
     function hubToBn(hub) {
-      const raw = String(hub || "").trim(); if (!raw) return "সাভার ওয়্যারহাউস"; if (/[\u0980-\u09FF]/.test(raw)) return raw;
+      const raw = String(hub || "").trim();
+      if (!raw) return "সাভার ওয়্যারহাউস";
+      if (/[\u0980-\u09FF]/.test(raw)) return toBanglaDigits(raw);
       const lower = raw.toLowerCase();
       if (lower.includes("savar warehouse") || lower.includes("saver warehouse")) return "সাভার ওয়্যারহাউস";
       if (lower.includes("savar fleet")) return "সাভার ফ্লিট ম্যানেজমেন্ট";
@@ -1048,9 +1126,13 @@
       if (lower.includes("barishal hub")) return "বরিশাল হাব";
       if (lower.includes("rangpur hub")) return "রংপুর হাব";
       if (lower.includes("mymensingh hub")) return "ময়মনসিংহ হাব";
-      return raw;
+      return toBanglaScriptAuto(raw);
     }
-    function isSavarWarehouseHub(hubName) { const h = String(hubName || "").trim().toLowerCase().replace(/\s+/g, " "); return h && (h === "savar warehouse" || h === "saver warehouse" || h === "savar" || h === "saver" || h.includes("সাভার") || (h.includes("savar") && h.includes("ware"))); }
+
+    function isSavarWarehouseHub(hubName) {
+      const h = String(hubName || "").trim().toLowerCase().replace(/\s+/g, " ");
+      return h && (h === "savar warehouse" || h === "saver warehouse" || h === "savar" || h === "saver" || h.includes("সাভার") || (h.includes("savar") && h.includes("ware")));
+    }
     const isDriverOrHelperRole = role => { const r = String(role || "").trim().toLowerCase(); return r === "driver" || r === "helper" || r.includes("ড্রাইভার") || r.includes("হেল্পার"); };
     const isHelperRole = role => { const r = String(role || "").trim().toLowerCase(); return r === "helper" || r.includes("হেল্পার"); };
 
@@ -1083,27 +1165,46 @@
     const saveLocalPermsMap = map => localStorage.setItem(LOCAL_PERMS_KEY, JSON.stringify(map || {}));
     const getApprovedUsersMap = () => { try { return JSON.parse(localStorage.getItem(APPROVED_USERS_KEY) || "{}"); } catch { return {}; } };
     const saveApprovedUsersMap = map => localStorage.setItem(APPROVED_USERS_KEY, JSON.stringify(map || {}));
-    function isUserApproved(email, uid) { const em = String(email || "").trim().toLowerCase(); const id = String(uid || "").trim(); if (em === ADMIN_EMAIL || id === ADMIN_UID) return true; const map = getApprovedUsersMap(); return Boolean(map[em]?.approved || map[id]?.approved); }
+
+    function isUserApproved(email, uid) {
+      const em = String(email || "").trim().toLowerCase();
+      const id = String(uid || "").trim();
+      if (em === ADMIN_EMAIL || id === ADMIN_UID) return true;
+      const map = getApprovedUsersMap();
+      return Boolean(map[em]?.approved || map[id]?.approved);
+    }
+
     function normalizePermObject(rawPerms, fallbackDefault = false) {
       const out = {};
       PERMISSION_KEYS.forEach(k => { out[k] = (rawPerms && Object.prototype.hasOwnProperty.call(rawPerms, k)) ? Boolean(rawPerms[k]) : (fallbackDefault ? Boolean(DEFAULT_USER_PERMS[k]) : false); });
       return out;
     }
+
     function findLocalSavedPerm(uid, email) {
       const map = getLocalPermsMap(); const normUid = String(uid || "").trim(); const normEmail = String(email || "").trim().toLowerCase();
       if (normUid && map[normUid]) return map[normUid]; if (normEmail && map[normEmail]) return map[normEmail];
       const derivedUid = computeLocalUid(normEmail); return (derivedUid && map[derivedUid]) ? map[derivedUid] : null;
     }
+
     function getLocalUsersList() {
       try {
         const users = JSON.parse(localStorage.getItem("sf_local_users") || "{}"); const approvals = getApprovedUsersMap();
         return Object.values(users).map(u => {
           const email = String(u.email || "").trim().toLowerCase(); const uid = computeLocalUid(email);
           const saved = findLocalSavedPerm(uid, email); const app = approvals[email] || approvals[uid] || {};
-          return { user_id: uid, email, full_name: u.profile?.full_name || "", short_id: u.profile?.employee_id || "", division: u.profile?.division || "dhaka", approved: email === ADMIN_EMAIL ? true : Boolean(app.approved), role: saved?.role || (email === ADMIN_EMAIL ? "admin" : "user"), permissions: saved?.permissions ? normalizePermObject(saved.permissions, false) : { ...DEFAULT_USER_PERMS } };
+          return {
+            user_id: uid, email,
+            full_name: u.profile?.full_name || "",
+            short_id: u.profile?.employee_id || "",
+            division: u.profile?.division || "dhaka",
+            approved: email === ADMIN_EMAIL ? true : Boolean(app.approved),
+            role: saved?.role || (email === ADMIN_EMAIL ? "admin" : "user"),
+            permissions: saved?.permissions ? normalizePermObject(saved.permissions, false) : { ...DEFAULT_USER_PERMS }
+          };
         });
       } catch { return []; }
     }
+
     function applyTheme(theme) {
       const normalized = theme === "light" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", normalized);
@@ -1126,6 +1227,7 @@
       const res = await fetch(`${url}/rest/v1/user_roles?select=user_id,email,role,permissions&order=role.asc`, { headers: { apikey: key, Authorization: `Bearer ${token}`, Accept: "application/json" } });
       if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json();
     }
+
     function setLanguage(lang) {
       currentLang = lang === "bn" ? "bn" : "en"; localStorage.setItem("sf_lang", currentLang);
       document.documentElement.setAttribute("data-lang", currentLang); document.documentElement.setAttribute("lang", currentLang);
@@ -1136,6 +1238,7 @@
       populateDivisionSelects(); updateOfficerIdentityDisplay(); updateRouteHint(); renderRadar(); renderTables(); renderLetterPreview();
     }
     function toggleTheme() { const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"; applyTheme(next); showToast(`Theme: ${next.toUpperCase()}`); }
+
     function populateDivisionSelects() {
       ["regDivision", "recDivision", "trDivision"].forEach(id => { const s = $(id); if (!s) return; const prev = s.value; s.innerHTML = DIVISIONS.map(d => `<option value="${d.id}">${currentLang === "bn" ? d.bn : d.en}</option>`).join(""); if (prev) s.value = prev; });
       const expDiv = $("expDivisionSelect");
@@ -1148,6 +1251,7 @@
       else { const target = hub.trim() || "Other Hub"; hint.className = "route-hint tr"; hint.textContent = currentLang === "bn" ? `→ অটো-রাউট: Transfer রিপোর্টে সেভ হবে (Savar Fleet Management → ${target})` : `→ Auto-route: Transfer Report (Savar Fleet Management → ${target})`; }
     }
     function switchAuthMode(mode) { authMode = mode; $("authTabSignup").classList.toggle("active", mode === "signup"); $("authTabSignin").classList.toggle("active", mode === "signin"); $("signupFields").style.display = mode === "signup" ? "block" : "none"; $("authSubmitBtn").textContent = I18N[currentLang][mode === "signup" ? "createAccount" : "signIn"]; $("authStatusMsg").textContent = ""; }
+
     function initSupabase() {
       try {
         const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL); const key = (localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
@@ -1155,31 +1259,73 @@
         if (!window.supabase) { $("authStatusMsg").textContent = "Local vault mode ready."; return; }
         sbClient = window.supabase.createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "implicit" } });
         const cached = !manualSignOut ? loadPersistedSession() : null;
-        if (cached?.user && isUserApproved(cached.user.email, cached.user.id)) onSessionChanged(cached, { fromCache: true });
+        if (cached?.user && isUserApproved(cached.user.email, cached.user.id)) {
+          onSessionChanged(cached, { fromCache: true });
+        } else {
+          $("authGate").classList.remove("hidden");
+        }
       } catch (err) { $("authStatusMsg").textContent = err.message; }
     }
+
+    // FIXED: Strict Admin Approval Gate (no auto-login for new users)
     async function submitAuth() {
       const email = $("authEmail").value.trim().toLowerCase(), password = $("authPassword").value;
       if (!email || password.length < 6) { $("authStatusMsg").textContent = "Enter valid email and password (min 6 chars)."; return showToast("Enter valid email and password."); }
-      const users = JSON.parse(localStorage.getItem("sf_local_users") || "{}"); const approvals = getApprovedUsersMap(); const uid = computeLocalUid(email);
-      const profile = { full_name: $("regFullName").value.trim() || email.split("@")[0], employee_id: $("regEmpId").value.trim() || email.split("@")[0], designation: $("regDesignation").value.trim() || "HR & Admin Executive", division: $("regDivision").value, department: "HR & Admin Department" };
+      const users = JSON.parse(localStorage.getItem("sf_local_users") || "{}");
+      const approvals = getApprovedUsersMap();
+      const uid = computeLocalUid(email);
+      const profile = {
+        full_name: $("regFullName").value.trim() || email.split("@")[0],
+        employee_id: $("regEmpId").value.trim() || email.split("@")[0],
+        designation: $("regDesignation").value.trim() || "HR & Admin Executive",
+        division: $("regDivision").value,
+        department: "HR & Admin Department"
+      };
+
       if (authMode === "signup") {
-        users[email] = { email, password, profile }; localStorage.setItem("sf_local_users", JSON.stringify(users));
-        const isFirstAdmin = email === ADMIN_EMAIL || Object.keys(approvals).length === 0;
-        if (isFirstAdmin) {
-          approvals[email] = { approved: true, role: "admin", updated_at: Date.now() }; saveApprovedUsersMap(approvals); localStorage.setItem("sf_profile_meta", JSON.stringify(profile));
-          manualSignOut = false; await onSessionChanged({ access_token: "", user: { id: uid, email, user_metadata: profile } }); $("authStatusMsg").textContent = ""; return showToast("Admin account activated.");
+        users[email] = { email, password, profile };
+        localStorage.setItem("sf_local_users", JSON.stringify(users));
+
+        if (email === ADMIN_EMAIL || uid === ADMIN_UID) {
+          approvals[email] = { approved: true, role: "admin", updated_at: Date.now() };
+          saveApprovedUsersMap(approvals);
+          localStorage.setItem("sf_profile_meta", JSON.stringify(profile));
+          manualSignOut = false;
+          await onSessionChanged({ access_token: "", user: { id: uid, email, user_metadata: profile } });
+          $("authStatusMsg").textContent = "";
+          return showToast("Admin account activated.");
         }
-        approvals[email] = { approved: false, role: "user", requested_at: Date.now() }; saveApprovedUsersMap(approvals);
-        $("authStatusMsg").textContent = "Account request sent to Admin Panel. Wait for Admin approval & permissions before signing in.";
-        return showToast("Pending Admin Approval.");
+
+        approvals[email] = { approved: false, role: "user", requested_at: Date.now() };
+        saveApprovedUsersMap(approvals);
+        // Append request to Admin vault audit log if admin vault exists
+        try {
+          const adminVaultKey = `sf_hr_enterprise_vault_v1_${ADMIN_UID}`;
+          const av = JSON.parse(localStorage.getItem(adminVaultKey) || '{"recruitment":[],"transfer_employees":[],"audit_logs":[]}');
+          av.audit_logs = av.audit_logs || [];
+          av.audit_logs.unshift({ id: crypto.randomUUID(), time: new Date().toISOString(), user: profile.employee_id, action: "ACCOUNT_REQUEST", module: "permissions", detail: `New request from ${email} (${profile.division})` });
+          localStorage.setItem(adminVaultKey, JSON.stringify(av));
+        } catch {}
+
+        switchAuthMode("signin");
+        $("authEmail").value = email;
+        $("authStatusMsg").textContent = "Request sent to Admin ID. Account is pending approval & permission setup; sign in after Admin approves.";
+        return showToast("Account request sent to Admin.");
       }
+
       const found = users[email];
       if (!found || found.password !== password) { $("authStatusMsg").textContent = "Invalid email or password."; return showToast("Invalid credentials."); }
-      if (!isUserApproved(email, uid)) { $("authStatusMsg").textContent = "Pending Admin Approval: Admin must accept your request and set permissions first."; return showToast("Not approved by Admin yet."); }
-      localStorage.setItem("sf_profile_meta", JSON.stringify(found.profile || {})); manualSignOut = false;
-      await onSessionChanged({ access_token: "", user: { id: uid, email, user_metadata: found.profile || {} } }); $("authStatusMsg").textContent = ""; showToast("Signed in successfully.");
+      if (!isUserApproved(email, uid)) {
+        $("authStatusMsg").textContent = "Pending Admin Approval: Admin must accept your request and set permissions first.";
+        return showToast("Waiting for Admin approval.");
+      }
+      localStorage.setItem("sf_profile_meta", JSON.stringify(found.profile || {}));
+      manualSignOut = false;
+      await onSessionChanged({ access_token: "", user: { id: uid, email, user_metadata: found.profile || {} } });
+      $("authStatusMsg").textContent = "";
+      showToast("Signed in successfully.");
     }
+
     async function onSessionChanged(sessionOrUser, opts = {}) {
       const mySeq = ++sessionSyncSeq;
       const session = sessionOrUser && "user" in sessionOrUser ? sessionOrUser : (sessionOrUser ? { user: sessionOrUser } : null);
@@ -1189,6 +1335,7 @@
       loadVault(); await resolvePermissions(); if (mySeq !== sessionSyncSeq) return;
       updateOfficerIdentityDisplay(); renderAll();
     }
+
     function getOfficerIdentity() {
       const meta = JSON.parse(localStorage.getItem("sf_profile_meta") || "{}"); const users = JSON.parse(localStorage.getItem("sf_local_users") || "{}");
       const emailKey = (currentUser?.email || "").trim().toLowerCase(); const localProfile = users[emailKey]?.profile || {}; const um = currentUser?.user_metadata || {};
@@ -1200,13 +1347,16 @@
         dept: um.department || localProfile.department || meta.department || (currentLang === "bn" ? "এইচআর ও অ্যাডমিন ডিপার্টমেন্ট" : "HR & Admin Department")
       };
     }
+
     function updateOfficerIdentityDisplay() {
       const idn = getOfficerIdentity();
       $("stripName").textContent = idn.name; $("stripDesignation").textContent = idn.desig; $("stripId").textContent = idn.empId; $("stripDept").textContent = idn.dept;
       $("printOfficerName").textContent = idn.name; $("printOfficerDesig").textContent = idn.desig; $("printOfficerId").textContent = idn.empId; $("printOfficerDept").textContent = idn.dept;
       if ($("sigPreparedName")) $("sigPreparedName").textContent = idn.name;
     }
+
     async function signOutUser() { manualSignOut = true; clearPersistedSession(); currentSession = null; currentUser = null; rbacState = { role: "user", perms: { ...DEFAULT_USER_PERMS } }; updateOfficerIdentityDisplay(); $("authGate").classList.remove("hidden"); showToast("Signed out."); }
+
     function applyNavLockIndicators() {
       document.querySelectorAll(".nav-btn[data-perm]").forEach(btn => {
         const ok = Boolean(currentUser && rbacState.perms[btn.dataset.perm]);
@@ -1216,6 +1366,7 @@
         else if (ok && tag) tag.remove();
       });
     }
+
     async function resolvePermissions() {
       let role = "user", perms = { ...DEFAULT_USER_PERMS };
       const email = (currentUser?.email || "").trim().toLowerCase(); const uid = String(currentUser?.id || "");
@@ -1244,6 +1395,16 @@
       PERMISSION_KEYS.forEach(k => { const cb = $(`perm_${k}`); if (cb) cb.checked = Boolean(source[k]); });
       showToast(`Preset applied: ${preset}`);
     }
+
+    function selectUserForPermissionSetup(email, uid, role) {
+      $("rbacUserId").value = uid;
+      $("rbacUserEmail").value = email;
+      $("rbacUserSelect").value = uid;
+      loadRbacPermissions();
+      if (role) $("rbacRole").value = role;
+      showToast(`Loaded ${email} in Permission Matrix.`);
+    }
+
     function renderPendingUsersTable() {
       const tbody = $("pendingUsersBody"); if (!tbody) return;
       const users = getLocalUsersList().filter(u => u.email !== ADMIN_EMAIL);
@@ -1254,14 +1415,16 @@
         <td style="font-family:var(--font-mono);">${escHtml(u.short_id || "-")}</td>
         <td>${escHtml(u.email)}</td>
         <td>${escHtml(divLabel(u.division))}</td>
-        <td>${u.approved ? `<span class="badge">Approved (${escHtml(u.role)})</span>` : `<span class="badge warn">Pending</span>`}</td>
+        <td>${u.approved ? `<span class="badge">Approved (${escHtml(u.role)})</span>` : `<span class="badge warn">Pending Approval</span>`}</td>
         <td style="white-space:nowrap;">
-          <button class="btn sm primary" onclick="approveUserAccount('${escHtml(u.email)}','${escHtml(u.user_id)}','user')">Approve Entry User</button>
-          <button class="btn sm cyan" onclick="approveUserAccount('${escHtml(u.email)}','${escHtml(u.user_id)}','head_office')">Approve Head Office (ID Only)</button>
+          <button class="btn sm" onclick="selectUserForPermissionSetup('${escHtml(u.email)}','${escHtml(u.user_id)}','${escHtml(u.role)}')">Set Permissions</button>
+          <button class="btn sm primary" onclick="approveUserAccount('${escHtml(u.email)}','${escHtml(u.user_id)}','user')">Approve User</button>
+          <button class="btn sm cyan" onclick="approveUserAccount('${escHtml(u.email)}','${escHtml(u.user_id)}','head_office')">Approve HO</button>
           <button class="btn sm danger" onclick="revokeUserAccount('${escHtml(u.email)}','${escHtml(u.user_id)}')">Revoke</button>
         </td>
       </tr>`).join("") : `<tr><td colspan="6" class="empty-cell">No registered users yet.</td></tr>`;
     }
+
     function approveUserAccount(email, uid, role) {
       if (!rbacState.perms.manage_permissions && !rbacState.perms.user_approval_manage) return showToast(LOCK_MSG);
       const approvals = getApprovedUsersMap(); approvals[email] = { approved: true, role, updated_at: Date.now() }; saveApprovedUsersMap(approvals);
@@ -1299,15 +1462,16 @@
       const map = getLocalPermsMap(); const entry = { role, permissions, email: em, updated_at: Date.now() };
       map[uid] = entry; if (em) map[em] = entry; saveLocalPermsMap(map);
       if (em) { const approvals = getApprovedUsersMap(); approvals[em] = { ...(approvals[em] || {}), approved: true, role, updated_at: Date.now() }; saveApprovedUsersMap(approvals); }
-      appendAudit("RBAC_UPDATE", "permissions", `Updated ${em || uid} (${role})`); saveVault(); await resolvePermissions(); renderAll(); showToast("Permissions saved.");
+      appendAudit("RBAC_UPDATE", "permissions", `Approved & updated ${em || uid} (${role})`); saveVault(); await resolvePermissions(); renderAll(); showToast("Approved & permissions saved.");
     }
+
     function appendAudit(action, moduleName, detail) {
       const idn = getOfficerIdentity(); const actor = idn.shortId && idn.shortId !== "N/A" ? idn.shortId : (currentUser?.email || "local");
       vault.audit_logs.unshift({ id: crypto.randomUUID(), time: new Date().toISOString(), user: actor, action, module: moduleName, detail });
       if (vault.audit_logs.length > 300) vault.audit_logs.length = 300;
     }
-
     function clearRecruitmentForm() { ["recName", "recFather", "recMother", "recPhone", "recGuardianPhone", "recNid", "recEdu", "recExp", "recRef", "recSalary", "recPermAddr", "recPresAddr"].forEach(id => { if ($(id)) $(id).value = ""; }); $("recHub").value = "Savar Warehouse"; onRecRoleChange(); updateRouteHint(); }
+
     function saveRecruitment() {
       if (!currentUser) return showToast("Sign in first.");
       if (!rbacState.perms.incidents_write && !rbacState.perms.recruitment_write) return showToast(LOCK_MSG);
@@ -1319,8 +1483,8 @@
         role: roleVal, division: $("recDivision").value, joining_date: $("recJoiningDate").value || new Date().toISOString().slice(0, 10),
         hub: hubVal, name: $("recName").value.trim(), father: $("recFather").value.trim(), mother: $("recMother").value.trim(),
         phone: $("recPhone").value.trim(), guardian_phone: $("recGuardianPhone").value.trim(), nid: $("recNid").value.trim(), dob: $("recDob").value,
-        license: $("recLicense").value || (roleVal === "Helper" ? "N/A" : "Light"), edu: $("recEdu").value.trim(), exp: $("recExp").value.trim() || "নাই",
-        marital: $("recMarital").value, ref: $("recRef").value.trim() || "নাই", salary: Number($("recSalary").value || 0),
+        license: $("recLicense").value || (roleVal === "Helper" ? "N/A" : "Light"), edu: $("recEdu").value.trim(), exp: $("recExp").value.trim() || "None",
+        marital: $("recMarital").value, ref: $("recRef").value.trim() || "None", salary: Number($("recSalary").value || 0),
         perm_addr: $("recPermAddr").value.trim(), pres_addr: $("recPresAddr").value.trim(), salary_id: existingRec?.salary_id || ""
       };
       if (!rec.name && !rec.phone) return showToast("Enter candidate name or phone.");
@@ -1337,6 +1501,7 @@
       }
       saveVault(); renderAll(); if ($("recAutoPreview")?.checked) openLetterForRecord(targetBucket, targetId);
     }
+
     function editRecruitment(id) {
       if (!rbacState.perms.incidents_write && !rbacState.perms.recruitment_write) return showToast(LOCK_MSG);
       const r = vault.recruitment.find(x => x.id === id); if (!r) return;
@@ -1377,6 +1542,7 @@
       if (nextId === null) return;
       item.salary_id = String(nextId).trim(); appendAudit("HO_ID_EDIT", bucket, `${item.name} → ID: ${item.salary_id || "CLEARED"}`); saveVault(); renderAll(); showToast("Head Office ID updated.");
     }
+
     function deleteRecord(bucket, id) {
       if (!currentUser) return showToast("Sign in first.");
       if (bucket === "audit_logs" && !rbacState.perms.manage_permissions) return showToast(LOCK_MSG);
@@ -1385,26 +1551,51 @@
     }
 
     function resolveCandidateRecord(bucket, id) {
-      if (bucket === "transfer_employees") { const t = (vault.transfer_employees || []).find(x => x.id === id); if (!t) return null; return { bucket, id: t.id, entry_by: t.entry_by || "", role: t.desig || "Driver", division: t.division || "dhaka", joining_date: t.date || "", hub: t.hub || "Mirpur Warehouse", join_hub: t.join_hub || "Savar Fleet Management", name: t.name || "", father: t.father || "", mother: t.mother || "", perm_addr: t.perm_addr || "", pres_addr: t.pres_addr || "", phone: t.phone || "", guardian_phone: t.guardian_phone || t.family || "", nid: t.nid || "", dob: t.dob || "", license: t.license || "N/A", exp: t.exp || "নাই", edu: t.edu || "", marital: t.marital || "", ref: t.ref || "নাই", salary: t.basic || 0, salary_id: t.salary_id || "" }; }
+      if (bucket === "transfer_employees") { const t = (vault.transfer_employees || []).find(x => x.id === id); if (!t) return null; return { bucket, id: t.id, entry_by: t.entry_by || "", role: t.desig || "Driver", division: t.division || "dhaka", joining_date: t.date || "", hub: t.hub || "Mirpur Warehouse", join_hub: t.join_hub || "Savar Fleet Management", name: t.name || "", father: t.father || "", mother: t.mother || "", perm_addr: t.perm_addr || "", pres_addr: t.pres_addr || "", phone: t.phone || "", guardian_phone: t.guardian_phone || t.family || "", nid: t.nid || "", dob: t.dob || "", license: t.license || "N/A", exp: t.exp || "None", edu: t.edu || "", marital: t.marital || "", ref: t.ref || "None", salary: t.basic || 0, salary_id: t.salary_id || "" }; }
       const r = (vault.recruitment || []).find(x => x.id === id); return r ? { ...r, bucket: "recruitment", role: r.role || "Driver" } : null;
     }
+
     function getAllLetterCandidates() {
       const recList = (vault.recruitment || []).filter(r => isDriverOrHelperRole(r.role)).map(r => ({ value: `recruitment::${r.id}`, bucket: "recruitment", id: r.id, name: r.name, role: r.role, hub: r.hub || "Savar Warehouse" }));
       const trList = (vault.transfer_employees || []).filter(t => isDriverOrHelperRole(t.desig)).map(t => ({ value: `transfer_employees::${t.id}`, bucket: "transfer_employees", id: t.id, name: t.name, role: t.desig, hub: t.hub || "Other Hub" }));
       return { recList, trList, all: [...recList, ...trList] };
     }
+
     function buildAppointmentLetterPagesHtml(r, lhSrcOverride) {
-      const isHelper = isHelperRole(r.role); const lhSrc = lhSrcOverride !== undefined ? lhSrcOverride : getLetterheadSrc(); const pad = getLetterheadPadding(); const padStyle = `--lh-top:${pad.top}mm;--lh-bottom:${pad.bottom}mm;`;
-      const joiningDateBn = formatDateBn(r.joining_date); const dobBn = formatDateBn(r.dob); const hubBn = hubToBn(r.hub); const roleTitleBn = isHelper ? "হেল্পার" : "ড্রাইভার";
-      const docs = isHelper ? HELPER_DOCS_BN : DRIVER_DOCS_BN; const rules = isHelper ? HELPER_RULES_BN : DRIVER_RULES_BN;
+      const isHelper = isHelperRole(r.role);
+      const lhSrc = lhSrcOverride !== undefined ? lhSrcOverride : getLetterheadSrc();
+      const pad = getLetterheadPadding();
+      const padStyle = `--lh-top:${pad.top}mm;--lh-bottom:${pad.bottom}mm;`;
+      const joiningDateBn = formatDateBn(r.joining_date);
+      const dobBn = formatDateBn(r.dob);
+      const hubBn = hubToBn(r.hub);
+      const roleTitleBn = isHelper ? "হেল্পার" : "ড্রাইভার";
+      const docs = isHelper ? HELPER_DOCS_BN : DRIVER_DOCS_BN;
+      const rules = isHelper ? HELPER_RULES_BN : DRIVER_RULES_BN;
+
+      const nameBn = toBanglaScriptAuto(r.name);
+      const fatherBn = toBanglaScriptAuto(r.father);
+      const motherBn = toBanglaScriptAuto(r.mother);
+      const permAddrBn = toBanglaScriptAuto(r.perm_addr);
+      const presAddrBn = toBanglaScriptAuto(r.pres_addr);
+      const phoneBn = toBanglaDigits(r.phone || "............");
+      const guardianBn = toBanglaScriptAuto(r.guardian_phone);
+      const nidBn = toBanglaDigits(r.nid || "............");
+      const expBn = toBanglaScriptAuto(r.exp || "নাই");
+      const eduBn = toBanglaScriptAuto(r.edu);
+      const maritalBn = maritalToBn(r.marital);
+      const refBn = toBanglaScriptAuto(r.ref || "নাই");
+
       const lhImgHtml = lhSrc ? `<img src="${escHtml(lhSrc)}" class="appt-lh-img" alt="" onerror="this.style.display='none';this.parentElement.classList.add('no-lh-img');" />` : "";
       const fallbackClass = lhSrc ? "" : " no-lh-img";
-      const fallbackHeader = `<div class="appt-fallback-head"><div style="display:flex;align-items:center;gap:10px;"><img src="${escHtml(LOGO_ASSET_PATH)}" alt="SteadFast" style="height:38px;object-fit:contain;" onerror="this.style.display='none';" /><div><div style="font-size:16pt;font-weight:800;color:#007a52;line-height:1.1;">SteadFast Courier Ltd.</div><div style="font-size:8.5pt;color:#475569;">ধানমন্ডি, ঢাকা-১২০৯ • এইচআর ও অ্যাডমিন ডিপার্টমেন্ট</div></div></div></div>`;
+      const fallbackHeader = `<div class="appt-fallback-head"><div style="display:flex;align-items:center;gap:10px;"><img src="${escHtml(LOGO_ASSET_PATH)}" alt="SteadFast" style="height:38px;object-fit:contain;" onerror="this.style.display='none';" /><div><div style="font-size:16pt;font-weight:800;color:#007a52;line-height:1.1;">স্টেড ফাস্ট কুরিয়ার লিমিটেড</div><div style="font-size:8.5pt;color:#475569;">ধানমন্ডি, ঢাকা-১২০৯ • এইচআর ও অ্যাডমিন ডিপার্টমেন্ট</div></div></div></div>`;
       const routeTag = r.bucket === "transfer_employees" ? `ট্রান্সফার নিয়োগ (${escHtml(hubToBn(r.join_hub || "Savar Fleet Management"))} → ${escHtml(hubBn)})` : `${escHtml(hubBn)} নিয়োগ।`;
-      const page1 = `<div class="appt-sheet${fallbackClass}" style="${padStyle}">${lhImgHtml}<div class="appt-content">${fallbackHeader}<div class="appt-to-block">বরাবর<br />চেয়ারম্যান / ব্যবস্থাপনা পরিচালক<br />স্টেড ফাস্ট কুরিয়ার লিমিটেড।<br />ধানমন্ডি, ঢাকা-১২০৯</div><div class="appt-subject">বিষয়: অস্থায়ী ${roleTitleBn} পদের যোগদান প্রসঙ্গে।</div><div class="appt-sub-hub">${routeTag}</div><div class="appt-main-title">${roleTitleBn} যোগদান পত্র</div><div class="appt-meta-row"><span>যোগদান হাব : ${escHtml(hubBn)}</span><span>সূত্র: ${escHtml(r.ref || "নাই")}</span></div><p class="appt-para">উপরোক্ত বিষয় সাপেক্ষে আমি <strong>${joiningDateBn}</strong> ইং তারিখে স্বীয় কাজে যোগদান করতে ইচ্ছুক।</p><p class="appt-para" style="margin-bottom:3px;"><strong>এতদ্বারা নিম্নোক্ত কাগজপত্র প্রদান করা হলোঃ</strong></p><div class="appt-doc-grid">${docs.map(d => `<div>${escHtml(d)}</div>`).join("")}</div><p class="appt-para" style="margin-top:4px;">অতএব, অনুগ্রহপূর্বক আমার যোগদানপত্র গ্রহণ করার জন্য আবেদন জানাচ্ছি।</p><div class="appt-section-title">ব্যক্তিগত তথ্য</div><table class="appt-personal-table"><tbody><tr><td class="p-lbl">১. নাম</td><td class="p-sep">:</td><td><strong>${escHtml(r.name || "............")}</strong></td></tr><tr><td class="p-lbl">২. পিতার নাম</td><td class="p-sep">:</td><td>${escHtml(r.father || "............")}</td></tr><tr><td class="p-lbl" style="padding-left:14px;">মাতার নাম</td><td class="p-sep">:</td><td>${escHtml(r.mother || "............")}</td></tr><tr><td class="p-lbl">৩. স্থায়ী ঠিকানা</td><td class="p-sep">:</td><td>${escHtml(r.perm_addr || "............")}</td></tr><tr><td class="p-lbl">৪. বর্তমান ঠিকানা</td><td class="p-sep">:</td><td>${escHtml(r.pres_addr || "............")}</td></tr><tr><td class="p-lbl">৫. মোবাইল নম্বর</td><td class="p-sep">:</td><td>${escHtml(toBanglaDigits(r.phone || "............"))}</td></tr><tr><td class="p-lbl">৬. অভিভাবকের ফোন</td><td class="p-sep">:</td><td>${escHtml(toBanglaDigits(r.guardian_phone || "............"))}</td></tr><tr><td class="p-lbl">৭. জাতীয় পরিচয়পত্র নম্বর</td><td class="p-sep">:</td><td>${escHtml(toBanglaDigits(r.nid || "............"))}</td></tr><tr><td class="p-lbl">৮. জন্ম তারিখ</td><td class="p-sep">:</td><td>${dobBn} ইং</td></tr><tr><td class="p-lbl">৯. পূর্বের চাকরির সংক্ষিপ্ত বিবরণ</td><td class="p-sep">:</td><td>${escHtml(toBanglaDigits(r.exp || "নাই"))}</td></tr><tr><td class="p-lbl">১০. শিক্ষাগত যোগ্যতা</td><td class="p-sep">:</td><td>${escHtml(toBanglaDigits(r.edu || "............"))}</td></tr><tr><td class="p-lbl">১১. বৈবাহিক অবস্থাঃ</td><td class="p-sep">:</td><td>${escHtml(maritalToBn(r.marital))}</td></tr></tbody></table><div class="appt-p1-date">তারিখ: ${joiningDateBn}</div></div></div>`;
-      const page2 = `<div class="appt-sheet plain-white-page"><div class="appt-content"><div class="appt-rules-heading">${isHelper ? "হেল্পার নিয়মাবলী ও দায়িত্বসমূহ" : "ড্রাইভার নিয়মাবলী ও দায়িত্বসমূহ"}</div><ul class="appt-rules-list">${rules.map(rule => `<li><span class="r-num">${escHtml(rule.n)}</span><span>${escHtml(rule.t)}</span></li>`).join("")}</ul><div class="appt-sign-row"><div class="appt-sign-col"><div style="font-weight:700;text-decoration:underline;margin-bottom:4px;">আবেদনকারী</div><div>নামঃ ${escHtml(r.name || "........................")}</div><div>স্বাক্ষরঃ ........................</div><div>তারিখঃ ${joiningDateBn}</div></div><div class="appt-sign-col right"><div class="appt-sign-line">Approved by</div><div style="font-size:8.6pt;color:#475569;">HR &amp; Admin Department • SteadFast Courier Ltd.</div></div></div></div></div>`;
+
+      const page1 = `<div class="appt-sheet${fallbackClass}" style="${padStyle}">${lhImgHtml}<div class="appt-content">${fallbackHeader}<div class="appt-to-block">বরাবর<br />চেয়ারম্যান / ব্যবস্থাপনা পরিচালক<br />স্টেড ফাস্ট কুরিয়ার লিমিটেড।<br />ধানমন্ডি, ঢাকা-১২০৯</div><div class="appt-subject">বিষয়: অস্থায়ী ${roleTitleBn} পদের যোগদান প্রসঙ্গে।</div><div class="appt-sub-hub">${routeTag}</div><div class="appt-main-title">${roleTitleBn} যোগদান পত্র</div><div class="appt-meta-row"><span>যোগদান হাব : ${escHtml(hubBn)}</span><span>সূত্র: ${escHtml(refBn)}</span></div><p class="appt-para">উপরোক্ত বিষয় সাপেক্ষে আমি <strong>${joiningDateBn}</strong> ইং তারিখে স্বীয় কাজে যোগদান করতে ইচ্ছুক।</p><p class="appt-para" style="margin-bottom:3px;"><strong>এতদ্বারা নিম্নোক্ত কাগজপত্র প্রদান করা হলোঃ</strong></p><div class="appt-doc-grid">${docs.map(d => `<div>${escHtml(d)}</div>`).join("")}</div><p class="appt-para" style="margin-top:4px;">অতএব, অনুগ্রহপূর্বক আমার যোগদানপত্র গ্রহণ করার জন্য আবেদন জানাচ্ছি।</p><div class="appt-section-title">ব্যক্তিগত তথ্য</div><table class="appt-personal-table"><tbody><tr><td class="p-lbl">১. নাম</td><td class="p-sep">:</td><td><strong>${escHtml(nameBn)}</strong></td></tr><tr><td class="p-lbl">২. পিতার নাম</td><td class="p-sep">:</td><td>${escHtml(fatherBn)}</td></tr><tr><td class="p-lbl" style="padding-left:14px;">মাতার নাম</td><td class="p-sep">:</td><td>${escHtml(motherBn)}</td></tr><tr><td class="p-lbl">৩. স্থায়ী ঠিকানা</td><td class="p-sep">:</td><td>${escHtml(permAddrBn)}</td></tr><tr><td class="p-lbl">৪. বর্তমান ঠিকানা</td><td class="p-sep">:</td><td>${escHtml(presAddrBn)}</td></tr><tr><td class="p-lbl">৫. মোবাইল নম্বর</td><td class="p-sep">:</td><td>${escHtml(phoneBn)}</td></tr><tr><td class="p-lbl">৬. অভিভাবকের ফোন</td><td class="p-sep">:</td><td>${escHtml(guardianBn)}</td></tr><tr><td class="p-lbl">৭. জাতীয় পরিচয়পত্র নম্বর</td><td class="p-sep">:</td><td>${escHtml(nidBn)}</td></tr><tr><td class="p-lbl">৮. জন্ম তারিখ</td><td class="p-sep">:</td><td>${dobBn} ইং</td></tr><tr><td class="p-lbl">৯. পূর্বের চাকরির সংক্ষিপ্ত বিবরণ</td><td class="p-sep">:</td><td>${escHtml(expBn)}</td></tr><tr><td class="p-lbl">১০. শিক্ষাগত যোগ্যতা</td><td class="p-sep">:</td><td>${escHtml(eduBn)}</td></tr><tr><td class="p-lbl">১১. বৈবাহিক অবস্থাঃ</td><td class="p-sep">:</td><td>${escHtml(maritalBn)}</td></tr></tbody></table><div class="appt-p1-date">তারিখ: ${joiningDateBn}</div></div></div>`;
+      const page2 = `<div class="appt-sheet plain-white-page"><div class="appt-content"><div class="appt-rules-heading">${isHelper ? "হেল্পার নিয়মাবলী ও দায়িত্বসমূহ" : "ড্রাইভার নিয়মাবলী ও দায়িত্বসমূহ"}</div><ul class="appt-rules-list">${rules.map(rule => `<li><span class="r-num">${escHtml(rule.n)}</span><span>${escHtml(rule.t)}</span></li>`).join("")}</ul><div class="appt-sign-row"><div class="appt-sign-col"><div style="font-weight:700;text-decoration:underline;margin-bottom:4px;">আবেদনকারী</div><div>নামঃ ${escHtml(nameBn)}</div><div>স্বাক্ষরঃ ........................</div><div>তারিখঃ ${joiningDateBn}</div></div><div class="appt-sign-col right"><div class="appt-sign-line">অনুমোদিত স্বাক্ষর</div><div style="font-size:8.6pt;color:#475569;">এইচআর ও অ্যাডমিন ডিপার্টমেন্ট • স্টেড ফাস্ট কুরিয়ার লিমিটেড</div></div></div></div></div>`;
       return page1 + page2;
     }
+
     function openLetterForRecord(bucket, id) { switchTab("outstation"); const sel = $("letterCandidateSelect"); if (sel) sel.value = `${bucket}::${id}`; renderLetterPreview(); }
     function renderLetterPreview() {
       applyLetterheadUiState(); const sel = $("letterCandidateSelect"); if (!sel) return; const { recList, trList, all } = getAllLetterCandidates();
@@ -1416,6 +1607,7 @@
       const [bucket, id] = sel.value.split("::"); const record = resolveCandidateRecord(bucket, id);
       if (record) $("letterPreviewBox").innerHTML = buildAppointmentLetterPagesHtml(record);
     }
+
     async function printAppointmentLetter(bucket, id) {
       if (!rbacState.perms.appointment_letter_print && !rbacState.perms.manage_permissions) return showToast("No print permission.");
       const record = resolveCandidateRecord(bucket, id); if (!record) return showToast("Candidate record not found.");
@@ -1427,6 +1619,7 @@
       window.addEventListener("afterprint", cleanup, { once: true }); window.print();
     }
     function printSelectedAppointment() { const val = $("letterCandidateSelect")?.value || ""; if (!val.includes("::")) return; const [b, id] = val.split("::"); printAppointmentLetter(b, id); }
+
     function downloadAppointmentLetter(bucket, id) {
       const record = resolveCandidateRecord(bucket, id); if (!record) return showToast("Candidate record not found.");
       const pad = getLetterheadPadding(); const pagesHtml = buildAppointmentLetterPagesHtml(record); const roleWord = isHelperRole(record.role) ? "Helper" : "Driver";
@@ -1440,6 +1633,7 @@
     function openReportExportModal(mode = "print") { pendingExportMode = mode; const idn = getOfficerIdentity(); $("expDivisionSelect").value = selectedDivision || "all"; $("expPreparedBy").value = idn.name; $("reportExportModal").classList.add("open"); }
     function closeReportExportModal() { $("reportExportModal").classList.remove("open"); }
     function getFilteredSectionRows(sectionKey, divisionFilter, dateFrom, dateTo) { const inRange = raw => { if (!dateFrom && !dateTo) return true; const d = String(raw || "").slice(0, 10); return d && (!dateFrom || d >= dateFrom) && (!dateTo || d <= dateTo); }; const matchDiv = r => divisionFilter === "all" || !r.division || r.division === divisionFilter; const keys = sectionKey === "all" ? ["recruitment", "transfer_employees", "audit_logs"] : [sectionKey]; const out = {}; keys.forEach(k => { out[k] = (vault[k] || []).filter(r => matchDiv(r) && inRange(r.joining_date || r.date || r.time)); }); return out; }
+
     function executeReportExport(action) {
       const sectionKey = $("expSectionSelect").value, divisionFilter = $("expDivisionSelect").value, dateFrom = $("expDateFrom").value, dateTo = $("expDateTo").value;
       const sections = getFilteredSectionRows(sectionKey, divisionFilter, dateFrom, dateTo);
@@ -1457,6 +1651,7 @@
       }
       closeReportExportModal(); $("printTimestamp").textContent = `Printed: ${new Date().toLocaleString()}`; $("printDateRangeLabel").textContent = (dateFrom || dateTo) ? `Date Filter: ${dateFrom || "Start"} to ${dateTo || "Today"}` : "Date Filter: All Dates"; window.print();
     }
+
     function selectDivision(id) { selectedDivision = selectedDivision === id ? null : id; $("activeFilterBadge").textContent = selectedDivision ? divLabel(selectedDivision).toUpperCase() : "ALL DIVISIONS"; renderRadar(); }
     function renderRadar() {
       const dhaka = DIVISIONS[0];
@@ -1466,24 +1661,23 @@
       const list = selectedDivision ? DIVISIONS.filter(d => d.id === selectedDivision) : DIVISIONS;
       $("divisionSummaryBody").innerHTML = list.map(d => { const recC = (vault.recruitment || []).filter(r => r.division === d.id).length; const trC = (vault.transfer_employees || []).filter(t => t.division === d.id).length; const pend = (vault.recruitment || []).filter(r => r.division === d.id && !r.salary_id).length + (vault.transfer_employees || []).filter(t => t.division === d.id && !t.salary_id).length; return `<tr><td><strong>${currentLang === "bn" ? d.bn : d.en}</strong></td><td>${recC}</td><td>${trC}</td><td>${pend}</td><td class="no-print"><button class="btn sm" onclick="selectDivision('${d.id}')">Focus</button></td></tr>`; }).join("");
     }
+
     function renderTables() {
       const canHoId = Boolean(rbacState.perms.driver_dues_write || rbacState.perms.head_office_id_edit || rbacState.perms.manage_permissions);
       const showAttr = rbacState.perms.entry_attribution_view !== false;
       const qRec = ($("searchRecruitment")?.value || "").toLowerCase(); const recRows = (vault.recruitment || []).filter(r => !qRec || JSON.stringify(r).toLowerCase().includes(qRec));
       $("recCountBadge").textContent = `${recRows.length} Records (Savar Warehouse)`;
       $("recruitmentBody").innerHTML = recRows.length ? recRows.map((r, i) => `<tr><td>${i + 1}</td><td><span class="badge info">${escHtml(r.role)}</span></td><td>${escHtml(divLabel(r.division))}</td><td>${escHtml(r.joining_date || "-")}</td><td><strong>${escHtml(r.name)}</strong>${showAttr ? `<span class="entry-tag">By: ${escHtml(r.entry_by || "user")}</span>` : ""}</td><td>${escHtml(r.phone || "-")}</td><td>${escHtml(r.nid || "-")}</td><td>${escHtml(r.hub || "-")}</td><td>${r.salary_id ? `<span class="badge">${escHtml(r.salary_id)}</span>` : `<span class="badge warn">Pending</span>`}</td><td>৳${Number(r.salary || 0).toLocaleString()}</td><td style="white-space:nowrap;"><button class="btn sm" onclick="editRecruitment('${escHtml(r.id)}')">Edit</button> <button class="btn sm cyan" onclick="openLetterForRecord('recruitment','${escHtml(r.id)}')">Letter</button> <button class="btn sm primary" onclick="printAppointmentLetter('recruitment','${escHtml(r.id)}')">Print</button> <button class="btn sm" onclick="downloadAppointmentLetter('recruitment','${escHtml(r.id)}')">DL</button> <button class="btn sm danger" onclick="deleteRecord('recruitment','${escHtml(r.id)}')">✕</button></td></tr>`).join("") : `<tr><td colspan="11" class="empty-cell">No recruitment entries yet.</td></tr>`;
-
       const qTr = ($("searchTransfer")?.value || "").toLowerCase(); const trRows = (vault.transfer_employees || []).filter(t => !qTr || JSON.stringify(t).toLowerCase().includes(qTr));
       $("trCountBadge").textContent = `${trRows.length} Records`;
       $("transferBody").innerHTML = trRows.length ? trRows.map((t, i) => { const letterBtns = isDriverOrHelperRole(t.desig) ? ` <button class="btn sm cyan" onclick="openLetterForRecord('transfer_employees','${escHtml(t.id)}')">Letter</button> <button class="btn sm primary" onclick="printAppointmentLetter('transfer_employees','${escHtml(t.id)}')">Print</button> <button class="btn sm" onclick="downloadAppointmentLetter('transfer_employees','${escHtml(t.id)}')">DL</button>` : ""; return `<tr><td>${i + 1}</td><td>${escHtml(t.date || "-")}</td><td><strong>${escHtml(t.name)}</strong>${showAttr ? `<span class="entry-tag">By: ${escHtml(t.entry_by || "user")}</span>` : ""}</td><td>${escHtml(t.phone || "-")}</td><td>${t.salary_id ? `<span class="badge">${escHtml(t.salary_id)}</span>` : `<span class="badge warn">Pending</span>`}</td><td>${escHtml(t.nid || "-")}</td><td>${escHtml(t.desig)} (${escHtml(t.license)})</td><td>৳${Number(t.basic || 0).toLocaleString()}</td><td>${escHtml(t.join_hub)} → ${escHtml(t.hub)}</td><td>${escHtml(t.remarks || "-")}</td><td style="white-space:nowrap;"><button class="btn sm" onclick="editTransfer('${escHtml(t.id)}')">Edit</button>${letterBtns} <button class="btn sm danger" onclick="deleteRecord('transfer_employees','${escHtml(t.id)}')">✕</button></td></tr>`; }).join("") : `<tr><td colspan="11" class="empty-cell">No transfer records yet.</td></tr>`;
-
       const queue = [...(vault.recruitment || []).map(r => ({ bucket: "recruitment", source: "Recruitment", entry_by: r.entry_by, name: r.name, role: r.role, hub: r.hub, phone: r.phone, salary_id: r.salary_id, id: r.id })), ...(vault.transfer_employees || []).map(t => ({ bucket: "transfer_employees", source: "Transfer", entry_by: t.entry_by, name: t.name, role: t.desig, hub: `${t.join_hub} → ${t.hub}`, phone: t.phone, salary_id: t.salary_id, id: t.id }))];
       $("pendingIdBadge").textContent = `${queue.filter(q => !q.salary_id).length} Pending ID`;
       $("salaryQueueBody").innerHTML = queue.length ? queue.map(q => `<tr><td><span class="badge info">${escHtml(q.source)}</span></td><td><strong>${escHtml(q.name)}</strong>${showAttr ? `<span class="entry-tag">By: ${escHtml(q.entry_by || "user")}</span>` : ""}</td><td>${escHtml(q.role)}</td><td>${escHtml(q.hub)}</td><td>${escHtml(q.phone || "-")}</td><td><input id="ho_id_${escHtml(q.bucket)}_${escHtml(q.id)}" value="${escHtml(q.salary_id || "")}" placeholder="Enter ID" ${canHoId ? "" : "disabled"} style="max-width:150px;padding:6px 9px;" /></td><td><button class="btn sm primary" ${canHoId ? "" : "disabled"} onclick="assignSalaryId('${escHtml(q.bucket)}','${escHtml(q.id)}')">Save ID</button></td></tr>`).join("") : `<tr><td colspan="7" class="empty-cell">Queue is empty.</td></tr>`;
-
       $("auditBadge").textContent = `${vault.audit_logs.length} Events`;
       $("auditBody").innerHTML = vault.audit_logs.length ? vault.audit_logs.map(a => `<tr><td style="font-family:var(--font-mono);font-size:11.5px;">${new Date(a.time).toLocaleString()}</td><td>${escHtml(a.user)}</td><td><span class="badge info">${escHtml(a.action)}</span></td><td>${escHtml(a.module)}</td><td>${escHtml(a.detail)}</td><td><button class="btn sm danger" onclick="deleteRecord('audit_logs','${escHtml(a.id || "")}')">✕</button></td></tr>`).join("") : `<tr><td colspan="6" class="empty-cell">No audit events yet.</td></tr>`;
     }
+
     function renderAll() {
       const rec = vault.recruitment || [], tr = vault.transfer_employees || []; const drivers = rec.filter(r => r.role === "Driver").length, helpers = rec.filter(r => r.role === "Helper").length;
       const allItems = [...rec, ...tr]; const pending = allItems.filter(x => !x.salary_id).length;
@@ -1494,6 +1688,7 @@
       $("cntRecruitment").textContent = rec.length; $("cntTransfer").textContent = tr.length; $("cntDues").textContent = pending; $("cntOutstation").textContent = letterTotal; $("cntAudit").textContent = vault.audit_logs.length;
       applyNavLockIndicators(); renderRadar(); renderTables(); renderLetterPreview(); renderPendingUsersTable();
     }
+
     function openManualModal() { const dict = I18N[currentLang]; $("manualTitle").textContent = dict.manualTitle; $("manualBody").innerHTML = dict.manualSteps.map(s => `<div style="padding:12px 14px;border-radius:12px;background:var(--bg-surface-2);border:1px solid var(--border-subtle);">${s}</div>`).join(""); $("manualModal").classList.add("open"); }
     function closeManualModal() { $("manualModal").classList.remove("open"); }
     function saveSupabaseConfig() { if (!rbacState.perms.security_backup) return showToast(LOCK_MSG); localStorage.setItem("sf_sb_url", normalizeSbUrl($("cfgUrl").value)); localStorage.setItem("sf_sb_key", $("cfgKey").value.trim()); initSupabase(); showToast("Supabase config saved."); }
