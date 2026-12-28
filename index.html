@@ -132,6 +132,7 @@
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn.primary { background: linear-gradient(135deg, var(--sf-emerald), var(--sf-emerald-bright)); color: #031a12; border-color: transparent; box-shadow: var(--shadow-emerald); }
     .btn.cyan { background: linear-gradient(135deg, #0284c7, var(--sf-cyan)); color: #ffffff; border-color: transparent; }
+    .btn.warn { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.4); color: #fcd34d; }
     .btn.danger { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.38); color: #fda4af; }
     .btn.sm { padding: 6px 10px; font-size: 11.5px; border-radius: var(--radius-xs); }
     .lang-pill { display: inline-flex; align-items: center; background: var(--bg-surface-2); border: 1px solid var(--border-strong); border-radius: 999px; padding: 3px; gap: 2px; }
@@ -308,7 +309,7 @@
     .modal-backdrop { position: fixed; inset: 0; z-index: 1800; display: none; place-items: center; padding: 14px; background: rgba(3, 9, 14, 0.84); backdrop-filter: blur(12px); }
     .modal-backdrop.open { display: grid; }
     .modal-card { width: 100%; max-width: 820px; max-height: 90dvh; overflow-y: auto; padding: 24px; border-radius: var(--radius-lg); background: var(--bg-elevated); border: 1px solid var(--border-strong); }
-    .toast { position: fixed; right: 16px; left: 16px; bottom: 16px; margin: 0 auto; z-index: 2500; max-width: 480px; padding: 13px 18px; border-radius: var(--radius-md); background: var(--bg-elevated); border: 1px solid var(--sf-emerald-bright); font-size: 13px; font-weight: 700; display: none; }
+    .toast { position: fixed; right: 16px; left: 16px; bottom: 16px; margin: 0 auto; z-index: 2500; max-width: 520px; padding: 13px 18px; border-radius: var(--radius-md); background: var(--bg-elevated); border: 1px solid var(--sf-emerald-bright); font-size: 13px; font-weight: 700; display: none; }
     .toast.show { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center; }
     @media (max-width: 1080px) {
       .app-shell { grid-template-columns: 1fr; }
@@ -369,7 +370,7 @@
         </div>
         <div style="font-size:11.5px;color:var(--text-secondary);display:flex;justify-content:space-between;">
           <span data-i18n="heroFooter">8 Divisions • Network Map Telemetry</span>
-          <span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">v5.4 HR-RELEASE</span>
+          <span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">v5.6 HR-RELEASE</span>
         </div>
       </div>
       <div class="auth-panel">
@@ -389,8 +390,8 @@
         </div>
         <div id="signupFields">
           <div class="grid-2">
-            <div class="field"><label data-i18n="lblFullName">Full Name</label><input id="regFullName" placeholder="e.g. Md Abdur Rakib Shuvo" /></div>
-            <div class="field"><label data-i18n="lblEmpId">Short Name / ID</label><input id="regEmpId" placeholder="e.g. Rakib / SF-HR-104" /></div>
+            <div class="field"><label data-i18n="lblFullName">Full Name</label><input id="regFullName" placeholder="e.g. Your Full Name" /></div>
+            <div class="field"><label data-i18n="lblEmpId">Short Name / ID</label><input id="regEmpId" placeholder="e.g. SF-HR-104" /></div>
           </div>
           <div class="grid-2" style="margin-top:10px;">
             <div class="field"><label data-i18n="lblDesignation">Designation</label><input id="regDesignation" placeholder="e.g. HR & Admin Executive" /></div>
@@ -475,16 +476,16 @@
       </header>
       <section class="release-banner" aria-label="HR & Admin Release Status">
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:1;">
-          <span class="release-pill"><span class="release-dot"></span> HR &amp; ADMIN RELEASED • v5.5</span>
+          <span class="release-pill"><span class="release-dot"></span> HR &amp; ADMIN RELEASED • v5.6</span>
           <div>
-            <div style="font-size:13.5px;font-weight:800;">Head Office ID-Only Lock + Admin Approval Gate + Cross-Device Queue</div>
+            <div style="font-size:13.5px;font-weight:800;">Head Office ID-Only Lock + Admin Approval/Cancel/Delete + Cross-Device Queue</div>
             <div style="font-size:11.5px;color:var(--text-secondary);">Page 1: letterhead.jpg • Page 2: Pure White • Zero Default Rows • Attribution Badges</div>
           </div>
         </div>
         <div class="release-chips">
           <span class="release-chip">✓ Legacy + HR Perms</span>
           <span class="release-chip">✓ HO ID-Only Edit</span>
-          <span class="release-chip">✓ Cloud Approval Queue</span>
+          <span class="release-chip">✓ Request Reject &amp; Delete</span>
         </div>
       </section>
       <section class="officer-strip">
@@ -696,7 +697,7 @@
       </section>
       <section class="tab-panel" id="tab-permissions">
         <div class="card">
-          <div class="card-header"><h2 data-i18n="pendingApprovalTitle">Pending Account Requests (Approve First)</h2><span class="badge warn" id="pendingUsersBadge">0 Pending</span></div>
+          <div class="card-header"><h2 data-i18n="pendingApprovalTitle">Pending Account Requests (Approve / Reject / Delete)</h2><span class="badge warn" id="pendingUsersBadge">0 Pending</span></div>
           <div class="table-wrap" style="margin-bottom:20px;">
             <table>
               <thead><tr><th>Name</th><th>Short ID</th><th>Email</th><th>Division</th><th>Status</th><th>Action</th></tr></thead>
@@ -933,20 +934,20 @@
         divSummaryTitle: "Division Telemetry Ledger", thDivision: "Division", thReports: "Recruits", thPolice: "Transfers",
         thCost: "Pending ID", recFormTitle: "Recruitment — Driver & Helper Onboarding", transferTitle: "Transfer Employee Ledger",
         duesTitle: "Head Office — ID Number Edit Only", letterTitle: "Bangla Appointment Letter & Rules (Page 1: letterhead.jpg • Page 2: Plain White)",
-        perUserBadge: "Scoped to Your Account", pendingApprovalTitle: "Pending Account Requests (Approve First)",
+        perUserBadge: "Scoped to Your Account", pendingApprovalTitle: "Pending Account Requests (Approve / Reject / Delete)",
         permMatrixTitle: "User Permission Matrix (Admin RBAC)", auditTitle: "Activity & Audit Log", secTitle: "Security, Supabase Cloud & Backup",
         footerSub: "HR & Admin Department • 8-Division Telemetry • Per-User Encrypted Vault",
         manualTitle: "স্টেডফাস্ট HR পোর্টাল — বাংলা ইউজার ম্যানুয়াল", manualGotIt: "বুঝেছি, শুরু করুন",
         manualSteps: [
           "১. লেটারহেড প্যাড: index.html-এর ফোল্ডারে letterhead.jpg রাখুন। ১ম পেজে letterhead.jpg থাকবে এবং ২য় পেজ একদম সাদা (plain white) থাকবে।",
-          "২. অ্যাডমিন অনুমোদন: নতুন অ্যাকাউন্ট খুললে সরাসরি সাইন ইন হবে না; Admin Approvals ট্যাব থেকে অনুমোদন ও পারমিশন দিলে সাইন ইন করতে পারবে।",
+          "২. অ্যাডমিন অনুমোদন: নতুন অ্যাকাউন্ট রিকোয়েস্ট Admin প্যানেলে যাবে; Approve, Reject/Cancel অথবা Delete করা যাবে।",
           "৩. হেড অফিস ID এডিট: Appointment Letter-এ ID নম্বর নেই। Head Office ID Edit ট্যাব থেকে শুধু ID নম্বর সেট করা যাবে।",
           "৪. এন্ট্রি পরিচয়: প্রতিটি রো-তে কে এন্ট্রি করেছে তার শর্ট নাম/আইডি দেখা যাবে, এবং শুরুতে কোনো ডিফল্ট ডেটা থাকবে না।"
         ]
       },
       bn: {
         heroBadge: "এন্টারপ্রাইজ টেলিমেট্রি", heroSub: "এইচআর ও অ্যাডমিন ওয়ার্ক পোর্টাল",
-        feat1Title: "অ্যাডমিন অনুমোদন বাধ্যতামূলক", feat1Desc: "নতুন অ্যাকাউন্ট খুললে আগে Admin প্যানেলে রিকোয়েস্ট যাবে; অনুমোদনের পর সাইন ইন হবে।",
+        feat1Title: "অ্যাডমিন অনুমোদন বাধ্যতামূলক", feat1Desc: "নতুন অ্যাকাউন্ট খুললে আগে Admin প্যানেলে রিকোয়েস্ট যাবে; অনুমোদন, বাতিল বা ডিলিট করা যাবে।",
         feat2Title: "হেড অফিস শুধু ID এডিট", feat2Desc: "Head Office শুধু ID নম্বর এডিট করতে পারবে; প্রতিটি রো-তে এন্ট্রিকারীর শর্ট নাম/ID থাকবে।",
         feat3Title: "তাৎক্ষণিক EN / BN ভাষা পরিবর্তন", feat3Desc: "ডিফল্টভাবে ইংরেজি থাকে; যেকোনো সময় বাংলায় পরিবর্তন করা যায়।",
         heroFooter: "৮ বিভাগ • নেটওয়ার্ক ম্যাপ টেলিমেট্রি", authHeading: "অ্যাকাউন্ট অ্যাক্সেস", authCaption: "অ্যাকাউন্ট রিকোয়েস্ট করুন (Admin অনুমোদন লাগবে) অথবা সাইন ইন করুন",
@@ -966,13 +967,13 @@
         divSummaryTitle: "বিভাগভিত্তিক সারসংক্ষেপ", thDivision: "বিভাগ", thReports: "নিয়োগ", thPolice: "ট্রান্সফার",
         thCost: "পেন্ডিং ID", recFormTitle: "নিয়োগ — ড্রাইভার ও হেল্পার এন্ট্রি", transferTitle: "ট্রান্সফার এমপ্লয়ি লেজার",
         duesTitle: "হেড অফিস — শুধু ID নম্বর এডিট", letterTitle: "বাংলা অ্যাপয়েন্টমেন্ট লেটার (১ম পেজ: letterhead.jpg • ২য় পেজ: সাদা)",
-        perUserBadge: "আপনার অ্যাকাউন্টে সুরক্ষিত", pendingApprovalTitle: "পেন্ডিং অ্যাকাউন্ট রিকোয়েস্ট (আগে অনুমোদন দিন)",
+        perUserBadge: "আপনার অ্যাকাউন্টে সুরক্ষিত", pendingApprovalTitle: "পেন্ডিং অ্যাকাউন্ট রিকোয়েস্ট (অনুমোদন / বাতিল / ডিলিট)",
         permMatrixTitle: "ইউজার পারমিশন ম্যাট্রিক্স (Admin RBAC)", auditTitle: "অ্যাক্টিভিটি ও অডিট লগ", secTitle: "সিকিউরিটি, সুপাবেজ ক্লাউড ও ব্যাকআপ",
         footerSub: "এইচআর ও অ্যাডমিন ডিপার্টমেন্ট • ৮ বিভাগ টেলিমেট্রি • ইউজারভিত্তিক নিরাপদ ভল্ট",
         manualTitle: "স্টেডফাস্ট HR পোর্টাল — বাংলা ইউজার ম্যানুয়াল", manualGotIt: "বুঝেছি, শুরু করুন",
         manualSteps: [
           "১. লেটারহেড প্যাড: index.html-এর ফোল্ডারে letterhead.jpg রাখুন। ১ম পেজে letterhead.jpg থাকবে এবং ২য় পেজ একদম সাদা (plain white) থাকবে।",
-          "২. অ্যাডমিন অনুমোদন: নতুন অ্যাকাউন্ট খুললে সরাসরি সাইন ইন হবে না; Admin Approvals ট্যাব থেকে অনুমোদন ও পারমিশন দিলে সাইন ইন করতে পারবে।",
+          "২. অ্যাডমিন অনুমোদন: নতুন অ্যাকাউন্ট রিকোয়েস্ট Admin প্যানেলে যাবে; Approve, Reject/Cancel অথবা Delete করা যাবে।",
           "৩. হেড অফিস ID এডিট: Appointment Letter-এ ID নম্বর নেই। Head Office ID Edit ট্যাব থেকে শুধু ID নম্বর সেট করা যাবে।",
           "৪. এন্ট্রি পরিচয়: প্রতিটি রো-তে কে এন্ট্রি করেছে তার শর্ট নাম/আইডি দেখা যাবে, এবং শুরুতে কোনো ডিফল্ট ডেটা থাকবে না।"
         ]
@@ -1055,7 +1056,16 @@
         return Object.values(users).map(u => {
           const email = String(u.email || "").trim().toLowerCase(); const uid = computeLocalUid(email);
           const saved = findLocalSavedPerm(uid, email); const app = approvals[email] || approvals[uid] || {};
-          return { user_id: uid, email, full_name: u.profile?.full_name || "", short_id: u.profile?.employee_id || "", division: u.profile?.division || "dhaka", approved: email === ADMIN_EMAIL ? true : Boolean(app.approved), role: saved?.role || (email === ADMIN_EMAIL ? "admin" : "user"), permissions: saved?.permissions ? normalizePermObject(saved.permissions, false) : { ...DEFAULT_USER_PERMS } };
+          return {
+            user_id: uid, email,
+            full_name: u.profile?.full_name || "",
+            short_id: u.profile?.employee_id || "",
+            division: u.profile?.division || "dhaka",
+            status: email === ADMIN_EMAIL ? "approved" : (app.status || (app.approved ? "approved" : "pending")),
+            approved: email === ADMIN_EMAIL ? true : Boolean(app.approved),
+            role: saved?.role || (email === ADMIN_EMAIL ? "admin" : "user"),
+            permissions: saved?.permissions ? normalizePermObject(saved.permissions, false) : { ...DEFAULT_USER_PERMS }
+          };
         });
       } catch { return []; }
     }
@@ -1070,14 +1080,15 @@
         const saved = findLocalSavedPerm(uid, email);
         const app = approvals[email] || approvals[uid] || {};
         const prev = map.get(email) || {};
-        const cloudApproved = r.status === "approved";
+        const status = app.status || r.status || (app.approved ? "approved" : "pending");
         map.set(email, {
           user_id: prev.user_id || uid,
           email,
           full_name: r.full_name || prev.full_name || email.split("@")[0],
           short_id: r.short_id || prev.short_id || email.split("@")[0],
           division: r.division || prev.division || "dhaka",
-          approved: typeof app.approved === "boolean" ? app.approved : cloudApproved,
+          status,
+          approved: typeof app.approved === "boolean" ? app.approved : status === "approved",
           role: saved?.role || app.role || r.role || "user",
           permissions: saved?.permissions ? normalizePermObject(saved.permissions, false) : { ...DEFAULT_USER_PERMS }
         });
@@ -1106,9 +1117,6 @@
         }
       }
       return "";
-    }
-    function getActiveAccessToken() {
-      return getActiveJwtToken();
     }
     async function submitAccountRequestToCloud(payload) {
       const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
@@ -1146,6 +1154,19 @@
           method: "PATCH",
           headers: { apikey: key, Authorization: `Bearer ${jwt}`, "Content-Type": "application/json", Prefer: "return=minimal" },
           body: JSON.stringify({ status, role, updated_at: new Date().toISOString() })
+        });
+        return res.ok;
+      } catch { return false; }
+    }
+    async function deleteCloudAccountRequest(email) {
+      const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
+      const key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
+      const jwt = getActiveJwtToken();
+      if (!jwt || !key || key.startsWith("sb_publishable_")) return false;
+      try {
+        const res = await fetch(`${url}/rest/v1/${ACCOUNT_REQUESTS_TABLE}?email=eq.${encodeURIComponent(email)}`, {
+          method: "DELETE",
+          headers: { apikey: key, Authorization: `Bearer ${jwt}`, Accept: "application/json" }
         });
         return res.ok;
       } catch { return false; }
@@ -1199,10 +1220,10 @@
         users[email] = { email, password, profile }; localStorage.setItem("sf_local_users", JSON.stringify(users));
         const isFirstAdmin = email === ADMIN_EMAIL || Object.keys(approvals).length === 0;
         if (isFirstAdmin) {
-          approvals[email] = { approved: true, role: "admin", updated_at: Date.now() }; saveApprovedUsersMap(approvals); localStorage.setItem("sf_profile_meta", JSON.stringify(profile));
+          approvals[email] = { approved: true, status: "approved", role: "admin", updated_at: Date.now() }; saveApprovedUsersMap(approvals); localStorage.setItem("sf_profile_meta", JSON.stringify(profile));
           manualSignOut = false; await onSessionChanged({ access_token: "", user: { id: uid, email, user_metadata: profile } }); $("authStatusMsg").textContent = ""; return showToast("Admin account activated.");
         }
-        approvals[email] = { approved: false, role: "user", requested_at: Date.now() }; saveApprovedUsersMap(approvals);
+        approvals[email] = { approved: false, status: "pending", role: "user", requested_at: Date.now() }; saveApprovedUsersMap(approvals);
         const cloudReq = { email, full_name: profile.full_name, short_id: profile.employee_id, designation: profile.designation, division: profile.division, role: "user", status: "pending", created_at: new Date().toISOString() };
         cloudAccountRequestsCache = [cloudReq, ...cloudAccountRequestsCache.filter(x => String(x.email || "").toLowerCase() !== email)];
         await submitAccountRequestToCloud(cloudReq);
@@ -1211,6 +1232,7 @@
       }
       const found = users[email];
       if (!found || found.password !== password) { $("authStatusMsg").textContent = "Invalid email or password."; return showToast("Invalid credentials."); }
+      if (approvals[email]?.status === "rejected") { $("authStatusMsg").textContent = "Your account request was rejected/cancelled by Admin."; return showToast("Request rejected by Admin."); }
       if (!isUserApproved(email, uid)) { $("authStatusMsg").textContent = "Pending Admin Approval: Admin must accept your request and set permissions first."; return showToast("Not approved by Admin yet."); }
       localStorage.setItem("sf_profile_meta", JSON.stringify(found.profile || {})); manualSignOut = false;
       await onSessionChanged({ access_token: "", user: { id: uid, email, user_metadata: found.profile || {} } }); $("authStatusMsg").textContent = ""; showToast("Signed in successfully.");
@@ -1281,24 +1303,30 @@
     function renderPendingUsersTable() {
       const tbody = $("pendingUsersBody"); if (!tbody) return;
       const users = getMergedUsersList().filter(u => u.email !== ADMIN_EMAIL);
-      const pending = users.filter(u => !u.approved);
+      const pending = users.filter(u => u.status === "pending" || (!u.approved && u.status !== "rejected"));
       if ($("pendingUsersBadge")) $("pendingUsersBadge").textContent = `${pending.length} Pending`;
-      tbody.innerHTML = users.length ? users.map(u => `<tr>
-        <td><strong>${escHtml(u.full_name || u.email)}</strong></td>
-        <td style="font-family:var(--font-mono);">${escHtml(u.short_id || "-")}</td>
-        <td>${escHtml(u.email)}</td>
-        <td>${escHtml(divLabel(u.division))}</td>
-        <td>${u.approved ? `<span class="badge">Approved (${escHtml(u.role)})</span>` : `<span class="badge warn">Pending</span>`}</td>
-        <td style="white-space:nowrap;">
-          <button class="btn sm primary" onclick="approveUserAccount('${escHtml(u.email)}','${escHtml(u.user_id)}','user')">Approve Entry User</button>
-          <button class="btn sm cyan" onclick="approveUserAccount('${escHtml(u.email)}','${escHtml(u.user_id)}','head_office')">Approve Head Office (ID Only)</button>
-          <button class="btn sm danger" onclick="revokeUserAccount('${escHtml(u.email)}','${escHtml(u.user_id)}')">Revoke</button>
-        </td>
-      </tr>`).join("") : `<tr><td colspan="6" class="empty-cell">No registered users yet.</td></tr>`;
+      tbody.innerHTML = users.length ? users.map(u => {
+        const statusBadge = u.approved
+          ? `<span class="badge">Approved (${escHtml(u.role)})</span>`
+          : (u.status === "rejected" ? `<span class="badge danger">Rejected / Cancelled</span>` : `<span class="badge warn">Pending</span>`);
+        return `<tr>
+          <td><strong>${escHtml(u.full_name || u.email)}</strong></td>
+          <td style="font-family:var(--font-mono);">${escHtml(u.short_id || "-")}</td>
+          <td>${escHtml(u.email)}</td>
+          <td>${escHtml(divLabel(u.division))}</td>
+          <td>${statusBadge}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn sm primary" onclick="approveUserAccount('${escHtml(u.email)}','${escHtml(u.user_id)}','user')">Approve Entry</button>
+            <button class="btn sm cyan" onclick="approveUserAccount('${escHtml(u.email)}','${escHtml(u.user_id)}','head_office')">Approve HO (ID Only)</button>
+            <button class="btn sm warn" onclick="rejectUserRequest('${escHtml(u.email)}','${escHtml(u.user_id)}')">Reject / Cancel</button>
+            <button class="btn sm danger" onclick="deleteUserRequest('${escHtml(u.email)}','${escHtml(u.user_id)}')">Delete</button>
+          </td>
+        </tr>`;
+      }).join("") : `<tr><td colspan="6" class="empty-cell">No registered users or requests yet.</td></tr>`;
     }
     async function approveUserAccount(email, uid, role) {
       if (!rbacState.perms.manage_permissions && !rbacState.perms.user_approval_manage) return showToast(LOCK_MSG);
-      const approvals = getApprovedUsersMap(); approvals[email] = { approved: true, role, updated_at: Date.now() }; saveApprovedUsersMap(approvals);
+      const approvals = getApprovedUsersMap(); approvals[email] = { approved: true, status: "approved", role, updated_at: Date.now() }; saveApprovedUsersMap(approvals);
       const permsMap = getLocalPermsMap(); const basePerms = role === "head_office" ? HEAD_OFFICE_PERMS : DEFAULT_USER_PERMS;
       const entry = { role, permissions: normalizePermObject(basePerms, false), email, updated_at: Date.now() };
       permsMap[uid] = entry; permsMap[email] = entry; saveLocalPermsMap(permsMap);
@@ -1306,12 +1334,25 @@
       await updateCloudAccountRequestStatus(email, "approved", role);
       appendAudit("APPROVE_USER", "permissions", `${email} approved as ${role}`); saveVault(); refreshRbacUserList(); renderTables(); showToast(`Approved ${email} (${role}).`);
     }
-    async function revokeUserAccount(email, uid) {
+    async function rejectUserRequest(email, uid) {
       if (!rbacState.perms.manage_permissions && !rbacState.perms.user_approval_manage) return showToast(LOCK_MSG);
-      const approvals = getApprovedUsersMap(); approvals[email] = { approved: false, role: "user", updated_at: Date.now() }; saveApprovedUsersMap(approvals);
-      cloudAccountRequestsCache = cloudAccountRequestsCache.map(r => String(r.email || "").toLowerCase() === email ? { ...r, status: "revoked" } : r);
-      await updateCloudAccountRequestStatus(email, "revoked", "user");
-      appendAudit("REVOKE_USER", "permissions", `${email} revoked`); saveVault(); refreshRbacUserList(); renderTables(); showToast(`Revoked ${email}.`);
+      const approvals = getApprovedUsersMap(); approvals[email] = { approved: false, status: "rejected", role: "user", updated_at: Date.now() }; saveApprovedUsersMap(approvals);
+      cloudAccountRequestsCache = cloudAccountRequestsCache.map(r => String(r.email || "").toLowerCase() === email ? { ...r, status: "rejected" } : r);
+      await updateCloudAccountRequestStatus(email, "rejected", "user");
+      appendAudit("REJECT_USER", "permissions", `${email} request rejected/cancelled`); saveVault(); refreshRbacUserList(); renderTables(); showToast(`Rejected / cancelled ${email}.`);
+    }
+    async function deleteUserRequest(email, uid) {
+      if (!rbacState.perms.manage_permissions && !rbacState.perms.user_approval_manage) return showToast(LOCK_MSG);
+      const approvals = getApprovedUsersMap(); delete approvals[email]; delete approvals[uid]; saveApprovedUsersMap(approvals);
+      const permsMap = getLocalPermsMap(); delete permsMap[email]; delete permsMap[uid]; saveLocalPermsMap(permsMap);
+      try {
+        const users = JSON.parse(localStorage.getItem("sf_local_users") || "{}");
+        delete users[email];
+        localStorage.setItem("sf_local_users", JSON.stringify(users));
+      } catch {}
+      cloudAccountRequestsCache = cloudAccountRequestsCache.filter(r => String(r.email || "").toLowerCase() !== email);
+      await deleteCloudAccountRequest(email);
+      appendAudit("DELETE_USER_REQ", "permissions", `Deleted request for ${email}`); saveVault(); refreshRbacUserList(); renderTables(); showToast(`Deleted request: ${email}.`);
     }
     function populateRbacSelect(rows) {
       const merged = [...(rows || []), ...getMergedUsersList()];
@@ -1341,7 +1382,7 @@
       const role = $("rbacRole").value;
       const map = getLocalPermsMap(); const entry = { role, permissions, email: em, updated_at: Date.now() };
       map[uid] = entry; if (em) map[em] = entry; saveLocalPermsMap(map);
-      if (em) { const approvals = getApprovedUsersMap(); approvals[em] = { ...(approvals[em] || {}), approved: true, role, updated_at: Date.now() }; saveApprovedUsersMap(approvals); }
+      if (em) { const approvals = getApprovedUsersMap(); approvals[em] = { ...(approvals[em] || {}), approved: true, status: "approved", role, updated_at: Date.now() }; saveApprovedUsersMap(approvals); }
       appendAudit("RBAC_UPDATE", "permissions", `Updated ${em || uid} (${role})`); saveVault(); await resolvePermissions(); renderAll(); showToast("Permissions saved.");
     }
     function appendAudit(action, moduleName, detail) {
