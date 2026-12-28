@@ -155,8 +155,7 @@
     .route-hint { font-size: 11px; font-weight: 700; margin-top: 2px; min-height: 15px; }
     .route-hint.rec { color: var(--sf-emerald-glow); }
     .route-hint.tr { color: #fcd34d; }
-
-    /* Auth Gate + Premium Kite-Flying Logo Scene */
+    /* Auth Gate + Premium Borderless Kite-Flying Logo Scene */
     .auth-gate {
       position: fixed; inset: 0; z-index: 1500; display: flex; align-items: stretch; justify-content: center;
       padding: 0; overflow-y: auto;
@@ -210,49 +209,48 @@
     }
     @keyframes headlineReveal { to { opacity: 1; transform: translateY(0); } }
     @keyframes textShimmer { to { background-position: 200% center; } }
-
     .kite-scene-svg {
       position: relative; z-index: 2; width: 100%; height: 225px; overflow: visible;
     }
     .kite-flight-group {
       transform-box: fill-box; transform-origin: center;
-      animation: kiteSoar 4.4s ease-in-out infinite;
+      animation: kiteSoar 5.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+      filter: drop-shadow(0 14px 20px rgba(0, 122, 82, 0.22));
     }
     @keyframes kiteSoar {
-      0%, 100% { transform: translate(0px, 0px) rotate(-8deg); }
-      35% { transform: translate(10px, -13px) rotate(4deg); }
-      70% { transform: translate(-6px, -6px) rotate(-13deg); }
+      0%, 100% { transform: translate(0px, 0px) rotate(-6deg); }
+      30% { transform: translate(14px, -16px) rotate(5deg); }
+      65% { transform: translate(-8px, -10px) rotate(-11deg); }
     }
     .kite-halo {
       transform-box: fill-box; transform-origin: center;
-      animation: haloPulse 3.2s ease-in-out infinite;
+      animation: haloPulse 3.6s ease-in-out infinite;
     }
     @keyframes haloPulse {
-      0%, 100% { transform: scale(0.94); opacity: 0.55; }
-      50% { transform: scale(1.1); opacity: 0.95; }
+      0%, 100% { transform: scale(0.92); opacity: 0.45; }
+      50% { transform: scale(1.12); opacity: 0.85; }
     }
     .kite-string-path {
       stroke-dasharray: 6 5;
-      animation: stringFlow 1.8s linear infinite;
+      animation: stringFlow 1.9s linear infinite;
     }
     @keyframes stringFlow { to { stroke-dashoffset: -22; } }
     .kite-employee-group {
       transform-box: fill-box; transform-origin: bottom center;
-      animation: employeeBreath 3.1s ease-in-out infinite;
+      animation: employeeBreath 3.4s ease-in-out infinite;
     }
     @keyframes employeeBreath {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
+      50% { transform: translateY(-3px); }
     }
     .kite-reel-arm {
-      transform-box: fill-box; transform-origin: 96px 144px;
-      animation: reelAdjust 3.1s ease-in-out infinite;
+      transform-box: fill-box; transform-origin: 123px 148px;
+      animation: reelAdjust 3.4s ease-in-out infinite;
     }
     @keyframes reelAdjust {
       0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-5deg); }
+      50% { transform: rotate(-4deg); }
     }
-
     .auth-panel {
       position: relative; padding: clamp(22px, 4vw, 44px);
       display: flex; flex-direction: column; justify-content: center; gap: 14px;
@@ -342,6 +340,8 @@
     @keyframes vanDrive { 0% { left: -190px; } 100% { left: calc(100% + 40px); } }
     .wheel-spin { transform-box: fill-box; transform-origin: center; animation: wheelRot 0.45s linear infinite; }
     @keyframes wheelRot { to { transform: rotate(360deg); } }
+    .van-body-logo-wrap { display: inline-flex; align-items: center; gap: 6px; }
+    .van-body-logo-img { width: 22px; height: 22px; object-fit: contain; filter: brightness(0) invert(1); display: block; }
     .division-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 12px; }
     .div-tile { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 700; }
     .div-tile:hover, .div-tile.active { border-color: var(--sf-emerald-bright); background: rgba(0, 184, 124, 0.16); }
@@ -353,7 +353,6 @@
     th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: middle; }
     th { background: var(--bg-surface-2); color: var(--text-secondary); font-size: 11px; font-weight: 800; text-transform: uppercase; position: sticky; top: 0; }
     .empty-cell { text-align: center; padding: 28px 14px; color: var(--text-muted); font-size: 13px; }
-    .status-cell-stack { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; min-width: 118px; }
     .entry-tag { display: inline-block; font-size: 10.5px; color: var(--sf-emerald-glow); font-family: var(--font-mono); font-weight: 700; background: rgba(0, 214, 143, 0.08); border: 1px solid rgba(0, 214, 143, 0.22); padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
     .perm-section-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sf-emerald-glow); margin: 14px 0 6px; }
     .perm-matrix { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin-top: 6px; }
@@ -460,67 +459,47 @@
             <p style="font-size:12.5px;" data-i18n="heroSub">HR &amp; Admin Work Portal</p>
           </div>
         </div>
-
         <div class="kite-stage" aria-label="Steadfast logo flying as a kite with employee holding spool">
           <div class="kite-copy-wrap">
             <h1 class="kite-headline">Anywhere in the<br />country, <span class="accent">on time.</span></h1>
             <p class="kite-subcopy">Four hundred and ninety-five upazilas, a thousand delivery points, seventy-five hundred people on the road — one network.</p>
           </div>
-
           <svg class="kite-scene-svg" viewBox="0 0 560 225" role="img">
             <defs>
-              <clipPath id="kiteLogoClip">
-                <polygon points="442,16 494,54 442,96 390,54" />
-              </clipPath>
               <linearGradient id="kiteStringGrad" x1="0%" y1="100%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="#007a52" />
                 <stop offset="100%" stop-color="#00d68f" />
               </linearGradient>
             </defs>
-
-            <ellipse cx="114" cy="212" rx="74" ry="7" fill="rgba(15, 35, 30, 0.16)" />
-
-            <path class="kite-string-path" d="M 122 146 Q 272 138 430 72" fill="none" stroke="url(#kiteStringGrad)" stroke-width="2.3" stroke-linecap="round" />
-
+            <ellipse cx="114" cy="212" rx="68" ry="6" fill="rgba(15, 35, 30, 0.14)" />
+            <path class="kite-string-path" d="M 134 152 Q 286 136 436 74" fill="none" stroke="url(#kiteStringGrad)" stroke-width="2.2" stroke-linecap="round" />
             <g class="kite-employee-group">
-              <rect x="74" y="120" width="76" height="84" rx="22" fill="#009e6b" stroke="#006644" stroke-width="1.6" />
-              <path d="M92 122 Q112 104 132 122 L126 138 L98 138 Z" fill="#007a52" />
-              <rect x="84" y="156" width="56" height="22" rx="7" fill="#005237" />
-              <text x="112" y="170" text-anchor="middle" fill="#ffffff" font-size="8.2" font-weight="800" letter-spacing="0.6">STEADFAST</text>
-              <rect x="106" y="138" width="12" height="16" rx="3" fill="#006644" />
-              <circle cx="112" cy="92" r="22" fill="#f1c29b" />
-              <path d="M90 90 Q112 60 134 90 Q122 76 112 77 Q102 76 90 90 Z" fill="#0f172a" />
-              <circle cx="105" cy="94" r="2.4" fill="#0f172a" />
-              <circle cx="119" cy="94" r="2.4" fill="#0f172a" />
-              <path d="M107 103 Q112 107 117 103" stroke="#7c2d12" stroke-width="2" fill="none" stroke-linecap="round" />
+              <rect x="82" y="126" width="64" height="78" rx="20" fill="#009e6b" />
+              <rect x="90" y="158" width="48" height="20" rx="6" fill="#005237" />
+              <text x="114" y="171" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="800" letter-spacing="0.5">STEADFAST</text>
+              <circle cx="114" cy="96" r="20" fill="#f1c29b" />
+              <path d="M95 94 Q114 68 133 94 Q122 81 114 82 Q106 81 95 94 Z" fill="#0f172a" />
+              <circle cx="107" cy="98" r="2.2" fill="#0f172a" />
+              <circle cx="121" cy="98" r="2.2" fill="#0f172a" />
+              <path d="M109 106 Q114 110 119 106" stroke="#7c2d12" stroke-width="1.8" fill="none" stroke-linecap="round" />
               <g class="kite-reel-arm">
-                <path d="M138 136 Q160 144 152 154" stroke="#008c5e" stroke-width="13" stroke-linecap="round" fill="none" />
-                <circle cx="151" cy="153" r="6.5" fill="#f1c29b" />
-                <rect x="115" y="140" width="16" height="20" rx="5" fill="#0f241e" stroke="#28f5b2" stroke-width="1.4" />
-                <line x1="123" y1="136" x2="123" y2="164" stroke="#28f5b2" stroke-width="2" />
+                <path d="M138 144 L152 152" stroke="#007a52" stroke-width="9" stroke-linecap="round" fill="none" />
+                <rect x="122" y="141" width="14" height="20" rx="4" fill="#0f241e" />
+                <line x1="129" y1="138" x2="129" y2="164" stroke="#28f5b2" stroke-width="1.8" />
               </g>
             </g>
-
             <g class="kite-flight-group">
-              <circle class="kite-halo" cx="442" cy="56" r="56" fill="rgba(0, 214, 143, 0.2)" />
-              <path d="M 442 96 Q 434 114 446 128 Q 454 140 440 154" fill="none" stroke="#008c5e" stroke-width="2" stroke-dasharray="4 4" />
-              <polygon points="442,14 496,55 442,98 388,55" fill="#ffffff" stroke="#009e6b" stroke-width="2.5" />
-              <g clip-path="url(#kiteLogoClip)">
-                <rect x="388" y="14" width="108" height="84" fill="#ffffff" />
-                <image href="185943_2.png" x="394" y="20" width="96" height="72" preserveAspectRatio="xMidYMid meet" />
-              </g>
-              <line x1="442" y1="14" x2="442" y2="98" stroke="rgba(0,158,107,0.35)" stroke-width="1.2" />
-              <line x1="388" y1="55" x2="496" y2="55" stroke="rgba(0,158,107,0.35)" stroke-width="1.2" />
+              <circle class="kite-halo" cx="448" cy="60" r="54" fill="rgba(0, 214, 143, 0.16)" />
+              <path d="M 444 98 Q 438 118 450 132 Q 458 144 446 156" fill="none" stroke="#008c5e" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.65" />
+              <image href="guri.png" x="394" y="6" width="108" height="108" preserveAspectRatio="xMidYMid meet" />
             </g>
           </svg>
         </div>
-
         <div style="position:relative;z-index:2;font-size:12px;color:#355248;display:flex;justify-content:space-between;font-weight:700;">
           <span data-i18n="heroFooter">8 Divisions • Network Map Telemetry</span>
           <span style="font-family:var(--font-mono);color:#007a52;">v5.9 HRM-SHARED</span>
         </div>
       </div>
-
       <div class="auth-panel">
         <div class="auth-card-box">
           <div class="auth-top">
@@ -558,7 +537,6 @@
       </div>
     </div>
   </section>
-
   <div class="app-shell" id="appShell">
     <aside class="sidebar">
       <div class="brand-card">
@@ -588,7 +566,6 @@
         <button type="button" class="btn sm" onclick="openManualModal()" data-i18n="openManual">📖 User Manual</button>
       </div>
     </aside>
-
     <main class="main-area">
       <div class="print-report-header">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
@@ -612,7 +589,6 @@
           <div><strong>Department:</strong> <span id="printOfficerDept">HR &amp; Admin Department</span></div>
         </div>
       </div>
-
       <header class="topbar">
         <div class="topbar-left">
           <h1 id="pageTitle" data-i18n="pageTitle">HR &amp; Admin Work Portal</h1>
@@ -627,12 +603,11 @@
           <button type="button" class="btn sm danger" onclick="signOutUser()" data-i18n="signOut">Sign Out</button>
         </div>
       </header>
-
       <section class="release-banner" aria-label="HR & Admin Release Status">
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:1;">
           <span class="release-pill"><span class="release-dot"></span> HR &amp; ADMIN RELEASED • v5.9</span>
           <div>
-            <div style="font-size:13.5px;font-weight:800;">Cross-Device Approval Queue + Shared HRM Ledger + Status Column ID Attribution</div>
+            <div style="font-size:13.5px;font-weight:800;">Cross-Device Approval Queue + Shared HRM Ledger + Inputter Column Attribution</div>
             <div style="font-size:11.5px;color:var(--text-secondary);">Page 1: letterhead.jpg • Page 2: Pure White • Separate Driver &amp; Helper Formats • Delete Confirm Modal</div>
           </div>
         </div>
@@ -642,21 +617,18 @@
           <span class="release-chip">✓ Safe Delete Popup</span>
         </div>
       </section>
-
       <section class="officer-strip">
         <div class="officer-item"><div class="o-lbl" data-i18n="lblFullName">Name</div><div class="o-val" id="stripName">Not Signed In</div></div>
         <div class="officer-item"><div class="o-lbl" data-i18n="lblDesignation">Designation</div><div class="o-val" id="stripDesignation">HR &amp; Admin Executive</div></div>
         <div class="officer-item"><div class="o-lbl" data-i18n="lblEmpId">ID</div><div class="o-val" id="stripId">N/A</div></div>
         <div class="officer-item"><div class="o-lbl" data-i18n="lblDept">Department</div><div class="o-val" id="stripDept">HR &amp; Admin Department</div></div>
       </section>
-
       <section class="kpi-grid">
         <div class="kpi-card"><div class="kpi-label" data-i18n="kpiReports">Total Recruitment</div><div class="kpi-value" id="kpiRecruitment">0</div><div class="kpi-meta" id="kpiRoleMix">Driver 0 • Helper 0</div></div>
         <div class="kpi-card"><div class="kpi-label" data-i18n="kpiActive">Pending ID (Head Office)</div><div class="kpi-value" id="kpiPendingId">0</div><div class="kpi-meta"><span data-i18n="kpiAssignedLbl">Assigned</span>: <strong id="kpiAssignedId">0</strong></div></div>
         <div class="kpi-card"><div class="kpi-label" data-i18n="kpiTransfers">Employee Transfers</div><div class="kpi-value" id="kpiTransfers">0</div><div class="kpi-meta" data-i18n="kpiVerified">Hub Movement Ledger</div></div>
         <div class="kpi-card"><div class="kpi-label" data-i18n="kpiExposure">Basic Payroll Sum</div><div class="kpi-value" id="kpiPayroll">৳0</div><div class="kpi-meta" data-i18n="kpiExposureSub">Recruitment + Transfer Basic</div></div>
       </section>
-
       <section class="tab-panel active" id="tab-overview">
         <div class="layout-split">
           <div class="card">
@@ -698,37 +670,46 @@
             <div class="highway-cityline"></div>
             <div class="highway-road-lines"></div>
             <div class="highway-van-track van-2">
-              <svg width="142" height="48" viewBox="0 0 168 54">
-                <rect x="6" y="8" width="106" height="32" rx="4" fill="#00a86b" />
-                <polygon points="10,16 20,16 14,28 24,28 10,38 15,27 6,27" fill="#e6fff6" />
-                <rect x="30" y="15" width="70" height="4" rx="2" fill="#e6fff6" opacity="0.85" />
-                <text x="68" y="31" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800">steadfast</text>
-                <path d="M114 14 L148 14 L160 28 L160 40 L114 40 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
-                <path d="M122 18 L143 18 L151 28 L122 28 Z" fill="#0f172a" />
-                <g class="wheel-spin"><circle cx="38" cy="42" r="8.5" fill="#0f172a" stroke="#ffffff" stroke-width="2" /><circle cx="38" cy="42" r="3" fill="#e2e8f0" /></g>
-                <g class="wheel-spin"><circle cx="136" cy="42" r="8.5" fill="#0f172a" stroke="#ffffff" stroke-width="2" /><circle cx="136" cy="42" r="3" fill="#e2e8f0" /></g>
-              </svg>
+              <div class="van-body-logo-wrap" style="position:relative;">
+                <svg width="142" height="48" viewBox="0 0 168 54">
+                  <rect x="6" y="8" width="106" height="32" rx="4" fill="#00a86b" />
+                  <foreignObject x="10" y="13" width="24" height="24">
+                    <div xmlns="http://www.w3.org/1999/xhtml" style="width:24px;height:24px;display:flex;align-items:center;justify-content:center;">
+                      <img src="vehicle.png" alt="steadfast" class="van-body-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+                      <svg viewBox="0 0 24 24" width="20" height="20" style="display:none;"><polygon points="8,2 20,2 13,13 22,13 6,23 12,13 4,13" fill="#ffffff" /></svg>
+                    </div>
+                  </foreignObject>
+                  <text x="74" y="30" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800">steadfast</text>
+                  <path d="M114 14 L148 14 L160 28 L160 40 L114 40 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                  <path d="M122 18 L143 18 L151 28 L122 28 Z" fill="#0f172a" />
+                  <g class="wheel-spin"><circle cx="38" cy="42" r="8.5" fill="#0f172a" stroke="#ffffff" stroke-width="2" /><circle cx="38" cy="42" r="3" fill="#e2e8f0" /></g>
+                  <g class="wheel-spin"><circle cx="136" cy="42" r="8.5" fill="#0f172a" stroke="#ffffff" stroke-width="2" /><circle cx="136" cy="42" r="3" fill="#e2e8f0" /></g>
+                </svg>
+              </div>
             </div>
             <div class="highway-van-track">
-              <svg width="184" height="58" viewBox="0 0 198 62">
-                <ellipse cx="98" cy="55" rx="82" ry="4" fill="rgba(0,0,0,0.45)" />
-                <rect x="6" y="8" width="126" height="36" rx="4" fill="#00a86b" stroke="#28f5b2" stroke-width="1.2" />
-                <g transform="translate(13,15) scale(0.95)">
-                  <polygon points="8,2 22,2 14,16 26,16 6,30 13,15 3,15" fill="#ffffff" />
-                </g>
-                <rect x="42" y="17" width="82" height="4.5" rx="2.2" fill="#e6fff6" opacity="0.9" />
-                <text x="86" y="36" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" letter-spacing="0.4">steadfast</text>
-                <path d="M134 15 L174 15 L189 31 L189 44 L134 44 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
-                <path d="M144 20 L169 20 L179 31 L144 31 Z" fill="#0f172a" />
-                <rect x="183" y="35" width="5" height="6" rx="1.5" fill="#fef08a" />
-                <g class="wheel-spin"><circle cx="44" cy="47" r="9.5" fill="#0f172a" stroke="#ffffff" stroke-width="2.4" /><circle cx="44" cy="47" r="3.5" fill="#e2e8f0" /></g>
-                <g class="wheel-spin"><circle cx="162" cy="47" r="9.5" fill="#0f172a" stroke="#ffffff" stroke-width="2.4" /><circle cx="162" cy="47" r="3.5" fill="#e2e8f0" /></g>
-              </svg>
+              <div class="van-body-logo-wrap" style="position:relative;">
+                <svg width="184" height="58" viewBox="0 0 198 62">
+                  <ellipse cx="98" cy="55" rx="82" ry="4" fill="rgba(0,0,0,0.45)" />
+                  <rect x="6" y="8" width="126" height="36" rx="4" fill="#00a86b" stroke="#28f5b2" stroke-width="1.2" />
+                  <foreignObject x="11" y="12" width="30" height="30">
+                    <div xmlns="http://www.w3.org/1999/xhtml" style="width:30px;height:30px;display:flex;align-items:center;justify-content:center;">
+                      <img src="vehicle.png" alt="steadfast" class="van-body-logo-img" style="width:26px;height:26px;" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+                      <svg viewBox="0 0 24 24" width="24" height="24" style="display:none;"><polygon points="8,2 20,2 13,13 22,13 6,23 12,13 4,13" fill="#ffffff" /></svg>
+                    </div>
+                  </foreignObject>
+                  <text x="90" y="34" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" letter-spacing="0.4">steadfast</text>
+                  <path d="M134 15 L174 15 L189 31 L189 44 L134 44 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+                  <path d="M144 20 L169 20 L179 31 L144 31 Z" fill="#0f172a" />
+                  <rect x="183" y="35" width="5" height="6" rx="1.5" fill="#fef08a" />
+                  <g class="wheel-spin"><circle cx="44" cy="47" r="9.5" fill="#0f172a" stroke="#ffffff" stroke-width="2.4" /><circle cx="44" cy="47" r="3.5" fill="#e2e8f0" /></g>
+                  <g class="wheel-spin"><circle cx="162" cy="47" r="9.5" fill="#0f172a" stroke="#ffffff" stroke-width="2.4" /><circle cx="162" cy="47" r="3.5" fill="#e2e8f0" /></g>
+                </svg>
+              </div>
             </div>
           </div>
         </div>
       </section>
-
       <section class="tab-panel" id="tab-recruitment">
         <div class="card">
           <div class="card-header">
@@ -772,18 +753,17 @@
             </div>
           </div>
           <div class="table-toolbar">
-            <input id="searchRecruitment" placeholder="Search name, role, phone, NID, ID, entry by..." oninput="renderTables()" style="max-width:340px;" />
+            <input id="searchRecruitment" placeholder="Search name, role, phone, NID, ID, inputter..." oninput="renderTables()" style="max-width:340px;" />
             <span class="badge" id="recCountBadge">0 Records (Savar Warehouse)</span>
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>SL</th><th>Role</th><th>Division</th><th>Joining Date</th><th>Name</th><th>Phone</th><th>NID</th><th>Hub</th><th>ID (HO)</th><th>Basic</th><th>Status</th><th>Action / Letter</th></tr></thead>
+              <thead><tr><th>SL</th><th>Role</th><th>Division</th><th>Joining Date</th><th>Name</th><th>Phone</th><th>NID</th><th>Hub</th><th>ID (HO)</th><th>Basic</th><th>Status</th><th>Inputter</th><th>Action / Letter</th></tr></thead>
               <tbody id="recruitmentBody"></tbody>
             </table>
           </div>
         </div>
       </section>
-
       <section class="tab-panel" id="tab-transfer">
         <div class="card">
           <div class="card-header">
@@ -811,31 +791,29 @@
             <div class="field" style="justify-content:flex-end;"><button type="button" class="btn primary" id="trSubmitBtn" onclick="saveTransfer()">Save Transfer</button></div>
           </div>
           <div class="table-toolbar">
-            <input id="searchTransfer" placeholder="Search name, hub, NID, ID, entry by..." oninput="renderTables()" style="max-width:340px;" />
+            <input id="searchTransfer" placeholder="Search name, hub, NID, ID, inputter..." oninput="renderTables()" style="max-width:340px;" />
             <span class="badge" id="trCountBadge">0 Records</span>
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>SL</th><th>Date</th><th>Name</th><th>Phone</th><th>ID (HO)</th><th>NID</th><th>Designation / License</th><th>Basic</th><th>Joining → Transfer Hub</th><th>Remarks</th><th>Status</th><th>Action / Letter</th></tr></thead>
+              <thead><tr><th>SL</th><th>Date</th><th>Name</th><th>Phone</th><th>ID (HO)</th><th>NID</th><th>Designation / License</th><th>Basic</th><th>Joining → Transfer Hub</th><th>Remarks</th><th>Status</th><th>Inputter</th><th>Action / Letter</th></tr></thead>
               <tbody id="transferBody"></tbody>
             </table>
           </div>
         </div>
       </section>
-
       <section class="tab-panel" id="tab-driver-dues">
         <div class="card">
           <div class="card-header"><h2 data-i18n="duesTitle">Head Office — ID Number Edit Only</h2><span class="badge warn" id="pendingIdBadge">0 Pending ID</span></div>
           <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">Head Office / ID Editor can only update the ID number below; all employee details and letters remain locked from editing.</p>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Source</th><th>Name / Entry User ID</th><th>Role / Designation</th><th>Hub</th><th>Phone</th><th>ID Number (Edit Only)</th><th>Action</th></tr></thead>
+              <thead><tr><th>Source</th><th>Name / Inputter ID</th><th>Role / Designation</th><th>Hub</th><th>Phone</th><th>ID Number (Edit Only)</th><th>Action</th></tr></thead>
               <tbody id="salaryQueueBody"></tbody>
             </table>
           </div>
         </div>
       </section>
-
       <section class="tab-panel" id="tab-outstation">
         <div class="card">
           <div class="card-header">
@@ -861,7 +839,6 @@
           <div class="appt-preview-scroll"><div id="letterPreviewBox"></div></div>
         </div>
       </section>
-
       <section class="tab-panel" id="tab-permissions">
         <div class="card">
           <div class="card-header">
@@ -906,14 +883,12 @@
           </div>
         </div>
       </section>
-
       <section class="tab-panel" id="tab-audit-log">
         <div class="card">
           <div class="card-header"><h2 data-i18n="auditTitle">Activity &amp; Audit Log</h2><span class="badge" id="auditBadge">0 Events</span></div>
           <div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>User / ID</th><th>Action</th><th>Module</th><th>Detail</th><th>Action</th></tr></thead><tbody id="auditBody"></tbody></table></div>
         </div>
       </section>
-
       <section class="tab-panel" id="tab-security-backup">
         <div class="card">
           <div class="card-header"><h2 data-i18n="secTitle">Security, Supabase Cloud &amp; Backup</h2><span class="badge danger" id="securityVaultBadge">LOCKED</span></div>
@@ -931,12 +906,10 @@
           </div>
         </div>
       </section>
-
       <div class="print-signature-block">
         <div class="sig-box"><div><strong>Prepared By:</strong> <span id="sigPreparedName">-</span></div><div style="color:#475569;font-size:8.5pt;margin-top:2px;">Signature &amp; Date</div></div>
         <div class="sig-box"><div><strong>Authorized Signature</strong></div><div style="color:#475569;font-size:8.5pt;margin-top:2px;">Head of HR &amp; Admin • Steadfast Courier Ltd.</div></div>
       </div>
-
       <footer class="site-footer">
         <div class="footer-brand">
           <div class="sf-logo-badge sm"><img src="185943_2.png" alt="Steadfast Courier Ltd. Logo" /></div>
@@ -949,9 +922,7 @@
       </footer>
     </main>
   </div>
-
   <div id="appointmentPrintRoot" aria-hidden="true"></div>
-
   <div class="modal-backdrop" id="deleteConfirmModal" role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle">
     <div class="modal-card confirm-modal-card">
       <div class="badge danger" style="margin-bottom:10px;">CONFIRM DELETE</div>
@@ -963,7 +934,6 @@
       </div>
     </div>
   </div>
-
   <div class="modal-backdrop" id="reportExportModal">
     <div class="modal-card">
       <div class="card-header"><h2 id="exportModalTitle">Download / Print Section Report</h2><button type="button" class="btn sm" onclick="closeReportExportModal()">✕</button></div>
@@ -987,7 +957,6 @@
       </div>
     </div>
   </div>
-
   <div class="modal-backdrop" id="manualModal">
     <div class="modal-card">
       <div class="card-header"><h2 id="manualTitle">ইউজার ম্যানুয়াল</h2><button type="button" class="btn sm" onclick="closeManualModal()">✕</button></div>
@@ -995,9 +964,7 @@
       <div style="display:flex;justify-content:flex-end;margin-top:18px;"><button type="button" class="btn primary" onclick="closeManualModal()" data-i18n="manualGotIt">বুঝেছি, শুরু করুন</button></div>
     </div>
   </div>
-
   <div class="toast" id="toastBox"></div>
-
   <script>
     const ADMIN_UID = "e76432c9-4ff5-4d9b-bada-ccd5d9e88aa0";
     const ADMIN_EMAIL = "shuvohr3309@gmail.com";
@@ -1013,6 +980,8 @@
     const PURGE_DONE_KEY = "sf_non_admin_purged_v57";
     const THEME_STORAGE_KEY = "sf_theme";
     const LOGO_ASSET_PATH = "185943_2.png";
+    const KITE_LOGO_ASSET_PATH = "guri.png";
+    const VEHICLE_LOGO_ASSET_PATH = "vehicle.png";
     const LETTERHEAD_ASSET_PATH = "letterhead.jpg";
     const CUSTOM_LH_STORAGE_KEY = "sf_custom_letterhead_data_v1";
     const LH_PADDING_STORAGE_KEY = "sf_letterhead_padding_v1";
@@ -1161,7 +1130,7 @@
         manualSteps: [
           "১. Cross-PC Requests: যেকোনো PC/ফোন থেকে Request Account করলে Admin Panel-এ রিকোয়েস্ট দেখা যাবে।",
           "২. Approve & Select User: Approve দিলে রিকোয়েস্ট অনুমোদিত হয়ে Select User (Email/UUID List)-এ চলে আসবে; সেখান থেকে পারমিশন সেট করে Save করুন।",
-          "৩. Shared HRM Data: সব ইউজার একই Recruitment, Transfer, ID Edit ও Letter ডেটা দেখবে; Status কলামে এন্ট্রিকারীর ID থাকবে।",
+          "৩. Shared HRM Data: সব ইউজার একই Recruitment, Transfer, ID Edit ও Letter ডেটা দেখবে; Inputter কলামে এন্ট্রিকারীর ID থাকবে।",
           "৪. Head Office ID Edit: হেড অফিস শুধু ID নম্বর আপডেট করতে পারবে।"
         ]
       },
@@ -1190,7 +1159,7 @@
         manualSteps: [
           "১. Cross-PC Requests: যেকোনো PC/ফোন থেকে Request Account করলে Admin Panel-এ রিকোয়েস্ট দেখা যাবে।",
           "২. Approve & Select User: Approve দিলে রিকোয়েস্ট অনুমোদিত হয়ে Select User (Email/UUID List)-এ চলে আসবে; সেখান থেকে পারমিশন সেট করে Save করুন।",
-          "৩. Shared HRM Data: সব ইউজার একই Recruitment, Transfer, ID Edit ও Letter ডেটা দেখবে; Status কলামে এন্ট্রিকারীর ID থাকবে।",
+          "৩. Shared HRM Data: সব ইউজার একই Recruitment, Transfer, ID Edit ও Letter ডেটা দেখবে; Inputter কলামে এন্ট্রিকারীর ID থাকবে।",
           "৪. Head Office ID Edit: হেড অফিস শুধু ID নম্বর আপডেট করতে পারবে।"
         ]
       }
@@ -1202,7 +1171,6 @@
     let manualSignOut = false, pendingExportMode = "print", sessionSyncSeq = 0, _editingTransferExtra = null;
     let cloudAccountRequestsCache = [], cloudUserRolesCache = [];
     let pendingDeleteAction = null;
-
     const isAdminAccount = (email, uid) => String(email || "").trim().toLowerCase() === ADMIN_EMAIL || String(uid || "").trim() === ADMIN_UID;
     const vaultKey = () => SHARED_VAULT_KEY;
     const escHtml = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -1905,7 +1873,6 @@
       if (nextId === null) return;
       item.salary_id = String(nextId).trim(); appendAudit("HO_ID_EDIT", bucket, `${item.name} → ID: ${item.salary_id || "CLEARED"}`); saveVault(); renderAll(); showToast("Head Office ID updated.");
     }
-
     function performDeleteRecord(bucket, id) {
       if (!currentUser) return showToast("Sign in first.");
       if (bucket === "audit_logs" && !rbacState.perms.manage_permissions) return showToast(LOCK_MSG);
@@ -1932,7 +1899,6 @@
       pendingDeleteAction = null;
       $("deleteConfirmModal").classList.remove("open");
     }
-
     function resolveCandidateRecord(bucket, id) {
       if (bucket === "transfer_employees") { const t = (vault.transfer_employees || []).find(x => x.id === id); if (!t) return null; return { bucket, id: t.id, entry_by: t.entry_by || "", role: t.desig || "Driver", division: t.division || "dhaka", joining_date: t.date || "", hub: t.hub || "Mirpur Warehouse", join_hub: t.join_hub || "Savar Fleet Management", name: t.name || "", father: t.father || "", mother: t.mother || "", perm_addr: t.perm_addr || "", pres_addr: t.pres_addr || "", phone: t.phone || "", guardian_phone: t.guardian_phone || t.family || "", nid: t.nid || "", dob: t.dob || "", license: t.license || "N/A", exp: t.exp || "নাই", edu: t.edu || "", marital: t.marital || "", ref: t.ref || "নাই", salary: t.basic || 0, salary_id: t.salary_id || "" }; }
       const r = (vault.recruitment || []).find(x => x.id === id); return r ? { ...r, bucket: "recruitment", role: r.role || "Driver" } : null;
@@ -1999,7 +1965,7 @@
       const sectionKey = $("expSectionSelect").value, divisionFilter = $("expDivisionSelect").value, dateFrom = $("expDateFrom").value, dateTo = $("expDateTo").value;
       const sections = getFilteredSectionRows(sectionKey, divisionFilter, dateFrom, dateTo);
       if (action === "csv") {
-        const rows = [["Section", "Entry_User_ID", "Name", "Role/Desig", "Hub", "ID_HO", "Basic"]];
+        const rows = [["Section", "Inputter_ID", "Name", "Role/Desig", "Hub", "ID_HO", "Basic"]];
         (sections.recruitment || []).forEach(r => rows.push(["Recruitment (Savar Warehouse)", r.entry_by || "", r.name, r.role, r.hub, r.salary_id || "", r.salary || 0]));
         (sections.transfer_employees || []).forEach(t => rows.push(["Transfer (Other Hub)", t.entry_by || "", t.name, t.desig, `${t.join_hub}->${t.hub}`, t.salary_id || "", t.basic || 0]));
         const csv = rows.map(r => r.map(v => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\n");
@@ -2007,7 +1973,7 @@
       }
       if (action === "html") {
         const idn = getOfficerIdentity();
-        const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Steadfast HR Report</title><style>body{font-family:Arial,sans-serif;padding:24px}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #cbd5e1;padding:6px 8px;font-size:12px}</style></head><body><h2>Steadfast Courier Ltd. — HR & Admin Report</h2><p>Prepared by: ${escHtml(idn.name)} (${escHtml(idn.empId)})</p><table><thead><tr><th>Section</th><th>Entry User ID</th><th>Name</th><th>Role/Hub</th><th>ID (HO)</th><th>Basic</th></tr></thead><tbody>${(sections.recruitment||[]).map(r=>`<tr><td>Recruitment</td><td>${escHtml(r.entry_by||"")}</td><td>${escHtml(r.name)}</td><td>${escHtml(r.role)} / ${escHtml(r.hub)}</td><td>${escHtml(r.salary_id||"Pending")}</td><td>${Number(r.salary||0)}</td></tr>`).join("")}${(sections.transfer_employees||[]).map(t=>`<tr><td>Transfer</td><td>${escHtml(t.entry_by||"")}</td><td>${escHtml(t.name)}</td><td>${escHtml(t.desig)} / ${escHtml(t.join_hub)} → ${escHtml(t.hub)}</td><td>${escHtml(t.salary_id||"Pending")}</td><td>${Number(t.basic||0)}</td></tr>`).join("")}</tbody></table></body></html>`;
+        const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Steadfast HR Report</title><style>body{font-family:Arial,sans-serif;padding:24px}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #cbd5e1;padding:6px 8px;font-size:12px}</style></head><body><h2>Steadfast Courier Ltd. — HR & Admin Report</h2><p>Prepared by: ${escHtml(idn.name)} (${escHtml(idn.empId)})</p><table><thead><tr><th>Section</th><th>Inputter ID</th><th>Name</th><th>Role/Hub</th><th>ID (HO)</th><th>Basic</th></tr></thead><tbody>${(sections.recruitment||[]).map(r=>`<tr><td>Recruitment</td><td>${escHtml(r.entry_by||"")}</td><td>${escHtml(r.name)}</td><td>${escHtml(r.role)} / ${escHtml(r.hub)}</td><td>${escHtml(r.salary_id||"Pending")}</td><td>${Number(r.salary||0)}</td></tr>`).join("")}${(sections.transfer_employees||[]).map(t=>`<tr><td>Transfer</td><td>${escHtml(t.entry_by||"")}</td><td>${escHtml(t.name)}</td><td>${escHtml(t.desig)} / ${escHtml(t.join_hub)} → ${escHtml(t.hub)}</td><td>${escHtml(t.salary_id||"Pending")}</td><td>${Number(t.basic||0)}</td></tr>`).join("")}</tbody></table></body></html>`;
         const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8;" })); a.download = `steadfast-hr-${sectionKey}-${new Date().toISOString().slice(0, 10)}.html`; a.click(); closeReportExportModal(); return showToast("HTML report downloaded.");
       }
       closeReportExportModal(); $("printTimestamp").textContent = `Printed: ${new Date().toLocaleString()}`; $("printDateRangeLabel").textContent = (dateFrom || dateTo) ? `Date Filter: ${dateFrom || "Start"} to ${dateTo || "Today"}` : "Date Filter: All Dates"; window.print();
@@ -2040,10 +2006,10 @@
         <td>${escHtml(r.hub || "-")}</td>
         <td>${r.salary_id ? `<span class="badge">${escHtml(r.salary_id)}</span>` : `<span class="badge warn">Pending</span>`}</td>
         <td>৳${Number(r.salary || 0).toLocaleString()}</td>
-        <td><div class="status-cell-stack">${r.salary_id ? `<span class="badge">Assigned</span>` : `<span class="badge warn">Pending ID</span>`}${showAttr ? `<span class="entry-tag">ID: ${escHtml(r.entry_by || "user")}</span>` : ""}</div></td>
+        <td>${r.salary_id ? `<span class="badge">Assigned</span>` : `<span class="badge warn">Pending ID</span>`}</td>
+        <td>${showAttr ? `<span class="entry-tag">${escHtml(r.entry_by || "user")}</span>` : "-"}</td>
         <td style="white-space:nowrap;">${canRecWrite ? `<button class="btn sm" onclick="editRecruitment('${escHtml(r.id)}')">Edit</button>` : ""} <button class="btn sm cyan" onclick="openLetterForRecord('recruitment','${escHtml(r.id)}')">Letter</button> ${canLetterPrint ? `<button class="btn sm primary" onclick="printAppointmentLetter('recruitment','${escHtml(r.id)}')">Print</button> <button class="btn sm" onclick="downloadAppointmentLetter('recruitment','${escHtml(r.id)}')">DL</button>` : ""} ${canRecWrite ? `<button class="btn sm danger" onclick="deleteRecord('recruitment','${escHtml(r.id)}')">✕</button>` : ""}</td>
-      </tr>`).join("") : `<tr><td colspan="12" class="empty-cell">No recruitment entries yet.</td></tr>`;
-
+      </tr>`).join("") : `<tr><td colspan="13" class="empty-cell">No recruitment entries yet.</td></tr>`;
       const qTr = ($("searchTransfer")?.value || "").toLowerCase(); const trRows = (vault.transfer_employees || []).filter(t => !qTr || JSON.stringify(t).toLowerCase().includes(qTr));
       $("trCountBadge").textContent = `${trRows.length} Records`;
       $("transferBody").innerHTML = trRows.length ? trRows.map((t, i) => {
@@ -2059,14 +2025,14 @@
           <td>৳${Number(t.basic || 0).toLocaleString()}</td>
           <td>${escHtml(t.join_hub)} → ${escHtml(t.hub)}</td>
           <td>${escHtml(t.remarks || "-")}</td>
-          <td><div class="status-cell-stack">${t.salary_id ? `<span class="badge">Transferred</span>` : `<span class="badge warn">Pending ID</span>`}${showAttr ? `<span class="entry-tag">ID: ${escHtml(t.entry_by || "user")}</span>` : ""}</div></td>
+          <td>${t.salary_id ? `<span class="badge">Transferred</span>` : `<span class="badge warn">Pending ID</span>`}</td>
+          <td>${showAttr ? `<span class="entry-tag">${escHtml(t.entry_by || "user")}</span>` : "-"}</td>
           <td style="white-space:nowrap;">${canTrWrite ? `<button class="btn sm" onclick="editTransfer('${escHtml(t.id)}')">Edit</button>` : ""}${letterBtns} ${canTrWrite ? `<button class="btn sm danger" onclick="deleteRecord('transfer_employees','${escHtml(t.id)}')">✕</button>` : ""}</td>
         </tr>`;
-      }).join("") : `<tr><td colspan="12" class="empty-cell">No transfer records yet.</td></tr>`;
-
+      }).join("") : `<tr><td colspan="13" class="empty-cell">No transfer records yet.</td></tr>`;
       const queue = [...(vault.recruitment || []).map(r => ({ bucket: "recruitment", source: "Recruitment", entry_by: r.entry_by, name: r.name, role: r.role, hub: r.hub, phone: r.phone, salary_id: r.salary_id, id: r.id })), ...(vault.transfer_employees || []).map(t => ({ bucket: "transfer_employees", source: "Transfer", entry_by: t.entry_by, name: t.name, role: t.desig, hub: `${t.join_hub} → ${t.hub}`, phone: t.phone, salary_id: t.salary_id, id: t.id }))];
       $("pendingIdBadge").textContent = `${queue.filter(q => !q.salary_id).length} Pending ID`;
-      $("salaryQueueBody").innerHTML = queue.length ? queue.map(q => `<tr><td><span class="badge info">${escHtml(q.source)}</span></td><td><strong>${escHtml(q.name)}</strong>${showAttr ? `<span class="entry-tag" style="margin-left:6px;">ID: ${escHtml(q.entry_by || "user")}</span>` : ""}</td><td>${escHtml(q.role)}</td><td>${escHtml(q.hub)}</td><td>${escHtml(q.phone || "-")}</td><td><input id="ho_id_${escHtml(q.bucket)}_${escHtml(q.id)}" value="${escHtml(q.salary_id || "")}" placeholder="Enter ID" ${canHoId ? "" : "disabled"} style="max-width:150px;padding:6px 9px;" /></td><td><button class="btn sm primary" ${canHoId ? "" : "disabled"} onclick="assignSalaryId('${escHtml(q.bucket)}','${escHtml(q.id)}')">Save ID</button></td></tr>`).join("") : `<tr><td colspan="7" class="empty-cell">Queue is empty.</td></tr>`;
+      $("salaryQueueBody").innerHTML = queue.length ? queue.map(q => `<tr><td><span class="badge info">${escHtml(q.source)}</span></td><td><strong>${escHtml(q.name)}</strong>${showAttr ? `<span class="entry-tag" style="margin-left:6px;">Inputter: ${escHtml(q.entry_by || "user")}</span>` : ""}</td><td>${escHtml(q.role)}</td><td>${escHtml(q.hub)}</td><td>${escHtml(q.phone || "-")}</td><td><input id="ho_id_${escHtml(q.bucket)}_${escHtml(q.id)}" value="${escHtml(q.salary_id || "")}" placeholder="Enter ID" ${canHoId ? "" : "disabled"} style="max-width:150px;padding:6px 9px;" /></td><td><button class="btn sm primary" ${canHoId ? "" : "disabled"} onclick="assignSalaryId('${escHtml(q.bucket)}','${escHtml(q.id)}')">Save ID</button></td></tr>`).join("") : `<tr><td colspan="7" class="empty-cell">Queue is empty.</td></tr>`;
       $("auditBadge").textContent = `${vault.audit_logs.length} Events`;
       $("auditBody").innerHTML = vault.audit_logs.length ? vault.audit_logs.map(a => `<tr><td style="font-family:var(--font-mono);font-size:11.5px;">${new Date(a.time).toLocaleString()}</td><td>${escHtml(a.user)}</td><td><span class="badge info">${escHtml(a.action)}</span></td><td>${escHtml(a.module)}</td><td>${escHtml(a.detail)}</td><td>${rbacState.perms.manage_permissions ? `<button class="btn sm danger" onclick="deleteRecord('audit_logs','${escHtml(a.id || "")}')">✕</button>` : "-"}</td></tr>`).join("") : `<tr><td colspan="6" class="empty-cell">No audit events yet.</td></tr>`;
     }
@@ -2096,8 +2062,7 @@
     function exportJsonBackup() { if (!rbacState.perms.security_backup) return showToast(LOCK_MSG); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ user: currentUser?.email, exported_at: new Date().toISOString(), vault }, null, 2)], { type: "application/json" })); a.download = `steadfast-hr-vault-${new Date().toISOString().slice(0, 10)}.json`; a.click(); }
     function importJsonBackup(event) { if (!rbacState.perms.security_backup) return showToast(LOCK_MSG); const file = event.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { try { const parsed = JSON.parse(reader.result); vault = Object.assign({ recruitment: [], transfer_employees: [], audit_logs: [] }, parsed.vault || parsed); saveVault(); renderAll(); showToast("JSON backup imported."); } catch { showToast("Invalid JSON."); } }; reader.readAsText(file); }
     function clearCurrentUserData() { if (!rbacState.perms.security_backup) return showToast(LOCK_MSG); vault = { recruitment: [], transfer_employees: [], audit_logs: [] }; saveVault(); renderAll(); showToast("Shared vault wiped."); }
-    function exportAllCSV() { const rows = [["Module", "Entry_User_ID", "Division", "Name", "Role/Hub", "ID_HO", "Basic"]]; (vault.recruitment || []).forEach(r => rows.push(["Recruitment", r.entry_by || "", r.division, r.name, `${r.role} (${r.hub})`, r.salary_id || "", r.salary || 0])); (vault.transfer_employees || []).forEach(t => rows.push(["Transfer", t.entry_by || "", t.division, t.name, `${t.join_hub}->${t.hub}`, t.salary_id || "", t.basic || 0])); const csv = rows.map(r => r.map(v => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = `steadfast-hr-report-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); }
-
+    function exportAllCSV() { const rows = [["Module", "Inputter_ID", "Division", "Name", "Role/Hub", "ID_HO", "Basic"]]; (vault.recruitment || []).forEach(r => rows.push(["Recruitment", r.entry_by || "", r.division, r.name, `${r.role} (${r.hub})`, r.salary_id || "", r.salary || 0])); (vault.transfer_employees || []).forEach(t => rows.push(["Transfer", t.entry_by || "", t.division, t.name, `${t.join_hub}->${t.hub}`, t.salary_id || "", t.basic || 0])); const csv = rows.map(r => r.map(v => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = `steadfast-hr-report-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); }
     $("confirmDeleteNoBtn").addEventListener("click", closeDeleteConfirmModal);
     $("confirmDeleteYesBtn").addEventListener("click", () => {
       const fn = pendingDeleteAction;
@@ -2105,7 +2070,6 @@
       if (typeof fn === "function") fn();
     });
     $("deleteConfirmModal").addEventListener("click", e => { if (e.target === $("deleteConfirmModal")) closeDeleteConfirmModal(); });
-
     document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
     runOneTimeNonAdminPurge();
     initTheme(); buildPermissionCheckboxes(); populateDivisionSelects(); applyLetterheadUiState(); setLanguage(currentLang); loadVault(); updateOfficerIdentityDisplay(); updateRouteHint(); renderAll(); initSupabase();
