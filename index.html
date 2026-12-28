@@ -810,7 +810,7 @@
     const ADMIN_UID = "e76432c9-4ff5-4d9b-bada-ccd5d9e88aa0";
     const ADMIN_EMAIL = "shuvohr3309@gmail.com";
     const DEFAULT_SB_URL = "https://gdnpkvrfmkwdiiphkqmg.supabase.co";
-    const DEFAULT_SB_KEY = "sb_publishable_6Cuia2r1KdEVqLcEyse3Mw_vz3mW0wA";
+    const DEFAULT_SB_KEY = "EyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdkbnBrdnJmbWt3ZGlpcGhrcW1nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODU1NjksImV4cCI6MjExMzg2MTU2OX0.whOzE3vFHrM6E056codSZqWWtImpRPwsZqhpWacs5tM";
     const ACCOUNT_REQUESTS_TABLE = "account_requests";
     const PERSISTED_SESSION_KEY = "sf_persisted_session_v1";
     const LOCAL_PERMS_KEY = "sf_local_user_perms_v1";
@@ -1106,7 +1106,11 @@
     function savePersistedSession(session) { try { if (!session?.user) return; localStorage.setItem(PERSISTED_SESSION_KEY, JSON.stringify({ access_token: session.access_token || "", refresh_token: session.refresh_token || "", user: session.user, saved_at: Date.now() })); } catch {} }
     function loadPersistedSession() { try { const p = JSON.parse(localStorage.getItem(PERSISTED_SESSION_KEY) || "null"); return p?.user ? p : null; } catch { return null; } }
     function clearPersistedSession() { try { localStorage.removeItem(PERSISTED_SESSION_KEY); } catch {} }
-    function normalizeSbUrl(u) { const c = String(u || DEFAULT_SB_URL).trim().replace(/\/+$/, ""); return c.startsWith("https://") && c.includes(".supabase.co") ? c : DEFAULT_SB_URL; }
+    function normalizeSbUrl(u) {
+      let c = String(u || DEFAULT_SB_URL).trim().replace(/\/+$/, "");
+      c = c.replace(/\/rest\/v1$/i, "");
+      return c.startsWith("https://") && c.includes(".supabase.co") ? c : DEFAULT_SB_URL;
+    }
     function getActiveJwtToken() {
       const tok = currentSession?.access_token || "";
       if (tok && tok.split(".").length === 3) return tok;
@@ -1207,6 +1211,12 @@
         localStorage.setItem("sf_sb_url", url); localStorage.setItem("sf_sb_key", key); $("cfgUrl").value = url; $("cfgKey").value = key;
         if (!window.supabase) { $("authStatusMsg").textContent = "Local vault mode ready."; return; }
         sbClient = window.supabase.createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "implicit" } });
+        sbClient.auth.getSession().then(({ data }) => {
+          if (data?.session?.user && isUserApproved(data.session.user.email, data.session.user.id)) {
+            manualSignOut = false;
+            onSessionChanged(data.session);
+          }
+        }).catch(() => {});
         const cached = !manualSignOut ? loadPersistedSession() : null;
         if (cached?.user && isUserApproved(cached.user.email, cached.user.id)) onSessionChanged(cached, { fromCache: true });
       } catch (err) { $("authStatusMsg").textContent = err.message; }
@@ -1221,7 +1231,12 @@
         const isFirstAdmin = email === ADMIN_EMAIL || Object.keys(approvals).length === 0;
         if (isFirstAdmin) {
           approvals[email] = { approved: true, status: "approved", role: "admin", updated_at: Date.now() }; saveApprovedUsersMap(approvals); localStorage.setItem("sf_profile_meta", JSON.stringify(profile));
-          manualSignOut = false; await onSessionChanged({ access_token: "", user: { id: uid, email, user_metadata: profile } }); $("authStatusMsg").textContent = ""; return showToast("Admin account activated.");
+          let sbSession = null;
+          if (sbClient) {
+            const signUpRes = await sbClient.auth.signUp({ email, password, options: { data: profile } }).catch(() => null);
+            sbSession = signUpRes?.data?.session || null;
+          }
+          manualSignOut = false; await onSessionChanged(sbSession || { access_token: "", user: { id: sbSession?.user?.id || uid, email, user_metadata: profile } }); $("authStatusMsg").textContent = ""; return showToast("Admin account activated.");
         }
         approvals[email] = { approved: false, status: "pending", role: "user", requested_at: Date.now() }; saveApprovedUsersMap(approvals);
         const cloudReq = { email, full_name: profile.full_name, short_id: profile.employee_id, designation: profile.designation, division: profile.division, role: "user", status: "pending", created_at: new Date().toISOString() };
@@ -1231,11 +1246,18 @@
         return showToast("Pending Admin Approval.");
       }
       const found = users[email];
-      if (!found || found.password !== password) { $("authStatusMsg").textContent = "Invalid email or password."; return showToast("Invalid credentials."); }
       if (approvals[email]?.status === "rejected") { $("authStatusMsg").textContent = "Your account request was rejected/cancelled by Admin."; return showToast("Request rejected by Admin."); }
-      if (!isUserApproved(email, uid)) { $("authStatusMsg").textContent = "Pending Admin Approval: Admin must accept your request and set permissions first."; return showToast("Not approved by Admin yet."); }
-      localStorage.setItem("sf_profile_meta", JSON.stringify(found.profile || {})); manualSignOut = false;
-      await onSessionChanged({ access_token: "", user: { id: uid, email, user_metadata: found.profile || {} } }); $("authStatusMsg").textContent = ""; showToast("Signed in successfully.");
+      let sbSession = null;
+      if (sbClient) {
+        const res = await sbClient.auth.signInWithPassword({ email, password }).catch(() => null);
+        if (res?.data?.session) sbSession = res.data.session;
+      }
+      if (!sbSession && (!found || found.password !== password)) { $("authStatusMsg").textContent = "Invalid email or password."; return showToast("Invalid credentials."); }
+      const effectiveUid = sbSession?.user?.id || uid;
+      if (!isUserApproved(email, effectiveUid)) { $("authStatusMsg").textContent = "Pending Admin Approval: Admin must accept your request and set permissions first."; return showToast("Not approved by Admin yet."); }
+      const activeProfile = sbSession?.user?.user_metadata || found?.profile || profile;
+      localStorage.setItem("sf_profile_meta", JSON.stringify(activeProfile)); manualSignOut = false;
+      await onSessionChanged(sbSession || { access_token: "", user: { id: effectiveUid, email, user_metadata: activeProfile } }); $("authStatusMsg").textContent = ""; showToast(sbSession ? "Signed in (Cloud Auth)." : "Signed in (Local).");
     }
     async function onSessionChanged(sessionOrUser, opts = {}) {
       const mySeq = ++sessionSyncSeq;
@@ -1263,7 +1285,7 @@
       $("printOfficerName").textContent = idn.name; $("printOfficerDesig").textContent = idn.desig; $("printOfficerId").textContent = idn.empId; $("printOfficerDept").textContent = idn.dept;
       if ($("sigPreparedName")) $("sigPreparedName").textContent = idn.name;
     }
-    async function signOutUser() { manualSignOut = true; clearPersistedSession(); currentSession = null; currentUser = null; rbacState = { role: "user", perms: { ...DEFAULT_USER_PERMS } }; updateOfficerIdentityDisplay(); $("authGate").classList.remove("hidden"); showToast("Signed out."); }
+    async function signOutUser() { manualSignOut = true; clearPersistedSession(); if (sbClient) { try { await sbClient.auth.signOut(); } catch {} } currentSession = null; currentUser = null; rbacState = { role: "user", perms: { ...DEFAULT_USER_PERMS } }; updateOfficerIdentityDisplay(); $("authGate").classList.remove("hidden"); showToast("Signed out."); }
     function applyNavLockIndicators() {
       document.querySelectorAll(".nav-btn[data-perm]").forEach(btn => {
         const ok = Boolean(currentUser && rbacState.perms[btn.dataset.perm]);
