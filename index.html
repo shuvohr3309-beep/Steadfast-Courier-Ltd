@@ -370,7 +370,7 @@
         </div>
         <div style="font-size:11.5px;color:var(--text-secondary);display:flex;justify-content:space-between;">
           <span data-i18n="heroFooter">8 Divisions • Network Map Telemetry</span>
-          <span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">v5.7 HR-RELEASE</span>
+          <span style="font-family:var(--font-mono);color:var(--sf-emerald-glow);">v5.8 HRM-SHARED</span>
         </div>
       </div>
       <div class="auth-panel">
@@ -463,7 +463,7 @@
       <header class="topbar">
         <div class="topbar-left">
           <h1 id="pageTitle" data-i18n="pageTitle">HR &amp; Admin Work Portal</h1>
-          <p id="liveTelemetryLine">Dhaka Hub • 8 Divisions Online • Encrypted Per-User Vault</p>
+          <p id="liveTelemetryLine">Dhaka Hub • 8 Divisions Online • Shared HRM Workspace</p>
         </div>
         <div class="topbar-actions">
           <div class="lang-pill"><button type="button" data-lang-btn="en" class="active" onclick="setLanguage('en')">EN</button><button type="button" data-lang-btn="bn" onclick="setLanguage('bn')">BN</button></div>
@@ -476,16 +476,16 @@
       </header>
       <section class="release-banner" aria-label="HR & Admin Release Status">
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:1;">
-          <span class="release-pill"><span class="release-dot"></span> HR &amp; ADMIN RELEASED • v5.7</span>
+          <span class="release-pill"><span class="release-dot"></span> HR &amp; ADMIN RELEASED • v5.8</span>
           <div>
-            <div style="font-size:13.5px;font-weight:800;">Zero-Access Approval Gate + Clean HR RBAC + Force Sign-Out Non-Admin Sessions</div>
-            <div style="font-size:11.5px;color:var(--text-secondary);">Page 1: letterhead.jpg • Page 2: Pure White • Zero Default Rows • Attribution Badges</div>
+            <div style="font-size:13.5px;font-weight:800;">Cross-Device Approval Queue + Shared HRM Ledger + Entry ID Attribution</div>
+            <div style="font-size:11.5px;color:var(--text-secondary);">Page 1: letterhead.jpg • Page 2: Pure White • All Users Collaborate • Entry By ID Shown</div>
           </div>
         </div>
         <div class="release-chips">
-          <span class="release-chip">✓ Clean HR Perms</span>
+          <span class="release-chip">✓ Shared HRM Data</span>
           <span class="release-chip">✓ HO ID-Only Edit</span>
-          <span class="release-chip">✓ Admin-Only Session Reset</span>
+          <span class="release-chip">✓ Cross-PC Queue</span>
         </div>
       </section>
       <section class="officer-strip">
@@ -572,7 +572,7 @@
             <h2 id="recFormHeading" data-i18n="recFormTitle">Recruitment — Driver &amp; Helper Onboarding</h2>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <button type="button" class="btn sm" id="recCancelEditBtn" style="display:none;" onclick="cancelRecruitmentEdit()">Cancel Edit</button>
-              <span class="badge info" data-i18n="perUserBadge">Scoped to Your Account</span>
+              <span class="badge info" data-i18n="perUserBadge">Shared HRM Team Ledger</span>
             </div>
           </div>
           <div class="form-grid" data-perm="recruitment_write">
@@ -626,7 +626,7 @@
             <h2 id="trFormHeading" data-i18n="transferTitle">Transfer Employee Ledger</h2>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <button type="button" class="btn sm" id="trCancelEditBtn" style="display:none;" onclick="cancelTransferEdit()">Cancel Edit</button>
-              <span class="badge info" data-i18n="perUserBadge">Scoped to Your Account</span>
+              <span class="badge info" data-i18n="perUserBadge">Shared HRM Team Ledger</span>
             </div>
           </div>
           <div class="form-grid" data-perm="transfer_write">
@@ -700,6 +700,7 @@
           <div class="card-header">
             <h2 data-i18n="pendingApprovalTitle">Account Requests &amp; Approval Queue (Approve &amp; Set Permissions First)</h2>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="btn sm cyan" onclick="refreshRbacUserList()">Sync Requests</button>
               <button type="button" class="btn sm danger" onclick="purgeAllNonAdminUsersAndLogout()">Reset Non-Admin Users &amp; Force Sign-Out</button>
               <span class="badge warn" id="pendingUsersBadge">0 Pending</span>
             </div>
@@ -754,10 +755,10 @@
           <div style="display:flex;flex-wrap:wrap;gap:10px;">
             <button type="button" class="btn primary" onclick="saveSupabaseConfig()">Save Config</button>
             <button type="button" class="btn" onclick="resetSupabaseDefaults()">Reset Supabase Defaults</button>
-            <button type="button" class="btn cyan" onclick="syncCloudNow()">Sync to Cloud</button>
+            <button type="button" class="btn cyan" onclick="syncCloudNow()">Sync Shared Cloud</button>
             <button type="button" class="btn" onclick="exportJsonBackup()">Export JSON Backup</button>
             <label class="btn" style="cursor:pointer;">Import JSON<input type="file" accept=".json" style="display:none;" onchange="importJsonBackup(event)" /></label>
-            <button type="button" class="btn danger" onclick="clearCurrentUserData()">Wipe My Data</button>
+            <button type="button" class="btn danger" onclick="clearCurrentUserData()">Wipe Shared Data</button>
           </div>
         </div>
       </section>
@@ -768,7 +769,7 @@
       <footer class="site-footer">
         <div class="footer-brand">
           <div class="sf-logo-badge sm"><img src="185943_2.png" alt="Steadfast Courier Ltd. Logo" /></div>
-          <div><p>© 2026 Steadfast Courier Ltd.</p><div class="footer-sub" data-i18n="footerSub">HR &amp; Admin Department • 8-Division Telemetry • Per-User Encrypted Vault</div></div>
+          <div><p>© 2026 Steadfast Courier Ltd.</p><div class="footer-sub" data-i18n="footerSub">HR &amp; Admin Department • 8-Division Telemetry • Shared HRM Workspace</div></div>
         </div>
         <div class="footer-links">
           <button type="button" class="footer-pill" onclick="switchTab('overview')" data-i18n="navOverview">Network Map</button>
@@ -819,6 +820,8 @@
     const DEFAULT_SB_URL = "https://gdnpkvrfmkwdiiphkqmg.supabase.co";
     const DEFAULT_SB_KEY = "EyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdkbnBrdnJmbWt3ZGlpcGhrcW1nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODU1NjksImV4cCI6MjExMzg2MTU2OX0.whOzE3vFHrM6E056codSZqWWtImpRPwsZqhpWacs5tM";
     const ACCOUNT_REQUESTS_TABLE = "account_requests";
+    const SHARED_VAULT_TABLE = "hr_shared_vault";
+    const SHARED_VAULT_KEY = "sf_hr_shared_vault_v1";
     const PERSISTED_SESSION_KEY = "sf_persisted_session_v1";
     const LOCAL_PERMS_KEY = "sf_local_user_perms_v1";
     const APPROVED_USERS_KEY = "sf_approved_users_v1";
@@ -948,15 +951,15 @@
         divSummaryTitle: "Division Telemetry Ledger", thDivision: "Division", thReports: "Recruits", thPolice: "Transfers",
         thCost: "Pending ID", recFormTitle: "Recruitment — Driver & Helper Entry", transferTitle: "Transfer Employee Ledger",
         duesTitle: "Head Office — ID Number Edit Only", letterTitle: "Bangla Appointment Letter & Rules (Page 1: letterhead.jpg • Page 2: Plain White)",
-        perUserBadge: "Scoped to Your Account", pendingApprovalTitle: "Account Requests & Approval Queue (Approve & Set Permissions First)",
+        perUserBadge: "Shared HRM Team Ledger", pendingApprovalTitle: "Account Requests & Approval Queue (Approve & Set Permissions First)",
         permMatrixTitle: "User Permission Matrix (Admin RBAC)", auditTitle: "Activity & Audit Log", secTitle: "Security, Supabase Cloud & Backup",
-        footerSub: "HR & Admin Department • 8-Division Telemetry • Per-User Encrypted Vault",
+        footerSub: "HR & Admin Department • 8-Division Telemetry • Shared HRM Workspace",
         manualTitle: "স্টেডফাস্ট HR পোর্টাল — বাংলা ইউজার ম্যানুয়াল", manualGotIt: "বুঝেছি, শুরু করুন",
         manualSteps: [
-          "১. অনুমোদনের পর লগইন: Account Requests থেকে Approve করলে ইউজার শুধু অ্যাকাউন্টে ঢুকতে পারবে; Admin Permission সেট না করলে কোনো কাজ করতে পারবে না।",
-          "২. Select User (Email/UUID List): Approve হওয়া Gmail এখানে চলে আসবে; সিলেক্ট করে যে পারমিশন দেবেন সে অনুযায়ী কাজ হবে।",
-          "৩. CORE & LEGACY PERMISSIONS: Audit Log, Manage Permission, Security Backup রেখে HR প্যানেলের কাজের অপশন সেট করা হয়েছে।",
-          "৪. সেশন রিসেট: Reset Non-Admin Users & Force Sign-Out চাপলে অ্যাডমিন ছাড়া সব ইউজার মুছে যাবে এবং আগের সাইন-ইন সেশন বাতিল হবে।"
+          "১. Cross-PC Requests: যেকোনো PC/ফোন থেকে Request Account করলে Admin Panel-এ রিকোয়েস্ট দেখা যাবে।",
+          "২. Approve & Select User: Approve দিলে রিকোয়েস্ট অনুমোদিত হয়ে Select User (Email/UUID List)-এ চলে আসবে; সেখান থেকে পারমিশন সেট করে Save করুন।",
+          "৩. Shared HRM Data: সব ইউজার একই Recruitment, Transfer, ID Edit ও Letter ডেটা দেখবে; প্রতিটি রো-তে এন্ট্রিকারীর ID/নাম থাকবে।",
+          "৪. Head Office ID Edit: হেড অফিস শুধু ID নম্বর আপডেট করতে পারবে।"
         ]
       },
       bn: {
@@ -981,15 +984,15 @@
         divSummaryTitle: "বিভাগভিত্তিক সারসংক্ষেপ", thDivision: "বিভাগ", thReports: "নিয়োগ", thPolice: "ট্রান্সফার",
         thCost: "পেন্ডিং ID", recFormTitle: "নিয়োগ — ড্রাইভার ও হেল্পার এন্ট্রি", transferTitle: "ট্রান্সফার এমপ্লয়ি লেজার",
         duesTitle: "হেড অফিস — শুধু ID নম্বর এডিট", letterTitle: "বাংলা অ্যাপয়েন্টমেন্ট লেটার (১ম পেজ: letterhead.jpg • ২য় পেজ: সাদা)",
-        perUserBadge: "আপনার অ্যাকাউন্টে সুরক্ষিত", pendingApprovalTitle: "অ্যাকাউন্ট রিকোয়েস্ট ও অনুমোদন কিউ",
+        perUserBadge: "শেয়ার্ড HRM টিম লেজার", pendingApprovalTitle: "অ্যাকাউন্ট রিকোয়েস্ট ও অনুমোদন কিউ",
         permMatrixTitle: "ইউজার পারমিশন ম্যাট্রিক্স (Admin RBAC)", auditTitle: "অ্যাক্টিভিটি ও অডিট লগ", secTitle: "সিকিউরিটি, সুপাবেজ ক্লাউড ও ব্যাকআপ",
-        footerSub: "এইচআর ও অ্যাডমিন ডিপার্টমেন্ট • ৮ বিভাগ টেলিমেট্রি • ইউজারভিত্তিক নিরাপদ ভল্ট",
+        footerSub: "এইচআর ও অ্যাডমিন ডিপার্টমেন্ট • ৮ বিভাগ টেলিমেট্রি • শেয়ার্ড HRM ওয়ার্কস্পেস",
         manualTitle: "স্টেডফাস্ট HR পোর্টাল — বাংলা ইউজার ম্যানুয়াল", manualGotIt: "বুঝেছি, শুরু করুন",
         manualSteps: [
-          "১. অনুমোদনের পর লগইন: Account Requests থেকে Approve করলে ইউজার শুধু অ্যাকাউন্টে ঢুকতে পারবে; Admin Permission সেট না করলে কোনো কাজ করতে পারবে না।",
-          "২. Select User (Email/UUID List): Approve হওয়া Gmail এখানে চলে আসবে; সিলেক্ট করে যে পারমিশন দেবেন সে অনুযায়ী কাজ হবে।",
-          "৩. CORE & LEGACY PERMISSIONS: Audit Log, Manage Permission, Security Backup রেখে HR প্যানেলের কাজের অপশন সেট করা হয়েছে।",
-          "৪. সেশন রিসেট: Reset Non-Admin Users & Force Sign-Out চাপলে অ্যাডমিন ছাড়া সব ইউজার মুছে যাবে এবং আগের সাইন-ইন সেশন বাতিল হবে।"
+          "১. Cross-PC Requests: যেকোনো PC/ফোন থেকে Request Account করলে Admin Panel-এ রিকোয়েস্ট দেখা যাবে।",
+          "২. Approve & Select User: Approve দিলে রিকোয়েস্ট অনুমোদিত হয়ে Select User (Email/UUID List)-এ চলে আসবে; সেখান থেকে পারমিশন সেট করে Save করুন।",
+          "৩. Shared HRM Data: সব ইউজার একই Recruitment, Transfer, ID Edit ও Letter ডেটা দেখবে; প্রতিটি রো-তে এন্ট্রিকারীর ID/নাম থাকবে।",
+          "৪. Head Office ID Edit: হেড অফিস শুধু ID নম্বর আপডেট করতে পারবে।"
         ]
       }
     };
@@ -998,9 +1001,9 @@
     let rbacState = { role: "local", perms: { ...ZERO_WORK_PERMS } };
     let vault = { recruitment: [], transfer_employees: [], audit_logs: [] };
     let manualSignOut = false, pendingExportMode = "print", sessionSyncSeq = 0, _editingTransferExtra = null;
-    let cloudAccountRequestsCache = [];
+    let cloudAccountRequestsCache = [], cloudUserRolesCache = [];
     const isAdminAccount = (email, uid) => String(email || "").trim().toLowerCase() === ADMIN_EMAIL || String(uid || "").trim() === ADMIN_UID;
-    const vaultKey = () => `sf_hr_enterprise_vault_v1_${currentUser?.id || "guest_session"}`;
+    const vaultKey = () => SHARED_VAULT_KEY;
     const escHtml = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
     const toBanglaDigits = val => String(val ?? "").replace(/\d/g, d => BN_DIGITS[Number(d)]);
@@ -1046,7 +1049,13 @@
         vault = Object.assign({ recruitment: [], transfer_employees: [], audit_logs: [] }, JSON.parse(raw || "{}"));
       } catch { vault = { recruitment: [], transfer_employees: [], audit_logs: [] }; }
     }
-    const saveVault = () => localStorage.setItem(vaultKey(), JSON.stringify(vault));
+    function saveVault(skipCloudPush = false) {
+      localStorage.setItem(vaultKey(), JSON.stringify(vault));
+      if (!skipCloudPush && currentUser) {
+        clearTimeout(window._sharedVaultPushTimer);
+        window._sharedVaultPushTimer = setTimeout(() => { pushSharedVaultToCloud().catch(() => {}); }, 450);
+      }
+    }
     const showToast = msg => { const el = $("toastBox"); el.textContent = msg; el.classList.add("show"); clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove("show"), 4200); };
     const divLabel = idOrName => { const d = DIVISIONS.find(x => x.id === idOrName || x.en === idOrName || x.bn === idOrName); return d ? (currentLang === "bn" ? d.bn : d.en) : (idOrName || "-"); };
     function computeLocalUid(email) { const em = String(email || "").trim().toLowerCase(); if (!em) return ""; if (em === ADMIN_EMAIL) return ADMIN_UID; return "local_" + btoa(unescape(encodeURIComponent(em))).replace(/[^a-zA-Z0-9]/g, "").slice(0, 16); }
@@ -1061,9 +1070,16 @@
       const id = String(uid || "").trim();
       const map = getApprovedUsersMap();
       const entry = map[em] || map[id];
-      if (!entry?.approved) return false;
-      if (entry.epoch && Number(entry.epoch) < getSessionEpoch()) return false;
-      return true;
+      if (entry?.status === "rejected") return false;
+      if (entry?.approved) {
+        if (entry.epoch && Number(entry.epoch) < getSessionEpoch()) return false;
+        return true;
+      }
+      const cloudReq = cloudAccountRequestsCache.find(r => String(r.email || "").trim().toLowerCase() === em);
+      if (cloudReq && String(cloudReq.status || "").toLowerCase() === "approved") return true;
+      const cloudRole = cloudUserRolesCache.find(r => String(r.email || "").trim().toLowerCase() === em || String(r.user_id || "").trim() === id);
+      if (cloudRole) return true;
+      return false;
     }
     function normalizePermObject(rawPerms) {
       const out = {};
@@ -1073,7 +1089,12 @@
     function findLocalSavedPerm(uid, email) {
       const map = getLocalPermsMap(); const normUid = String(uid || "").trim(); const normEmail = String(email || "").trim().toLowerCase();
       if (normUid && map[normUid]) return map[normUid]; if (normEmail && map[normEmail]) return map[normEmail];
-      const derivedUid = computeLocalUid(normEmail); return (derivedUid && map[derivedUid]) ? map[derivedUid] : null;
+      const derivedUid = computeLocalUid(normEmail); if (derivedUid && map[derivedUid]) return map[derivedUid];
+      const cloudRole = cloudUserRolesCache.find(r => (normEmail && String(r.email || "").trim().toLowerCase() === normEmail) || (normUid && String(r.user_id || "").trim() === normUid));
+      if (cloudRole) return { role: cloudRole.role || "user", permissions: normalizePermObject(cloudRole.permissions), email: cloudRole.email || normEmail };
+      const cloudReq = cloudAccountRequestsCache.find(r => normEmail && String(r.email || "").trim().toLowerCase() === normEmail);
+      if (cloudReq?.permissions) return { role: cloudReq.role || "user", permissions: normalizePermObject(cloudReq.permissions), email: normEmail };
+      return null;
     }
     function runOneTimeNonAdminPurge() {
       try {
@@ -1082,22 +1103,17 @@
         const filteredUsers = {};
         if (users[ADMIN_EMAIL]) filteredUsers[ADMIN_EMAIL] = users[ADMIN_EMAIL];
         localStorage.setItem("sf_local_users", JSON.stringify(filteredUsers));
-
         const approvals = getApprovedUsersMap();
         const filteredApprovals = {};
         if (approvals[ADMIN_EMAIL]) filteredApprovals[ADMIN_EMAIL] = approvals[ADMIN_EMAIL];
         saveApprovedUsersMap(filteredApprovals);
-
         const perms = getLocalPermsMap();
         const filteredPerms = {};
         if (perms[ADMIN_EMAIL]) filteredPerms[ADMIN_EMAIL] = perms[ADMIN_EMAIL];
         if (perms[ADMIN_UID]) filteredPerms[ADMIN_UID] = perms[ADMIN_UID];
         saveLocalPermsMap(filteredPerms);
-
         const cachedSess = loadPersistedSession();
-        if (cachedSess?.user && !isAdminAccount(cachedSess.user.email, cachedSess.user.id)) {
-          clearPersistedSession();
-        }
+        if (cachedSess?.user && !isAdminAccount(cachedSess.user.email, cachedSess.user.id)) clearPersistedSession();
         localStorage.setItem(PURGE_DONE_KEY, "1");
       } catch {}
     }
@@ -1105,40 +1121,26 @@
       if (!currentUser || !isAdminAccount(currentUser.email, currentUser.id)) return showToast(LOCK_MSG);
       const nextEpoch = getSessionEpoch() + 1;
       localStorage.setItem(SESSION_EPOCH_KEY, String(nextEpoch));
-
       const users = JSON.parse(localStorage.getItem("sf_local_users") || "{}");
       const filteredUsers = {};
       if (users[ADMIN_EMAIL]) filteredUsers[ADMIN_EMAIL] = users[ADMIN_EMAIL];
       localStorage.setItem("sf_local_users", JSON.stringify(filteredUsers));
-
       const approvals = getApprovedUsersMap();
       const filteredApprovals = {};
       if (approvals[ADMIN_EMAIL]) filteredApprovals[ADMIN_EMAIL] = approvals[ADMIN_EMAIL];
       saveApprovedUsersMap(filteredApprovals);
-
       const perms = getLocalPermsMap();
       const filteredPerms = {};
       if (perms[ADMIN_EMAIL]) filteredPerms[ADMIN_EMAIL] = perms[ADMIN_EMAIL];
       if (perms[ADMIN_UID]) filteredPerms[ADMIN_UID] = perms[ADMIN_UID];
       saveLocalPermsMap(filteredPerms);
-
-      for (let i = localStorage.length - 1; i >= 0; i--) {
-        const k = localStorage.key(i) || "";
-        if (k.startsWith("sf_hr_enterprise_vault_v1_") && !k.endsWith(ADMIN_UID)) {
-          localStorage.removeItem(k);
-        }
-      }
       const nonAdminEmails = cloudAccountRequestsCache.map(r => String(r.email || "").trim().toLowerCase()).filter(e => e && e !== ADMIN_EMAIL);
       cloudAccountRequestsCache = [];
+      cloudUserRolesCache = cloudUserRolesCache.filter(r => String(r.email || "").trim().toLowerCase() === ADMIN_EMAIL);
       for (const em of nonAdminEmails) { await deleteCloudAccountRequest(em); }
-
-      $("rbacUserSelect").value = "";
-      $("rbacUserEmail").value = "";
-      $("rbacUserId").value = "";
+      $("rbacUserSelect").value = ""; $("rbacUserEmail").value = ""; $("rbacUserId").value = "";
       appendAudit("PURGE_USERS_LOGOUT", "permissions", `Removed non-admin accounts & bumped session epoch to ${nextEpoch}`);
-      saveVault();
-      refreshRbacUserList();
-      renderTables();
+      saveVault(); refreshRbacUserList(); renderTables();
       showToast(`All non-admin accounts removed & sessions invalidated (Epoch #${nextEpoch}).`);
     }
     function getLocalUsersList() {
@@ -1172,19 +1174,25 @@
         const saved = findLocalSavedPerm(uid, email);
         const app = approvals[email] || approvals[uid] || {};
         const prev = map.get(email) || {};
-        const approved = isUserApproved(email, uid);
-        const status = approved ? "approved" : (app.status || r.status || "pending");
+        const status = app.status === "rejected" ? "rejected" : (String(r.status || app.status || "pending").toLowerCase());
+        const approved = status === "approved" || isUserApproved(email, uid);
         map.set(email, {
           user_id: prev.user_id || uid,
           email,
           full_name: r.full_name || prev.full_name || email.split("@")[0],
           short_id: r.short_id || prev.short_id || email.split("@")[0],
           division: r.division || prev.division || "dhaka",
-          status,
+          status: approved ? "approved" : status,
           approved,
           role: saved?.role || app.role || r.role || "user",
-          permissions: saved?.permissions ? normalizePermObject(saved.permissions) : { ...ZERO_WORK_PERMS }
+          permissions: saved?.permissions ? normalizePermObject(saved.permissions) : (r.permissions ? normalizePermObject(r.permissions) : { ...ZERO_WORK_PERMS })
         });
+      });
+      (cloudUserRolesCache || []).forEach(r => {
+        const email = String(r.email || "").trim().toLowerCase();
+        if (!email || email === ADMIN_EMAIL) return;
+        const prev = map.get(email) || { user_id: r.user_id || computeLocalUid(email), email, full_name: email.split("@")[0], short_id: email.split("@")[0], division: "dhaka" };
+        map.set(email, { ...prev, user_id: r.user_id || prev.user_id, status: "approved", approved: true, role: r.role || prev.role || "user", permissions: r.permissions ? normalizePermObject(r.permissions) : prev.permissions });
       });
       return Array.from(map.values());
     }
@@ -1215,14 +1223,19 @@
       }
       return "";
     }
+    function getSbAuthHeader() {
+      const key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
+      const jwt = getActiveJwtToken();
+      return { apikey: key, Authorization: `Bearer ${jwt || key}` };
+    }
     async function submitAccountRequestToCloud(payload) {
       const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
       const key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
       if (!url || !key || key.startsWith("sb_publishable_")) return false;
       try {
-        const res = await fetch(`${url}/rest/v1/${ACCOUNT_REQUESTS_TABLE}`, {
+        const res = await fetch(`${url}/rest/v1/${ACCOUNT_REQUESTS_TABLE}?on_conflict=email`, {
           method: "POST",
-          headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+          headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
           body: JSON.stringify(payload)
         });
         return res.ok;
@@ -1234,23 +1247,24 @@
       if (!url || !key || key.startsWith("sb_publishable_")) return [];
       try {
         const res = await fetch(`${url}/rest/v1/${ACCOUNT_REQUESTS_TABLE}?select=*&order=created_at.desc`, {
-          headers: { apikey: key, Authorization: `Bearer ${key}`, Accept: "application/json" }
+          headers: { ...getSbAuthHeader(), Accept: "application/json" }
         });
         if (!res.ok) return [];
         const rows = await res.json();
         return Array.isArray(rows) ? rows : [];
       } catch { return []; }
     }
-    async function updateCloudAccountRequestStatus(email, status, role) {
+    async function updateCloudAccountRequestStatus(email, status, role, permissions = null) {
       const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
       const key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
-      const jwt = getActiveJwtToken();
-      if (!jwt || !key || key.startsWith("sb_publishable_")) return false;
+      if (!url || !key || key.startsWith("sb_publishable_")) return false;
+      const body = { status, role, updated_at: new Date().toISOString() };
+      if (permissions) body.permissions = permissions;
       try {
         const res = await fetch(`${url}/rest/v1/${ACCOUNT_REQUESTS_TABLE}?email=eq.${encodeURIComponent(email)}`, {
           method: "PATCH",
-          headers: { apikey: key, Authorization: `Bearer ${jwt}`, "Content-Type": "application/json", Prefer: "return=minimal" },
-          body: JSON.stringify({ status, role, updated_at: new Date().toISOString() })
+          headers: { ...getSbAuthHeader(), "Content-Type": "application/json", Prefer: "return=minimal" },
+          body: JSON.stringify(body)
         });
         return res.ok;
       } catch { return false; }
@@ -1258,23 +1272,66 @@
     async function deleteCloudAccountRequest(email) {
       const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
       const key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
-      const jwt = getActiveJwtToken();
-      if (!jwt || !key || key.startsWith("sb_publishable_")) return false;
+      if (!url || !key || key.startsWith("sb_publishable_")) return false;
       try {
         const res = await fetch(`${url}/rest/v1/${ACCOUNT_REQUESTS_TABLE}?email=eq.${encodeURIComponent(email)}`, {
           method: "DELETE",
-          headers: { apikey: key, Authorization: `Bearer ${jwt}`, Accept: "application/json" }
+          headers: { ...getSbAuthHeader(), Accept: "application/json" }
+        });
+        return res.ok;
+      } catch { return false; }
+    }
+    async function upsertCloudUserRole(userId, email, role, permissions) {
+      const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
+      const key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
+      if (!url || !key || key.startsWith("sb_publishable_")) return false;
+      try {
+        const res = await fetch(`${url}/rest/v1/user_roles?on_conflict=user_id`, {
+          method: "POST",
+          headers: { ...getSbAuthHeader(), "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
+          body: JSON.stringify({ user_id: userId, email, role, permissions, updated_at: new Date().toISOString() })
         });
         return res.ok;
       } catch { return false; }
     }
     async function restSelectUserRoles() {
-      const jwt = getActiveJwtToken();
       const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
       const key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
-      if (!jwt || key.startsWith("sb_publishable_")) return [];
-      const res = await fetch(`${url}/rest/v1/user_roles?select=user_id,email,role,permissions&order=role.asc`, { headers: { apikey: key, Authorization: `Bearer ${jwt}`, Accept: "application/json" } });
+      if (!url || key.startsWith("sb_publishable_")) return [];
+      const res = await fetch(`${url}/rest/v1/user_roles?select=user_id,email,role,permissions&order=role.asc`, { headers: { ...getSbAuthHeader(), Accept: "application/json" } });
       if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json();
+    }
+    async function pullSharedVaultFromCloud() {
+      const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
+      const key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
+      if (!url || key.startsWith("sb_publishable_")) return false;
+      try {
+        const res = await fetch(`${url}/rest/v1/${SHARED_VAULT_TABLE}?id=eq.main&select=*`, { headers: { ...getSbAuthHeader(), Accept: "application/json" } });
+        if (!res.ok) return false;
+        const rows = await res.json();
+        const row = Array.isArray(rows) ? rows[0] : null;
+        if (!row) return false;
+        vault = {
+          recruitment: Array.isArray(row.recruitment) ? row.recruitment : (vault.recruitment || []),
+          transfer_employees: Array.isArray(row.transfer_employees) ? row.transfer_employees : (vault.transfer_employees || []),
+          audit_logs: Array.isArray(row.audit_logs) ? row.audit_logs : (vault.audit_logs || [])
+        };
+        localStorage.setItem(vaultKey(), JSON.stringify(vault));
+        return true;
+      } catch { return false; }
+    }
+    async function pushSharedVaultToCloud() {
+      const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
+      const key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
+      if (!url || key.startsWith("sb_publishable_")) return false;
+      try {
+        const res = await fetch(`${url}/rest/v1/${SHARED_VAULT_TABLE}?on_conflict=id`, {
+          method: "POST",
+          headers: { ...getSbAuthHeader(), "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
+          body: JSON.stringify({ id: "main", recruitment: vault.recruitment || [], transfer_employees: vault.transfer_employees || [], audit_logs: vault.audit_logs || [], updated_at: new Date().toISOString() })
+        });
+        return res.ok;
+      } catch { return false; }
     }
     function setLanguage(lang) {
       currentLang = lang === "bn" ? "bn" : "en"; localStorage.setItem("sf_lang", currentLang);
@@ -1304,12 +1361,16 @@
         localStorage.setItem("sf_sb_url", url); localStorage.setItem("sf_sb_key", key); $("cfgUrl").value = url; $("cfgKey").value = key;
         if (!window.supabase) { $("authStatusMsg").textContent = "Local vault mode ready."; return; }
         sbClient = window.supabase.createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "implicit" } });
-        sbClient.auth.getSession().then(({ data }) => {
+        fetchCloudAccountRequests().then(rows => { cloudAccountRequestsCache = rows; renderPendingUsersTable(); }).catch(() => {});
+        sbClient.auth.getSession().then(async ({ data }) => {
           const u = data?.session?.user;
-          if (u && isUserApproved(u.email, u.id)) {
+          if (!u) return;
+          cloudAccountRequestsCache = await fetchCloudAccountRequests();
+          try { cloudUserRolesCache = await restSelectUserRoles(); } catch {}
+          if (isUserApproved(u.email, u.id)) {
             manualSignOut = false;
             onSessionChanged(data.session);
-          } else if (u && !isAdminAccount(u.email, u.id)) {
+          } else if (!isAdminAccount(u.email, u.id)) {
             sbClient.auth.signOut().catch(() => {});
             clearPersistedSession();
           }
@@ -1338,14 +1399,17 @@
         const permsMap = getLocalPermsMap();
         const zeroEntry = { role: "user", permissions: { ...ZERO_WORK_PERMS }, email, updated_at: Date.now() };
         permsMap[uid] = zeroEntry; permsMap[email] = zeroEntry; saveLocalPermsMap(permsMap);
-        const cloudReq = { email, full_name: profile.full_name, short_id: profile.employee_id, designation: profile.designation, division: profile.division, role: "user", status: "pending", created_at: new Date().toISOString() };
+        const cloudReq = { email, full_name: profile.full_name, short_id: profile.employee_id, designation: profile.designation, division: profile.division, role: "user", status: "pending", permissions: { ...ZERO_WORK_PERMS }, created_at: new Date().toISOString() };
         cloudAccountRequestsCache = [cloudReq, ...cloudAccountRequestsCache.filter(x => String(x.email || "").toLowerCase() !== email)];
-        await submitAccountRequestToCloud(cloudReq);
-        $("authStatusMsg").textContent = "Account request sent to Admin Panel. Wait for Admin approval & permissions before signing in.";
+        const pushed = await submitAccountRequestToCloud(cloudReq);
+        $("authStatusMsg").textContent = pushed ? "Account request sent to Admin Cloud Queue (visible on all PCs/phones)." : "Account request saved locally & queued. Wait for Admin approval.";
         return showToast("Pending Admin Approval.");
       }
+      cloudAccountRequestsCache = await fetchCloudAccountRequests();
+      try { cloudUserRolesCache = await restSelectUserRoles(); } catch {}
       const found = users[email];
-      if (approvals[email]?.status === "rejected") { $("authStatusMsg").textContent = "Your account request was rejected/cancelled by Admin."; return showToast("Request rejected by Admin."); }
+      const cloudReq = cloudAccountRequestsCache.find(r => String(r.email || "").trim().toLowerCase() === email);
+      if (approvals[email]?.status === "rejected" || cloudReq?.status === "rejected") { $("authStatusMsg").textContent = "Your account request was rejected/cancelled by Admin."; return showToast("Request rejected by Admin."); }
       let sbSession = null;
       if (sbClient) {
         const res = await sbClient.auth.signInWithPassword({ email, password }).catch(() => null);
@@ -1358,14 +1422,24 @@
         $("authStatusMsg").textContent = "Pending Admin Approval: Admin must accept your request first.";
         return showToast("Not approved by Admin yet.");
       }
-      const activeProfile = sbSession?.user?.user_metadata || found?.profile || profile;
+      const activeProfile = sbSession?.user?.user_metadata || found?.profile || {
+        full_name: cloudReq?.full_name || email.split("@")[0],
+        employee_id: cloudReq?.short_id || email.split("@")[0],
+        designation: cloudReq?.designation || "HR & Admin Executive",
+        division: cloudReq?.division || "dhaka",
+        department: "HR & Admin Department"
+      };
       localStorage.setItem("sf_profile_meta", JSON.stringify(activeProfile)); manualSignOut = false;
-      await onSessionChanged(sbSession || { access_token: "", user: { id: effectiveUid, email, user_metadata: activeProfile } }); $("authStatusMsg").textContent = ""; showToast(sbSession ? "Signed in (Cloud Auth)." : "Signed in (Local).");
+      await onSessionChanged(sbSession || { access_token: "", user: { id: effectiveUid, email, user_metadata: activeProfile } }); $("authStatusMsg").textContent = ""; showToast(sbSession ? "Signed in (Cloud Auth)." : "Signed in (Shared HRM).");
     }
     async function onSessionChanged(sessionOrUser, opts = {}) {
       const mySeq = ++sessionSyncSeq;
       const session = sessionOrUser && "user" in sessionOrUser ? sessionOrUser : (sessionOrUser ? { user: sessionOrUser } : null);
       const u = session?.user || null;
+      if (u) {
+        cloudAccountRequestsCache = await fetchCloudAccountRequests();
+        try { cloudUserRolesCache = await restSelectUserRoles(); } catch {}
+      }
       if (u && !isUserApproved(u.email, u.id)) {
         clearPersistedSession();
         if (sbClient) sbClient.auth.signOut().catch(() => {});
@@ -1376,18 +1450,21 @@
       }
       currentSession = session; currentUser = u;
       if (currentUser && !opts.fromCache) savePersistedSession(session);
-      $("authGate").classList.toggle("hidden", Boolean(currentUser)); $("syncIndicator").textContent = getActiveJwtToken() ? "CLOUD" : "LOCAL";
-      loadVault(); await resolvePermissions(); if (mySeq !== sessionSyncSeq) return;
+      $("authGate").classList.toggle("hidden", Boolean(currentUser)); $("syncIndicator").textContent = getActiveJwtToken() ? "CLOUD" : "SHARED";
+      loadVault();
+      if (currentUser) await pullSharedVaultFromCloud();
+      await resolvePermissions(); if (mySeq !== sessionSyncSeq) return;
       updateOfficerIdentityDisplay(); renderAll();
     }
     function getOfficerIdentity() {
       const meta = JSON.parse(localStorage.getItem("sf_profile_meta") || "{}"); const users = JSON.parse(localStorage.getItem("sf_local_users") || "{}");
       const emailKey = (currentUser?.email || "").trim().toLowerCase(); const localProfile = users[emailKey]?.profile || {}; const um = currentUser?.user_metadata || {};
+      const cloudReq = cloudAccountRequestsCache.find(r => String(r.email || "").trim().toLowerCase() === emailKey) || {};
       return {
-        name: um.full_name || localProfile.full_name || meta.full_name || currentUser?.email || (currentLang === "bn" ? "সাইন ইন হয়নি" : "Not Signed In"),
-        shortId: um.employee_id || localProfile.employee_id || meta.employee_id || (emailKey ? emailKey.split("@")[0] : "N/A"),
-        desig: um.designation || localProfile.designation || meta.designation || (currentLang === "bn" ? "এইচআর ও অ্যাডমিন এক্সিকিউটিভ" : "HR & Admin Executive"),
-        empId: um.employee_id || localProfile.employee_id || meta.employee_id || "N/A",
+        name: um.full_name || localProfile.full_name || meta.full_name || cloudReq.full_name || currentUser?.email || (currentLang === "bn" ? "সাইন ইন হয়নি" : "Not Signed In"),
+        shortId: um.employee_id || localProfile.employee_id || meta.employee_id || cloudReq.short_id || (emailKey ? emailKey.split("@")[0] : "N/A"),
+        desig: um.designation || localProfile.designation || meta.designation || cloudReq.designation || (currentLang === "bn" ? "এইচআর ও অ্যাডমিন এক্সিকিউটিভ" : "HR & Admin Executive"),
+        empId: um.employee_id || localProfile.employee_id || meta.employee_id || cloudReq.short_id || "N/A",
         dept: um.department || localProfile.department || meta.department || (currentLang === "bn" ? "এইচআর ও অ্যাডমিন ডিপার্টমেন্ট" : "HR & Admin Department")
       };
     }
@@ -1425,7 +1502,7 @@
       $("sidebarRoleBadge").textContent = role.toUpperCase();
       $("sidebarUserInfo").textContent = currentUser ? `${idn.shortId} • ${idn.name}` : "Not signed in";
       const canSec = Boolean(currentUser && perms.security_backup);
-      $("navSecurityLock").textContent = canSec ? "🔓" : "🔒"; $("securityVaultBadge").textContent = getActiveJwtToken() ? "CLOUD OK" : "LOCAL MODE"; $("securityVaultBadge").classList.toggle("danger", !canSec);
+      $("navSecurityLock").textContent = canSec ? "🔓" : "🔒"; $("securityVaultBadge").textContent = getActiveJwtToken() ? "CLOUD OK" : "SHARED OK"; $("securityVaultBadge").classList.toggle("danger", !canSec);
       document.querySelectorAll("[data-perm]").forEach(el => { if (el.classList.contains("nav-btn")) return; const ok = Boolean(currentUser && perms[el.dataset.perm]); el.style.display = ok ? "" : "none"; if ("disabled" in el) el.disabled = !ok; });
       applyNavLockIndicators();
     }
@@ -1449,68 +1526,62 @@
       const users = getMergedUsersList().filter(u => u.email !== ADMIN_EMAIL);
       const pending = users.filter(u => u.status === "pending" || (!u.approved && u.status !== "rejected"));
       if ($("pendingUsersBadge")) $("pendingUsersBadge").textContent = `${pending.length} Pending`;
-      tbody.innerHTML = users.length ? users.map(u => {
-        const statusBadge = u.approved
-          ? `<span class="badge">Approved (${escHtml(u.role)})</span>`
-          : (u.status === "rejected" ? `<span class="badge danger">Rejected / Cancelled</span>` : `<span class="badge warn">Pending</span>`);
+      tbody.innerHTML = pending.length ? pending.map(u => {
         return `<tr>
           <td><strong>${escHtml(u.full_name || u.email)}</strong></td>
           <td style="font-family:var(--font-mono);">${escHtml(u.short_id || "-")}</td>
           <td>${escHtml(u.email)}</td>
           <td>${escHtml(divLabel(u.division))}</td>
-          <td>${statusBadge}</td>
+          <td><span class="badge warn">Pending</span></td>
           <td style="white-space:nowrap;">
-            <button class="btn sm primary" onclick="approveUserAccount('${escHtml(u.email)}','${escHtml(u.user_id)}','user')">Approve (Login Only)</button>
+            <button class="btn sm primary" onclick="approveUserAccount('${escHtml(u.email)}','${escHtml(u.user_id)}','user')">Approve (Move to User List)</button>
             <button class="btn sm cyan" onclick="approveUserAccount('${escHtml(u.email)}','${escHtml(u.user_id)}','head_office')">Approve HO (ID Only)</button>
-            <button class="btn sm warn" onclick="rejectUserRequest('${escHtml(u.email)}','${escHtml(u.user_id)}')">Reject / Cancel</button>
+            <button class="btn sm warn" onclick="rejectUserRequest('${escHtml(u.email)}','${escHtml(u.user_id)}')">Cancel / Reject</button>
             <button class="btn sm danger" onclick="deleteUserRequest('${escHtml(u.email)}','${escHtml(u.user_id)}')">Delete</button>
           </td>
         </tr>`;
-      }).join("") : `<tr><td colspan="6" class="empty-cell">No registered users or requests yet.</td></tr>`;
+      }).join("") : `<tr><td colspan="6" class="empty-cell">No pending account requests. Approved users appear in Select User (Email/UUID List) below.</td></tr>`;
     }
     async function approveUserAccount(email, uid, role) {
       if (!rbacState.perms.manage_permissions && !rbacState.perms.user_approval_manage) return showToast(LOCK_MSG);
       const approvals = getApprovedUsersMap();
       approvals[email] = { approved: true, status: "approved", role, epoch: getSessionEpoch(), updated_at: Date.now() };
       saveApprovedUsersMap(approvals);
-
       const permsMap = getLocalPermsMap();
       const basePerms = role === "head_office" ? { ...HEAD_OFFICE_PERMS } : { ...ZERO_WORK_PERMS };
       const entry = { role, permissions: normalizePermObject(basePerms), email, updated_at: Date.now() };
       permsMap[uid] = entry; permsMap[email] = entry;
       saveLocalPermsMap(permsMap);
-
-      cloudAccountRequestsCache = cloudAccountRequestsCache.map(r => String(r.email || "").toLowerCase() === email ? { ...r, status: "approved", role } : r);
-      await updateCloudAccountRequestStatus(email, "approved", role);
-
+      cloudAccountRequestsCache = cloudAccountRequestsCache.map(r => String(r.email || "").toLowerCase() === email ? { ...r, status: "approved", role, permissions: entry.permissions } : r);
+      cloudUserRolesCache = [{ user_id: uid, email, role, permissions: entry.permissions }, ...cloudUserRolesCache.filter(r => String(r.email || "").toLowerCase() !== email)];
+      await updateCloudAccountRequestStatus(email, "approved", role, entry.permissions);
+      await upsertCloudUserRole(uid, email, role, entry.permissions);
       refreshRbacUserList();
       $("rbacUserSelect").value = uid;
       $("rbacUserEmail").value = email;
       $("rbacUserId").value = uid;
       await loadRbacPermissions();
-
-      appendAudit("APPROVE_USER", "permissions", `${email} approved as ${role} (set permissions in RBAC)`);
+      appendAudit("APPROVE_USER", "permissions", `${email} approved -> moved to Select User list (${role})`);
       saveVault();
       renderTables();
-      showToast(`Approved ${email}. Now set permissions in RBAC & save.`);
+      showToast(`Approved ${email} -> moved to Select User list.`);
     }
     async function rejectUserRequest(email, uid) {
       if (!rbacState.perms.manage_permissions && !rbacState.perms.user_approval_manage) return showToast(LOCK_MSG);
       const approvals = getApprovedUsersMap(); approvals[email] = { approved: false, status: "rejected", role: "user", epoch: getSessionEpoch(), updated_at: Date.now() }; saveApprovedUsersMap(approvals);
-      cloudAccountRequestsCache = cloudAccountRequestsCache.map(r => String(r.email || "").toLowerCase() === email ? { ...r, status: "rejected" } : r);
-      await updateCloudAccountRequestStatus(email, "rejected", "user");
-      appendAudit("REJECT_USER", "permissions", `${email} request rejected/cancelled`); saveVault(); refreshRbacUserList(); renderTables(); showToast(`Rejected / cancelled ${email}.`);
+      const permsMap = getLocalPermsMap(); delete permsMap[email]; delete permsMap[uid]; saveLocalPermsMap(permsMap);
+      cloudAccountRequestsCache = cloudAccountRequestsCache.filter(r => String(r.email || "").toLowerCase() !== email);
+      cloudUserRolesCache = cloudUserRolesCache.filter(r => String(r.email || "").toLowerCase() !== email);
+      await deleteCloudAccountRequest(email);
+      appendAudit("REJECT_USER", "permissions", `${email} request cancelled & removed from queue`); saveVault(); refreshRbacUserList(); renderTables(); showToast(`Cancelled & removed ${email} request.`);
     }
     async function deleteUserRequest(email, uid) {
       if (!rbacState.perms.manage_permissions && !rbacState.perms.user_approval_manage) return showToast(LOCK_MSG);
       const approvals = getApprovedUsersMap(); delete approvals[email]; delete approvals[uid]; saveApprovedUsersMap(approvals);
       const permsMap = getLocalPermsMap(); delete permsMap[email]; delete permsMap[uid]; saveLocalPermsMap(permsMap);
-      try {
-        const users = JSON.parse(localStorage.getItem("sf_local_users") || "{}");
-        delete users[email];
-        localStorage.setItem("sf_local_users", JSON.stringify(users));
-      } catch {}
+      try { const users = JSON.parse(localStorage.getItem("sf_local_users") || "{}"); delete users[email]; localStorage.setItem("sf_local_users", JSON.stringify(users)); } catch {}
       cloudAccountRequestsCache = cloudAccountRequestsCache.filter(r => String(r.email || "").toLowerCase() !== email);
+      cloudUserRolesCache = cloudUserRolesCache.filter(r => String(r.email || "").toLowerCase() !== email);
       await deleteCloudAccountRequest(email);
       appendAudit("DELETE_USER_REQ", "permissions", `Deleted request for ${email}`); saveVault(); refreshRbacUserList(); renderTables(); showToast(`Deleted request: ${email}.`);
     }
@@ -1520,7 +1591,7 @@
       (rows || []).forEach(r => {
         const em = String(r.email || "").trim().toLowerCase();
         if (em && (isUserApproved(em, r.user_id) || em === ADMIN_EMAIL)) {
-          mergedMap.set(em, { ...(mergedMap.get(em) || {}), user_id: r.user_id, email: em, role: r.role || "user" });
+          mergedMap.set(em, { ...(mergedMap.get(em) || {}), user_id: r.user_id, email: em, role: r.role || "user", permissions: r.permissions });
         }
       });
       const list = Array.from(mergedMap.values());
@@ -1530,9 +1601,9 @@
       renderPendingUsersTable();
     }
     async function refreshRbacUserList() {
-      let rows = [];
-      if (sbClient) { try { rows = await restSelectUserRoles(); } catch {} }
       cloudAccountRequestsCache = await fetchCloudAccountRequests();
+      let rows = [];
+      if (sbClient) { try { rows = await restSelectUserRoles(); cloudUserRolesCache = rows; } catch {} }
       populateRbacSelect(rows);
     }
     function onSelectRbacUser() { const s = $("rbacUserSelect"); if (!s.value) return; $("rbacUserId").value = s.value; $("rbacUserEmail").value = s.options[s.selectedIndex]?.dataset?.email || ""; loadRbacPermissions(); }
@@ -1552,8 +1623,13 @@
       const role = $("rbacRole").value;
       const map = getLocalPermsMap(); const entry = { role, permissions, email: em, updated_at: Date.now() };
       map[uid] = entry; if (em) map[em] = entry; saveLocalPermsMap(map);
-      if (em) { const approvals = getApprovedUsersMap(); approvals[em] = { ...(approvals[em] || {}), approved: true, status: "approved", role, epoch: getSessionEpoch(), updated_at: Date.now() }; saveApprovedUsersMap(approvals); }
-      appendAudit("RBAC_UPDATE", "permissions", `Updated ${em || uid} (${role})`); saveVault(); await resolvePermissions(); renderAll(); refreshRbacUserList(); showToast("Permissions saved.");
+      if (em) {
+        const approvals = getApprovedUsersMap(); approvals[em] = { ...(approvals[em] || {}), approved: true, status: "approved", role, epoch: getSessionEpoch(), updated_at: Date.now() }; saveApprovedUsersMap(approvals);
+        await updateCloudAccountRequestStatus(em, "approved", role, permissions);
+      }
+      cloudUserRolesCache = [{ user_id: uid, email: em, role, permissions }, ...cloudUserRolesCache.filter(r => String(r.email || "").toLowerCase() !== em && String(r.user_id || "") !== uid)];
+      await upsertCloudUserRole(uid, em, role, permissions);
+      appendAudit("RBAC_UPDATE", "permissions", `Updated ${em || uid} (${role})`); saveVault(); await resolvePermissions(); renderAll(); refreshRbacUserList(); showToast("Permissions saved to Cloud & RBAC.");
     }
     function appendAudit(action, moduleName, detail) {
       const idn = getOfficerIdentity(); const actor = idn.shortId && idn.shortId !== "N/A" ? idn.shortId : (currentUser?.email || "local");
@@ -1581,12 +1657,12 @@
       if (routeToRecruitment) {
         if (editId && existingRec) { const idx = vault.recruitment.findIndex(x => x.id === editId); if (idx !== -1) vault.recruitment[idx] = rec; appendAudit("UPDATE", "recruitment", `${rec.role}: ${rec.name} (${rec.hub})`); cancelRecruitmentEdit(); }
         else { vault.recruitment.unshift(rec); appendAudit("CREATE", "recruitment", `${rec.role}: ${rec.name} (Savar Warehouse)`); clearRecruitmentForm(); }
-        showToast("Saved to Recruitment Report (Savar Warehouse).");
+        showToast("Saved to Shared Recruitment Report (Savar Warehouse).");
       } else {
         targetBucket = "transfer_employees";
         if (editId && existingRec) { vault.recruitment = vault.recruitment.filter(x => x.id !== editId); cancelRecruitmentEdit(); }
         vault.transfer_employees.unshift({ id: rec.id, owner_id: currentUser.id, entry_by: rec.entry_by, division: rec.division, date: rec.joining_date, name: rec.name, phone: rec.phone, salary_id: rec.salary_id || "", nid: rec.nid, dob: rec.dob, desig: rec.role, license: rec.license, basic: rec.salary, join_hub: "Savar Fleet Management", hub: rec.hub, family: rec.guardian_phone, remarks: "Auto-routed from Recruitment (Non-Savar Hub)", father: rec.father, mother: rec.mother, perm_addr: rec.perm_addr, pres_addr: rec.pres_addr, guardian_phone: rec.guardian_phone, edu: rec.edu, exp: rec.exp, marital: rec.marital, ref: rec.ref });
-        appendAudit("AUTO_TRANSFER", "transfer_employees", `${rec.role}: ${rec.name} → ${rec.hub}`); clearRecruitmentForm(); showToast(`Auto-routed to Transfer Report → ${rec.hub}`);
+        appendAudit("AUTO_TRANSFER", "transfer_employees", `${rec.role}: ${rec.name} → ${rec.hub}`); clearRecruitmentForm(); showToast(`Auto-routed to Shared Transfer Report → ${rec.hub}`);
       }
       saveVault(); renderAll(); if ($("recAutoPreview")?.checked && rbacState.perms.appointment_letter_read) openLetterForRecord(targetBucket, targetId);
     }
@@ -1609,7 +1685,7 @@
       if (!tr.name && !tr.hub) return showToast("Enter employee name or transfer hub.");
       if (editId) { const idx = vault.transfer_employees.findIndex(x => x.id === editId); if (idx !== -1) vault.transfer_employees[idx] = tr; appendAudit("UPDATE", "transfer_employees", `${tr.name} → ${tr.hub}`); cancelTransferEdit(); }
       else { vault.transfer_employees.unshift(tr); appendAudit("CREATE", "transfer_employees", `${tr.name} → ${tr.hub}`); ["trName", "trPhone", "trNid", "trBasic", "trHub", "trFamily", "trRemarks"].forEach(id => $(id).value = ""); $("trJoinHub").value = "Savar Fleet Management"; }
-      _editingTransferExtra = null; saveVault(); renderAll(); showToast("Transfer saved.");
+      _editingTransferExtra = null; saveVault(); renderAll(); showToast("Transfer saved to Shared HRM Ledger.");
     }
     function editTransfer(id) {
       if (!rbacState.perms.transfer_write) return showToast(LOCK_MSG);
@@ -1724,13 +1800,13 @@
       const showAttr = rbacState.perms.entry_attribution_view !== false;
       const qRec = ($("searchRecruitment")?.value || "").toLowerCase(); const recRows = (vault.recruitment || []).filter(r => !qRec || JSON.stringify(r).toLowerCase().includes(qRec));
       $("recCountBadge").textContent = `${recRows.length} Records (Savar Warehouse)`;
-      $("recruitmentBody").innerHTML = recRows.length ? recRows.map((r, i) => `<tr><td>${i + 1}</td><td><span class="badge info">${escHtml(r.role)}</span></td><td>${escHtml(divLabel(r.division))}</td><td>${escHtml(r.joining_date || "-")}</td><td><strong>${escHtml(r.name)}</strong>${showAttr ? `<span class="entry-tag">By: ${escHtml(r.entry_by || "user")}</span>` : ""}</td><td>${escHtml(r.phone || "-")}</td><td>${escHtml(r.nid || "-")}</td><td>${escHtml(r.hub || "-")}</td><td>${r.salary_id ? `<span class="badge">${escHtml(r.salary_id)}</span>` : `<span class="badge warn">Pending</span>`}</td><td>৳${Number(r.salary || 0).toLocaleString()}</td><td style="white-space:nowrap;">${canRecWrite ? `<button class="btn sm" onclick="editRecruitment('${escHtml(r.id)}')">Edit</button>` : ""} <button class="btn sm cyan" onclick="openLetterForRecord('recruitment','${escHtml(r.id)}')">Letter</button> ${canLetterPrint ? `<button class="btn sm primary" onclick="printAppointmentLetter('recruitment','${escHtml(r.id)}')">Print</button> <button class="btn sm" onclick="downloadAppointmentLetter('recruitment','${escHtml(r.id)}')">DL</button>` : ""} ${canRecWrite ? `<button class="btn sm danger" onclick="deleteRecord('recruitment','${escHtml(r.id)}')">✕</button>` : ""}</td></tr>`).join("") : `<tr><td colspan="11" class="empty-cell">No recruitment entries yet.</td></tr>`;
+      $("recruitmentBody").innerHTML = recRows.length ? recRows.map((r, i) => `<tr><td>${i + 1}</td><td><span class="badge info">${escHtml(r.role)}</span></td><td>${escHtml(divLabel(r.division))}</td><td>${escHtml(r.joining_date || "-")}</td><td><strong>${escHtml(r.name)}</strong>${showAttr ? `<span class="entry-tag">ID/By: ${escHtml(r.entry_by || "user")}</span>` : ""}</td><td>${escHtml(r.phone || "-")}</td><td>${escHtml(r.nid || "-")}</td><td>${escHtml(r.hub || "-")}</td><td>${r.salary_id ? `<span class="badge">${escHtml(r.salary_id)}</span>` : `<span class="badge warn">Pending</span>`}</td><td>৳${Number(r.salary || 0).toLocaleString()}</td><td style="white-space:nowrap;">${canRecWrite ? `<button class="btn sm" onclick="editRecruitment('${escHtml(r.id)}')">Edit</button>` : ""} <button class="btn sm cyan" onclick="openLetterForRecord('recruitment','${escHtml(r.id)}')">Letter</button> ${canLetterPrint ? `<button class="btn sm primary" onclick="printAppointmentLetter('recruitment','${escHtml(r.id)}')">Print</button> <button class="btn sm" onclick="downloadAppointmentLetter('recruitment','${escHtml(r.id)}')">DL</button>` : ""} ${canRecWrite ? `<button class="btn sm danger" onclick="deleteRecord('recruitment','${escHtml(r.id)}')">✕</button>` : ""}</td></tr>`).join("") : `<tr><td colspan="11" class="empty-cell">No recruitment entries yet.</td></tr>`;
       const qTr = ($("searchTransfer")?.value || "").toLowerCase(); const trRows = (vault.transfer_employees || []).filter(t => !qTr || JSON.stringify(t).toLowerCase().includes(qTr));
       $("trCountBadge").textContent = `${trRows.length} Records`;
-      $("transferBody").innerHTML = trRows.length ? trRows.map((t, i) => { const letterBtns = isDriverOrHelperRole(t.desig) ? ` <button class="btn sm cyan" onclick="openLetterForRecord('transfer_employees','${escHtml(t.id)}')">Letter</button>` + (canLetterPrint ? ` <button class="btn sm primary" onclick="printAppointmentLetter('transfer_employees','${escHtml(t.id)}')">Print</button> <button class="btn sm" onclick="downloadAppointmentLetter('transfer_employees','${escHtml(t.id)}')">DL</button>` : "") : ""; return `<tr><td>${i + 1}</td><td>${escHtml(t.date || "-")}</td><td><strong>${escHtml(t.name)}</strong>${showAttr ? `<span class="entry-tag">By: ${escHtml(t.entry_by || "user")}</span>` : ""}</td><td>${escHtml(t.phone || "-")}</td><td>${t.salary_id ? `<span class="badge">${escHtml(t.salary_id)}</span>` : `<span class="badge warn">Pending</span>`}</td><td>${escHtml(t.nid || "-")}</td><td>${escHtml(t.desig)} (${escHtml(t.license)})</td><td>৳${Number(t.basic || 0).toLocaleString()}</td><td>${escHtml(t.join_hub)} → ${escHtml(t.hub)}</td><td>${escHtml(t.remarks || "-")}</td><td style="white-space:nowrap;">${canTrWrite ? `<button class="btn sm" onclick="editTransfer('${escHtml(t.id)}')">Edit</button>` : ""}${letterBtns} ${canTrWrite ? `<button class="btn sm danger" onclick="deleteRecord('transfer_employees','${escHtml(t.id)}')">✕</button>` : ""}</td></tr>`; }).join("") : `<tr><td colspan="11" class="empty-cell">No transfer records yet.</td></tr>`;
+      $("transferBody").innerHTML = trRows.length ? trRows.map((t, i) => { const letterBtns = isDriverOrHelperRole(t.desig) ? ` <button class="btn sm cyan" onclick="openLetterForRecord('transfer_employees','${escHtml(t.id)}')">Letter</button>` + (canLetterPrint ? ` <button class="btn sm primary" onclick="printAppointmentLetter('transfer_employees','${escHtml(t.id)}')">Print</button> <button class="btn sm" onclick="downloadAppointmentLetter('transfer_employees','${escHtml(t.id)}')">DL</button>` : "") : ""; return `<tr><td>${i + 1}</td><td>${escHtml(t.date || "-")}</td><td><strong>${escHtml(t.name)}</strong>${showAttr ? `<span class="entry-tag">ID/By: ${escHtml(t.entry_by || "user")}</span>` : ""}</td><td>${escHtml(t.phone || "-")}</td><td>${t.salary_id ? `<span class="badge">${escHtml(t.salary_id)}</span>` : `<span class="badge warn">Pending</span>`}</td><td>${escHtml(t.nid || "-")}</td><td>${escHtml(t.desig)} (${escHtml(t.license)})</td><td>৳${Number(t.basic || 0).toLocaleString()}</td><td>${escHtml(t.join_hub)} → ${escHtml(t.hub)}</td><td>${escHtml(t.remarks || "-")}</td><td style="white-space:nowrap;">${canTrWrite ? `<button class="btn sm" onclick="editTransfer('${escHtml(t.id)}')">Edit</button>` : ""}${letterBtns} ${canTrWrite ? `<button class="btn sm danger" onclick="deleteRecord('transfer_employees','${escHtml(t.id)}')">✕</button>` : ""}</td></tr>`; }).join("") : `<tr><td colspan="11" class="empty-cell">No transfer records yet.</td></tr>`;
       const queue = [...(vault.recruitment || []).map(r => ({ bucket: "recruitment", source: "Recruitment", entry_by: r.entry_by, name: r.name, role: r.role, hub: r.hub, phone: r.phone, salary_id: r.salary_id, id: r.id })), ...(vault.transfer_employees || []).map(t => ({ bucket: "transfer_employees", source: "Transfer", entry_by: t.entry_by, name: t.name, role: t.desig, hub: `${t.join_hub} → ${t.hub}`, phone: t.phone, salary_id: t.salary_id, id: t.id }))];
       $("pendingIdBadge").textContent = `${queue.filter(q => !q.salary_id).length} Pending ID`;
-      $("salaryQueueBody").innerHTML = queue.length ? queue.map(q => `<tr><td><span class="badge info">${escHtml(q.source)}</span></td><td><strong>${escHtml(q.name)}</strong>${showAttr ? `<span class="entry-tag">By: ${escHtml(q.entry_by || "user")}</span>` : ""}</td><td>${escHtml(q.role)}</td><td>${escHtml(q.hub)}</td><td>${escHtml(q.phone || "-")}</td><td><input id="ho_id_${escHtml(q.bucket)}_${escHtml(q.id)}" value="${escHtml(q.salary_id || "")}" placeholder="Enter ID" ${canHoId ? "" : "disabled"} style="max-width:150px;padding:6px 9px;" /></td><td><button class="btn sm primary" ${canHoId ? "" : "disabled"} onclick="assignSalaryId('${escHtml(q.bucket)}','${escHtml(q.id)}')">Save ID</button></td></tr>`).join("") : `<tr><td colspan="7" class="empty-cell">Queue is empty.</td></tr>`;
+      $("salaryQueueBody").innerHTML = queue.length ? queue.map(q => `<tr><td><span class="badge info">${escHtml(q.source)}</span></td><td><strong>${escHtml(q.name)}</strong>${showAttr ? `<span class="entry-tag">ID/By: ${escHtml(q.entry_by || "user")}</span>` : ""}</td><td>${escHtml(q.role)}</td><td>${escHtml(q.hub)}</td><td>${escHtml(q.phone || "-")}</td><td><input id="ho_id_${escHtml(q.bucket)}_${escHtml(q.id)}" value="${escHtml(q.salary_id || "")}" placeholder="Enter ID" ${canHoId ? "" : "disabled"} style="max-width:150px;padding:6px 9px;" /></td><td><button class="btn sm primary" ${canHoId ? "" : "disabled"} onclick="assignSalaryId('${escHtml(q.bucket)}','${escHtml(q.id)}')">Save ID</button></td></tr>`).join("") : `<tr><td colspan="7" class="empty-cell">Queue is empty.</td></tr>`;
       $("auditBadge").textContent = `${vault.audit_logs.length} Events`;
       $("auditBody").innerHTML = vault.audit_logs.length ? vault.audit_logs.map(a => `<tr><td style="font-family:var(--font-mono);font-size:11.5px;">${new Date(a.time).toLocaleString()}</td><td>${escHtml(a.user)}</td><td><span class="badge info">${escHtml(a.action)}</span></td><td>${escHtml(a.module)}</td><td>${escHtml(a.detail)}</td><td>${rbacState.perms.manage_permissions ? `<button class="btn sm danger" onclick="deleteRecord('audit_logs','${escHtml(a.id || "")}')">✕</button>` : "-"}</td></tr>`).join("") : `<tr><td colspan="6" class="empty-cell">No audit events yet.</td></tr>`;
     }
@@ -1751,27 +1827,20 @@
     async function syncCloudNow() {
       if (!currentUser) return showToast("Sign in first.");
       if (!isUserApproved(currentUser.email, currentUser.id)) return signOutUser();
-      const jwt = getActiveJwtToken();
-      if (!jwt || String(currentUser.id || "").startsWith("local_")) {
-        return showToast("Local mode: Supabase Auth session needed for Cloud Sync (401 prevented).");
-      }
-      const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
-      const key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
-      const res = await fetch(`${url}/rest/v1/accident_vaults?on_conflict=owner_id`, {
-        method: "POST",
-        headers: { apikey: key, Authorization: `Bearer ${jwt}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
-        body: JSON.stringify({ owner_id: currentUser.id, daily_reports: vault.recruitment, police_bills: vault.transfer_employees, driver_dues: [], outstation_expenses: [], updated_at: new Date().toISOString() })
-      });
-      showToast(res.ok ? "Synced to Supabase." : `Sync note: HTTP ${res.status}`);
+      await pullSharedVaultFromCloud();
+      const pushed = await pushSharedVaultToCloud();
+      await refreshRbacUserList();
+      renderAll();
+      showToast(pushed ? "Synced Shared HRM Vault & Requests." : "Saved locally (create hr_shared_vault table for cross-PC cloud sync).");
     }
     function exportJsonBackup() { if (!rbacState.perms.security_backup) return showToast(LOCK_MSG); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ user: currentUser?.email, exported_at: new Date().toISOString(), vault }, null, 2)], { type: "application/json" })); a.download = `steadfast-hr-vault-${new Date().toISOString().slice(0, 10)}.json`; a.click(); }
     function importJsonBackup(event) { if (!rbacState.perms.security_backup) return showToast(LOCK_MSG); const file = event.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { try { const parsed = JSON.parse(reader.result); vault = Object.assign({ recruitment: [], transfer_employees: [], audit_logs: [] }, parsed.vault || parsed); saveVault(); renderAll(); showToast("JSON backup imported."); } catch { showToast("Invalid JSON."); } }; reader.readAsText(file); }
-    function clearCurrentUserData() { if (!rbacState.perms.security_backup) return showToast(LOCK_MSG); vault = { recruitment: [], transfer_employees: [], audit_logs: [] }; saveVault(); renderAll(); showToast("Vault wiped."); }
+    function clearCurrentUserData() { if (!rbacState.perms.security_backup) return showToast(LOCK_MSG); vault = { recruitment: [], transfer_employees: [], audit_logs: [] }; saveVault(); renderAll(); showToast("Shared vault wiped."); }
     function exportAllCSV() { const rows = [["Module", "Entry_By", "Division", "Name", "Role/Hub", "ID_HO", "Basic"]]; (vault.recruitment || []).forEach(r => rows.push(["Recruitment", r.entry_by || "", r.division, r.name, `${r.role} (${r.hub})`, r.salary_id || "", r.salary || 0])); (vault.transfer_employees || []).forEach(t => rows.push(["Transfer", t.entry_by || "", t.division, t.name, `${t.join_hub}->${t.hub}`, t.salary_id || "", t.basic || 0])); const csv = rows.map(r => r.map(v => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = `steadfast-hr-report-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); }
     document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
     runOneTimeNonAdminPurge();
     initTheme(); buildPermissionCheckboxes(); populateDivisionSelects(); applyLetterheadUiState(); setLanguage(currentLang); loadVault(); updateOfficerIdentityDisplay(); updateRouteHint(); renderAll(); initSupabase();
-    setInterval(() => { const now = new Date().toLocaleTimeString(currentLang === "bn" ? "bn-BD" : "en-US"); $("liveTelemetryLine").textContent = currentLang === "bn" ? `ঢাকা হাব • ${now} • ৮ বিভাগ সক্রিয় • ইউজারভিত্তিক নিরাপদ ভল্ট` : `Dhaka Hub • ${now} • 8 Divisions Online • Encrypted Per-User Vault`; }, 1000);
+    setInterval(() => { const now = new Date().toLocaleTimeString(currentLang === "bn" ? "bn-BD" : "en-US"); $("liveTelemetryLine").textContent = currentLang === "bn" ? `ঢাকা হাব • ${now} • ৮ বিভাগ সক্রিয় • শেয়ার্ড HRM ওয়ার্কস্পেস` : `Dhaka Hub • ${now} • 8 Divisions Online • Shared HRM Workspace`; }, 1000);
   </script>
 </body>
 </html>
