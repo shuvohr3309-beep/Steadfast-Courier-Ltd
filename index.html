@@ -7,11 +7,11 @@
   <script>
     (function () {
       try {
-        var savedTheme = localStorage.getItem("sf_theme");
+        var savedTheme = localStorage.getItem("sf_insp_theme");
         if (savedTheme === "light" || savedTheme === "dark") {
           document.documentElement.setAttribute("data-theme", savedTheme);
         }
-        var savedLang = localStorage.getItem("sf_lang");
+        var savedLang = localStorage.getItem("sf_insp_lang");
         if (savedLang === "bn" || savedLang === "en") {
           document.documentElement.setAttribute("data-lang", savedLang);
           document.documentElement.setAttribute("lang", savedLang);
@@ -115,7 +115,6 @@
       width: 100%; min-height: 100dvh; background: var(--bg-canvas); color: var(--text-primary);
       font-family: var(--font-en); font-size: 14px; line-height: 1.5;
       -webkit-font-smoothing: antialiased; overflow-x: hidden; scroll-behavior: smooth;
-      transition: background-color 0.25s ease, color 0.25s ease;
     }
     html[data-lang="bn"], html[data-lang="bn"] body { font-family: var(--font-bn); line-height: 1.62; }
     .ambient-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
@@ -123,268 +122,126 @@
     .ambient-orb.orb-1 { width: 520px; height: 520px; top: -160px; left: -120px; background: radial-gradient(circle, var(--sf-emerald), transparent 70%); }
     .ambient-orb.orb-2 { width: 460px; height: 460px; top: 12%; right: -140px; background: radial-gradient(circle, var(--sf-cyan), transparent 70%); animation-delay: -6s; }
     .ambient-orb.orb-3 { width: 420px; height: 420px; bottom: -160px; left: 32%; background: radial-gradient(circle, var(--sf-emerald-deep), transparent 70%); animation-delay: -11s; }
-    @keyframes orbFloat { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(38px, -28px) scale(1.08); } 100% { transform: translate(-24px, 34px) scale(0.96); } }
-    .ambient-grid {
-      position: absolute; inset: -100px;
-      background-image: linear-gradient(var(--grid-line-a) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line-b) 1px, transparent 1px);
-      background-size: 54px 54px; mask-image: radial-gradient(circle at 50% 42%, black 22%, transparent 82%);
-      animation: gridScroll 34s linear infinite;
-    }
-    @keyframes gridScroll { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(54px, 54px, 0); } }
-    .telemetry-bar {
-      position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 2000;
-      background: linear-gradient(90deg, var(--sf-emerald-deep), var(--sf-emerald-bright), var(--sf-cyan), var(--sf-emerald-glow));
-      background-size: 240% 100%; animation: telemetryFlow 3.6s linear infinite;
-    }
+    @keyframes orbFloat { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(38px,-28px) scale(1.08); } 100% { transform: translate(-24px,34px) scale(0.96); } }
+    .ambient-grid { position: absolute; inset: -100px; background-image: linear-gradient(var(--grid-line-a) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line-b) 1px, transparent 1px); background-size: 54px 54px; mask-image: radial-gradient(circle at 50% 42%, black 22%, transparent 82%); animation: gridScroll 34s linear infinite; }
+    @keyframes gridScroll { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(54px,54px,0); } }
+    .telemetry-bar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 2000; background: linear-gradient(90deg, var(--sf-emerald-deep), var(--sf-emerald-bright), var(--sf-cyan), var(--sf-emerald-glow)); background-size: 240% 100%; animation: telemetryFlow 3.6s linear infinite; }
     @keyframes telemetryFlow { 0% { background-position: 0% 50%; } 100% { background-position: 240% 50%; } }
-
-    /* PREMIUM HIGHWAY VEHICLE ANIMATION */
-    .highway-card {
-      position: relative; overflow: hidden; border-radius: var(--radius-lg);
-      background: linear-gradient(180deg, #071923 0%, #0b2430 58%, #0f172a 59%, #1e293b 100%);
-      border: 1px solid var(--border-strong); padding: 14px 18px 0;
-      min-height: 165px; box-shadow: var(--shadow-md);
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .highway-sky-meta {
-      position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 10px;
-    }
-    .highway-title { font-size: 13.5px; font-weight: 800; color: #f2fbf7; display: flex; align-items: center; gap: 8px; }
-    .highway-road {
-      position: relative; height: 86px; width: 100%; overflow: hidden; margin-top: 8px;
-      border-top: 2px solid rgba(0, 214, 143, 0.45);
-      background: linear-gradient(180deg, #111b27 0%, #162230 100%);
-    }
-    .road-dashes {
-      position: absolute; top: 58%; left: 0; right: 0; height: 4px;
-      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.65) 0 42px, transparent 42px 86px);
-      animation: roadMove 1.15s linear infinite;
-    }
-    @keyframes roadMove { from { transform: translateX(0); } to { transform: translateX(-86px); } }
-    .wind-streak {
-      position: absolute; height: 2px; border-radius: 99px;
-      background: linear-gradient(90deg, transparent, rgba(40, 245, 178, 0.65), transparent);
-      animation: windPass 2.2s linear infinite;
-    }
-    .wind-streak.w1 { width: 110px; top: 18px; right: -120px; animation-delay: 0s; }
-    .wind-streak.w2 { width: 85px; top: 38px; right: -120px; animation-delay: 0.7s; }
-    .wind-streak.w3 { width: 130px; top: 52px; right: -120px; animation-delay: 1.4s; }
-    @keyframes windPass { 0% { transform: translateX(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateX(-1100px); opacity: 0; } }
-    .highway-vehicle-wrap {
-      position: absolute; bottom: 8px; left: -180px; z-index: 4;
-      display: flex; align-items: flex-end; gap: 6px;
-      animation: truckDrive 11s linear infinite;
-    }
-    @keyframes truckDrive {
-      0% { transform: translateX(-40px); }
-      100% { transform: translateX(calc(100vw + 160px)); }
-    }
-    .highway-vehicle-img {
-      height: 64px; width: auto; object-fit: contain;
-      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.65));
-      animation: truckBounce 0.45s ease-in-out infinite alternate;
-    }
-    @keyframes truckBounce { from { transform: translateY(0px); } to { transform: translateY(-2px); } }
-    .headlight-beam {
-      width: 90px; height: 26px; margin-bottom: 10px; margin-left: -12px;
-      background: linear-gradient(90deg, rgba(253, 224, 71, 0.55), transparent);
-      clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%);
-      pointer-events: none;
-    }
-    .release-banner {
-      position: relative; overflow: hidden;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
-      padding: 14px 20px; border-radius: var(--radius-lg);
-      background: linear-gradient(125deg, var(--badge-bg), var(--info-bg), var(--bg-surface));
-      border: 1px solid var(--border-strong); box-shadow: var(--shadow-md);
-    }
-    .release-banner::before {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(105deg, transparent 20%, rgba(40, 245, 178, 0.16) 48%, transparent 75%);
-      transform: translateX(-120%); animation: shimmerSweep 4.6s ease-in-out infinite; pointer-events: none;
-    }
-    @keyframes shimmerSweep { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(160%); } }
-    .release-pill {
-      display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px;
-      font-family: var(--font-mono); font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
-      background: var(--badge-bg); color: var(--badge-fg); border: 1px solid var(--badge-bd);
-      animation: badgeFloat 2.8s ease-in-out infinite;
-    }
-    @keyframes badgeFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+    .release-banner { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 20px; border-radius: var(--radius-lg); background: linear-gradient(125deg, var(--badge-bg), var(--info-bg), var(--bg-surface)); border: 1px solid var(--border-strong); box-shadow: var(--shadow-md); }
+    .release-pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; font-family: var(--font-mono); font-size: 11px; font-weight: 800; background: var(--badge-bg); color: var(--badge-fg); border: 1px solid var(--badge-bd); }
     .release-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sf-emerald-bright); box-shadow: 0 0 12px var(--sf-emerald-bright); animation: pulseDot 1.6s ease-in-out infinite; }
-    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(0.85); } }
-    .release-chips { display: flex; flex-wrap: wrap; gap: 6px; position: relative; z-index: 1; }
-    .release-chip {
-      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
-      background: var(--bg-surface-2); border: 1px solid var(--border-subtle); color: var(--text-primary);
-    }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 15px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);
-      background: var(--bg-surface-2); color: var(--text-primary); font-family: inherit;
-      font-size: 13px; font-weight: 700; cursor: pointer;
-      transition: transform 0.22s var(--ease-spring), border-color 0.2s ease, box-shadow 0.22s ease, background-color 0.2s ease;
-      white-space: nowrap; user-select: none;
-    }
-    .btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--shadow-sm); background: var(--bg-surface-3); }
-    .btn:active:not(:disabled) { transform: translateY(0) scale(0.985); }
+    .release-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .release-chip { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--bg-surface-2); border: 1px solid var(--border-subtle); color: var(--text-primary); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 15px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--bg-surface-2); color: var(--text-primary); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: transform 0.2s var(--ease-spring), border-color 0.2s ease; white-space: nowrap; }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--border-strong); background: var(--bg-surface-3); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn.primary { background: linear-gradient(135deg, var(--sf-emerald-deep), var(--sf-emerald)); color: #ffffff; border-color: transparent; box-shadow: var(--shadow-emerald); }
-    html:not([data-theme="light"]) .btn.primary { background: linear-gradient(135deg, var(--sf-emerald), var(--sf-emerald-bright)); color: var(--text-on-accent); }
-    .btn.cyan { background: linear-gradient(135deg, #0284c7, var(--sf-cyan)); color: #ffffff; border-color: transparent; }
+    .btn.primary { background: linear-gradient(135deg, var(--sf-emerald), var(--sf-emerald-bright)); color: var(--text-on-accent); border-color: transparent; box-shadow: var(--shadow-emerald); }
+    .btn.cyan { background: linear-gradient(135deg, #0284c7, var(--sf-cyan)); color: #fff; border-color: transparent; }
     .btn.warn { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn-fg); }
     .btn.danger { background: var(--danger-bg); border-color: var(--danger-bd); color: var(--danger-fg); }
     .btn.sm { padding: 6px 10px; font-size: 11.5px; border-radius: var(--radius-xs); }
     .lang-pill { display: inline-flex; align-items: center; background: var(--bg-surface-2); border: 1px solid var(--border-strong); border-radius: 999px; padding: 3px; gap: 2px; }
-    .lang-pill button { border: none; background: transparent; color: var(--text-secondary); font-family: var(--font-en); font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; transition: all 0.2s var(--ease-spring); }
-    .lang-pill button.active { background: linear-gradient(135deg, var(--sf-emerald-deep), var(--sf-emerald)); color: #ffffff; box-shadow: 0 2px 10px rgba(0, 184, 124, 0.28); }
-    html:not([data-theme="light"]) .lang-pill button.active { background: linear-gradient(135deg, var(--sf-emerald), var(--sf-emerald-bright)); color: var(--text-on-accent); }
-    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--badge-bg); color: var(--badge-fg); border: 1px solid var(--badge-bd); letter-spacing: 0.02em; white-space: nowrap; }
+    .lang-pill button { border: none; background: transparent; color: var(--text-secondary); font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+    .lang-pill button.active { background: linear-gradient(135deg, var(--sf-emerald), var(--sf-emerald-bright)); color: var(--text-on-accent); }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--badge-bg); color: var(--badge-fg); border: 1px solid var(--badge-bd); }
     .badge.warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-bd); }
     .badge.danger { background: var(--danger-bg); color: var(--danger-fg); border-color: var(--danger-bd); }
     .badge.info { background: var(--info-bg); color: var(--info-fg); border-color: var(--info-bd); }
-    .days-pill { display: inline-block; font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; margin-left: 4px; }
-    .days-pill.safe { background: rgba(0, 214, 143, 0.14); color: var(--sf-emerald-bright); border: 1px solid rgba(0, 214, 143, 0.28); }
-    .days-pill.soon { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.36); }
-    .days-pill.expired { background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
-    input, select, textarea {
-      width: 100%; padding: 11px 13.5px; border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle); background: var(--bg-surface-2);
-      color: var(--text-primary); font-family: inherit; font-size: 13px; outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-    input::placeholder, textarea::placeholder { color: var(--text-muted); }
-    input:focus, select:focus, textarea:focus { border-color: var(--sf-emerald-bright); box-shadow: 0 0 0 3px rgba(0, 214, 143, 0.16); background: var(--bg-surface-3); }
-    .field { display: flex; flex-direction: column; gap: 5.5px; }
-    .field label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); letter-spacing: 0.015em; }
-    .auth-gate {
-      position: fixed; inset: 0; z-index: 1500; display: flex; align-items: stretch; justify-content: center;
-      padding: 0; overflow-y: auto;
-      background: radial-gradient(circle at 16% 18%, rgba(0, 184, 124, 0.22), transparent 46%), radial-gradient(circle at 86% 80%, rgba(14, 165, 233, 0.18), transparent 46%), var(--overlay-backdrop);
-      backdrop-filter: blur(20px);
-    }
-    .auth-gate.hidden { display: none; }
-    .auth-shell { width: 100%; min-height: 100dvh; display: grid; grid-template-columns: 1.16fr 0.94fr; border-radius: 0; border: none; background: var(--bg-surface); box-shadow: var(--shadow-lg); }
-    .auth-hero {
-      position: relative; overflow: hidden;
-      padding: clamp(24px, 3.8vw, 46px);
-      background: linear-gradient(155deg, #f5faf8 0%, #e7f5ef 54%, #d6ede4 100%);
-      color: #0b1f18; border-right: 1px solid rgba(0, 122, 82, 0.18);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
-    }
-    .hero-brand-row { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; }
-    .kite-stage {
-      position: relative; z-index: 2; width: 100%; min-height: 350px; border-radius: var(--radius-xl);
-      border: 1px solid rgba(0, 122, 82, 0.24);
-      background: radial-gradient(circle at 80% 22%, rgba(0, 214, 143, 0.22), rgba(255, 255, 255, 0.78) 64%), linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(229, 245, 239, 0.95));
-      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
-      padding: clamp(20px, 3.2vw, 32px);
-      box-shadow: 0 22px 48px rgba(10, 35, 26, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-    .kite-headline { font-size: clamp(28px, 3.3vw, 42px); font-weight: 800; line-height: 1.07; letter-spacing: -0.03em; color: #0b1318; }
-    .kite-headline .accent { display: inline-block; color: #009e6b; background: linear-gradient(90deg, #007a52, #00d68f, #0284c7, #007a52); background-size: 240% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .kite-subcopy { margin-top: 12px; font-size: clamp(13px, 1.35vw, 15.5px); line-height: 1.58; color: #415850; font-weight: 500; }
-    .kite-scene-svg { position: relative; z-index: 2; width: 100%; height: 228px; overflow: visible; }
-    .kite-flight-group { transform-box: fill-box; transform-origin: center; animation: kiteSoar 5.6s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
-    @keyframes kiteSoar { 0%, 100% { transform: translate(0px, 0px) rotate(-5deg); } 50% { transform: translate(12px, -14px) rotate(5deg); } }
-    .auth-panel { position: relative; padding: clamp(22px, 4vw, 46px); display: flex; flex-direction: column; justify-content: center; gap: 14px; background: var(--auth-panel-bg); }
-    .auth-card-box { position: relative; overflow: hidden; width: 100%; max-width: 486px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; padding: clamp(22px, 3.2vw, 32px); border-radius: var(--radius-xl); background: var(--auth-card-bg); border: 1px solid var(--border-strong); box-shadow: var(--shadow-lg); }
-    .auth-card-box::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--sf-emerald-deep), var(--sf-emerald-bright), var(--sf-cyan)); }
-    .auth-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
-    .auth-tabs button { border: none; background: transparent; color: var(--text-secondary); padding: 10.5px; border-radius: var(--radius-sm); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
-    .auth-tabs button.active { background: linear-gradient(135deg, var(--sf-emerald-deep), var(--sf-emerald)); color: #ffffff; box-shadow: var(--shadow-emerald); }
-    html:not([data-theme="light"]) .auth-tabs button.active { background: linear-gradient(135deg, var(--sf-emerald), var(--sf-emerald-bright)); color: var(--text-on-accent); }
+    input, select, textarea { width: 100%; padding: 10.5px 13px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--bg-surface-2); color: var(--text-primary); font-family: inherit; font-size: 13px; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--sf-emerald-bright); box-shadow: 0 0 0 3px rgba(0, 214, 143, 0.16); }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 11px; }
-    .app-shell { position: relative; z-index: 1; display: grid; grid-template-columns: 290px minmax(0, 1fr); width: 100%; min-height: 100dvh; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 11px; margin-bottom: 16px; }
+    .form-span-2 { grid-column: span 2; }
+    .auth-gate { position: fixed; inset: 0; z-index: 1500; display: flex; align-items: stretch; justify-content: center; overflow-y: auto; background: var(--overlay-backdrop); backdrop-filter: blur(20px); }
+    .auth-gate.hidden { display: none; }
+    .auth-shell { width: 100%; min-height: 100dvh; display: grid; grid-template-columns: 1.15fr 0.95fr; background: var(--bg-surface); }
+    .auth-hero { padding: clamp(24px, 3.8vw, 46px); background: linear-gradient(155deg, #f5faf8 0%, #e7f5ef 54%, #d6ede4 100%); color: #0b1f18; border-right: 1px solid rgba(0, 122, 82, 0.18); display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+    .auth-panel { padding: clamp(22px, 4vw, 46px); display: flex; flex-direction: column; justify-content: center; background: var(--auth-panel-bg); }
+    .auth-card-box { width: 100%; max-width: 490px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; padding: clamp(22px, 3.2vw, 32px); border-radius: var(--radius-xl); background: var(--auth-card-bg); border: 1px solid var(--border-strong); box-shadow: var(--shadow-lg); }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
+    .auth-tabs button { border: none; background: transparent; color: var(--text-secondary); padding: 10px; border-radius: var(--radius-sm); font-weight: 800; cursor: pointer; }
+    .auth-tabs button.active { background: linear-gradient(135deg, var(--sf-emerald), var(--sf-emerald-bright)); color: var(--text-on-accent); }
+    .app-shell { position: relative; z-index: 1; display: grid; grid-template-columns: 288px minmax(0, 1fr); width: 100%; min-height: 100dvh; }
     .sidebar { position: sticky; top: 0; height: 100dvh; overflow-y: auto; background: var(--bg-surface); backdrop-filter: blur(18px); border-right: 1px solid var(--border-subtle); padding: 18px 14px; display: flex; flex-direction: column; gap: 14px; }
     .brand-card { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--badge-bg), var(--info-bg)); border: 1px solid var(--border-strong); }
-    .sf-logo-badge { width: 48px; height: 48px; border-radius: 12px; background: #ffffff; border: 1px solid rgba(15, 35, 30, 0.14); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; padding: 3px; }
-    .sf-logo-badge.sm { width: 38px; height: 38px; border-radius: 10px; padding: 2px; }
-    .sf-logo-badge.lg { width: 58px; height: 58px; border-radius: 15px; padding: 4px; }
-    .sf-logo-badge img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .sf-logo-badge { width: 48px; height: 48px; border-radius: 12px; background: #fff; border: 1px solid rgba(15,35,30,0.14); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; padding: 3px; }
+    .sf-logo-badge.sm { width: 38px; height: 38px; border-radius: 10px; }
+    .sf-logo-badge.lg { width: 58px; height: 58px; border-radius: 15px; }
+    .sf-logo-badge img { width: 100%; height: 100%; object-fit: contain; }
     .nav-section-title { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--text-muted); padding: 6px 10px 2px; }
     .nav-list { display: flex; flex-direction: column; gap: 4px; }
-    .nav-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10.5px 12px; border-radius: var(--radius-sm); border: 1px solid transparent; background: transparent; color: var(--text-secondary); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-align: left; }
+    .nav-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10.5px 12px; border-radius: var(--radius-sm); border: 1px solid transparent; background: transparent; color: var(--text-secondary); font-size: 13px; font-weight: 700; cursor: pointer; text-align: left; }
     .nav-btn:hover { background: var(--surface-hover); color: var(--text-primary); }
     .nav-btn.active { background: linear-gradient(90deg, var(--badge-bg), var(--info-bg)); border-color: var(--border-strong); color: var(--text-primary); box-shadow: inset 3px 0 0 var(--sf-emerald); }
-    .nav-count { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 10.5px; padding: 2px 7px; border-radius: 999px; background: var(--bg-surface-2); border: 1px solid var(--border-subtle); color: var(--text-secondary); }
+    .nav-count { font-family: var(--font-mono); font-size: 10.5px; padding: 2px 7px; border-radius: 999px; background: var(--bg-surface-2); border: 1px solid var(--border-subtle); color: var(--text-secondary); }
     .sidebar-footer { margin-top: auto; padding: 13px; border-radius: var(--radius-md); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px; }
-    .officer-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; padding: 14px 18px; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--badge-bg), var(--info-bg)); border: 1px solid var(--border-strong); box-shadow: var(--shadow-sm); }
-    .officer-item { padding: 8px 12px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); min-width: 0; }
-    .officer-item .o-lbl { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
-    .officer-item .o-val { font-size: 13.5px; font-weight: 800; color: var(--text-primary); margin-top: 3px; font-family: var(--font-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .main-area { padding: clamp(14px, 2.4vw, 28px); display: flex; flex-direction: column; gap: 18px; width: 100%; min-width: 0; }
-    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 20px; border-radius: var(--radius-lg); background: var(--bg-surface); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-sm); }
-    .topbar-left h1 { font-size: clamp(17px, 2vw, 22px); font-weight: 800; letter-spacing: -0.02em; }
-    .topbar-left p { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+    .main-area { padding: clamp(14px, 2.4vw, 28px); display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 20px; border-radius: var(--radius-lg); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
     .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .officer-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; padding: 14px 18px; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--badge-bg), var(--info-bg)); border: 1px solid var(--border-strong); }
+    .officer-item { padding: 8px 12px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); }
+    .officer-item .o-lbl { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
+    .officer-item .o-val { font-size: 13.5px; font-weight: 800; font-family: var(--font-mono); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 13px; }
-    .kpi-card { position: relative; overflow: hidden; padding: 17px 18px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-sm); transition: transform 0.25s var(--ease-spring); }
-    .kpi-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+    .kpi-card { position: relative; overflow: hidden; padding: 17px 18px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
     .kpi-card::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--sf-emerald-deep), var(--sf-emerald), var(--sf-cyan)); }
-    .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; }
     .kpi-value { font-family: var(--font-mono); font-size: 26px; font-weight: 800; margin-top: 6px; }
     .kpi-meta { font-size: 11.5px; font-weight: 600; color: var(--badge-fg); margin-top: 4px; }
     .tab-panel { display: none; }
-    .tab-panel.active { display: flex; flex-direction: column; gap: 18px; animation: panelReveal 0.35s var(--ease-spring); }
-    @keyframes panelReveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: clamp(14px, 2vw, 22px); box-shadow: var(--shadow-md); min-width: 0; }
+    .tab-panel.active { display: flex; flex-direction: column; gap: 18px; }
+    .card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: clamp(14px, 2vw, 22px); box-shadow: var(--shadow-md); }
     .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
-    .card-header h2 { font-size: 16px; font-weight: 800; letter-spacing: -0.015em; }
-    .layout-split { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.98fr); gap: 18px; }
-    .radar-stage { position: relative; border-radius: var(--radius-md); overflow: hidden; min-height: 400px; border: 1px solid var(--border-strong); background: radial-gradient(circle at 52% 48%, rgba(0, 214, 143, 0.16), rgba(5, 16, 24, 0.96) 68%), linear-gradient(180deg, rgba(6, 18, 28, 0.98), rgba(4, 11, 18, 0.99)); display: flex; align-items: center; justify-content: center; }
-    .radar-sweep { position: absolute; inset: -35%; background: conic-gradient(from 0deg, transparent 0deg, rgba(0, 214, 143, 0.28) 34deg, rgba(40, 245, 178, 0.11) 66deg, transparent 102deg); animation: radarSpin 5.8s linear infinite; pointer-events: none; z-index: 2; }
+    .card-header h2 { font-size: 16px; font-weight: 800; }
+    .layout-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; }
+    .radar-stage { position: relative; border-radius: var(--radius-md); overflow: hidden; min-height: 410px; border: 1px solid var(--border-strong); background: radial-gradient(circle at 52% 48%, rgba(0, 214, 143, 0.16), rgba(5, 16, 24, 0.96) 68%); display: flex; align-items: center; justify-content: center; }
+    .radar-sweep { position: absolute; inset: -35%; background: conic-gradient(from 0deg, transparent 0deg, rgba(0, 214, 143, 0.28) 34deg, transparent 102deg); animation: radarSpin 5.8s linear infinite; pointer-events: none; }
     @keyframes radarSpin { to { transform: rotate(360deg); } }
-    .bd-map-frame { position: relative; width: min(100%, 420px); aspect-ratio: 440 / 610; display: flex; align-items: center; justify-content: center; z-index: 1; }
-    .bd-map-img { width: 100%; height: 100%; object-fit: contain; display: block; opacity: 0.92; pointer-events: none; }
-    .radar-overlay-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; overflow: visible; }
+    .bd-map-frame { position: relative; width: min(100%, 420px); aspect-ratio: 440 / 610; display: flex; align-items: center; justify-content: center; }
+    .bd-map-img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 18px rgba(0,214,143,0.28)); pointer-events: none; }
+    .radar-overlay-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; }
+    .radar-node-group { cursor: pointer; }
+    .radar-node-label-bg { fill: rgba(6,17,25,0.92); stroke: rgba(0,214,143,0.55); stroke-width: 1.2; }
+    .radar-pulse { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--badge-fg); }
+    .radar-pulse i { width: 9px; height: 9px; border-radius: 50%; background: var(--sf-emerald); animation: pulseDot 1.6s ease-in-out infinite; }
+    @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.55; } }
+    .highway-telemetry-card { position: relative; overflow: hidden; border-radius: var(--radius-md); border: 1px solid var(--border-strong); background: linear-gradient(180deg, #071924 0%, #0d2b38 58%, #132129 58%, #0a1217 100%); padding: 16px 18px 12px; color: #f2fbf7; }
+    .highway-sky-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .highway-stage { position: relative; width: 100%; height: 132px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(0,214,143,0.25); background: linear-gradient(180deg, rgba(244,249,247,0.94) 0%, rgba(226,241,236,0.92) 64%, #1e2429 64%, #12171b 100%); }
+    .highway-road-lines { position: absolute; left: 0; right: 0; bottom: 21px; height: 4px; background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.85) 0 34px, transparent 34px 66px); background-size: 132px 4px; animation: roadMove 0.85s linear infinite; }
+    @keyframes roadMove { from { background-position: 0 0; } to { background-position: -132px 0; } }
+    .highway-van-track { position: absolute; bottom: 11px; left: -190px; animation: vanDrive 11s linear infinite; }
+    .highway-van-track.van-2 { bottom: 25px; transform: scale(0.76); opacity: 0.88; animation: vanDrive 15s linear -5s infinite; }
+    @keyframes vanDrive { 0% { left: -190px; } 100% { left: calc(100% + 40px); } }
+    .wheel-spin { transform-box: fill-box; transform-origin: center; animation: wheelRot 0.45s linear infinite; }
+    @keyframes wheelRot { to { transform: rotate(360deg); } }
     .division-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 12px; }
     .div-tile { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 700; }
-    .div-tile:hover, .div-tile.active { border-color: var(--sf-emerald); background: var(--badge-bg); }
-    .brta-search-hero { padding: 20px; border-radius: var(--radius-lg); background: linear-gradient(135deg, rgba(14,165,233,0.12), rgba(0,184,124,0.12)); border: 1px solid var(--border-strong); margin-bottom: 16px; }
-    .brta-result-card { background: var(--bg-surface-2); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 20px; margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    .brta-info-box { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--bg-elevated); border: 1px solid var(--border-subtle); }
-    .brta-info-box .lbl { font-size: 10.5px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .brta-info-box .val { font-size: 14px; font-weight: 800; color: var(--text-primary); font-family: var(--font-mono); margin-top: 4px; word-break: break-word; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 11px; margin-bottom: 16px; }
+    .div-tile.active, .div-tile:hover { border-color: var(--sf-emerald); background: var(--badge-bg); }
+    .table-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--bg-elevated); }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
-    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: middle; }
-    th { background: var(--bg-surface-2); color: var(--text-secondary); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; position: sticky; top: 0; white-space: nowrap; }
-    tbody tr:hover { background: var(--surface-hover); }
-    .empty-cell { text-align: center; padding: 28px 14px; color: var(--text-muted); font-size: 13px; }
-    .entry-tag { display: inline-block; font-size: 10.5px; color: var(--badge-fg); font-family: var(--font-mono); font-weight: 700; background: var(--badge-bg); border: 1px solid var(--badge-bd); padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
-    .perm-section-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--badge-fg); margin: 14px 0 6px; }
-    .perm-matrix { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin-top: 6px; }
-    .perm-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); font-size: 12.5px; font-weight: 700; }
-    .perm-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--sf-emerald); cursor: pointer; }
-    .site-footer { margin-top: auto; padding: 20px 24px; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--bg-surface), var(--bg-surface-2)); border: 1px solid var(--border-strong); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-    .footer-brand { display: flex; align-items: center; gap: 12px; }
-    .footer-credit a { color: var(--badge-fg); text-decoration: none; font-weight: 800; border-bottom: 1px dashed var(--badge-bd); }
+    th, td { padding: 9px 11px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: middle; white-space: nowrap; }
+    th { background: var(--bg-surface-2); color: var(--text-secondary); font-size: 10.5px; font-weight: 800; text-transform: uppercase; position: sticky; top: 0; }
+    .empty-cell { text-align: center; padding: 28px 14px; color: var(--text-muted); }
+    .brta-card { border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: linear-gradient(135deg, var(--bg-surface-2), var(--bg-surface-3)); padding: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .brta-kv { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
+    .brta-kv .k { font-size: 10.5px; text-transform: uppercase; color: var(--text-muted); font-weight: 800; }
+    .brta-kv .v { font-size: 13.5px; font-weight: 800; font-family: var(--font-mono); margin-top: 3px; }
+    .perm-matrix { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .perm-item { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); font-size: 12.5px; font-weight: 700; }
+    .perm-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--sf-emerald); }
     .modal-backdrop { position: fixed; inset: 0; z-index: 1800; display: none; place-items: center; padding: 14px; background: var(--overlay-backdrop); backdrop-filter: blur(12px); }
     .modal-backdrop.open { display: grid; }
-    .modal-card { width: 100%; max-width: 820px; max-height: 90dvh; overflow-y: auto; padding: 24px; border-radius: var(--radius-lg); background: var(--bg-elevated); border: 1px solid var(--border-strong); box-shadow: var(--shadow-lg); }
+    .modal-card { width: 100%; max-width: 780px; max-height: 90dvh; overflow-y: auto; padding: 24px; border-radius: var(--radius-lg); background: var(--bg-elevated); border: 1px solid var(--border-strong); }
     .confirm-modal-card { max-width: 440px; text-align: center; }
-    .toast { position: fixed; right: 16px; left: 16px; bottom: 16px; margin: 0 auto; z-index: 2500; max-width: 520px; padding: 13px 18px; border-radius: var(--radius-md); background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--sf-emerald); box-shadow: var(--shadow-lg); font-size: 13px; font-weight: 700; display: none; }
-    .toast.show { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center; }
-    @media (max-width: 1080px) {
-      .app-shell { grid-template-columns: 1fr; }
-      .sidebar { position: relative; height: auto; border-right: none; border-bottom: 1px solid var(--border-subtle); }
-      .nav-list { flex-direction: row; flex-wrap: wrap; }
-      .nav-btn { width: auto; flex: 1 1 160px; }
-      .layout-split, .auth-shell { grid-template-columns: 1fr; }
-    }
-    @page { size: A4 landscape; margin: 10mm; }
-    @media print {
-      .sidebar, .topbar, .release-banner, .highway-card, .officer-strip, .site-footer, .telemetry-bar, .ambient-layer, .toast, .no-print, .form-grid, .auth-gate, .modal-backdrop { display: none !important; }
-      html, body { background: #fff !important; color: #0f172a !important; }
-      .main-area { padding: 0 !important; }
-      .card { background: #fff !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
-      .tab-panel { display: none !important; }
-      .tab-panel.active { display: block !important; }
-    }
+    .site-footer { margin-top: auto; padding: 18px 22px; border-radius: var(--radius-lg); background: var(--bg-surface); border: 1px solid var(--border-strong); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .toast { position: fixed; right: 16px; left: 16px; bottom: 16px; margin: 0 auto; z-index: 2500; max-width: 540px; padding: 13px 18px; border-radius: var(--radius-md); background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--sf-emerald); font-size: 13px; font-weight: 700; display: none; }
+    .toast.show { display: flex; justify-content: center; }
+    @media (max-width: 1080px) { .app-shell, .auth-shell, .layout-split { grid-template-columns: 1fr; } .sidebar { position: relative; height: auto; } }
+    @media print { .sidebar, .topbar, .release-banner, .kpi-grid, .officer-strip, .site-footer, .telemetry-bar, .ambient-layer, .toast, .no-print, .auth-gate, .modal-backdrop { display: none !important; } .card { border: none !important; box-shadow: none !important; } }
   </style>
 </head>
 <body>
@@ -396,52 +253,33 @@
     <div class="ambient-grid"></div>
   </div>
 
-  <!-- AUTH GATE -->
+  <!-- Auth Gate -->
   <section class="auth-gate" id="authGate">
     <div class="auth-shell">
       <div class="auth-hero">
-        <div class="hero-brand-row">
-          <div class="sf-logo-badge lg"><img src="185943_2.png" alt="Steadfast Courier Ltd. Logo" /></div>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="sf-logo-badge lg"><img src="185943_2.png" alt="Steadfast Courier Ltd." /></div>
           <div>
-            <div class="badge">ENTERPRISE TELEMETRY</div>
+            <div class="badge">INSPECTION TELEMETRY</div>
             <h2 style="font-size:22px;font-weight:800;margin-top:6px;">Steadfast Courier Ltd.</h2>
-            <p style="font-size:12.5px;">Inspection Department Work Portal</p>
+            <p style="font-size:12.5px;color:#3c594f;font-weight:600;">Inspection Department Work Portal</p>
           </div>
         </div>
-        <div class="kite-stage">
-          <div>
-            <h1 class="kite-headline">Fleet Inspection &amp;<br />BRTA <span class="accent">Database.</span></h1>
-            <p class="kite-subcopy">119 Inside Dhaka Hub Vehicles, Live Daily Expiry Countdown (Tax Token, Fitness, Route Permit), Chassis &amp; Engine Lookup.</p>
-          </div>
-          <svg class="kite-scene-svg" viewBox="0 0 560 225" role="img">
-            <ellipse cx="114" cy="212" rx="68" ry="6" fill="rgba(15, 35, 30, 0.14)" />
-            <path d="M 134 152 Q 286 136 436 74" fill="none" stroke="#00b87c" stroke-width="2.3" stroke-dasharray="6 5" />
-            <g>
-              <rect x="82" y="126" width="64" height="78" rx="20" fill="#009e6b" />
-              <rect x="90" y="158" width="48" height="20" rx="6" fill="#005237" />
-              <text x="114" y="171" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="800">STEADFAST</text>
-              <circle cx="114" cy="96" r="20" fill="#f1c29b" />
-            </g>
-            <g class="kite-flight-group">
-              <image href="guri.png" x="394" y="6" width="108" height="108" preserveAspectRatio="xMidYMid meet" />
-            </g>
-          </svg>
+        <div style="padding:24px;border-radius:20px;background:rgba(255,255,255,0.82);border:1px solid rgba(0,122,82,0.22);">
+          <h1 style="font-size:clamp(26px,3vw,38px);font-weight:800;line-height:1.1;color:#0b1318;">Hub Fleet Compliance, <span style="color:#008c5e;">BRTA Lookup</span> &amp; Live Expiry Radar.</h1>
+          <p style="margin-top:10px;color:#415850;font-size:14px;">26 Dhaka Inside Hubs, 119 Vehicles, Chassis/Engine Registry, and daily auto-countdown for Tax Token, Fitness, Route Permit &amp; RC.</p>
         </div>
-        <div style="font-size:12px;color:#355248;display:flex;justify-content:space-between;font-weight:700;">
-          <span>26 Inside Hubs • 119 Preloaded Vehicles</span>
-          <span style="font-family:var(--font-mono);color:#007a52;">v6.2 INSPECTION</span>
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#355248;">
+          <span>8 Divisions • 26 Hubs • 119 Vehicles</span>
+          <span style="font-family:var(--font-mono);color:#007a52;">v6.0 INSPECTION-PRO</span>
         </div>
       </div>
       <div class="auth-panel">
         <div class="auth-card-box">
-          <div class="auth-top">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
             <div>
-              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-                <span class="release-dot" style="width:7px;height:7px;"></span>
-                <span style="font-family:var(--font-mono);font-size:10.5px;font-weight:800;letter-spacing:0.08em;color:var(--badge-fg);text-transform:uppercase;">SSO &amp; RBAC GATEWAY</span>
-              </div>
               <div style="font-size:20px;font-weight:800;">Account Access</div>
-              <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">Sign in or request an inspector account</div>
+              <div style="font-size:12px;color:var(--text-secondary);">Inspection Department SSO &amp; RBAC</div>
             </div>
             <div class="lang-pill">
               <button type="button" data-lang-btn="en" class="active" onclick="setLanguage('en')">EN</button>
@@ -454,308 +292,337 @@
           </div>
           <div id="signupFields">
             <div class="grid-2">
-              <div class="field"><label>Full Name</label><input id="regFullName" placeholder="e.g. Md: Moniruzzaman" /></div>
-              <div class="field"><label>Short Name / ID</label><input id="regEmpId" placeholder="e.g. SF-INS-101" /></div>
+              <div class="field"><label>Full Name</label><input id="regFullName" placeholder="e.g. Md Moniruzzaman" /></div>
+              <div class="field"><label>Short Name / ID</label><input id="regEmpId" placeholder="e.g. SF-INSP-101" /></div>
             </div>
             <div class="grid-2" style="margin-top:10px;">
-              <div class="field"><label>Designation</label><input id="regDesignation" placeholder="e.g. Vehicle Inspector" /></div>
+              <div class="field"><label>Designation</label><input id="regDesignation" placeholder="Inspection Officer" /></div>
               <div class="field"><label>Primary Division</label><select id="regDivision"></select></div>
             </div>
           </div>
           <div class="field"><label>Work / Gmail Address</label><input id="authEmail" type="email" placeholder="name@gmail.com" /></div>
           <div class="field"><label>Password</label><input id="authPassword" type="password" placeholder="Minimum 6 characters" /></div>
-          <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;">
-            <button type="button" class="btn primary" style="flex:1;padding:12px 16px;" id="authSubmitBtn" onclick="submitAuth()">Request Account</button>
-            <button type="button" class="btn" style="padding:12px 15px;" onclick="openManualModal()">User Manual</button>
+          <div style="display:flex;gap:8px;margin-top:4px;">
+            <button type="button" class="btn primary" style="flex:1;" id="authSubmitBtn" onclick="submitAuth()">Request Account</button>
+            <button type="button" class="btn" onclick="openManualModal()">User Manual</button>
           </div>
+          <div id="authStatusMsg" style="font-size:12px;color:var(--warn-fg);min-height:18px;"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- MAIN APP SHELL -->
+  <!-- Main App Shell -->
   <div class="app-shell" id="appShell">
     <aside class="sidebar">
       <div class="brand-card">
-        <div class="sf-logo-badge"><img src="185943_2.png" alt="Steadfast Courier Ltd. Logo" /></div>
+        <div class="sf-logo-badge"><img src="185943_2.png" alt="Steadfast Courier" /></div>
         <div>
           <div style="font-size:14px;font-weight:800;">Steadfast Courier</div>
-          <div style="font-size:11px;color:var(--text-secondary);">Inspection Dept. Enterprise</div>
+          <div style="font-size:11px;color:var(--text-secondary);">Inspection Department</div>
         </div>
       </div>
+
       <div class="nav-section-title">Inspection Operations</div>
       <nav class="nav-list">
-        <button class="nav-btn active" data-tab="overview"><span>Hub Map &amp; Overview</span><span class="nav-count" id="cntHubs">26</span></button>
-        <button class="nav-btn" data-tab="brta-db"><span>🔍 BRTA Database Search</span><span class="nav-count" id="cntBrta">119</span></button>
-        <button class="nav-btn" data-tab="hub-fleet"><span>🏢 Hub-Wise Fleet View</span><span class="nav-count" id="cntHubFleet">26</span></button>
-        <button class="nav-btn" data-tab="expiry-alerts"><span>⚠️ Expiry Alerts</span><span class="nav-count" id="cntAlerts">0</span></button>
-        <button class="nav-btn" data-tab="vehicle-manage"><span>➕ Add / Edit Vehicle</span><span class="nav-count">DB</span></button>
+        <button class="nav-btn active" data-tab="overview"><span>Network Map &amp; Overview</span><span class="nav-count" id="cntDivisions">8</span></button>
+        <button class="nav-btn" data-tab="brta-lookup"><span>BRTA Database Search</span><span class="badge info" style="padding:2px 6px;font-size:9.5px;">BRTA</span></button>
+        <button class="nav-btn" data-tab="hub-fleet"><span>Hub Vehicles &amp; Entry</span><span class="nav-count" id="cntVehicles">0</span></button>
+        <button class="nav-btn" data-tab="papers-expiry"><span>Papers &amp; Expiry Days</span><span class="nav-count" id="cntAlerts">0</span></button>
+        <button class="nav-btn" data-tab="inspections"><span>Inspection Logbook</span><span class="nav-count" id="cntInspections">0</span></button>
       </nav>
+
       <div class="nav-section-title">Governance &amp; Security</div>
       <nav class="nav-list">
         <button class="nav-btn" data-tab="permissions" id="navPermissions"><span>Admin Approvals &amp; RBAC</span><span class="badge" style="padding:2px 6px;font-size:9.5px;">ADMIN</span></button>
         <button class="nav-btn" data-tab="audit-log"><span>Activity &amp; Audit Log</span><span class="nav-count" id="cntAudit">0</span></button>
         <button class="nav-btn" data-tab="security-backup" id="navSecurityBackup"><span>Security &amp; Backup</span><span id="navSecurityLock">🔓</span></button>
       </nav>
+
       <div class="sidebar-footer">
         <div style="display:flex;align-items:center;justify-content:space-between;">
-          <span class="badge" id="sidebarRoleBadge">LOCAL</span>
-          <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);" id="todayDatePill">DATE</span>
+          <span class="badge" id="sidebarRoleBadge">ADMIN</span>
+          <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);" id="syncIndicator">SHARED</span>
         </div>
-        <div id="sidebarUserInfo" style="font-size:12px;color:var(--text-secondary);line-height:1.45;">Not signed in</div>
+        <div id="sidebarUserInfo" style="font-size:12px;color:var(--text-secondary);">Not signed in</div>
         <button type="button" class="btn sm" onclick="openManualModal()">📖 User Manual</button>
       </div>
     </aside>
 
     <main class="main-area">
       <header class="topbar">
-        <div class="topbar-left">
-          <h1 id="pageTitle">Inspection Department Work Portal</h1>
-          <p id="liveTelemetryLine">Dhaka Inside Hubs • Live Daily Expiry Countdown Active</p>
+        <div>
+          <h1 style="font-size:clamp(17px,2vw,22px);font-weight:800;">Inspection Department Work Portal</h1>
+          <p id="liveTelemetryLine" style="font-size:12px;color:var(--text-secondary);">Dhaka Inside Hub • 26 Hubs • Daily Expiry Countdown Active</p>
         </div>
-        <div class="topbar-actions">
-          <div class="lang-pill"><button type="button" data-lang-btn="en" class="active" onclick="setLanguage('en')">EN</button><button type="button" data-lang-btn="bn" onclick="setLanguage('bn')">BN</button></div>
-          <button type="button" class="btn sm" onclick="toggleTheme()">Theme</button>
-          <button type="button" class="btn sm" onclick="exportAllCSV()">CSV</button>
-          <button type="button" class="btn sm primary" onclick="window.print()">Print / PDF</button>
+        <div class="topbar-actions no-print">
+          <div class="lang-pill">
+            <button type="button" data-lang-btn="en" class="active" onclick="setLanguage('en')">EN</button>
+            <button type="button" data-lang-btn="bn" onclick="setLanguage('bn')">BN</button>
+          </div>
+          <button type="button" class="btn sm" id="themeToggleBtn" onclick="toggleTheme()">Light Mode</button>
+          <button type="button" class="btn sm" onclick="exportVehiclesCSV()">CSV</button>
+          <button type="button" class="btn sm primary" onclick="window.print()">Print / PDF (A4)</button>
           <button type="button" class="btn sm danger" onclick="signOutUser()">Sign Out</button>
         </div>
       </header>
 
-      <!-- HIGHWAY VEHICLE ANIMATION STAGE -->
-      <section class="highway-card">
-        <div class="highway-sky-meta">
-          <div class="highway-title">
-            <span class="release-dot"></span>
-            <span>Steadfast Express Highway Telemetry • Live Fleet Movement</span>
-          </div>
-          <div class="release-chips">
-            <span class="release-chip" id="highwayDateBadge">Today: --</span>
-            <span class="release-chip">✓ Real-Time Day Minus Engine</span>
-            <span class="release-chip">✓ 26 Dhaka Hubs Active</span>
+      <section class="release-banner">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span class="release-pill"><span class="release-dot"></span> INSPECTION PORTAL • v6.0</span>
+          <div>
+            <div style="font-size:13.5px;font-weight:800;">BRTA-Style Vehicle Registry + Daily Auto-Countdown (Tax, Fitness, Route Permit, RC)</div>
+            <div style="font-size:11.5px;color:var(--text-secondary);">Seeded from Moniruzamman (Inside Hub) PDF • Security &amp; Backup Unlocked for Authorized Users</div>
           </div>
         </div>
-        <div class="highway-road">
-          <div class="wind-streak w1"></div>
-          <div class="wind-streak w2"></div>
-          <div class="wind-streak w3"></div>
-          <div class="road-dashes"></div>
-          <div class="highway-vehicle-wrap">
-            <img src="vehicle.png" alt="Steadfast Express Truck" class="highway-vehicle-img" />
-            <div class="headlight-beam"></div>
-          </div>
+        <div class="release-chips">
+          <span class="release-chip">26 Hubs</span>
+          <span class="release-chip">119 Vehicles</span>
+          <span class="release-chip">Live Day Counter</span>
         </div>
       </section>
 
       <section class="officer-strip">
-        <div class="officer-item"><div class="o-lbl">Name</div><div class="o-val" id="stripName">Not Signed In</div></div>
-        <div class="officer-item"><div class="o-lbl">Designation</div><div class="o-val" id="stripDesignation">Vehicle Inspector</div></div>
+        <div class="officer-item"><div class="o-lbl">Officer</div><div class="o-val" id="stripName">Not Signed In</div></div>
+        <div class="officer-item"><div class="o-lbl">Designation</div><div class="o-val" id="stripDesignation">Inspection Officer</div></div>
         <div class="officer-item"><div class="o-lbl">ID</div><div class="o-val" id="stripId">N/A</div></div>
-        <div class="officer-item"><div class="o-lbl">Department</div><div class="o-val">Inspection Department</div></div>
+        <div class="officer-item"><div class="o-lbl">Department</div><div class="o-val" id="stripDept">Inspection Department</div></div>
       </section>
 
       <section class="kpi-grid">
-        <div class="kpi-card"><div class="kpi-label">Total Vehicles</div><div class="kpi-value" id="kpiTotalVeh">0</div><div class="kpi-meta" id="kpiHubCount">26 Inside Dhaka Hubs</div></div>
-        <div class="kpi-card"><div class="kpi-label">Expired Documents</div><div class="kpi-value" style="color:var(--danger-fg);" id="kpiExpired">0</div><div class="kpi-meta" style="color:var(--danger-fg);">Immediate Renewal Needed</div></div>
-        <div class="kpi-card"><div class="kpi-label">Expire Soon (&le;30 Days)</div><div class="kpi-value" style="color:var(--warn-fg);" id="kpiExpireSoon">0</div><div class="kpi-meta" style="color:var(--warn-fg);">Live Daily Countdown</div></div>
-        <div class="kpi-card"><div class="kpi-label">GPS Trackers Active</div><div class="kpi-value" id="kpiTrackers">0</div><div class="kpi-meta" id="kpiTrackerMix">ADL / Bangla Tracker</div></div>
+        <div class="kpi-card"><div class="kpi-label">Total Fleet Vehicles</div><div class="kpi-value" id="kpiTotalVehicles">0</div><div class="kpi-meta" id="kpiHubCount">0 Active Hubs</div></div>
+        <div class="kpi-card"><div class="kpi-label">Expired Papers</div><div class="kpi-value" id="kpiExpired" style="color:var(--danger-fg);">0</div><div class="kpi-meta">Negative remaining days</div></div>
+        <div class="kpi-card"><div class="kpi-label">Expire Soon (&le;30d)</div><div class="kpi-value" id="kpiSoon" style="color:var(--warn-fg);">0</div><div class="kpi-meta">Urgent renewal queue</div></div>
+        <div class="kpi-card"><div class="kpi-label">Inspections Logged</div><div class="kpi-value" id="kpiInspections">0</div><div class="kpi-meta">Field &amp; hub checks</div></div>
       </section>
 
-      <!-- TAB 1: OVERVIEW -->
+      <!-- Overview Tab -->
       <section class="tab-panel active" id="tab-overview">
         <div class="layout-split">
           <div class="card">
-            <div class="card-header"><h2>Bangladesh Network &amp; Hub Status</h2><span class="badge">LIVE FLEET</span></div>
+            <div class="card-header"><h2>Bangladesh 8-Division Network Map</h2><span class="radar-pulse"><i></i> RADAR ACTIVE</span></div>
             <div class="radar-stage">
               <div class="radar-sweep"></div>
               <div class="bd-map-frame">
-                <img src="bd-map_2.svg" alt="Bangladesh Map" class="bd-map-img" />
-                <svg viewBox="0 0 440 610" class="radar-overlay-svg" id="radarSvg"></svg>
+                <img src="bd-map_2.svg" alt="Bangladesh Network Map" class="bd-map-img" />
+                <svg viewBox="0 0 440 610" class="radar-overlay-svg">
+                  <g id="radarLinks"></g>
+                  <g id="radarNodes"></g>
+                </svg>
               </div>
             </div>
+            <div class="division-grid" id="divisionTiles"></div>
           </div>
           <div class="card">
-            <div class="card-header"><h2>Inside Dhaka Hub Summary</h2><span class="badge info">ALL HUBS</span></div>
-            <div class="table-wrap" style="max-height:400px;">
+            <div class="card-header"><h2>Hub-wise Fleet Summary</h2><span class="badge" id="hubSummaryBadge">26 Hubs</span></div>
+            <div class="table-wrap" style="max-height:480px;">
               <table>
-                <thead><tr><th>Hub Name</th><th>Vehicles</th><th>Expired</th><th>Soon (&le;30d)</th><th class="no-print">Action</th></tr></thead>
-                <tbody id="overviewHubBody"></tbody>
+                <thead><tr><th>Hub Name</th><th>Vehicles</th><th>Expired</th><th>Soon (&le;30d)</th><th>Filter</th></tr></thead>
+                <tbody id="hubSummaryBody"></tbody>
               </table>
             </div>
           </div>
         </div>
-      </section>
 
-      <!-- TAB 2: BRTA DATABASE SEARCH -->
-      <section class="tab-panel" id="tab-brta-db">
-        <div class="card">
-          <div class="card-header">
-            <h2>BRTA Digital Vehicle Database Search</h2>
-            <span class="badge info">LIVE DAILY COUNTDOWN</span>
-          </div>
-          <div class="brta-search-hero">
-            <div class="field">
-              <label style="font-size:13px;color:var(--text-primary);">Search by Vehicle Number, Chassis Number, Engine Number, Model or Hub Name</label>
-              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
-                <input id="brtaSearchInput" placeholder="e.g. DM-MA-11-9413  OR  BRH043997P  OR  MB1AA22EXRRBB4562" style="flex:1;min-width:260px;font-size:15px;font-family:var(--font-mono);padding:14px 16px;" oninput="renderBrtaSearch()" />
-                <button type="button" class="btn primary" onclick="renderBrtaSearch()">🔍 Search BRTA</button>
-                <button type="button" class="btn" onclick="$('brtaSearchInput').value='';renderBrtaSearch();">Clear</button>
-              </div>
+        <div class="highway-telemetry-card">
+          <div class="highway-sky-meta">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="badge">HIGHWAY FLEET TELEMETRY</span>
+              <strong style="font-size:14px;">Steadfast Inspection Fleet Dispatch &amp; Highway Monitoring</strong>
             </div>
-            <div id="brtaDetailCardWrap"></div>
+            <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--sf-emerald-glow);">Dhaka Inside Hub • Active Highway Patrol</div>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>SL</th><th>Vehicle No</th><th>Model</th><th>Hub</th><th>Engine No</th><th>Chassis No</th><th>Tax Token (Days Left)</th><th>Fitness (Days Left)</th><th>Route Permit (Days Left)</th><th>Action</th></tr>
-              </thead>
-              <tbody id="brtaTableBody"></tbody>
-            </table>
+          <div class="highway-stage">
+            <div class="highway-road-lines"></div>
+            <div class="highway-van-track van-2">
+              <svg width="150" height="48" viewBox="0 0 168 54">
+                <rect x="6" y="8" width="106" height="32" rx="4" fill="#00a86b" />
+                <text x="59" y="30" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">steadfast</text>
+                <path d="M114 14 L148 14 L160 28 L160 40 L114 40 Z" fill="#f8fafc" />
+                <g class="wheel-spin"><circle cx="38" cy="42" r="8.5" fill="#0f172a" stroke="#fff" stroke-width="2" /></g>
+                <g class="wheel-spin"><circle cx="136" cy="42" r="8.5" fill="#0f172a" stroke="#fff" stroke-width="2" /></g>
+              </svg>
+            </div>
+            <div class="highway-van-track">
+              <svg width="188" height="58" viewBox="0 0 198 62">
+                <rect x="6" y="8" width="126" height="36" rx="4" fill="#00a86b" stroke="#28f5b2" stroke-width="1.2" />
+                <text x="69" y="33" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">steadfast</text>
+                <path d="M134 15 L174 15 L189 31 L189 44 L134 44 Z" fill="#fff" />
+                <g class="wheel-spin"><circle cx="44" cy="47" r="9.5" fill="#0f172a" stroke="#fff" stroke-width="2.4" /></g>
+                <g class="wheel-spin"><circle cx="162" cy="47" r="9.5" fill="#0f172a" stroke="#fff" stroke-width="2.4" /></g>
+              </svg>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 3: HUB-WISE FLEET VIEW -->
+      <!-- BRTA Database Search Tab -->
+      <section class="tab-panel" id="tab-brta-lookup">
+        <div class="card">
+          <div class="card-header"><h2>BRTA-Style Vehicle Database Lookup</h2><span class="badge info">INSTANT VIN / REG SEARCH</span></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+            <input id="brtaQuery" placeholder="Enter Vehicle No (e.g. DM-MA-11-9413), Chassis No, or Engine No..." style="flex:1;min-width:260px;" onkeydown="if(event.key==='Enter') runBrtaSearch()" />
+            <button type="button" class="btn primary" onclick="runBrtaSearch()">Search BRTA Record</button>
+          </div>
+          <div id="brtaResultBox"></div>
+        </div>
+      </section>
+
+      <!-- Hub Vehicles & Entry Tab -->
       <section class="tab-panel" id="tab-hub-fleet">
         <div class="card">
-          <div class="card-header">
-            <h2>Hub-Wise Vehicle Fleet Explorer</h2>
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-              <select id="hubFilterSelect" onchange="renderHubFleet()" style="min-width:220px;"></select>
-              <span class="badge" id="hubFleetCountBadge">0 Vehicles</span>
-            </div>
-          </div>
-          <div class="division-grid" id="hubTilesGrid" style="margin-bottom:16px;"></div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>SL</th><th>Vehicle No</th><th>Model</th><th>GPS Vendor</th><th>Tax Token</th><th>Fitness</th><th>Route Permit</th><th>RC / Smart Card</th><th>Action</th></tr>
-              </thead>
-              <tbody id="hubFleetBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 4: EXPIRY ALERTS -->
-      <section class="tab-panel" id="tab-expiry-alerts">
-        <div class="card">
-          <div class="card-header">
-            <h2>Document Expiry Alert Center (Auto Daily Minus)</h2>
-            <div style="display:flex;gap:8px;">
-              <button class="btn sm danger" onclick="setAlertFilter('EXPIRED')">Expired Only</button>
-              <button class="btn sm warn" onclick="setAlertFilter('SOON')">Expire Soon (&le;30d)</button>
-              <button class="btn sm" onclick="setAlertFilter('ALL')">All Alerts</button>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Vehicle No</th><th>Hub Name</th><th>Model</th><th>Tax Token</th><th>Fitness</th><th>Route Permit</th><th>RC / Smart Card</th><th>Alert Status</th></tr>
-              </thead>
-              <tbody id="expiryAlertsBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 5: ADD / EDIT VEHICLE -->
-      <section class="tab-panel" id="tab-vehicle-manage">
-        <div class="card">
-          <div class="card-header">
-            <h2>Add New Vehicle / Update BRTA Record</h2>
-            <button type="button" class="btn sm" id="vehCancelEditBtn" style="display:none;" onclick="cancelVehicleEdit()">Cancel Edit</button>
-          </div>
+          <div class="card-header"><h2 id="vehFormTitle">Add / Edit Hub Vehicle</h2><button type="button" class="btn sm" id="vehCancelBtn" style="display:none;" onclick="cancelVehicleEdit()">Cancel Edit</button></div>
           <div class="form-grid">
             <input type="hidden" id="vehEditId" />
-            <div class="field"><label>Vehicle Number *</label><input id="vNo" placeholder="DM-MA-11-9413" /></div>
-            <div class="field"><label>Vehicle Model *</label><input id="vModel" placeholder="DOST PLUS / Dost LEO / Entara V20" /></div>
-            <div class="field"><label>Hub Name *</label><input id="vHub" list="hubDatalist" placeholder="UTTARA HUB" /><datalist id="hubDatalist"></datalist></div>
-            <div class="field"><label>GPS Device Vendor</label><select id="vVendor"><option value="ADL MOTO VIEWER">ADL MOTO VIEWER</option><option value="Bangla Tracker">Bangla Tracker</option><option value="N/A">N/A</option></select></div>
-            <div class="field"><label>Engine Number</label><input id="vEngine" placeholder="BRH043997P" /></div>
-            <div class="field"><label>Chassis Number</label><input id="vChassis" placeholder="MB1AA22EXRRBB4562" /></div>
-            <div class="field"><label>Using Year</label><input id="vYear" placeholder="2025" /></div>
-            <div class="field"><label>Tax Token Expiry (DD-MM-YYYY)</label><input id="vTaxDate" placeholder="24-06-2027" /></div>
-            <div class="field"><label>Fitness Expiry (DD-MM-YYYY)</label><input id="vFitDate" placeholder="24-06-2027" /></div>
-            <div class="field"><label>Route Permit Expiry (DD-MM-YYYY)</label><input id="vRpDate" placeholder="25-06-2028" /></div>
-            <div class="field"><label>RC / Smart Card</label><input id="vRcStatus" placeholder="SMART CARD / 18-05-2027" /></div>
-            <div class="field" style="justify-content:flex-end;">
-              <button type="button" class="btn primary" id="vehSubmitBtn" onclick="saveVehicle()">Save Vehicle Record</button>
-            </div>
+            <div class="field"><label>Hub Name</label><input id="vehHub" list="hubList" placeholder="UTTARA HUB" /></div>
+            <div class="field"><label>Vehicle Number</label><input id="vehNumber" placeholder="DM-MA-11-9413" /></div>
+            <div class="field"><label>Vehicle Model</label><input id="vehModel" placeholder="DOST PLUS" /></div>
+            <div class="field"><label>Device Vendor</label><input id="vehVendor" placeholder="ADL MOTO VIEWER" /></div>
+            <div class="field"><label>Engine No</label><input id="vehEngine" placeholder="BRH043997P" /></div>
+            <div class="field"><label>Chassis No</label><input id="vehChassis" placeholder="MB1AA22EXRRBB4562" /></div>
+            <div class="field"><label>Using Year</label><input id="vehYear" placeholder="2025" /></div>
+            <div class="field"><label>Tax Token Expiry</label><input id="vehTax" type="date" /></div>
+            <div class="field"><label>Fitness Expiry</label><input id="vehFitness" type="date" /></div>
+            <div class="field"><label>Route Permit Expiry</label><input id="vehRoute" type="date" /></div>
+            <div class="field"><label>RC / Registration Expiry</label><input id="vehRc" type="date" /></div>
+            <div class="field" style="justify-content:flex-end;"><button type="button" class="btn primary" onclick="saveVehicle()">Save Vehicle</button></div>
           </div>
+          <datalist id="hubList"></datalist>
+
+          <div class="table-toolbar">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;flex:1;">
+              <input id="searchVehicle" placeholder="Search vehicle no, model, hub, vendor, engine, chassis..." oninput="renderTables()" style="max-width:340px;" />
+              <select id="filterHubSelect" onchange="renderTables()" style="max-width:220px;"><option value="ALL">All Hubs (26)</option></select>
+            </div>
+            <span class="badge" id="vehCountBadge">0 Vehicles</span>
+          </div>
+
           <div class="table-wrap">
             <table>
-              <thead><tr><th>SL</th><th>Vehicle No</th><th>Hub</th><th>Model</th><th>Engine No</th><th>Chassis No</th><th>Inputter</th><th>Action</th></tr></thead>
-              <tbody id="manageVehBody"></tbody>
+              <thead>
+                <tr>
+                  <th>SL</th><th>Hub</th><th>Vehicle No</th><th>Model</th><th>Vendor</th>
+                  <th>Engine No</th><th>Chassis No</th><th>Year</th><th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="vehiclesBody"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- TAB 6: PERMISSIONS / RBAC -->
-      <section class="tab-panel" id="tab-permissions">
+      <!-- Papers & Daily Expiry Countdown Tab -->
+      <section class="tab-panel" id="tab-papers-expiry">
         <div class="card">
           <div class="card-header">
-            <h2>User Permission Matrix (Admin RBAC)</h2>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn sm" onclick="applyPermPreset('viewer')">Preset: Viewer Only</button>
-              <button type="button" class="btn sm cyan" onclick="applyPermPreset('inspector')">Preset: Inspector</button>
-              <button type="button" class="btn sm primary" onclick="applyPermPreset('admin')">Preset: Full Admin</button>
+            <h2>Papers Expiry &amp; Daily Live Countdown</h2>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <select id="expiryFilter" onchange="renderTables()" style="width:190px;">
+                <option value="ALL">All Vehicles</option>
+                <option value="EXPIRED">Expired (&lt; 0 days)</option>
+                <option value="SOON">Expire Soon (&le; 30 days)</option>
+                <option value="SAFE">Safe (&gt; 30 days)</option>
+              </select>
+              <span class="badge warn" id="liveDateBadge">Date: --</span>
             </div>
           </div>
-          <div class="perm-section-label">Inspection Department Permissions</div>
-          <div class="perm-matrix" id="permCheckboxes"></div>
-          <div style="display:flex;gap:10px;margin-top:16px;">
-            <button type="button" class="btn primary" onclick="saveRbacPermissions()">Save User Permissions</button>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Vehicle No</th><th>Hub</th>
+                  <th>Tax Token (Exp / Days)</th>
+                  <th>Fitness (Exp / Days)</th>
+                  <th>Route Permit (Exp / Days)</th>
+                  <th>RC / Reg (Exp / Days)</th>
+                  <th>Overall Status</th>
+                </tr>
+              </thead>
+              <tbody id="expiryBody"></tbody>
+            </table>
           </div>
         </div>
       </section>
 
-      <!-- TAB 7: AUDIT LOG -->
+      <!-- Inspection Logbook Tab -->
+      <section class="tab-panel" id="tab-inspections">
+        <div class="card">
+          <div class="card-header"><h2>Inspection Logbook</h2><span class="badge info">HUB AUDIT</span></div>
+          <div class="form-grid">
+            <div class="field"><label>Vehicle No</label><input id="inspVehNo" list="vehNoList" placeholder="DM-MA-11-9413" /></div>
+            <div class="field"><label>Inspection Date</label><input id="inspDate" type="date" /></div>
+            <div class="field"><label>Condition Status</label><select id="inspStatus"><option value="PASS">PASS (Fit for Highway)</option><option value="WARNING">WARNING (Minor Issue)</option><option value="HOLD">HOLD (Off-Road / Repair)</option></select></div>
+            <div class="field form-span-2"><label>Remarks / Findings</label><input id="inspRemarks" placeholder="Tire tread, brakes, GPS tracker, fire extinguisher, papers..." /></div>
+            <div class="field" style="justify-content:flex-end;"><button type="button" class="btn primary" onclick="saveInspection()">Log Inspection</button></div>
+          </div>
+          <datalist id="vehNoList"></datalist>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Vehicle No</th><th>Hub</th><th>Status</th><th>Inspector</th><th>Remarks</th><th>Action</th></tr></thead>
+              <tbody id="inspectionBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin Approvals & RBAC Tab -->
+      <section class="tab-panel" id="tab-permissions">
+        <div class="card">
+          <div class="card-header"><h2>Admin Approvals &amp; RBAC</h2><button type="button" class="btn sm cyan" onclick="refreshUserList()">Sync Users</button></div>
+          <div class="table-wrap" style="margin-bottom:18px;">
+            <table><thead><tr><th>Name</th><th>ID</th><th>Email</th><th>Division</th><th>Status</th><th>Action</th></tr></thead><tbody id="pendingUsersBody"></tbody></table>
+          </div>
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div class="field"><label>Select User</label><select id="rbacUserSelect" onchange="onSelectRbacUser()"></select></div>
+            <div class="field"><label>Role</label><select id="rbacRole"><option value="user">user</option><option value="inspector">inspector</option><option value="manager">manager</option><option value="admin">admin</option></select></div>
+          </div>
+          <div class="perm-matrix" id="permCheckboxes"></div>
+          <div style="margin-top:14px;"><button type="button" class="btn primary" onclick="saveRbacPermissions()">Save Permissions</button></div>
+        </div>
+      </section>
+
+      <!-- Audit Log Tab -->
       <section class="tab-panel" id="tab-audit-log">
         <div class="card">
           <div class="card-header"><h2>Activity &amp; Audit Log</h2><span class="badge" id="auditBadge">0 Events</span></div>
-          <div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>User / ID</th><th>Action</th><th>Module</th><th>Detail</th></tr></thead><tbody id="auditBody"></tbody></table></div>
+          <div class="table-wrap"><table><thead><tr><th>Time</th><th>User</th><th>Action</th><th>Module</th><th>Detail</th></tr></thead><tbody id="auditBody"></tbody></table></div>
         </div>
       </section>
 
-      <!-- TAB 8: SECURITY & BACKUP -->
+      <!-- Security & Backup Tab (Unlocked) -->
       <section class="tab-panel" id="tab-security-backup">
         <div class="card">
-          <div class="card-header"><h2>Security, Supabase Cloud &amp; Backup</h2><span class="badge" id="securityVaultBadge">UNLOCKED</span></div>
+          <div class="card-header"><h2>Security, Supabase Cloud &amp; Backup</h2><span class="badge" id="securityVaultBadge">UNLOCKED • READY</span></div>
           <div class="grid-2" style="margin-bottom:14px;">
             <div class="field"><label>Supabase Project URL</label><input id="cfgUrl" /></div>
-            <div class="field"><label>Supabase Publishable / anon Key</label><input id="cfgKey" /></div>
+            <div class="field"><label>Supabase Anon / Publishable Key</label><input id="cfgKey" /></div>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;">
             <button type="button" class="btn primary" onclick="saveSupabaseConfig()">Save Config</button>
-            <button type="button" class="btn cyan" onclick="syncCloudNow()">Sync Shared Cloud</button>
+            <button type="button" class="btn cyan" onclick="syncCloudNow()">Sync Cloud</button>
             <button type="button" class="btn" onclick="exportJsonBackup()">Export JSON Backup</button>
             <label class="btn" style="cursor:pointer;">Import JSON<input type="file" accept=".json" style="display:none;" onchange="importJsonBackup(event)" /></label>
-            <button type="button" class="btn danger" onclick="resetToDefaultVehicles()">Reset to Default 119 PDF Vehicles</button>
+            <button type="button" class="btn warn" onclick="restorePdfSeedData()">Reset to PDF 119 Vehicles</button>
           </div>
         </div>
       </section>
 
       <footer class="site-footer">
-        <div class="footer-brand">
-          <div class="sf-logo-badge sm"><img src="185943_2.png" alt="Steadfast Courier Ltd. Logo" /></div>
-          <div>
-            <p>© 2026 Steadfast Courier Ltd.</p>
-            <div style="font-size:11.5px;color:var(--text-secondary);">Inspection Department • Inside Dhaka Hub Fleet</div>
-          </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="sf-logo-badge sm"><img src="185943_2.png" alt="Steadfast" /></div>
+          <div><p style="font-weight:700;">© 2026 Steadfast Courier Ltd.</p><div style="font-size:11.5px;color:var(--text-secondary);">Inspection Department</div></div>
         </div>
-        <div class="footer-credit">Developed By <a href="https://www.linkedin.com/in/md-abdur-rakib-shuvo-22451229b" target="_blank" rel="noopener noreferrer">Md Shuvo</a></div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--text-secondary);">Developed By Md Shuvo</div>
       </footer>
     </main>
   </div>
 
-  <!-- DELETE CONFIRM MODAL -->
+  <!-- Delete Confirm Modal -->
   <div class="modal-backdrop" id="deleteConfirmModal">
     <div class="modal-card confirm-modal-card">
       <div class="badge danger" style="margin-bottom:10px;">CONFIRM DELETE</div>
-      <h2 style="font-size:18px;font-weight:800;margin-bottom:8px;">Delete Vehicle?</h2>
-      <p id="deleteConfirmDesc" style="font-size:13px;color:var(--text-secondary);margin-bottom:20px;">Ei vehicle data delete korte chan?</p>
+      <h2 style="font-size:18px;font-weight:800;margin-bottom:8px;">Delete Vehicle / Record?</h2>
+      <p id="deleteConfirmDesc" style="font-size:13px;color:var(--text-secondary);margin-bottom:20px;"></p>
       <div style="display:flex;gap:10px;justify-content:center;">
         <button type="button" class="btn" id="confirmDeleteNoBtn">No, Cancel</button>
         <button type="button" class="btn danger" id="confirmDeleteYesBtn">Yes, Delete</button>
@@ -763,571 +630,567 @@
     </div>
   </div>
 
-  <!-- MANUAL MODAL -->
+  <!-- Manual Modal -->
   <div class="modal-backdrop" id="manualModal">
     <div class="modal-card">
-      <div class="card-header"><h2>Inspection Portal — User Manual</h2><button type="button" class="btn sm" onclick="closeManualModal()">✕</button></div>
-      <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.7;">
-        <div style="padding:12px;border-radius:10px;background:var(--bg-surface-2);">১. <strong>Live Daily Expiry Countdown:</strong> আজকের তারিখ অনুযায়ী প্রতিটি গাড়ির Tax Token, Fitness ও Route Permit কত দিন বাকি আছে তা অটোমেটিক বিয়োগ হয়ে দেখাবে।</div>
-        <div style="padding:12px;border-radius:10px;background:var(--bg-surface-2);">২. <strong>BRTA Search:</strong> গাড়ির নম্বর, চেসিস বা ইঞ্জিন নম্বর লিখে সার্চ করলে ডিজিটাল ভেহিকেল কার্ড পাওয়া যাবে।</div>
-        <div style="padding:12px;border-radius:10px;background:var(--bg-surface-2);">৩. <strong>Security &amp; Backup:</strong> অ্যাডমিন হিসেবে লগইন থাকলে এই সেকশন সবসময় <strong>UNLOCKED</strong> অবস্থায় থাকবে।</div>
+      <div class="card-header"><h2>Inspection Portal User Manual</h2><button type="button" class="btn sm" onclick="closeManualModal()">✕</button></div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;">
+        <div style="padding:12px;border-radius:12px;background:var(--bg-surface-2);">১. <strong>BRTA Database Search:</strong> Gari number, engine no ba chassis no diye search korle sompurno record show korbe.</div>
+        <div style="padding:12px;border-radius:12px;background:var(--bg-surface-2);">২. <strong>Papers &amp; Expiry Days:</strong> Aajker date onujai Tax Token, Fitness, Route Permit o RC expiry date minus hoye live days count hobe.</div>
+        <div style="padding:12px;border-radius:12px;background:var(--bg-surface-2);">৩. <strong>Security &amp; Backup:</strong> Unlocked rakha hoyeche; JSON backup/restore, CSV export ebong PDF seed reset kora jabe.</div>
       </div>
-      <div style="display:flex;justify-content:flex-end;margin-top:18px;"><button type="button" class="btn primary" onclick="closeManualModal()">বুঝেছি</button></div>
     </div>
   </div>
 
   <div class="toast" id="toastBox"></div>
 
   <script>
-    const ADMIN_UID = "e76432c9-4ff5-4d9b-bada-ccd5d9e88aa0";
     const ADMIN_EMAIL = "shuvohr3309@gmail.com";
+    const ADMIN_UID = "e76432c9-4ff5-4d9b-bada-ccd5d9e88aa0";
     const DEFAULT_SB_URL = "https://gdnpkvrfmkwdiiphkqmg.supabase.co";
     const DEFAULT_SB_KEY = "EyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdkbnBrdnJmbWt3ZGlpcGhrcW1nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODU1NjksImV4cCI6MjExMzg2MTU2OX0.whOzE3vFHrM6E056codSZqWWtImpRPwsZqhpWacs5tM";
-    const SHARED_VAULT_KEY = "sf_inspection_vault_v2";
-    const PERSISTED_SESSION_KEY = "sf_persisted_session_v1";
-
-    const PERMISSION_KEYS = ["vehicle_read", "vehicle_write", "audit_read", "manage_permissions", "security_backup"];
-    const PERMISSION_LABELS = {
-      vehicle_read: "BRTA & Fleet View (দেখা)",
-      vehicle_write: "Add / Edit / Delete Vehicle (এন্ট্রি ও এডিট)",
-      audit_read: "Audit Log (অডিট লগ)",
-      manage_permissions: "Manage Permissions (অ্যাডমিন RBAC)",
-      security_backup: "Security & Backup (ব্যাকআপ)"
-    };
-    const INSPECTOR_PERMS = { vehicle_read: true, vehicle_write: true, audit_read: true, manage_permissions: false, security_backup: false };
-    const VIEWER_PERMS = { vehicle_read: true, vehicle_write: false, audit_read: false, manage_permissions: false, security_backup: false };
+    const VAULT_KEY = "sf_inspection_vault_v60";
+    const SESSION_KEY = "sf_insp_session_v1";
+    const PERMS_KEY = "sf_insp_perms_v1";
+    const APPROVED_KEY = "sf_insp_approved_v1";
+    const PERMISSION_KEYS = ["fleet_read", "fleet_write", "brta_search", "papers_view", "inspection_write", "manage_permissions", "security_backup"];
 
     const DIVISIONS = [
-      { id: "dhaka", en: "Dhaka", x: 222, y: 318 },
-      { id: "chattogram", en: "Chattogram", x: 344, y: 458 },
-      { id: "sylhet", en: "Sylhet", x: 356, y: 224 },
-      { id: "rajshahi", en: "Rajshahi", x: 112, y: 268 },
-      { id: "khulna", en: "Khulna", x: 138, y: 446 },
-      { id: "barishal", en: "Barishal", x: 226, y: 484 },
-      { id: "rangpur", en: "Rangpur", x: 136, y: 122 },
-      { id: "mymensingh", en: "Mymensingh", x: 242, y: 214 }
+      { id: "dhaka", en: "Dhaka", bn: "ঢাকা", x: 222, y: 318 },
+      { id: "chattogram", en: "Chattogram", bn: "চট্টগ্রাম", x: 344, y: 458 },
+      { id: "sylhet", en: "Sylhet", bn: "সিলেট", x: 356, y: 224 },
+      { id: "rajshahi", en: "Rajshahi", bn: "রাজশাহী", x: 112, y: 268 },
+      { id: "khulna", en: "Khulna", bn: "খুলনা", x: 138, y: 446 },
+      { id: "barishal", en: "Barishal", bn: "বরিশাল", x: 226, y: 484 },
+      { id: "rangpur", en: "Rangpur", bn: "রংপুর", x: 136, y: 122 },
+      { id: "mymensingh", en: "Mymensingh", bn: "ময়মনসিংহ", x: 242, y: 214 }
     ];
 
-    const SEED_VEHICLES = [
-      { id:"v1", no:"DM-MA-11-9413", model:"DOST PLUS", hub:"UTTARA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH043997P", chassis:"MB1AA22EXRRBB4562", year:"2025", taxDate:"24-06-2027", fitDate:"24-06-2027", rpDate:"25-06-2028", rc:"SMART CARD" },
-      { id:"v2", no:"DM-MA-11-8509", model:"Dost LEO", hub:"UTTARA HUB", vendor:"Bangla Tracker", engine:"HRH029928P", chassis:"MB1AA22E5RRHY0488", year:"2024", taxDate:"24-11-2027", fitDate:"25-11-2027", rpDate:"06-02-2027", rc:"SMART CARD" },
-      { id:"v3", no:"DM-MA-11-9481", model:"Dost LEO", hub:"UTTARA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047434P", chassis:"MB1AA22E0RRBB9883", year:"2025", taxDate:"29-06-2027", fitDate:"29-06-2027", rpDate:"30-06-2028", rc:"SMART CARD" },
-      { id:"v4", no:"DM-MA-11-9421", model:"DOST PLUS", hub:"UTTARA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH044048P", chassis:"MB1AA22E4RRBB4900", year:"2025", taxDate:"24-06-2027", fitDate:"24-06-2027", rpDate:"25-06-2028", rc:"SMART CARD" },
-      { id:"v5", no:"DM-MA-11-8551", model:"Dost LEO", hub:"UTTARA HUB", vendor:"Bangla Tracker", engine:"HRH030648P", chassis:"MB1AA22E0RRHY5081", year:"2024", taxDate:"27-11-2027", fitDate:"28-11-2027", rpDate:"19-12-2027", rc:"SMART CARD" },
-      { id:"v6", no:"DM-MA-11-9392", model:"DOST PLUS", hub:"UTTARA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046455P", chassis:"MB1AA22E4RRBB6596", year:"2025", taxDate:"18-06-2027", fitDate:"20-06-2027", rpDate:"19-06-2028", rc:"SMART CARD" },
-      { id:"v7", no:"DM-MA-51-9959", model:"Entara V20", hub:"UTTARA HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-11-2029", rc:"18-05-2027 SAFE" },
-      { id:"v8", no:"DM-MA-12-0484", model:"DOST PLUS", hub:"UTTARA HUB", vendor:"ADL MOTO VIEWER", engine:"RTH016508P", chassis:"MB1AA22E6TRRS6854", year:"2026", taxDate:"15-07-2027", fitDate:"16-07-2027", rpDate:"22-07-2027", rc:"30-07-2027 SAFE" },
-      { id:"v9", no:"DM-MA-52-0015", model:"Entara V20", hub:"UTTARA HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101ATXL02767", chassis:"535067T5R300110", year:"2026", taxDate:"18-07-2027", fitDate:"19-07-2027", rpDate:"19-07-2029", rc:"30-06-2027 SAFE" },
-      { id:"v10", no:"DM-MA-11-8699", model:"Dost LEO", hub:"AGARGAON HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047075P", chassis:"MB1AA22E5RRBB9748", year:"2025", taxDate:"11-01-2027", fitDate:"11-01-2027", rpDate:"12-01-2028", rc:"SMART CARD" },
-      { id:"v11", no:"DM-MA-11-9450", model:"Dost LEO", hub:"AGARGAON HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047467P", chassis:"MB1AA22E4RRBB9885", year:"2025", taxDate:"25-06-2027", fitDate:"25-06-2027", rpDate:"26-06-2028", rc:"SMART CARD" },
-      { id:"v12", no:"DM-MA-11-9468", model:"Dost LEO", hub:"AGARGAON HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046910P", chassis:"MB1AA22E6RRBB8396", year:"2025", taxDate:"28-06-2027", fitDate:"28-06-2027", rpDate:"29-06-2028", rc:"SMART CARD" },
-      { id:"v13", no:"DM-MA-11-7098", model:"TATA Ex-2", hub:"AGARGAON HUB", vendor:"Bangla Tracker", engine:"275IDI05DWXS44755", chassis:"445235P5R301057", year:"2023", taxDate:"21-06-2027", fitDate:"26-07-2027", rpDate:"29-07-2027", rc:"SMART CARD" },
-      { id:"v14", no:"DM-MA-51-9754", model:"TATA Ex-2", hub:"AGARGAON HUB", vendor:"Bangla Tracker", engine:"275 DI05FVXS69568", chassis:"445235R5R301067", year:"2024", taxDate:"22-10-2027", fitDate:"08-11-2027", rpDate:"23-10-2027", rc:"SMART CARD" },
-      { id:"v15", no:"DM-MA-51-9943", model:"Entara V20", hub:"AGARGAON HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"14-05-2027 SAFE" },
-      { id:"v16", no:"DM-MA-11-7604", model:"MEXIMO", hub:"UTTARKHAN HUB", vendor:"Bangla Tracker", engine:"VAP6K28517", chassis:"MA1FN2VARP6K55221", year:"", taxDate:"21-02-2027", fitDate:"06-12-2027", rpDate:"22-02-2027", rc:"SMART CARD" },
-      { id:"v17", no:"DM-MA-11-8502", model:"Dost LEO", hub:"UTTARKHAN HUB", vendor:"Bangla Tracker", engine:"MRH019224P", chassis:"MB1AA22E9RRMV1838", year:"2024", taxDate:"24-11-2027", fitDate:"25-11-2027", rpDate:"25-11-2027", rc:"SMART CARD" },
-      { id:"v18", no:"DM-MA-11-7095", model:"TATA Ex-2", hub:"UTTARKHAN HUB", vendor:"Bangla Tracker", engine:"275IDI05DWXS50909", chassis:"445235P5R301309", year:"2023", taxDate:"21-06-2027", fitDate:"27-07-2027", rpDate:"22-07-2027", rc:"SMART CARD" },
-      { id:"v19", no:"DM-MA-11-9432", model:"Dost LEO", hub:"UTTARKHAN HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047423P", chassis:"MB1AA22E1RRBB9763", year:"2025", taxDate:"25-06-2027", fitDate:"01-07-2027", rpDate:"26-06-2028", rc:"SMART CARD" },
-      { id:"v20", no:"DM-MA-55-1490", model:"TATA EX2", hub:"UTTARKHAN HUB", vendor:"Bangla Tracker", engine:"275 D105NYXSB8464", chassis:"MAT445235MZR26081", year:"", taxDate:"11-01-2027", fitDate:"06-06-2027", rpDate:"11-06-2027", rc:"SMART CARD" },
-      { id:"v21", no:"DM-MA-51-9949", model:"Entara V20", hub:"UTTARKHAN HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"18-05-2027 SAFE" },
-      { id:"v22", no:"DM-MA-52-0010", model:"Entara V20", hub:"UTTARKHAN HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101ATXL02739", chassis:"535067T5R300485", year:"2026", taxDate:"18-07-2027", fitDate:"19-07-2027", rpDate:"19-07-2029", rc:"30-06-2027" },
-      { id:"v23", no:"DM-MA-11-7643", model:"DOST PLUS", hub:"UTTARKHAN HUB", vendor:"Bangla Tracker", engine:"EPH049629P", chassis:"MB1AA22E8PREN4004", year:"", taxDate:"02-03-2027", fitDate:"21-05-2027", rpDate:"22-02-2027", rc:"SMART CARD" },
-      { id:"v24", no:"DM-MA-11-8708", model:"Dost LEO", hub:"TURAG HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047025P", chassis:"MB1AA22E2RRBB9755", year:"2025", taxDate:"11-01-2027", fitDate:"11-01-2027", rpDate:"12-01-2028", rc:"SMART CARD" },
-      { id:"v25", no:"DM-MA-51-9757", model:"TATA Ex-2", hub:"TURAG HUB", vendor:"ADL MOTO VIEWER", engine:"275 DI05GVXS81374", chassis:"445235R5R301214", year:"2024", taxDate:"22-10-2027", fitDate:"09-11-2027", rpDate:"23-10-2027", rc:"SMART CARD" },
-      { id:"v26", no:"DM-MA-11-8501", model:"Dost LEO", hub:"TURAG HUB", vendor:"ADL MOTO VIEWER", engine:"MRH019149P", chassis:"MB1AA22E7RRMV2082", year:"2024", taxDate:"24-11-2027", fitDate:"25-11-2027", rpDate:"25-11-2027", rc:"SMART CARD" },
-      { id:"v27", no:"DM-MA-51-9906", model:"Entara V20", hub:"TURAG HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101FUXS67897", chassis:"535067S5R301468", year:"", taxDate:"07-12-2027", fitDate:"08-12-2027", rpDate:"08-12-2028", rc:"16-01-2027" },
-      { id:"v28", no:"DM-MA-12-0483", model:"DOST PLUS", hub:"TURAG HUB", vendor:"ADL MOTO VIEWER", engine:"RTH016584P", chassis:"MB1AA22E4TRRS6366", year:"", taxDate:"15-07-2027", fitDate:"16-07-2027", rpDate:"22-07-2027", rc:"30-07-2027" },
-      { id:"v29", no:"DM-MA-11-9403", model:"DOST PLUS", hub:"NIKUNJA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH045286P", chassis:"MB1AA22E1RRBB6913", year:"2025", taxDate:"18-06-2027", fitDate:"18-06-2027", rpDate:"19-06-2028", rc:"01-06-2027" },
-      { id:"v30", no:"DM-MA-11-8671", model:"Dost LEO", hub:"NIKUNJA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046498P", chassis:"MB1AA22E5RRBB9099", year:"2025", taxDate:"07-01-2027", fitDate:"07-01-2027", rpDate:"08-01-2028", rc:"SMART CARD" },
-      { id:"v31", no:"DM-MA-51-9930", model:"Dost plus", hub:"NIKUNJA HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"01-06-2027" },
-      { id:"v32", no:"DM-MA-11-8126", model:"DOST PLUS", hub:"NIKUNJA HUB", vendor:"Bangla Tracker", engine:"CPH058009P", chassis:"MB1AA22E0PRCR2630", year:"2025", taxDate:"27-08-2027", fitDate:"30-08-2027", rpDate:"28-08-2027", rc:"SMART CARD" },
-      { id:"v33", no:"DM-MA-11-9464", model:"Dost LEO", hub:"ADABOR HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047419P", chassis:"MB1AA22E4RRBB9806", year:"2025", taxDate:"28-06-2027", fitDate:"28-06-2027", rpDate:"29-06-2028", rc:"SMART CARD" },
-      { id:"v34", no:"DM-MA-51-9997", model:"Entara V20", hub:"ADABOR HUB", vendor:"ADL MOTO VIEWER", engine:"1400DIOFTXL23059", chassis:"535067T5R300488", year:"2026", taxDate:"18-07-2027", fitDate:"19-07-2027", rpDate:"19-07-2029", rc:"30-06-2027" },
-      { id:"v35", no:"DM-MA-11-8727", model:"Dost LEO", hub:"GULSHAN HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046494P", chassis:"MB1AA22E9RRBB9087", year:"2025", taxDate:"13-01-2027", fitDate:"13-01-2027", rpDate:"14-01-2028", rc:"SMART CARD" },
-      { id:"v36", no:"DM-MA-11-9374", model:"DOST PLUS", hub:"GULSHAN HUB", vendor:"ADL MOTO VIEWER", engine:"BRH045155P", chassis:"MB1AA22E5RRBB7076", year:"2025", taxDate:"18-06-2027", fitDate:"18-06-2027", rpDate:"13-06-2027", rc:"13-06-2027" },
-      { id:"v37", no:"DM-MA-51-9769", model:"TATA Ex-2", hub:"GULSHAN HUB", vendor:"ADL MOTO VIEWER", engine:"275IDI05FVXS74412", chassis:"445235R5R301074", year:"2024", taxDate:"22-10-2027", fitDate:"05-11-2027", rpDate:"06-02-2027", rc:"SMART CARD" },
-      { id:"v38", no:"DM-MA-11-7470", model:"DOST PLUS", hub:"GULSHAN HUB", vendor:"ADL MOTO VIEWER", engine:"HPH039275P", chassis:"MB1AA22E5PRGL4749", year:"2024", taxDate:"16-01-2027", fitDate:"16-01-2027", rpDate:"17-01-2027", rc:"12-02-2027" },
-      { id:"v39", no:"DM-MA-51-9950", model:"Entara V20", hub:"GULSHAN HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"13-06-2027" },
-      { id:"v40", no:"DM-MA-12-0677", model:"Dost LEO", hub:"GULSHAN HUB", vendor:"ADL MOTO VIEWER", engine:"STH011856P", chassis:"MB1AA22E8TRSR5914", year:"2026", taxDate:"30-08-2027", fitDate:"31-08-2027", rpDate:"29-04-2027", rc:"30-07-2027" },
-      { id:"v41", no:"DM-MA-11-8686", model:"Dost LEO", hub:"BADDA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046661P", chassis:"MB1AA22E6RRBB9063", year:"2025", taxDate:"07-01-2027", fitDate:"07-01-2027", rpDate:"08-01-2028", rc:"SMART CARD" },
-      { id:"v42", no:"DM-MA-11-8507", model:"Dost LEO", hub:"BADDA HUB", vendor:"ADL MOTO VIEWER", engine:"HRH029796P", chassis:"MB1AA22E0RRHY0334", year:"2024", taxDate:"24-11-2027", fitDate:"25-11-2027", rpDate:"25-11-2027", rc:"SMART CARD" },
-      { id:"v43", no:"DM-MA-51-9931", model:"Entara V20", hub:"BADDA HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2027", rc:"27-05-2027" },
-      { id:"v44", no:"DM-MA-52-0009", model:"Entara V20", hub:"BADDA HUB", vendor:"ADL MOTO VIEWER", engine:"1400D 01ATXL02764", chassis:"535067T5R300108", year:"2026", taxDate:"18-07-2027", fitDate:"19-07-2027", rpDate:"19-07-2029", rc:"30-06-2027" },
-      { id:"v45", no:"DM-MA-11-9482", model:"Dost LEO", hub:"BANANI HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047481P", chassis:"MB1AA22E7RRBB9752", year:"2025", taxDate:"29-06-2027", fitDate:"29-06-2027", rpDate:"30-06-2028", rc:"SMART CARD" },
-      { id:"v46", no:"DM-MA-11-8516", model:"Dost LEO", hub:"BANANI HUB", vendor:"ADL MOTO VIEWER", engine:"HRH029794P", chassis:"MB1AA22E3RRHY0344", year:"2024", taxDate:"24-11-2027", fitDate:"26-11-2027", rpDate:"25-11-2027", rc:"01-06-2027" },
-      { id:"v47", no:"DM-MA-11-3299", model:"N/A", hub:"BANANI HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"", taxDate:"", fitDate:"", rpDate:"", rc:"N/A" },
-      { id:"v48", no:"DM-MA-51-9753", model:"DOST PLUS", hub:"TEJGAON HUB", vendor:"Bangla Tracker", engine:"275IDI05GVXS79501", chassis:"445235R5R301223", year:"2024", taxDate:"22-10-2027", fitDate:"09-11-2027", rpDate:"23-10-2027", rc:"SMART CARD" },
-      { id:"v49", no:"DM-MA-11-9442", model:"Dost LEO", hub:"TEJGAON HUB", vendor:"ADL MOTO VIEWER", engine:"NSH019867P", chassis:"MB1AA22E5SRNE9881", year:"2025", taxDate:"25-06-2027", fitDate:"26-06-2027", rpDate:"26-06-2028", rc:"SMART CARD" },
-      { id:"v50", no:"DM-MA-12-0482", model:"Dost plus", hub:"TEJGAON HUB", vendor:"ADL MOTO VIEWER", engine:"RTH016585P", chassis:"MB1AA22E0TRRS6297", year:"2026", taxDate:"15-07-2027", fitDate:"16-07-2027", rpDate:"29-07-2027", rc:"30-06-2027" },
-      { id:"v51", no:"DM-MA-11-8524", model:"Dost LEO", hub:"BOSUNDHARA HUB", vendor:"ADL MOTO VIEWER", engine:"MRH018692P", chassis:"MB1AA22E1RRMV2093", year:"2024", taxDate:"24-11-2027", fitDate:"25-11-2027", rpDate:"25-11-2027", rc:"SMART CARD" },
-      { id:"v52", no:"DM-MA-11-8717", model:"Dost LEO", hub:"BOSUNDHARA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047019P", chassis:"MB1AA22EXRRBB9468", year:"2025", taxDate:"13-01-2027", fitDate:"13-01-2027", rpDate:"14-01-2028", rc:"SMART CARD" },
-      { id:"v53", no:"DM-MA-11-8441", model:"DOST PLUS", hub:"BOSUNDHARA HUB", vendor:"Bangla Tracker", engine:"MRH018830P", chassis:"MB1AA22E5RRMU8063", year:"2024", taxDate:"03-11-2027", fitDate:"11-11-2027", rpDate:"04-11-2027", rc:"SMART CARD" },
-      { id:"v54", no:"DM-MA-51-9951", model:"Entara V20", hub:"BOSUNDHARA HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"18-05-2027" },
-      { id:"v55", no:"DM-MA-11-8510", model:"Dost LEO", hub:"SAVAR HUB", vendor:"Bangla Tracker", engine:"HRH029799P", chassis:"MB1AA22E3RRHY0330", year:"2024", taxDate:"24-11-2027", fitDate:"25-11-2027", rpDate:"25-11-2027", rc:"SMART CARD" },
-      { id:"v56", no:"DM-MA-51-9952", model:"Entara V20", hub:"SAVAR HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"18-05-2027" },
-      { id:"v57", no:"DM-MA-52-0013", model:"Entara V20", hub:"SAVAR HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101ATXL02456", chassis:"535067T5R300104", year:"2026", taxDate:"18-07-2027", fitDate:"19-07-2027", rpDate:"19-07-2029", rc:"30-07-2027" },
-      { id:"v58", no:"DM-MA-11-6857", model:"DOST PLUS", hub:"BAIPEL HUB", vendor:"Bangla Tracker", engine:"DNH055810P", chassis:"MB1AA22E9NRDB7971", year:"2023", taxDate:"15-01-2027", fitDate:"29-04-2027", rpDate:"20-05-2027", rc:"SMART CARD" },
-      { id:"v59", no:"DM-MA-11-8674", model:"Dost LEO", hub:"BAIPEL HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046486P", chassis:"MB1AA22E5RRBB9085", year:"2025", taxDate:"13-01-2027", fitDate:"07-01-2027", rpDate:"08-01-2028", rc:"SMART CARD" },
-      { id:"v60", no:"DM-MA-11-8716", model:"Dost LEO", hub:"BAIPEL HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047004P", chassis:"MB1AA109", year:"2025", taxDate:"13-01-2027", fitDate:"13-01-2027", rpDate:"14-01-2028", rc:"SMART CARD" },
-      { id:"v61", no:"DM-MA-11-8440", model:"DOST PLUS", hub:"BAIPEL HUB", vendor:"Bangla Tracker", engine:"NRH016832P", chassis:"MB1AAU8309", year:"2024", taxDate:"03-11-2027", fitDate:"29-11-2027", rpDate:"04-11-2027", rc:"SMART CARD" },
-      { id:"v62", no:"DM-MA-11-9384", model:"DOST PLUS", hub:"BAIPEL HUB", vendor:"ADL MOTO VIEWER", engine:"BRH045277P", chassis:"MB1AA22E9RRBB6920", year:"2025", taxDate:"18-06-2027", fitDate:"18-06-2027", rpDate:"19-06-2028", rc:"SMART CARD" },
-      { id:"v63", no:"DM-MA-11-8675", model:"Dost LEO", hub:"BAIPEL HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047014P", chassis:"MB1AA22E1RRBB9455", year:"2025", taxDate:"07-01-2027", fitDate:"18-01-2027", rpDate:"08-01-2028", rc:"SMART CARD" },
-      { id:"v64", no:"DM-MA-11-9444", model:"Dost LEO", hub:"BAIPEL HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047433P", chassis:"MB1AA22E2RRBB9870", year:"2025", taxDate:"25-06-2027", fitDate:"25-06-2027", rpDate:"26-06-2028", rc:"SMART CARD" },
-      { id:"v65", no:"DM-MA-51-9953", model:"Entara V20", hub:"BAIPEL HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"13-06-2027" },
-      { id:"v66", no:"DM-MA-11-9372", model:"Dost plus", hub:"GAZIPUR HUB", vendor:"Bangla Tracker", engine:"BRH045152P", chassis:"MB1AA22E3RRBB7030", year:"2025", taxDate:"18-06-2027", fitDate:"18-06-2027", rpDate:"19-06-2028", rc:"SMART CARD" },
-      { id:"v67", no:"DM-MA-11-9892", model:"Dost LEO", hub:"GAZIPUR HUB", vendor:"ADL MOTO VIEWER", engine:"JSH032231P", chassis:"MB1AA22E7SRJJ3425", year:"2025", taxDate:"21-10-2027", fitDate:"22-10-2027", rpDate:"17-01-2027", rc:"16-01-2027" },
-      { id:"v68", no:"DM-MA-11-8682", model:"Dost LEO", hub:"GAZIPUR HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046647P", chassis:"MB1AA22E3RRBB9053", year:"2025", taxDate:"07-01-2027", fitDate:"10-01-2027", rpDate:"08-01-2028", rc:"SMART CARD" },
-      { id:"v69", no:"DM-MA-11-7472", model:"DOST PLUS", hub:"GAZIPUR HUB", vendor:"Bangla Tracker", engine:"HPH039277P", chassis:"MB1AA22E9PRGL4656", year:"2024", taxDate:"16-01-2027", fitDate:"29-04-2027", rpDate:"17-01-2027", rc:"SMART CARD" },
-      { id:"v70", no:"DM-MA-11-8118", model:"DOST PLUS", hub:"GAZIPUR HUB", vendor:"Bangla Tracker", engine:"CPH058013P", chassis:"MB1AA22E0PRCR3342", year:"2025", taxDate:"30-08-2027", fitDate:"30-08-2027", rpDate:"28-08-2027", rc:"SMART CARD" },
-      { id:"v71", no:"DM-MA-12-5224", model:"Dost LEO", hub:"GAZIPUR HUB", vendor:"ADL MOTO VIEWER", engine:"JSH031907P", chassis:"MB1AA22E6SRJJ1391", year:"2025", taxDate:"14-12-2026", fitDate:"15-12-2027", rpDate:"15-12-2028", rc:"16-01-2027" },
-      { id:"v72", no:"DM-MA-51-9936", model:"Entara V20", hub:"GAZIPUR HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"18-05-2027" },
-      { id:"v73", no:"DM-MA-12-5566", model:"EICHER-1055", hub:"GAZIPUR HUB", vendor:"ADL MOTO VIEWER", engine:"E413CDTM558827", chassis:"MC2D2CRC0TM572816", year:"2026", taxDate:"22-02-2027", fitDate:"22-02-2027", rpDate:"23-02-2029", rc:"13-06-2027" },
-      { id:"v74", no:"DM-MA-11-9386", model:"DOST PLUS", hub:"CHANDRA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046456P", chassis:"MB1AA22E7RRBB6625", year:"2025", taxDate:"18-06-2027", fitDate:"20-06-2027", rpDate:"19-06-2028", rc:"SMART CARD" },
-      { id:"v75", no:"DM-MA-11-8719", model:"Dost LEO", hub:"CHANDRA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047020P", chassis:"MB1AA22E4RRBB9465", year:"2025", taxDate:"13-01-2027", fitDate:"13-01-2027", rpDate:"14-01-2028", rc:"SMART CARD" },
-      { id:"v76", no:"DM-MA-11-6908", model:"DOST PLUS", hub:"CHANDRA HUB", vendor:"Bangla Tracker", engine:"CNH057843P", chassis:"MB1AA22E9NRCC2696", year:"", taxDate:"28-03-2027", fitDate:"23-06-2027", rpDate:"13-02-2027", rc:"SMART CARD" },
-      { id:"v77", no:"DM-MA-11-8676", model:"Dost LEO", hub:"CHANDRA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046493P", chassis:"MB1AA22E3RRBB9442", year:"2025", taxDate:"07-01-2027", fitDate:"07-01-2027", rpDate:"08-01-2028", rc:"15-07-2027" },
-      { id:"v78", no:"DM-MA-11-7368", model:"TATA Ex-2", hub:"ZIRABO HUB", vendor:"Bangla Tracker", engine:"275IDI05FWXS77495", chassis:"445235P5R302202", year:"2023", taxDate:"05-11-2027", fitDate:"06-12-2027", rpDate:"01-03-2027", rc:"SMART CARD" },
-      { id:"v79", no:"DM-MA-11-9394", model:"DOST PLUS", hub:"ZIRABO HUB", vendor:"ADL MOTO VIEWER", engine:"BRH045082P", chassis:"MB1AA22E5RRBB5974", year:"2025", taxDate:"18-06-2027", fitDate:"18-06-2027", rpDate:"19-06-2028", rc:"SMART CARD Missing" },
-      { id:"v80", no:"DM-MA-11-8523", model:"Dost LEO", hub:"ZIRABO HUB", vendor:"ADL MOTO VIEWER", engine:"MRH018703P", chassis:"MB1AA22E2RRMV2992", year:"2024", taxDate:"24-11-2027", fitDate:"29-11-2027", rpDate:"25-11-2027", rc:"SMART CARD" },
-      { id:"v81", no:"DM-MA-51-9954", model:"Entara V20", hub:"ZIRABO HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"05-07-2027" },
-      { id:"v82", no:"DM-MA-12-0486", model:"DOST PLUS", hub:"ZIRABO HUB", vendor:"ADL MOTO VIEWER", engine:"RTH017076P", chassis:"MB1AA22E6TRPS9912", year:"2026", taxDate:"15-07-2027", fitDate:"16-07-2027", rpDate:"29-07-2027", rc:"30-07-2027" },
-      { id:"v83", no:"DM-MA-51-9771", model:"TATA Ex-2", hub:"RAJENDROPUR HUB", vendor:"ADL MOTO VIEWER", engine:"275IDI05FVXS73799", chassis:"445235R5R301082", year:"2024", taxDate:"22-10-2027", fitDate:"15-11-2027", rpDate:"23-10-2027", rc:"SMART CARD" },
-      { id:"v84", no:"DM-MA-52-0008", model:"Entara V20", hub:"RAJENDROPUR HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101ATXL02000", chassis:"535067T5R300106", year:"2026", taxDate:"18-07-2027", fitDate:"19-07-2027", rpDate:"19-07-2029", rc:"30-06-2027" },
-      { id:"v85", no:"DM-MA-11-8120", model:"DOST PLUS", hub:"TONGI HUB", vendor:"Bangla Tracker", engine:"CPH058104P", chassis:"MB1AA22E2PRCR3732", year:"2026", taxDate:"30-08-2027", fitDate:"30-08-2027", rpDate:"28-08-2027", rc:"01-06-2027" },
-      { id:"v86", no:"DM-MA-12-5290", model:"Dost LEO", hub:"TONGI HUB", vendor:"ADL MOTO VIEWER", engine:"JSH032119P", chassis:"MB1AA22E3SRJJ1963", year:"2026", taxDate:"29-12-2027", fitDate:"30-12-2027", rpDate:"30-12-2028", rc:"01-06-2027" },
-      { id:"v87", no:"DM-MA-11-1613", model:"DOST PLUS", hub:"TONGI HUB", vendor:"Bangla Tracker", engine:"CNH057746P", chassis:"MB1AA22E0NRCC2893", year:"", taxDate:"27-02-2027", fitDate:"12-05-2027", rpDate:"29-07-2027", rc:"SMART CARD" },
-      { id:"v88", no:"DM-MA-12-0667", model:"Dost LEO", hub:"TONGI HUB", vendor:"ADL MOTO VIEWER", engine:"STH011857P", chassis:"MB1AA22E3TRSR5710", year:"2026", taxDate:"29-08-2027", fitDate:"30-08-2027", rpDate:"29-04-2027", rc:"30-07-2027" },
-      { id:"v89", no:"DM-MA-11-8513", model:"Dost LEO", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"HRH030644P", chassis:"MB1AA22EXRRHY5038", year:"2024", taxDate:"24-11-2027", fitDate:"25-11-2027", rpDate:"25-11-2027", rc:"15-07-2027" },
-      { id:"v90", no:"DM-MA-51-9767", model:"TATA Ex-2", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"275IDI05GVXS82591", chassis:"445235R5R301230", year:"2025", taxDate:"22-10-2027", fitDate:"23-11-2027", rpDate:"23-10-2027", rc:"SMART CARD" },
-      { id:"v91", no:"DM-MA-11-9457", model:"Dost LEO", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047080P", chassis:"MB1AA22E8RRBB9730", year:"2025", taxDate:"25-06-2027", fitDate:"25-06-2027", rpDate:"26-06-2028", rc:"SMART CARD" },
-      { id:"v92", no:"DM-MA-11-9466", model:"Dost LEO", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047457P", chassis:"MB1AA22E6RRBB8477", year:"2025", taxDate:"28-06-2027", fitDate:"28-06-2027", rpDate:"29-06-2028", rc:"15-07-2027" },
-      { id:"v93", no:"DM-MA-11-9379", model:"DOST PLUS", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"BRH045154P", chassis:"MB1AA22E8RRBB6617", year:"2025", taxDate:"18-06-2027", fitDate:"18-06-2027", rpDate:"19-06-2028", rc:"SMART CARD" },
-      { id:"v94", no:"DM-MA-12-5294", model:"Dost LEO", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"JSH032102P", chassis:"MB1AA22E3SRJJ1364", year:"2026", taxDate:"29-12-2027", fitDate:"30-12-2027", rpDate:"27-05-2027", rc:"13-06-2027" },
-      { id:"v95", no:"DM-MA-51-9947", model:"Entara V20", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"13-06-2027" },
-      { id:"v96", no:"DM-MA-12-0492", model:"DOST PLUS", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"JSH032362P", chassis:"MB1AA22E8TRRS7326", year:"2026", taxDate:"18-07-2027", fitDate:"19-07-2027", rpDate:"29-07-2027", rc:"28-10-2027" },
-      { id:"v97", no:"DM-MA-11-8506", model:"Dost LEO", hub:"KAFRUL HUB", vendor:"N/A", engine:"HRH029926P", chassis:"MB1AA22E4RRHY0322", year:"2024", taxDate:"24-11-2027", fitDate:"30-11-2027", rpDate:"25-11-2027", rc:"SMART CARD" },
-      { id:"v98", no:"DM-MA-51-9766", model:"TATA Ex-2", hub:"KAFRUL HUB", vendor:"N/A", engine:"275IDI05GVXS81997", chassis:"445235R5R301211", year:"2024", taxDate:"22-10-2027", fitDate:"08-11-2027", rpDate:"23-10-2027", rc:"SMART CARD" },
-      { id:"v99", no:"DM-MA-11-9440", model:"Dost LEO", hub:"KAFRUL HUB", vendor:"N/A", engine:"NSH019868P", chassis:"MB1AA22E5SRNF0965", year:"2025", taxDate:"25-06-2027", fitDate:"26-06-2027", rpDate:"26-06-2027", rc:"24-06-2027" },
-      { id:"v100", no:"DM-MA-11-8698", model:"Dost LEO", hub:"KAFRUL HUB", vendor:"N/A", engine:"BRH047074P", chassis:"MB1AA22E1RRBB9732", year:"2025", taxDate:"11-01-2027", fitDate:"11-01-2027", rpDate:"12-01-2028", rc:"SMART CARD" },
-      { id:"v101", no:"DM-MA-51-9933", model:"Entara V20", hub:"KAFRUL HUB", vendor:"N/A", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"18-05-2027" },
-      { id:"v102", no:"DM-MA-52-0007", model:"Entara V20", hub:"KAFRUL HUB", vendor:"N/A", engine:"1400D101ATXL02479", chassis:"535067T5R300113", year:"2026", taxDate:"18-07-2027", fitDate:"19-07-2027", rpDate:"19-07-2029", rc:"30-06-2027" },
-      { id:"v103", no:"DM-MA-11-8718", model:"Dost LEO", hub:"KALLYANPUR HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047021P", chassis:"MB1AA22E8RRBB9467", year:"2025", taxDate:"13-01-2027", fitDate:"13-01-2027", rpDate:"14-01-2028", rc:"SMART CARD" },
-      { id:"v104", no:"DM-MA-11-8721", model:"Dost LEO", hub:"KALLYANPUR HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046657P", chassis:"MB1AA22EXRRBB9051", year:"2025", taxDate:"13-01-2027", fitDate:"13-01-2027", rpDate:"15-07-2027", rc:"SMART CARD" },
-      { id:"v105", no:"DM-MA-11-7373", model:"TATA Ex-2", hub:"KALLYANPUR HUB", vendor:"ADL MOTO VIEWER", engine:"275IDI05GWXS87927", chassis:"445235P5R302600", year:"2023", taxDate:"05-11-2027", fitDate:"13-01-2027", rpDate:"01-03-2027", rc:"SMART CARD" },
-      { id:"v106", no:"DM-MA-11-9401", model:"Dost LEO", hub:"KALLYANPUR HUB", vendor:"ADL MOTO VIEWER", engine:"BRH045084P", chassis:"MB1AA22E4RRBB7294", year:"2025", taxDate:"18-06-2027", fitDate:"18-06-2027", rpDate:"19-06-2028", rc:"SMART CARD" },
-      { id:"v107", no:"DM-MA-11-8503", model:"Dost LEO", hub:"KALLYANPUR HUB", vendor:"ADL MOTO VIEWER", engine:"MRH019150P", chassis:"MB1AA22E4RRMV1679", year:"2024", taxDate:"24-11-2027", fitDate:"29-11-2027", rpDate:"25-11-2027", rc:"SMART CARD" },
-      { id:"v108", no:"DM-MA-12-5231", model:"Dost LEO", hub:"KALLYANPUR HUB", vendor:"ADL MOTO VIEWER", engine:"JSH031814P", chassis:"MB1AA22E9SRJJ0994", year:"2025", taxDate:"14-12-2026", fitDate:"15-12-2027", rpDate:"15-12-2028", rc:"18-01-2027" },
-      { id:"v109", no:"DM-MA-51-9940", model:"Entara V20", hub:"KALLYANPUR HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"18-05-2027" },
-      { id:"v110", no:"DM-MA-11-9878", model:"DOST PLUS", hub:"PURBACHAL HUB", vendor:"ADL MOTO VIEWER", engine:"JSH032365P", chassis:"MB1AA22E2SRJJ3316", year:"2025", taxDate:"20-10-2027", fitDate:"21-10-2027", rpDate:"21-10-2028", rc:"01-06-2027" },
-      { id:"v111", no:"DM-MA-51-9907", model:"Entara V20", hub:"MAWNA HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101FUXS68612", chassis:"53506755R301720", year:"2025", taxDate:"07-12-2027", fitDate:"08-12-2027", rpDate:"08-12-2028", rc:"11-07-2027" },
-      { id:"v112", no:"DM-MA-11-8677", model:"Dost LEO", hub:"MAWNA HUB", vendor:"Bangla Tracker", engine:"BRH047017P", chassis:"MB1AA22E6RRBB9452", year:"2025", taxDate:"07-01-2027", fitDate:"12-01-2027", rpDate:"08-01-2028", rc:"SMART CARD" },
-      { id:"v113", no:"DM-MA-11-7667", model:"DOST PLUS", hub:"MAWNA HUB", vendor:"ADL MOTO VIEWER", engine:"HPH038498P", chassis:"MB1AA22E4PRHL0789", year:"2024", taxDate:"06-03-2027", fitDate:"21-05-2027", rpDate:"07-03-2027", rc:"SMART CARD" },
-      { id:"v114", no:"DM-MA-11-7664", model:"DOST PLUS", hub:"MAWNA HUB", vendor:"ADL MOTO VIEWER", engine:"EPH049721P", chassis:"MB1AA22EXPREN5185", year:"", taxDate:"06-03-2027", fitDate:"19-05-2027", rpDate:"07-03-2027", rc:"SMART CARD" },
-      { id:"v115", no:"DM-MA-52-0088", model:"Entara V20", hub:"KAPASHIYA HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101JTXL35255", chassis:"535067T5R301292", year:"2026", taxDate:"28-11-2027", fitDate:"28-11-2027", rpDate:"29-03-2027", rc:"30-12-2027" },
-      { id:"v116", no:"DM-MA-51-9905", model:"Entara V20", hub:"MOHAMMADPUR HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101FUXS68584", chassis:"535067S5R301727", year:"", taxDate:"07-12-2027", fitDate:"08-12-2027", rpDate:"08-12-2028", rc:"11-07-2027" },
-      { id:"v117", no:"DM-MA-11-8130", model:"PHONIX", hub:"MOHAMMADPUR HUB", vendor:"Bangla Tracker", engine:"EPH048697P", chassis:"MB1AB42E8PREN 3296", year:"2024", taxDate:"30-08-2027", fitDate:"30-08-2027", rpDate:"28-08-2027", rc:"SMART CARD" },
-      { id:"v118", no:"DM-MA-12-0493", model:"DOST PLUS", hub:"MOHAMMADPUR HUB", vendor:"ADL MOTO VIEWER", engine:"RTH016589P", chassis:"MB1AA22E8TRRS6290", year:"2026", taxDate:"18-07-2027", fitDate:"19-07-2027", rpDate:"29-07-2027", rc:"28-07-2027" },
-      { id:"v119", no:"DM-MA-12-0485", model:"DOST PLUS", hub:"DHAMRAI HUB", vendor:"ADL MOTO VIEWER", engine:"RTH016509P", chassis:"MB1AA22E6TRRS6868", year:"2026", taxDate:"15-07-2027", fitDate:"16-07-2027", rpDate:"07-01-2027", rc:"30-07-2027" }
+    // Seeded 119 vehicles across 26 hubs from Moniruzamman (Inside Hub) PDF
+    const PDF_VEHICLE_SEED = [
+      ["UTTARA HUB","DM-MA-11-9413","DOST PLUS","ADL MOTO VIEWER","BRH043997P","MB1AA22EXRRBB4562","2025","2027-06-24","2027-06-24","2028-06-25","SMART CARD"],
+      ["UTTARA HUB","DM-MA-11-8509","Dost LEO","Bangla Tracker","HRH029928P","MB1AA22E5RRHY0488","2024","2027-11-24","2027-11-25","2027-02-06","SMART CARD"],
+      ["UTTARA HUB","DM-MA-11-9481","Dost LEO","ADL MOTO VIEWER","BRH047434P","MB1AA22E0RRBB9883","2025","2027-06-29","2027-06-29","2028-06-30","SMART CARD"],
+      ["UTTARA HUB","DM-MA-11-9421","DOST PLUS","ADL MOTO VIEWER","BRH044048P","MB1AA22E4RRBB4900","2025","2027-06-24","2027-06-24","2028-06-25","SMART CARD"],
+      ["UTTARA HUB","DM-MA-11-8551","Dost LEO","Bangla Tracker","HRH030648P","MB1AA22E0RRHY5081","2024","2027-11-27","2027-11-28","2027-12-19","SMART CARD"],
+      ["UTTARA HUB","DM-MA-11-9392","DOST PLUS","ADL MOTO VIEWER","BRH046455P","MB1AA22E4RRBB6596","2025","2027-06-18","2027-06-20","2028-06-19","SMART CARD"],
+      ["UTTARA HUB","DM-MA-51-9959","Entara V20","ADL MOTO VIEWER","","","2026","2027-02-16","2027-02-16","2029-11-17","2027-05-18"],
+      ["UTTARA HUB","DM-MA-12-0484","DOST PLUS","ADL MOTO VIEWER","RTH016508P","MB1AA22E6TRRS6854","2026","2027-07-15","2027-07-16","2027-07-22","2027-07-30"],
+      ["UTTARA HUB","DM-MA-52-0015","Entara V20","ADL MOTO VIEWER","1400D101ATXL02767","535067T5R300110","2026","2027-07-18","2027-07-19","2029-07-19","2027-06-30"],
+      ["AGARGON HUB","DM-MA-11-8699","Dost LEO","ADL MOTO VIEWER","BRH047075P","MB1AA22E5RRBB9748","2025","2027-01-11","2027-01-11","2028-01-12","SMART CARD"],
+      ["AGARGON HUB","DM-MA-11-9450","Dost LEO","ADL MOTO VIEWER","BRH047467P","MB1AA22E4RRBB9885","2025","2027-06-25","2027-06-25","2028-06-26","SMART CARD"],
+      ["AGARGON HUB","DM-MA-11-9468","Dost LEO","ADL MOTO VIEWER","BRH046910P","MB1AA22E6RRBB8396","2025","2027-06-28","2027-06-28","2028-06-29","SMART CARD"],
+      ["AGARGON HUB","DM-MA-11-7098","TATA Ex-2","Bangla Tracker","275IDI05DWXS44755","445235P5R301057","2023","2027-06-21","2027-07-26","2027-07-29","SMART CARD"],
+      ["AGARGON HUB","DM-MA-51-9754","TATA Ex-2","Bangla Tracker","275 DI05FVXS69568","445235R5R301067","2024","2027-10-22","2027-11-08","2027-10-23","SMART CARD"],
+      ["AGARGON HUB","DM-MA-51-9943","Entara V20","ADL MOTO VIEWER","","","2026","2027-02-16","2027-02-16","2029-02-17","2027-05-14"],
+      ["UTTARKHAN HUB","DM-MA-11-7604","MEXIMO","Bangla Tracker","VAP6K28517","MA1FN2VARP6K55221","","2027-02-21","2027-12-06","2027-02-22","SMART CARD"],
+      ["UTTARKHAN HUB","DM-MA-11-8502","Dost LEO","Bangla Tracker","MRH019224P","MB1AA22E9RRMV1838","2024","2027-11-24","2027-11-25","2027-11-25","SMART CARD"],
+      ["UTTARKHAN HUB","DM-MA-11-7095","TATA Ex-2","Bangla Tracker","275IDI05DWXS50909","445235P5R301309","2023","2027-06-21","2027-07-27","2027-07-22","SMART CARD"],
+      ["UTTARKHAN HUB","DM-MA-11-9432","Dost LEO","ADL MOTO VIEWER","BRH047423P","MB1AA22E1RRBB9763","2025","2027-06-25","2027-07-01","2028-06-26","SMART CARD"],
+      ["UTTARKHAN HUB","DM-MA-55-1490","TATA EX2","Bangla Tracker","275 D105NYXSB8464","MAT445235MZR26081","","2027-01-11","2027-06-06","2027-06-11","SMART CARD"],
+      ["UTTARKHAN HUB","DM-MA-51-9949","Entara V20","ADL MOTO VIEWER","","","2026","2027-02-16","2027-02-16","2029-02-17","2027-05-18"],
+      ["UTTARKHAN HUB","DM-MA-52-0010","Entara V20","ADL MOTO VIEWER","1400D101ATXL02739","535067T5R300485","","2027-07-18","2027-07-19","2029-07-19","2027-06-30"],
+      ["UTTARKHAN HUB","DM-MA-11-7643","DOST PLUS","Bangla Tracker","EPH049629P","MB1AA22E8PREN4004","","2027-03-02","2027-05-21","2027-02-22","SMART CARD"],
+      ["TURAG HUB","DM-MA-11-8708","Dost LEO","ADL MOTO VIEWER","BRH047025P","MB1AA22E2RRBB9755","2025","2027-01-11","2027-01-11","2028-01-12","SMART CARD"],
+      ["TURAG HUB","DM-MA-51-9757","TATA Ex-2","ADL MOTO VIEWER","275 DI05GVXS81374","445235R5R301214","2024","2027-10-22","2027-11-09","2027-10-23","SMART CARD"],
+      ["TURAG HUB","DM-MA-11-8501","Dost LEO","ADL MOTO VIEWER","MRH019149P","MB1AA22E7RRMV2082","2024","2027-11-24","2027-11-25","2027-11-25","SMART CARD"],
+      ["TURAG HUB","DM-MA-51-9906","Entara V20","ADL MOTO VIEWER","1400D101FUXS67897","535067S5R301468","","2027-12-07","2027-12-08","2028-12-08","2027-01-16"],
+      ["TURAG HUB","DM-MA-12-0483","DOST PLUS","ADL MOTO VIEWER","RTH016584P","MB1AA22E4TRRS6366","","2027-07-15","2027-07-16","2027-07-22","2027-07-30"],
+      ["NIKUNJA HUB","DM-MA-11-9403","DOST PLUS","ADL MOTO VIEWER","BRH045286P","MB1AA22E1RRBB6913","2025","2027-06-18","2027-06-18","2028-06-19","2027-06-01"],
+      ["NIKUNJA HUB","DM-MA-11-8671","Dost LEO","ADL MOTO VIEWER","BRH046498P","MB1AA22E5RRBB9099","2025","2027-01-07","2027-01-07","2028-01-08","SMART CARD"],
+      ["NIKUNJA HUB","DM-MA-51-9930","Dost plus","ADL MOTO VIEWER","","","2026","2027-02-16","2027-02-16","2029-02-17","2027-06-01"],
+      ["NIKUNJA HUB","DM-MA-11-8126","DOST PLUS","Bangla Tracker","CPH058009P","MB1AA22E0PRCR2630","2025","2027-08-27","2027-08-30","2027-08-28","SMART CARD"],
+      ["ADABOR HUB","DM-MA-11-9464","Dost LEO","ADL MOTO VIEWER","BRH047419P","MB1AA22E4RRBB9806","2025","2027-06-28","2027-06-28","2028-06-29","SMART CARD"],
+      ["ADABOR HUB","DM-MA-51-9997","Entara V20","ADL MOTO VIEWER","1400DIOFTXL23059","535067T5R300488","2026","2027-07-18","2027-07-19","2029-07-19","2027-06-30"],
+      ["GULSHAN HUB","DM-MA-11-8727","Dost LEO","ADL MOTO VIEWER","BRH046494P","MB1AA22E9RRBB9087","2025","2027-01-13","2027-01-13","2028-01-14","SMART CARD"],
+      ["GULSHAN HUB","DM-MA-11-9374","DOST PLUS","ADL MOTO VIEWER","BRH045155P","MB1AA22E5RRBB7076","2025","2027-06-18","2027-06-18","2027-06-13","2027-06-13"],
+      ["GULSHAN HUB","DM-MA-51-9769","TATA Ex-2","ADL MOTO VIEWER","275IDI05FVXS74412","445235R5R301074","2024","2027-10-22","2027-11-05","2027-02-06","SMART CARD"],
+      ["GULSHAN HUB","DM-MA-11-7470","DOST PLUS","ADL MOTO VIEWER","HPH039275P","MB1AA22E5PRGL4749","2024","2027-01-16","2027-01-16","2027-01-17","2027-02-12"],
+      ["GULSHAN HUB","DM-MA-51-9950","Entara V20","ADL MOTO VIEWER","","","2026","2027-02-16","2027-02-16","2029-02-17","2027-06-13"],
+      ["GULSHAN HUB","DM-MA-12-0677","Dost LEO","ADL MOTO VIEWER","STH011856P","MB1AA22E8TRSR5914","2026","2027-08-30","2027-08-31","2027-04-29","2027-07-30"],
+      ["BADDA HUB","DM-MA-11-8686","Dost LEO","ADL MOTO VIEWER","BRH046661P","MB1AA22E6RRBB9063","2025","2027-01-07","2027-01-07","2028-01-08","SMART CARD"],
+      ["BADDA HUB","DM-MA-11-8507","Dost LEO","ADL MOTO VIEWER","HRH029796P","MB1AA22E0RRHY0334","2024","2027-11-24","2027-11-25","2027-11-25","SMART CARD"],
+      ["BADDA HUB","DM-MA-51-9931","Entara V20","ADL MOTO VIEWER","","","2026","2027-02-16","2027-02-16","2027-02-17","2027-05-27"],
+      ["BADDA HUB","DM-MA-52-0009","Entara V20","ADL MOTO VIEWER","1400D 01ATXL02764","535067T5R300108","2026","2027-07-18","2027-07-19","2029-07-19","2027-06-30"],
+      ["BANANI HUB","DM-MA-11-9482","Dost LEO","ADL MOTO VIEWER","BRH047481P","MB1AA22E7RRBB9752","2025","2027-06-29","2027-06-29","2028-06-30","SMART CARD"],
+      ["BANANI HUB","DM-MA-11-8516","Dost LEO","ADL MOTO VIEWER","HRH029794P","MB1AA22E3RRHY0344","2024","2027-11-24","2027-11-26","2027-11-25","2027-06-01"],
+      ["BANANI HUB","DM-MA-11-3299","DOST PLUS","ADL MOTO VIEWER","","","2025","2027-06-24","2027-06-24","2028-06-25","SMART CARD"],
+      ["TEJGAON HUB","DM-MA-51-9753","DOST PLUS","Bangla Tracker","275IDI05GVXS79501","445235R5R301223","2024","2027-10-22","2027-11-09","2027-10-23","SMART CARD"],
+      ["TEJGAON HUB","DM-MA-11-9442","Dost LEO","ADL MOTO VIEWER","NSH019867P","MB1AA22E5SRNE9881","2025","2027-06-25","2027-06-26","2028-06-26","SMART CARD"],
+      ["TEJGAON HUB","DM-MA-12-0482","Dost plus","ADL MOTO VIEWER","RTH016585P","MB1AA22E0TRRS6297","2026","2027-07-15","2027-07-16","2027-07-29","2027-06-30"],
+      ["BOSUNDHARA HUB","DM-MA-11-8524","Dost LEO","ADL MOTO VIEWER","MRH018692P","MB1AA22E1RRMV2093","2024","2027-11-24","2027-11-25","2027-11-25","SMART CARD"],
+      ["BOSUNDHARA HUB","DM-MA-11-8717","Dost LEO","ADL MOTO VIEWER","BRH047019P","MB1AA22EXRRBB9468","2025","2027-01-13","2027-01-13","2028-01-14","SMART CARD"],
+      ["BOSUNDHARA HUB","DM-MA-11-8441","DOST PLUS","Bangla Tracker","MRH018830P","MB1AA22E5RRMU8063","2024","2027-11-03","2027-11-11","2027-11-04","SMART CARD"],
+      ["BOSUNDHARA HUB","DM-MA-51-9951","Entara V20","ADL MOTO VIEWER","","","2026","2027-02-16","2027-02-16","2029-02-17","2027-05-18"],
+      ["SAVER HUB","DM-MA-11-8510","Dost LEO","Bangla Tracker","HRH029799P","MB1AA22E3RRHY0330","2024","2027-11-24","2027-11-25","2027-11-25","SMART CARD"],
+      ["SAVER HUB","DM-MA-51-9952","Entara V20","ADL MOTO VIEWER","","","2026","2027-02-16","2027-02-16","2029-02-17","2027-05-18"],
+      ["SAVER HUB","DM-MA-52-0013","Entara V20","ADL MOTO VIEWER","1400D101ATXL02456","535067T5R300104","2026","2027-07-18","2027-07-19","2029-07-19","2027-07-30"],
+      ["BAIPEL HUB","DM-MA-11-6857","DOST PLUS","Bangla Tracker","DNH055810P","MB1AA22E9NRDB7971","2023","2027-01-15","2027-04-29","2027-05-20","SMART CARD"],
+      ["BAIPEL HUB","DM-MA-11-8674","Dost LEO","ADL MOTO VIEWER","BRH046486P","MB1AA22E5RRBB9085","2025","2027-01-13","2027-01-07","2028-01-08","SMART CARD"],
+      ["BAIPEL HUB","DM-MA-11-8716","Dost LEO","ADL MOTO VIEWER","BRH047004P","MB1AA22E2RRBB9109","2025","2027-01-13","2027-01-13","2028-01-14","SMART CARD"],
+      ["BAIPEL HUB","DM-MA-11-8440","DOST PLUS","Bangla Tracker","NRH016832P","MB1AA22E4RRMU8309","2024","2027-11-03","2027-11-29","2027-11-04","SMART CARD"],
+      ["BAIPEL HUB","DM-MA-11-9384","DOST PLUS","ADL MOTO VIEWER","BRH045277P","MB1AA22E9RRBB6920","2025","2027-06-18","2027-06-18","2028-06-19","SMART CARD"],
+      ["BAIPEL HUB","DM-MA-11-8675","Dost LEO","ADL MOTO VIEWER","BRH047014P","MB1AA22E1RRBB9455","","2027-01-07","2027-01-18","2028-01-08","SMART CARD"],
+      ["BAIPEL HUB","DM-MA-11-9444","Dost LEO","ADL MOTO VIEWER","BRH047433P","MB1AA22E2RRBB9870","2025","2027-06-25","2027-06-25","2028-06-26","SMART CARD"],
+      ["BAIPEL HUB","DM-MA-51-9953","Entara V20","ADL MOTO VIEWER","","","2026","2027-02-16","2027-02-16","2029-02-17","2027-06-13"],
+      ["GAZIPUR HUB","DM-MA-11-9372","Dost plus","Bangla Tracker","BRH045152P","MB1AA22E3RRBB7030","2025","2027-06-18","2027-06-18","2028-06-19","SMART CARD"],
+      ["GAZIPUR HUB","DM-MA-11-9892","Dost LEO","ADL MOTO VIEWER","JSH032231P","MB1AA22E7SRJJ3425","2025","2027-10-21","2027-10-22","2027-01-17","2027-01-16"],
+      ["GAZIPUR HUB","DM-MA-11-8682","Dost LEO","ADL MOTO VIEWER","BRH046647P","MB1AA22E3RRBB9053","2025","2027-01-07","2027-01-10","2028-01-08","SMART CARD"],
+      ["GAZIPUR HUB","DM-MA-11-7472","DOST PLUS","Bangla Tracker","HPH039277P","MB1AA22E9PRGL4656","2024","2027-01-16","2027-04-29","2027-01-17","SMART CARD"],
+      ["GAZIPUR HUB","DM-MA-11-8118","DOST PLUS","Bangla Tracker","CPH058013P","MB1AA22E0PRCR3342","2025","2027-08-30","2027-08-30","2027-08-28","SMART CARD"],
+      ["GAZIPUR HUB","DM-MA-12-5224","Dost LEO","ADL MOTO VIEWER","JSH031907P","MB1AA22E6SRJJ1391","2025","2026-12-14","2027-12-15","2028-12-15","2027-01-16"],
+      ["GAZIPUR HUB","DM-MA-51-9936","Entara V20","ADL MOTO VIEWER","","","2026","2027-02-16","2027-02-16","2029-02-17","2027-05-18"],
+      ["GAZIPUR HUB","DM-MA-12-5566","EICHER-1055","ADL MOTO VIEWER","E413CDTM558827","MC2D2CRC0TM572816","2026","2027-02-22","2027-02-22","2029-02-23","2027-06-13"],
+      ["CHANDRA HUB","DM-MA-11-9386","DOST PLUS","ADL MOTO VIEWER","BRH046456P","MB1AA22E7RRBB6625","2025","2027-06-18","2027-06-20","2028-06-19","SMART CARD"],
+      ["CHANDRA HUB","DM-MA-11-8719","Dost LEO","ADL MOTO VIEWER","BRH047020P","MB1AA22E4RRBB9465","2025","2027-01-13","2027-01-13","2028-01-14","SMART CARD"],
+      ["CHANDRA HUB","DM-MA-11-6908","DOST PLUS","Bangla Tracker","CNH057843P","MB1AA22E9NRCC2696","","2027-03-28","2027-06-23","2027-02-13","SMART CARD"],
+      ["CHANDRA HUB","DM-MA-11-8676","Dost LEO","ADL MOTO VIEWER","BRH046493P","MB1AA22E3RRBB9442","2025","2027-01-07","2027-01-07","2028-01-08","2027-07-15"],
+      ["ZIRABO HUB","DM-MA-11-7368","TATA Ex-2","Bangla Tracker","275IDI05FWXS77495","445235P5R302202","2023","2027-11-05","2027-12-06","2027-03-01","SMART CARD"],
+      ["ZIRABO HUB","DM-MA-11-9394","DOST PLUS","ADL MOTO VIEWER","BRH045082P","MB1AA22E5RRBB5974","2025","2027-06-18","2027-06-18","2028-06-19","Missing"],
+      ["ZIRABO HUB","DM-MA-11-8523","Dost LEO","ADL MOTO VIEWER","MRH018703P","MB1AA22E2RRMV2992","2024","2027-11-24","2027-11-29","2027-11-25","SMART CARD"],
+      ["ZIRABO HUB","DM-MA-51-9954","Entara V20","ADL MOTO VIEWER","","","2026","2027-02-16","2027-02-16","2029-02-17","2027-07-05"],
+      ["ZIRABO HUB","DM-MA-12-0486","DOST PLUS","ADL MOTO VIEWER","RTH017076P","MB1AA22E6TRPS9912","2026","2027-07-15","2027-07-16","2027-07-29","2027-07-30"],
+      ["RAJENDROPUR HUB","DM-MA-51-9771","TATA Ex-2","ADL MOTO VIEWER","275IDI05FVXS73799","445235R5R301082","2024","2027-10-22","2027-11-15","2027-10-23","SMART CARD"],
+      ["RAJENDROPUR HUB","DM-MA-52-0008","Entara V20","ADL MOTO VIEWER","1400D101ATXL02000","535067T5R300106","2026","2027-07-18","2027-07-19","2029-07-19","2027-06-30"],
+      ["TONGI HUB","DM-MA-11-8120","DOST PLUS","Bangla Tracker","CPH058104P","MB1AA22E2PRCR3732","2026","2027-08-30","2027-08-30","2027-08-28","2027-06-01"],
+      ["TONGI HUB","DM-MA-12-5290","Dost LEO","ADL MOTO VIEWER","JSH032119P","MB1AA22E3SRJJ1963","2026","2027-12-29","2027-12-30","2028-12-30","2027-06-01"],
+      ["TONGI HUB","DM-MA-11-1613","DOST PLUS","Bangla Tracker","CNH057746P","MB1AA22E0NRCC2893","","2027-02-27","2027-05-12","2027-07-29","SMART CARD"],
+      ["TONGI HUB","DM-MA-12-0667","Dost LEO","ADL MOTO VIEWER","STH011857P","MB1AA22E3TRSR5710","2026","2027-08-29","2027-08-30","2027-04-29","2027-07-30"],
+      ["POLLABI HUB","DM-MA-11-8513","Dost LEO","ADL MOTO VIEWER","HRH030644P","MB1AA22EXRRHY5038","2024","2027-11-24","2027-11-25","2027-11-25","2027-07-15"],
+      ["POLLABI HUB","DM-MA-51-9767","TATA Ex-2","ADL MOTO VIEWER","275IDI05GVXS82591","445235R5R301230","2025","2027-10-22","2027-11-23","2027-10-23","SMART CARD"],
+      ["POLLABI HUB","DM-MA-11-9457","Dost LEO","ADL MOTO VIEWER","BRH047080P","MB1AA22E8RRBB9730","2025","2027-06-25","2027-06-25","2028-06-26","SMART CARD"],
+      ["POLLABI HUB","DM-MA-11-9466","Dost LEO","ADL MOTO VIEWER","BRH047457P","MB1AA22E6RRBB8477","2025","2027-06-28","2027-06-28","2028-06-29","2027-07-15"],
+      ["POLLABI HUB","DM-MA-11-9379","DOST PLUS","ADL MOTO VIEWER","BRH045154P","MB1AA22E8RRBB6617","2025","2027-06-18","2027-06-18","2028-06-19","SMART CARD"],
+      ["POLLABI HUB","DM-MA-12-5294","Dost LEO","ADL MOTO VIEWER","JSH032102P","MB1AA22E3SRJJ1364","2026","2027-12-29","2027-12-30","2027-05-27","2027-06-13"],
+      ["POLLABI HUB","DM-MA-51-9947","Entara V20","ADL MOTO VIEWER","","","2026","2027-02-16","2027-02-16","2029-02-17","2027-06-13"],
+      ["POLLABI HUB","DM-MA-12-0492","DOST PLUS","ADL MOTO VIEWER","JSH032362P","MB1AA22E8TRRS7326","2026","2027-07-18","2027-07-19","2027-07-29","2027-10-28"],
+      ["KAFRUL HUB","DM-MA-11-8506","Dost LEO","ADL MOTO VIEWER","HRH029926P","MB1AA22E4RRHY0322","2024","2027-11-24","2027-11-30","2027-11-25","2027-07-15"],
+      ["KAFRUL HUB","DM-MA-51-9766","TATA Ex-2","ADL MOTO VIEWER","275IDI05GVXS81997","445235R5R301211","2024","2027-10-22","2027-11-08","2027-10-23","SMART CARD"],
+      ["KAFRUL HUB","DM-MA-11-9440","Dost LEO","ADL MOTO VIEWER","NSH019868P","MB1AA22E5SRNF0965","2025","2027-06-25","2027-06-26","2027-06-26","2027-06-24"],
+      ["KAFRUL HUB","DM-MA-11-8698","Dost LEO","ADL MOTO VIEWER","BRH047074P","MB1AA22E1RRBB9732","2025","2027-01-11","2027-01-11","2028-01-12","SMART CARD"],
+      ["KAFRUL HUB","DM-MA-51-9933","Entara V20","ADL MOTO VIEWER","","","2026","2027-02-16","2027-02-16","2029-02-17","2027-05-18"],
+      ["KAFRUL HUB","DM-MA-52-0007","Entara V20","ADL MOTO VIEWER","1400D101ATXL02479","535067T5R300113","2026","2027-07-18","2027-07-19","2029-07-19","2027-06-30"],
+      ["KALLYANPUR HUB","DM-MA-11-8718","Entara V20","ADL MOTO VIEWER","BRH047021P","MB1AA22E8RRBB9467","2025","2027-01-13","2027-01-13","2028-01-14","SMART CARD"],
+      ["KALLYANPUR HUB","DM-MA-11-8721","Dost LEO","ADL MOTO VIEWER","BRH046657P","MB1AA22EXRRBB9051","2025","2027-01-13","2027-01-13","2027-07-15","SMART CARD"],
+      ["KALLYANPUR HUB","DM-MA-11-7373","TATA Ex-2","ADL MOTO VIEWER","275IDI05GWXS87927","445235P5R302600","2023","2027-11-05","2027-01-13","2027-03-01","SMART CARD"],
+      ["KALLYANPUR HUB","DM-MA-11-9401","Dost LEO","ADL MOTO VIEWER","BRH045084P","MB1AA22E4RRBB7294","2025","2027-06-18","2027-06-18","2028-06-19","SMART CARD"],
+      ["KALLYANPUR HUB","DM-MA-11-8503","Dost LEO","ADL MOTO VIEWER","MRH019150P","MB1AA22E4RRMV1679","2024","2027-11-24","2027-11-29","2027-11-25","SMART CARD"],
+      ["KALLYANPUR HUB","DM-MA-12-5231","Dost LEO","ADL MOTO VIEWER","JSH031814P","MB1AA22E9SRJJ0994","2025","2026-12-14","2027-12-15","2028-12-15","2027-01-18"],
+      ["KALLYANPUR HUB","DM-MA-51-9940","Entara V20","ADL MOTO VIEWER","","","2026","2027-02-16","2027-02-16","2029-02-17","2027-05-18"],
+      ["PURBACHAL HUB","DM-MA-11-9878","DOST PLUS","ADL MOTO VIEWER","JSH032365P","MB1AA22E2SRJJ3316","2025","2027-10-20","2027-10-21","2028-10-21","2027-06-01"],
+      ["MAWNA HUB","DM-MA-51-9907","Entara V20","ADL MOTO VIEWER","1400D101FUXS68612","53506755R301720","2025","2027-12-07","2027-12-08","2028-12-08","2027-07-11"],
+      ["MAWNA HUB","DM-MA-11-8677","Dost LEO","Bangla Tracker","BRH047017P","MB1AA22E6RRBB9452","2025","2027-01-07","2027-01-12","2028-01-08","SMART CARD"],
+      ["MAWNA HUB","DM-MA-11-7667","DOST PLUS","ADL MOTO VIEWER","HPH038498P","MB1AA22E4PRHL0789","2024","2027-03-06","2027-05-21","2027-03-07","SMART CARD"],
+      ["MAWNA HUB","DM-MA-11-7664","DOST PLUS","ADL MOTO VIEWER","EPH049721P","MB1AA22EXPREN5185","","2027-03-06","2027-05-19","2027-03-07","SMART CARD"],
+      ["KAPASHIYA HUB","DM-MA-52-0088","Entara V20","ADL MOTO VIEWER","1400D101JTXL35255","535067T5R301292","2026","2027-11-28","2027-11-28","2027-03-29","2027-12-30"],
+      ["MOHAMMADPUR HUB","DM-MA-51-9905","Entara V20","ADL MOTO VIEWER","1400D101FUXS68584","535067S5R301727","","2027-12-07","2027-12-08","2028-12-08","2027-07-11"],
+      ["MOHAMMADPUR HUB","DM-MA-11-8130","PHONIX","Bangla Tracker","EPH048697P","MB1AB42E8PREN 3296","2024","2027-08-30","2027-08-30","2027-08-28","SMART CARD"],
+      ["MOHAMMADPUR HUB","DM-MA-12-0493","DOST PLUS","ADL MOTO VIEWER","RTH016589P","MB1AA22E8TRRS6290","2026","2027-07-18","2027-07-19","2027-07-29","2027-07-28"],
+      ["DHAMRAI HUB","DM-MA-12-0485","DOST PLUS","ADL MOTO VIEWER","RTH016509P","MB1AA22E6TRRS6868","2026","2027-07-15","2027-07-16","2027-01-07","2027-07-30"]
     ];
 
     const $ = id => document.getElementById(id);
-    const escHtml = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-    const showToast = msg => { const el = $("toastBox"); el.textContent = msg; el.classList.add("show"); clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove("show"), 3500); };
+    let currentUser = null, authMode = "signup", selectedHub = "ALL", pendingDeleteFn = null;
+    let vault = { vehicles: [], inspections: [], audit_logs: [] };
 
-    // === LIVE DAILY EXPIRY COUNTDOWN ENGINE ===
-    function parseDDMMYYYY(str) {
-      const m = String(str || "").match(/(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/);
-      if (!m) return null;
-      return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
-    }
-    function getDaysRemaining(dateStr) {
-      const target = parseDDMMYYYY(dateStr);
-      if (!target) return null;
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const diffMs = target - today;
-      return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-    }
-    function formatExpiryCell(dateStr) {
-      if (!dateStr) return `<span style="color:var(--text-muted);">-</span>`;
-      const days = getDaysRemaining(dateStr);
-      if (days === null) return escHtml(dateStr);
-      if (days < 0) return `<span style="font-family:var(--font-mono);font-size:11.5px;">${escHtml(dateStr)}</span><span class="days-pill expired">Expired ${Math.abs(days)}d ago</span>`;
-      if (days === 0) return `<span style="font-family:var(--font-mono);font-size:11.5px;">${escHtml(dateStr)}</span><span class="days-pill expired">Expires TODAY</span>`;
-      if (days <= 30) return `<span style="font-family:var(--font-mono);font-size:11.5px;">${escHtml(dateStr)}</span><span class="days-pill soon">${days}d left</span>`;
-      return `<span style="font-family:var(--font-mono);font-size:11.5px;">${escHtml(dateStr)}</span><span class="days-pill safe">${days}d left</span>`;
-    }
-    function getDocStatus(dateStr) {
-      const days = getDaysRemaining(dateStr);
-      if (days === null) return "SAFE";
-      if (days < 0) return "EXPIRED";
-      if (days <= 30) return "SOON";
-      return "SAFE";
-    }
-    function getOverallStatus(v) {
-      const statuses = [getDocStatus(v.taxDate), getDocStatus(v.fitDate), getDocStatus(v.rpDate), getDocStatus(v.rc)];
-      if (statuses.includes("EXPIRED")) return "EXPIRED";
-      if (statuses.includes("SOON")) return "SOON";
-      return "SAFE";
-    }
-
-    let currentUser = null, rbacState = { role: "admin", perms: Object.fromEntries(PERMISSION_KEYS.map(k=>[k,true])) };
-    let vault = { vehicles: [], audit_logs: [] };
-    let alertFilterMode = "ALL", selectedHubFilter = "ALL", pendingDeleteAction = null;
-
-    const isAdminAccount = (email, uid) => String(email || "").trim().toLowerCase() === ADMIN_EMAIL || String(uid || "").trim() === ADMIN_UID;
-
-    function updateSecurityVaultUI() {
-      const hasAccess = isAdminAccount(currentUser?.email, currentUser?.id) || Boolean(rbacState.perms?.security_backup);
-      const badge = $("securityVaultBadge");
-      const lockIcon = $("navSecurityLock");
-      if (hasAccess) {
-        badge.textContent = "UNLOCKED";
-        badge.className = "badge";
-        lockIcon.textContent = "🔓";
-      } else {
-        badge.textContent = "LOCKED";
-        badge.className = "badge danger";
-        lockIcon.textContent = "🔒";
-      }
+    function seedVehicles() {
+      return PDF_VEHICLE_SEED.map((row, idx) => ({
+        id: "seed_" + (idx + 1),
+        hub: row[0], vehicle_no: row[1], model: row[2], vendor: row[3],
+        engine_no: row[4] || "N/A", chassis_no: row[5] || "N/A", using_year: row[6] || "N/A",
+        tax_exp: row[7] || "", fitness_exp: row[8] || "", route_exp: row[9] || "", rc_exp: row[10] || "",
+        entry_by: "Moniruzamman (PDF)"
+      }));
     }
 
     function loadVault() {
       try {
-        const raw = localStorage.getItem(SHARED_VAULT_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          vault = {
-            vehicles: Array.isArray(parsed.vehicles) && parsed.vehicles.length ? parsed.vehicles : SEED_VEHICLES.map(v => ({...v, entry_by:"PDF-SEED"})),
-            audit_logs: Array.isArray(parsed.audit_logs) ? parsed.audit_logs : []
-          };
+        const raw = JSON.parse(localStorage.getItem(VAULT_KEY) || "null");
+        if (raw && Array.isArray(raw.vehicles) && raw.vehicles.length) {
+          vault = Object.assign({ vehicles: [], inspections: [], audit_logs: [] }, raw);
           return;
         }
       } catch {}
-      vault = { vehicles: SEED_VEHICLES.map(v => ({...v, entry_by:"PDF-SEED"})), audit_logs: [] };
-    }
-    function saveVault() { localStorage.setItem(SHARED_VAULT_KEY, JSON.stringify(vault)); }
-    function resetToDefaultVehicles() {
-      vault.vehicles = SEED_VEHICLES.map(v => ({...v, entry_by:"PDF-SEED"}));
-      appendAudit("RESET_DB", "vehicles", "Restored 119 preloaded Inside Dhaka Hub vehicles");
-      saveVault(); renderAll(); showToast("Reset to default 119 PDF vehicles complete.");
+      vault = { vehicles: seedVehicles(), inspections: [], audit_logs: [{ id: "init", time: new Date().toISOString(), user: "SYSTEM", action: "SEED_PDF", module: "hub-fleet", detail: "Loaded 119 vehicles across 26 hubs" }] };
+      saveVault();
     }
 
-    function getUniqueHubs() {
-      return Array.from(new Set(vault.vehicles.map(v => (v.hub || "UNKNOWN HUB").trim().toUpperCase()))).sort();
+    function saveVault() { localStorage.setItem(VAULT_KEY, JSON.stringify(vault)); }
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    const showToast = m => { const t = $("toastBox"); t.textContent = m; t.classList.add("show"); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove("show"), 3500); };
+
+    function calcDaysLeft(dateStr) {
+      if (!dateStr) return null;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null; // e.g. SMART CARD / Missing
+      const today = new Date();
+      const nowUtc = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const expUtc = Date.UTC(y, m - 1, d);
+      return Math.round((expUtc - nowUtc) / 86400000);
     }
 
-    function applyTheme(t) { document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark"); localStorage.setItem("sf_theme", t); }
-    function toggleTheme() { applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"); }
+    function paperPill(val) {
+      if (!val) return `<span class="badge info">N/A</span>`;
+      const days = calcDaysLeft(val);
+      if (days === null) return `<span class="badge info">${esc(val)}</span>`;
+      if (days < 0) return `<span class="badge danger">${esc(val)} (${days}d)</span>`;
+      if (days <= 30) return `<span class="badge warn">${esc(val)} (${days}d)</span>`;
+      return `<span class="badge">${esc(val)} (${days}d)</span>`;
+    }
+
+    function getOverallStatus(v) {
+      const ds = [calcDaysLeft(v.tax_exp), calcDaysLeft(v.fitness_exp), calcDaysLeft(v.route_exp), calcDaysLeft(v.rc_exp)].filter(x => x !== null);
+      if (!ds.length) return "SMART";
+      if (ds.some(d => d < 0)) return "EXPIRED";
+      if (ds.some(d => d <= 30)) return "SOON";
+      return "SAFE";
+    }
+
+    function appendAudit(action, moduleName, detail) {
+      vault.audit_logs.unshift({ id: crypto.randomUUID(), time: new Date().toISOString(), user: currentUser?.email || "local", action, module: moduleName, detail });
+      if (vault.audit_logs.length > 300) vault.audit_logs.length = 300;
+    }
+
     function setLanguage(lang) {
-      localStorage.setItem("sf_lang", lang);
+      localStorage.setItem("sf_insp_lang", lang);
       document.documentElement.setAttribute("data-lang", lang);
       document.querySelectorAll("[data-lang-btn]").forEach(b => b.classList.toggle("active", b.dataset.langBtn === lang));
+      renderRadar();
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("sf_insp_theme", next);
+      $("themeToggleBtn").textContent = next === "light" ? "Dark Mode" : "Light Mode";
+    }
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      $("authTabSignup").classList.toggle("active", mode === "signup");
+      $("authTabSignin").classList.toggle("active", mode === "signin");
+      $("signupFields").style.display = mode === "signup" ? "block" : "none";
+      $("authSubmitBtn").textContent = mode === "signup" ? "Request Account" : "Sign In";
+    }
+
+    function submitAuth() {
+      const email = $("authEmail").value.trim().toLowerCase();
+      const pass = $("authPassword").value;
+      if (!email || pass.length < 6) { $("authStatusMsg").textContent = "Enter valid email & password (6+ chars)."; return; }
+      const users = JSON.parse(localStorage.getItem("sf_insp_users") || "{}");
+      const approved = JSON.parse(localStorage.getItem(APPROVED_KEY) || "{}");
+      const profile = {
+        full_name: $("regFullName").value.trim() || email.split("@")[0],
+        employee_id: $("regEmpId").value.trim() || email.split("@")[0],
+        designation: $("regDesignation").value.trim() || "Inspection Officer",
+        division: $("regDivision").value || "dhaka"
+      };
+      if (authMode === "signup") {
+        users[email] = { email, pass, profile };
+        localStorage.setItem("sf_insp_users", JSON.stringify(users));
+        if (email === ADMIN_EMAIL) {
+          approved[email] = true; localStorage.setItem(APPROVED_KEY, JSON.stringify(approved));
+          loginUser({ id: ADMIN_UID, email, profile });
+        } else {
+          approved[email] = false; localStorage.setItem(APPROVED_KEY, JSON.stringify(approved));
+          $("authStatusMsg").textContent = "Account request saved. Admin can approve in RBAC tab (or sign in as shuvohr3309@gmail.com).";
+          renderPendingUsers();
+        }
+        return;
+      }
+      if (email === ADMIN_EMAIL || approved[email] || (users[email] && users[email].pass === pass)) {
+        if (email !== ADMIN_EMAIL && !approved[email]) { $("authStatusMsg").textContent = "Pending Admin approval."; return; }
+        loginUser({ id: email === ADMIN_EMAIL ? ADMIN_UID : email, email, profile: users[email]?.profile || profile });
+      } else {
+        $("authStatusMsg").textContent = "Invalid credentials.";
+      }
+    }
+
+    function loginUser(u) {
+      currentUser = u;
+      localStorage.setItem(SESSION_KEY, JSON.stringify(u));
+      $("authGate").classList.add("hidden");
+      $("stripName").textContent = u.profile.full_name;
+      $("stripDesignation").textContent = u.profile.designation;
+      $("stripId").textContent = u.profile.employee_id;
+      $("sidebarUserInfo").textContent = `${u.profile.employee_id} • ${u.profile.full_name}`;
+      $("sidebarRoleBadge").textContent = u.email === ADMIN_EMAIL ? "ADMIN" : "INSPECTOR";
+      showToast("Signed in to Inspection Department Portal.");
       renderAll();
     }
 
-    function populateDivisionSelects() {
-      $("regDivision").innerHTML = DIVISIONS.map(d => `<option value="${d.id}">${d.en}</option>`).join("");
+    function signOutUser() {
+      currentUser = null;
+      localStorage.removeItem(SESSION_KEY);
+      $("authGate").classList.remove("hidden");
     }
+
+    function runBrtaSearch() {
+      const q = $("brtaQuery").value.trim().toLowerCase();
+      const box = $("brtaResultBox");
+      if (!q) { box.innerHTML = `<div class="empty-cell">Enter a vehicle registration, engine, or chassis number.</div>`; return; }
+      const matches = vault.vehicles.filter(v =>
+        [v.vehicle_no, v.chassis_no, v.engine_no, v.model, v.hub].some(x => String(x || "").toLowerCase().includes(q))
+      );
+      if (!matches.length) { box.innerHTML = `<div class="empty-cell">No BRTA record found for "${esc(q)}".</div>`; return; }
+      box.innerHTML = matches.map(v => `
+        <div class="brta-card" style="margin-bottom:12px;">
+          <div class="brta-kv"><div class="k">Registration No</div><div class="v">${esc(v.vehicle_no)}</div></div>
+          <div class="brta-kv"><div class="k">Hub</div><div class="v">${esc(v.hub)}</div></div>
+          <div class="brta-kv"><div class="k">Model / Vendor</div><div class="v">${esc(v.model)} • ${esc(v.vendor)}</div></div>
+          <div class="brta-kv"><div class="k">Engine No</div><div class="v">${esc(v.engine_no)}</div></div>
+          <div class="brta-kv"><div class="k">Chassis No</div><div class="v">${esc(v.chassis_no)}</div></div>
+          <div class="brta-kv"><div class="k">Using Year</div><div class="v">${esc(v.using_year)}</div></div>
+          <div class="brta-kv"><div class="k">Tax Token</div><div class="v">${paperPill(v.tax_exp)}</div></div>
+          <div class="brta-kv"><div class="k">Fitness</div><div class="v">${paperPill(v.fitness_exp)}</div></div>
+          <div class="brta-kv"><div class="k">Route Permit</div><div class="v">${paperPill(v.route_exp)}</div></div>
+          <div class="brta-kv"><div class="k">RC / Registration</div><div class="v">${paperPill(v.rc_exp)}</div></div>
+        </div>
+      `).join("");
+    }
+
+    function saveVehicle() {
+      const editId = $("vehEditId").value;
+      const rec = {
+        id: editId || crypto.randomUUID(),
+        hub: ($("vehHub").value || "UTTARA HUB").trim().toUpperCase(),
+        vehicle_no: $("vehNumber").value.trim().toUpperCase(),
+        model: $("vehModel").value.trim() || "DOST PLUS",
+        vendor: $("vehVendor").value.trim() || "ADL MOTO VIEWER",
+        engine_no: $("vehEngine").value.trim() || "N/A",
+        chassis_no: $("vehChassis").value.trim() || "N/A",
+        using_year: $("vehYear").value.trim() || "2026",
+        tax_exp: $("vehTax").value, fitness_exp: $("vehFitness").value, route_exp: $("vehRoute").value, rc_exp: $("vehRc").value,
+        entry_by: currentUser?.profile?.employee_id || "Inspector"
+      };
+      if (!rec.vehicle_no) return showToast("Vehicle Number required.");
+      if (editId) {
+        const i = vault.vehicles.findIndex(x => x.id === editId);
+        if (i !== -1) vault.vehicles[i] = rec;
+        appendAudit("UPDATE_VEHICLE", "hub-fleet", rec.vehicle_no);
+      } else {
+        vault.vehicles.unshift(rec);
+        appendAudit("ADD_VEHICLE", "hub-fleet", `${rec.vehicle_no} (${rec.hub})`);
+      }
+      cancelVehicleEdit(); saveVault(); renderAll(); showToast("Vehicle saved.");
+    }
+
+    function editVehicle(id) {
+      const v = vault.vehicles.find(x => x.id === id); if (!v) return;
+      $("vehEditId").value = v.id; $("vehHub").value = v.hub; $("vehNumber").value = v.vehicle_no; $("vehModel").value = v.model;
+      $("vehVendor").value = v.vendor; $("vehEngine").value = v.engine_no; $("vehChassis").value = v.chassis_no; $("vehYear").value = v.using_year;
+      $("vehTax").value = v.tax_exp || ""; $("vehFitness").value = v.fitness_exp || ""; $("vehRoute").value = v.route_exp || ""; $("vehRc").value = v.rc_exp || "";
+      $("vehFormTitle").textContent = "Edit Vehicle — " + v.vehicle_no; $("vehCancelBtn").style.display = "inline-flex";
+    }
+
+    function cancelVehicleEdit() {
+      $("vehEditId").value = ""; $("vehFormTitle").textContent = "Add / Edit Hub Vehicle"; $("vehCancelBtn").style.display = "none";
+      ["vehNumber","vehModel","vehVendor","vehEngine","vehChassis","vehYear","vehTax","vehFitness","vehRoute","vehRc"].forEach(id => $(id).value = "");
+    }
+
+    function confirmDelete(label, fn) {
+      pendingDeleteFn = fn;
+      $("deleteConfirmDesc").textContent = `Are you sure you want to delete "${label}"?`;
+      $("deleteConfirmModal").classList.add("open");
+    }
+
+    function deleteVehicle(id) {
+      const v = vault.vehicles.find(x => x.id === id); if (!v) return;
+      confirmDelete(v.vehicle_no, () => {
+        vault.vehicles = vault.vehicles.filter(x => x.id !== id);
+        appendAudit("DELETE_VEHICLE", "hub-fleet", v.vehicle_no);
+        saveVault(); renderAll(); showToast("Deleted.");
+      });
+    }
+
+    function saveInspection() {
+      const vNo = $("inspVehNo").value.trim().toUpperCase();
+      if (!vNo) return showToast("Enter Vehicle No.");
+      const veh = vault.vehicles.find(x => x.vehicle_no.toUpperCase() === vNo);
+      vault.inspections.unshift({
+        id: crypto.randomUUID(),
+        date: $("inspDate").value || new Date().toISOString().slice(0, 10),
+        vehicle_no: vNo,
+        hub: veh?.hub || "Dhaka Hub",
+        status: $("inspStatus").value,
+        inspector: currentUser?.profile?.employee_id || "Inspector",
+        remarks: $("inspRemarks").value.trim() || "Routine check"
+      });
+      $("inspRemarks").value = "";
+      appendAudit("INSPECTION_LOG", "inspections", `${vNo} -> ${$("inspStatus").value}`);
+      saveVault(); renderAll(); showToast("Inspection logged.");
+    }
+
+    function deleteInspection(id) {
+      vault.inspections = vault.inspections.filter(x => x.id !== id);
+      saveVault(); renderAll();
+    }
+
     function renderRadar() {
       const dhaka = DIVISIONS[0];
-      const links = DIVISIONS.slice(1).map(d => `<line x1="${dhaka.x}" y1="${dhaka.y}" x2="${d.x}" y2="${d.y}" stroke="rgba(40,245,178,0.48)" stroke-width="1.8" stroke-dasharray="5 6" />`).join("");
-      const nodes = DIVISIONS.map(d => `<g><circle cx="${d.x}" cy="${d.y}" r="11" fill="rgba(0,214,143,0.24)"/><circle cx="${d.x}" cy="${d.y}" r="5.5" fill="#00d68f" stroke="#fff" stroke-width="1.5"/><text x="${d.x}" y="${d.y-14}" text-anchor="middle" fill="#f2fbf7" font-size="11" font-weight="800">${d.en}</text></g>`).join("");
-      $("radarSvg").innerHTML = links + nodes;
+      $("radarLinks").innerHTML = DIVISIONS.slice(1).map(d => `<line x1="${dhaka.x}" y1="${dhaka.y}" x2="${d.x}" y2="${d.y}" stroke="rgba(40,245,178,0.48)" stroke-width="1.8" stroke-dasharray="5 6"></line>`).join("");
+      $("radarNodes").innerHTML = DIVISIONS.map(d => {
+        const lbl = document.documentElement.getAttribute("data-lang") === "bn" ? d.bn : d.en;
+        return `<g class="radar-node-group"><circle cx="${d.x}" cy="${d.y}" r="7" fill="#00d68f" stroke="#fff" stroke-width="1.8"/><rect x="${d.x-36}" y="${d.y-30}" width="72" height="19" rx="9" class="radar-node-label-bg"/><text x="${d.x}" y="${d.y-17}" text-anchor="middle" fill="#f2fbf7" font-size="11" font-weight="800">${lbl}</text></g>`;
+      }).join("");
+      $("divisionTiles").innerHTML = DIVISIONS.map(d => `<div class="div-tile"><span>${d.en}</span><span style="font-family:var(--font-mono);color:var(--badge-fg);">HUB</span></div>`).join("");
+    }
+
+    function renderPendingUsers() {
+      const users = JSON.parse(localStorage.getItem("sf_insp_users") || "{}");
+      const approved = JSON.parse(localStorage.getItem(APPROVED_KEY) || "{}");
+      const list = Object.values(users).filter(u => u.email !== ADMIN_EMAIL);
+      $("pendingUsersBody").innerHTML = list.length ? list.map(u => `
+        <tr>
+          <td>${esc(u.profile.full_name)}</td><td>${esc(u.profile.employee_id)}</td><td>${esc(u.email)}</td><td>${esc(u.profile.division)}</td>
+          <td>${approved[u.email] ? `<span class="badge">Approved</span>` : `<span class="badge warn">Pending</span>`}</td>
+          <td><button class="btn sm primary" onclick="approveUser('${esc(u.email)}')">Approve</button></td>
+        </tr>`).join("") : `<tr><td colspan="6" class="empty-cell">No pending user requests.</td></tr>`;
+      $("rbacUserSelect").innerHTML = `<option value="">-- Select --</option>` + list.map(u => `<option value="${esc(u.email)}">${esc(u.email)}</option>`).join("");
+    }
+
+    function approveUser(email) {
+      const approved = JSON.parse(localStorage.getItem(APPROVED_KEY) || "{}");
+      approved[email] = true; localStorage.setItem(APPROVED_KEY, JSON.stringify(approved));
+      renderPendingUsers(); showToast("Approved " + email);
+    }
+
+    function onSelectRbacUser() {
+      const em = $("rbacUserSelect").value;
+      const permsMap = JSON.parse(localStorage.getItem(PERMS_KEY) || "{}");
+      const p = permsMap[em] || {};
+      PERMISSION_KEYS.forEach(k => { if ($("p_" + k)) $("p_" + k).checked = p[k] !== false; });
+    }
+
+    function saveRbacPermissions() {
+      const em = $("rbacUserSelect").value; if (!em) return showToast("Select a user.");
+      const permsMap = JSON.parse(localStorage.getItem(PERMS_KEY) || "{}");
+      permsMap[em] = Object.fromEntries(PERMISSION_KEYS.map(k => [k, Boolean($("p_" + k)?.checked)]));
+      localStorage.setItem(PERMS_KEY, JSON.stringify(permsMap));
+      showToast("Permissions saved for " + em);
+    }
+
+    function renderTables() {
+      const hubs = Array.from(new Set(vault.vehicles.map(v => v.hub))).sort();
+      $("hubList").innerHTML = hubs.map(h => `<option value="${esc(h)}"></option>`).join("");
+      const prevHub = $("filterHubSelect").value || "ALL";
+      $("filterHubSelect").innerHTML = `<option value="ALL">All Hubs (${hubs.length})</option>` + hubs.map(h => `<option value="${esc(h)}">${esc(h)}</option>`).join("");
+      $("filterHubSelect").value = hubs.includes(prevHub) ? prevHub : selectedHub;
+      $("vehNoList").innerHTML = vault.vehicles.map(v => `<option value="${esc(v.vehicle_no)}"></option>`).join("");
+
+      // Hub summary
+      $("hubSummaryBadge").textContent = `${hubs.length} Hubs`;
+      $("hubSummaryBody").innerHTML = hubs.map(h => {
+        const list = vault.vehicles.filter(v => v.hub === h);
+        const exp = list.filter(v => getOverallStatus(v) === "EXPIRED").length;
+        const soon = list.filter(v => getOverallStatus(v) === "SOON").length;
+        return `<tr><td><strong>${esc(h)}</strong></td><td>${list.length}</td><td>${exp}</td><td>${soon}</td><td><button class="btn sm" onclick="filterToHub('${esc(h)}')">View</button></td></tr>`;
+      }).join("");
+
+      // Vehicles table
+      const q = ($("searchVehicle").value || "").toLowerCase();
+      const fh = $("filterHubSelect").value;
+      const vRows = vault.vehicles.filter(v => (fh === "ALL" || v.hub === fh) && (!q || JSON.stringify(v).toLowerCase().includes(q)));
+      $("vehCountBadge").textContent = `${vRows.length} Vehicles`;
+      $("vehiclesBody").innerHTML = vRows.length ? vRows.map((v, i) => `
+        <tr>
+          <td>${i + 1}</td><td>${esc(v.hub)}</td><td><strong>${esc(v.vehicle_no)}</strong></td><td>${esc(v.model)}</td><td>${esc(v.vendor)}</td>
+          <td style="font-family:var(--font-mono);">${esc(v.engine_no)}</td><td style="font-family:var(--font-mono);">${esc(v.chassis_no)}</td><td>${esc(v.using_year)}</td>
+          <td><button class="btn sm" onclick="editVehicle('${esc(v.id)}')">Edit</button> <button class="btn sm danger" onclick="deleteVehicle('${esc(v.id)}')">✕</button></td>
+        </tr>`).join("") : `<tr><td colspan="9" class="empty-cell">No vehicles match filter.</td></tr>`;
+
+      // Expiry table
+      const todayStr = new Date().toISOString().slice(0, 10);
+      $("liveDateBadge").textContent = `Today: ${todayStr}`;
+      const ef = $("expiryFilter").value;
+      const eRows = vault.vehicles.filter(v => ef === "ALL" || getOverallStatus(v) === ef);
+      $("expiryBody").innerHTML = eRows.map(v => {
+        const st = getOverallStatus(v);
+        const badge = st === "EXPIRED" ? `<span class="badge danger">EXPIRED</span>` : st === "SOON" ? `<span class="badge warn">EXPIRE SOON</span>` : `<span class="badge">SAFE</span>`;
+        return `<tr>
+          <td><strong>${esc(v.vehicle_no)}</strong></td><td>${esc(v.hub)}</td>
+          <td>${paperPill(v.tax_exp)}</td><td>${paperPill(v.fitness_exp)}</td><td>${paperPill(v.route_exp)}</td><td>${paperPill(v.rc_exp)}</td>
+          <td>${badge}</td>
+        </tr>`;
+      }).join("");
+
+      // Inspections table
+      $("inspectionBody").innerHTML = vault.inspections.length ? vault.inspections.map(x => `
+        <tr><td>${esc(x.date)}</td><td><strong>${esc(x.vehicle_no)}</strong></td><td>${esc(x.hub)}</td><td><span class="badge info">${esc(x.status)}</span></td><td>${esc(x.inspector)}</td><td>${esc(x.remarks)}</td><td><button class="btn sm danger" onclick="deleteInspection('${esc(x.id)}')">✕</button></td></tr>`).join("") : `<tr><td colspan="7" class="empty-cell">No inspections logged yet.</td></tr>`;
+
+      // Audit table
+      $("auditBadge").textContent = `${vault.audit_logs.length} Events`;
+      $("auditBody").innerHTML = vault.audit_logs.map(a => `<tr><td>${new Date(a.time).toLocaleString()}</td><td>${esc(a.user)}</td><td>${esc(a.action)}</td><td>${esc(a.module)}</td><td>${esc(a.detail)}</td></tr>`).join("");
+    }
+
+    function filterToHub(h) { selectedHub = h; $("filterHubSelect").value = h; switchTab("hub-fleet"); renderTables(); }
+
+    function renderAll() {
+      const hubs = new Set(vault.vehicles.map(v => v.hub));
+      const expired = vault.vehicles.filter(v => getOverallStatus(v) === "EXPIRED").length;
+      const soon = vault.vehicles.filter(v => getOverallStatus(v) === "SOON").length;
+      $("kpiTotalVehicles").textContent = vault.vehicles.length;
+      $("kpiHubCount").textContent = `${hubs.size} Active Hubs`;
+      $("kpiExpired").textContent = expired;
+      $("kpiSoon").textContent = soon;
+      $("kpiInspections").textContent = vault.inspections.length;
+      $("cntVehicles").textContent = vault.vehicles.length;
+      $("cntAlerts").textContent = expired + soon;
+      $("cntInspections").textContent = vault.inspections.length;
+      $("cntAudit").textContent = vault.audit_logs.length;
+      renderRadar(); renderTables(); renderPendingUsers();
     }
 
     function switchTab(tab) {
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tab}`));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tab));
     }
 
-    function renderBrtaSearch() {
-      const q = ($("brtaSearchInput")?.value || "").trim().toLowerCase().replace(/\s+/g,"");
-      const matches = vault.vehicles.filter(v => {
-        if (!q) return true;
-        const hay = `${v.no} ${v.chassis} ${v.engine} ${v.model} ${v.hub} ${v.vendor}`.toLowerCase().replace(/\s+/g,"");
-        return hay.includes(q);
-      });
-
-      const wrap = $("brtaDetailCardWrap");
-      if (q && matches.length === 1) {
-        const v = matches[0];
-        wrap.innerHTML = `<div class="brta-result-card">
-          <div class="brta-info-box"><div class="lbl">Vehicle Number</div><div class="val" style="color:var(--sf-emerald-bright);">${escHtml(v.no)}</div></div>
-          <div class="brta-info-box"><div class="lbl">Model / Year</div><div class="val">${escHtml(v.model)} (${escHtml(v.year || "N/A")})</div></div>
-          <div class="brta-info-box"><div class="lbl">Assigned Hub</div><div class="val">${escHtml(v.hub)}</div></div>
-          <div class="brta-info-box"><div class="lbl">Chassis Number</div><div class="val">${escHtml(v.chassis || "Not Available")}</div></div>
-          <div class="brta-info-box"><div class="lbl">Engine Number</div><div class="val">${escHtml(v.engine || "Not Available")}</div></div>
-          <div class="brta-info-box"><div class="lbl">GPS Device Vendor</div><div class="val">${escHtml(v.vendor)}</div></div>
-          <div class="brta-info-box"><div class="lbl">Tax Token (Live Countdown)</div><div class="val">${formatExpiryCell(v.taxDate)}</div></div>
-          <div class="brta-info-box"><div class="lbl">Fitness (Live Countdown)</div><div class="val">${formatExpiryCell(v.fitDate)}</div></div>
-          <div class="brta-info-box"><div class="lbl">Route Permit (Live Countdown)</div><div class="val">${formatExpiryCell(v.rpDate)}</div></div>
-          <div class="brta-info-box"><div class="lbl">RC / Smart Card</div><div class="val">${formatExpiryCell(v.rc)}</div></div>
-        </div>`;
-      } else {
-        wrap.innerHTML = "";
-      }
-
-      $("brtaTableBody").innerHTML = matches.length ? matches.map((v,i) => `<tr>
-        <td>${i+1}</td>
-        <td><strong style="font-family:var(--font-mono);color:var(--badge-fg);">${escHtml(v.no)}</strong></td>
-        <td>${escHtml(v.model)}</td>
-        <td>${escHtml(v.hub)}</td>
-        <td style="font-family:var(--font-mono);font-size:11.5px;">${escHtml(v.engine || "-")}</td>
-        <td style="font-family:var(--font-mono);font-size:11.5px;">${escHtml(v.chassis || "-")}</td>
-        <td style="white-space:nowrap;">${formatExpiryCell(v.taxDate)}</td>
-        <td style="white-space:nowrap;">${formatExpiryCell(v.fitDate)}</td>
-        <td style="white-space:nowrap;">${formatExpiryCell(v.rpDate)}</td>
-        <td><button class="btn sm cyan" onclick="$('brtaSearchInput').value='${escHtml(v.no)}';renderBrtaSearch();">View Card</button></td>
-      </tr>`).join("") : `<tr><td colspan="10" class="empty-cell">No matching vehicle found in BRTA database.</td></tr>`;
+    function exportVehiclesCSV() {
+      const rows = [["Hub","Vehicle_No","Model","Vendor","Engine_No","Chassis_No","Year","Tax_Exp","Fitness_Exp","Route_Exp","RC_Exp"]];
+      vault.vehicles.forEach(v => rows.push([v.hub,v.vehicle_no,v.model,v.vendor,v.engine_no,v.chassis_no,v.using_year,v.tax_exp,v.fitness_exp,v.route_exp,v.rc_exp]));
+      const csv = rows.map(r => r.map(c => `"${String(c||"").replaceAll('"','""')}"`).join(",")).join("\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "inspection-fleet-report.csv"; a.click();
     }
 
-    function renderHubFleet() {
-      const hubs = getUniqueHubs();
-      const sel = $("hubFilterSelect");
-      const prev = sel.value || selectedHubFilter;
-      sel.innerHTML = `<option value="ALL">ALL INSIDE HUBS (${vault.vehicles.length})</option>` + hubs.map(h => `<option value="${escHtml(h)}">${escHtml(h)} (${vault.vehicles.filter(v=>v.hub.toUpperCase()===h).length})</option>`).join("");
-      sel.value = prev === "ALL" || hubs.includes(prev) ? prev : "ALL";
-      selectedHubFilter = sel.value;
-
-      $("hubTilesGrid").innerHTML = hubs.map(h => {
-        const cnt = vault.vehicles.filter(v => v.hub.toUpperCase() === h).length;
-        return `<div class="div-tile ${selectedHubFilter===h?"active":""}" onclick="$('hubFilterSelect').value='${escHtml(h)}';renderHubFleet();"><span>${escHtml(h.replace(" HUB",""))}</span><span class="badge">${cnt}</span></div>`;
-      }).join("");
-
-      const rows = selectedHubFilter === "ALL" ? vault.vehicles : vault.vehicles.filter(v => v.hub.toUpperCase() === selectedHubFilter);
-      $("hubFleetCountBadge").textContent = `${rows.length} Vehicles`;
-      $("hubFleetBody").innerHTML = rows.map((v,i) => `<tr>
-        <td>${i+1}</td>
-        <td><strong style="font-family:var(--font-mono);">${escHtml(v.no)}</strong></td>
-        <td>${escHtml(v.model)}</td>
-        <td>${escHtml(v.vendor)}</td>
-        <td style="white-space:nowrap;">${formatExpiryCell(v.taxDate)}</td>
-        <td style="white-space:nowrap;">${formatExpiryCell(v.fitDate)}</td>
-        <td style="white-space:nowrap;">${formatExpiryCell(v.rpDate)}</td>
-        <td style="white-space:nowrap;">${formatExpiryCell(v.rc)}</td>
-        <td><button class="btn sm" onclick="editVehicle('${escHtml(v.id)}')">Edit</button></td>
-      </tr>`).join("");
-    }
-
-    function setAlertFilter(mode) { alertFilterMode = mode; renderExpiryAlerts(); }
-    function renderExpiryAlerts() {
-      const list = vault.vehicles.filter(v => {
-        const st = getOverallStatus(v);
-        if (alertFilterMode === "EXPIRED") return st === "EXPIRED";
-        if (alertFilterMode === "SOON") return st === "SOON";
-        return st !== "SAFE";
-      });
-      $("expiryAlertsBody").innerHTML = list.length ? list.map(v => {
-        const st = getOverallStatus(v);
-        return `<tr>
-          <td><strong style="font-family:var(--font-mono);">${escHtml(v.no)}</strong></td>
-          <td>${escHtml(v.hub)}</td>
-          <td>${escHtml(v.model)}</td>
-          <td style="white-space:nowrap;">${formatExpiryCell(v.taxDate)}</td>
-          <td style="white-space:nowrap;">${formatExpiryCell(v.fitDate)}</td>
-          <td style="white-space:nowrap;">${formatExpiryCell(v.rpDate)}</td>
-          <td style="white-space:nowrap;">${formatExpiryCell(v.rc)}</td>
-          <td>${st === "EXPIRED" ? `<span class="badge danger">EXPIRED</span>` : `<span class="badge warn">ACTION SOON</span>`}</td>
-        </tr>`;
-      }).join("") : `<tr><td colspan="8" class="empty-cell">No alerts found for this filter.</td></tr>`;
-    }
-
-    function saveVehicle() {
-      const id = $("vehEditId").value;
-      const v = {
-        id: id || "v_" + Date.now(),
-        no: $("vNo").value.trim().toUpperCase(),
-        model: $("vModel").value.trim(),
-        hub: $("vHub").value.trim().toUpperCase() || "UTTARA HUB",
-        vendor: $("vVendor").value,
-        engine: $("vEngine").value.trim(),
-        chassis: $("vChassis").value.trim(),
-        year: $("vYear").value.trim(),
-        taxDate: $("vTaxDate").value.trim(),
-        fitDate: $("vFitDate").value.trim(),
-        rpDate: $("vRpDate").value.trim(),
-        rc: $("vRcStatus").value.trim() || "SMART CARD",
-        entry_by: currentUser?.email?.split("@")[0] || "inspector"
-      };
-      if (!v.no) return showToast("Vehicle Number required.");
-      if (id) {
-        const idx = vault.vehicles.findIndex(x => x.id === id);
-        if (idx !== -1) vault.vehicles[idx] = v;
-        appendAudit("UPDATE_VEH", "vehicles", `${v.no} (${v.hub})`);
-        cancelVehicleEdit();
-      } else {
-        vault.vehicles.unshift(v);
-        appendAudit("ADD_VEH", "vehicles", `${v.no} (${v.hub})`);
-        ["vNo","vModel","vEngine","vChassis","vYear","vTaxDate","vFitDate","vRpDate","vRcStatus"].forEach(k => $(k).value = "");
-      }
-      saveVault(); renderAll(); showToast("Vehicle record saved.");
-    }
-    function editVehicle(id) {
-      const v = vault.vehicles.find(x => x.id === id); if (!v) return;
-      $("vehEditId").value = v.id;
-      $("vNo").value = v.no; $("vModel").value = v.model; $("vHub").value = v.hub; $("vVendor").value = v.vendor;
-      $("vEngine").value = v.engine; $("vChassis").value = v.chassis; $("vYear").value = v.year;
-      $("vTaxDate").value = v.taxDate; $("vFitDate").value = v.fitDate; $("vRpDate").value = v.rpDate; $("vRcStatus").value = v.rc;
-      $("vehSubmitBtn").textContent = "Update Vehicle";
-      $("vehCancelEditBtn").style.display = "inline-flex";
-      switchTab("vehicle-manage");
-    }
-    function cancelVehicleEdit() {
-      $("vehEditId").value = "";
-      $("vehSubmitBtn").textContent = "Save Vehicle Record";
-      $("vehCancelEditBtn").style.display = "none";
-    }
-    function confirmDeleteVehicle(id) {
-      const v = vault.vehicles.find(x => x.id === id); if (!v) return;
-      pendingDeleteAction = () => {
-        vault.vehicles = vault.vehicles.filter(x => x.id !== id);
-        appendAudit("DELETE_VEH", "vehicles", v.no);
-        saveVault(); renderAll(); showToast("Vehicle deleted.");
-      };
-      $("deleteConfirmDesc").textContent = `Delete vehicle "${v.no}" (${v.hub})?`;
-      $("deleteConfirmModal").classList.add("open");
-    }
-
-    function appendAudit(action, mod, detail) {
-      vault.audit_logs.unshift({ id: Date.now(), time: new Date().toISOString(), user: currentUser?.email || "local", action, module: mod, detail });
-      if (vault.audit_logs.length > 250) vault.audit_logs.length = 250;
-    }
-
-    function renderAll() {
-      const nowStr = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
-      $("highwayDateBadge").textContent = `Today: ${nowStr}`;
-      $("todayDatePill").textContent = nowStr;
-      updateSecurityVaultUI();
-
-      const hubs = getUniqueHubs();
-      $("hubDatalist").innerHTML = hubs.map(h => `<option value="${escHtml(h)}"></option>`).join("");
-      const expCount = vault.vehicles.filter(v => getOverallStatus(v) === "EXPIRED").length;
-      const soonCount = vault.vehicles.filter(v => getOverallStatus(v) === "SOON").length;
-      const adlCount = vault.vehicles.filter(v => String(v.vendor).toUpperCase().includes("ADL")).length;
-      const btCount = vault.vehicles.filter(v => String(v.vendor).toUpperCase().includes("BANGLA")).length;
-
-      $("kpiTotalVeh").textContent = vault.vehicles.length;
-      $("kpiHubCount").textContent = `${hubs.length} Inside Dhaka Hubs`;
-      $("kpiExpired").textContent = expCount;
-      $("kpiExpireSoon").textContent = soonCount;
-      $("kpiTrackers").textContent = adlCount + btCount;
-      $("kpiTrackerMix").textContent = `ADL ${adlCount} • Bangla Tracker ${btCount}`;
-      $("cntHubs").textContent = hubs.length;
-      $("cntBrta").textContent = vault.vehicles.length;
-      $("cntHubFleet").textContent = hubs.length;
-      $("cntAlerts").textContent = expCount + soonCount;
-      $("cntAudit").textContent = vault.audit_logs.length;
-
-      $("overviewHubBody").innerHTML = hubs.map(h => {
-        const list = vault.vehicles.filter(v => v.hub.toUpperCase() === h);
-        const ex = list.filter(v => getOverallStatus(v) === "EXPIRED").length;
-        const sn = list.filter(v => getOverallStatus(v) === "SOON").length;
-        return `<tr><td><strong>${escHtml(h)}</strong></td><td>${list.length}</td><td>${ex ? `<span class="badge danger">${ex}</span>` : 0}</td><td>${sn ? `<span class="badge warn">${sn}</span>` : 0}</td><td class="no-print"><button class="btn sm" onclick="selectedHubFilter='${escHtml(h)}';switchTab('hub-fleet');renderHubFleet();">Open</button></td></tr>`;
-      }).join("");
-
-      $("manageVehBody").innerHTML = vault.vehicles.map((v,i) => `<tr>
-        <td>${i+1}</td>
-        <td><strong style="font-family:var(--font-mono);">${escHtml(v.no)}</strong></td>
-        <td>${escHtml(v.hub)}</td>
-        <td>${escHtml(v.model)}</td>
-        <td style="font-family:var(--font-mono);font-size:11.5px;">${escHtml(v.engine||"-")}</td>
-        <td style="font-family:var(--font-mono);font-size:11.5px;">${escHtml(v.chassis||"-")}</td>
-        <td><span class="entry-tag">${escHtml(v.entry_by||"SEED")}</span></td>
-        <td style="white-space:nowrap;"><button class="btn sm" onclick="editVehicle('${escHtml(v.id)}')">Edit</button> <button class="btn sm danger" onclick="confirmDeleteVehicle('${escHtml(v.id)}')">✕</button></td>
-      </tr>`).join("");
-
-      $("auditBadge").textContent = `${vault.audit_logs.length} Events`;
-      $("auditBody").innerHTML = vault.audit_logs.length ? vault.audit_logs.map(a => `<tr><td style="font-family:var(--font-mono);font-size:11.5px;">${new Date(a.time).toLocaleString()}</td><td>${escHtml(a.user)}</td><td><span class="badge info">${escHtml(a.action)}</span></td><td>${escHtml(a.module)}</td><td>${escHtml(a.detail)}</td></tr>`).join("") : `<tr><td colspan="5" class="empty-cell">No audit logs yet.</td></tr>`;
-
-      renderBrtaSearch();
-      renderHubFleet();
-      renderExpiryAlerts();
-      renderRadar();
-    }
-
-    function switchAuthMode(m) {
-      $("authTabSignup").classList.toggle("active", m === "signup");
-      $("authTabSignin").classList.toggle("active", m === "signin");
-      $("signupFields").style.display = m === "signup" ? "block" : "none";
-      $("authSubmitBtn").textContent = m === "signup" ? "Request Account" : "Sign In";
-    }
-    function submitAuth() {
-      const email = $("authEmail").value.trim().toLowerCase(), pass = $("authPassword").value;
-      if (!email || pass.length < 6) return showToast("Valid email & password (6+ chars) required.");
-      currentUser = { id: email === ADMIN_EMAIL ? ADMIN_UID : "u_" + btoa(email).slice(0,10), email, name: $("regFullName").value.trim() || email.split("@")[0] };
-      rbacState = { role: isAdminAccount(email, currentUser.id) ? "admin" : "inspector", perms: isAdminAccount(email, currentUser.id) ? Object.fromEntries(PERMISSION_KEYS.map(k=>[k,true])) : { ...INSPECTOR_PERMS } };
-      localStorage.setItem(PERSISTED_SESSION_KEY, JSON.stringify({ user: currentUser, rbac: rbacState }));
-      $("authGate").classList.add("hidden");
-      $("stripName").textContent = currentUser.name;
-      $("stripId").textContent = currentUser.id.slice(0,12);
-      $("sidebarRoleBadge").textContent = rbacState.role.toUpperCase();
-      $("sidebarUserInfo").textContent = currentUser.email;
-      renderAll();
-      showToast("Welcome! Live Daily Expiry Countdown is active.");
-    }
-    function signOutUser() { localStorage.removeItem(PERSISTED_SESSION_KEY); currentUser = null; $("authGate").classList.remove("hidden"); }
-    function buildPermissionCheckboxes() {
-      $("permCheckboxes").innerHTML = PERMISSION_KEYS.map(k => `<label class="perm-item"><span>${escHtml(PERMISSION_LABELS[k])}</span><input type="checkbox" id="perm_${k}" checked /></label>`).join("");
-    }
-    function applyPermPreset(p) {
-      const src = p === "admin" ? Object.fromEntries(PERMISSION_KEYS.map(k=>[k,true])) : (p === "inspector" ? INSPECTOR_PERMS : VIEWER_PERMS);
-      PERMISSION_KEYS.forEach(k => { if ($(`perm_${k}`)) $(`perm_${k}`).checked = Boolean(src[k]); });
-      showToast("Preset applied: " + p);
-    }
-    function saveRbacPermissions() {
-      PERMISSION_KEYS.forEach(k => { rbacState.perms[k] = Boolean($(`perm_${k}`)?.checked); });
-      updateSecurityVaultUI();
-      showToast("Permissions saved.");
-    }
-    function saveSupabaseConfig() { localStorage.setItem("sf_sb_url", $("cfgUrl").value); localStorage.setItem("sf_sb_key", $("cfgKey").value); showToast("Supabase config saved."); }
-    function syncCloudNow() { showToast("Cloud sync checked."); }
     function exportJsonBackup() {
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(vault, null, 2)], { type:"application/json" }));
-      a.download = `steadfast-inspection-backup-${new Date().toISOString().slice(0,10)}.json`;
-      a.click();
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(vault, null, 2)], { type: "application/json" }));
+      a.download = "inspection-vault-backup.json"; a.click();
     }
+
     function importJsonBackup(e) {
       const f = e.target.files?.[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = () => { try { vault = JSON.parse(r.result); saveVault(); renderAll(); showToast("Backup imported."); } catch { showToast("Invalid JSON."); } };
+      r.onload = () => { try { vault = Object.assign({ vehicles: [], inspections: [], audit_logs: [] }, JSON.parse(r.result)); saveVault(); renderAll(); showToast("Backup restored."); } catch { showToast("Invalid JSON."); } };
       r.readAsText(f);
     }
-    function exportAllCSV() {
-      const rows = [["SL","Vehicle No","Model","Hub","Vendor","Engine No","Chassis No","Year","Tax Expiry","Tax Days Left","Fitness Expiry","Fitness Days Left","Route Permit Expiry","RP Days Left","RC Status"]];
-      vault.vehicles.forEach((v,i) => rows.push([i+1,v.no,v.model,v.hub,v.vendor,v.engine,v.chassis,v.year,v.taxDate,getDaysRemaining(v.taxDate)??"",v.fitDate,getDaysRemaining(v.fitDate)??"",v.rpDate,getDaysRemaining(v.rpDate)??"",v.rc]));
-      const csv = rows.map(r => r.map(x => `"${String(x||"").replaceAll('"','""')}"`).join(",")).join("\n");
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([csv], { type:"text/csv;charset=utf-8;" }));
-      a.download = `steadfast-inspection-fleet-${new Date().toISOString().slice(0,10)}.csv`;
-      a.click();
+
+    function restorePdfSeedData() {
+      vault.vehicles = seedVehicles();
+      appendAudit("RESTORE_SEED", "security-backup", "Restored 119 PDF vehicles");
+      saveVault(); renderAll(); showToast("Restored 119 vehicles from PDF.");
     }
+
+    function saveSupabaseConfig() { localStorage.setItem("sf_insp_sb_url", $("cfgUrl").value.trim()); localStorage.setItem("sf_insp_sb_key", $("cfgKey").value.trim()); showToast("Supabase config saved."); }
+    function syncCloudNow() { saveVault(); showToast("Vault synced locally & ready for cloud."); }
     function openManualModal() { $("manualModal").classList.add("open"); }
     function closeManualModal() { $("manualModal").classList.remove("open"); }
 
-    $("confirmDeleteNoBtn").addEventListener("click", () => { pendingDeleteAction = null; $("deleteConfirmModal").classList.remove("open"); });
-    $("confirmDeleteYesBtn").addEventListener("click", () => { if (pendingDeleteAction) pendingDeleteAction(); pendingDeleteAction = null; $("deleteConfirmModal").classList.remove("open"); });
+    // Init
+    $("regDivision").innerHTML = DIVISIONS.map(d => `<option value="${d.id}">${d.en}</option>`).join("");
+    $("permCheckboxes").innerHTML = PERMISSION_KEYS.map(k => `<label class="perm-item"><span>${k}</span><input type="checkbox" id="p_${k}" checked /></label>`).join("");
+    $("cfgUrl").value = localStorage.getItem("sf_insp_sb_url") || DEFAULT_SB_URL;
+    $("cfgKey").value = localStorage.getItem("sf_insp_sb_key") || DEFAULT_SB_KEY;
+    $("inspDate").value = new Date().toISOString().slice(0, 10);
     document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    $("confirmDeleteNoBtn").onclick = () => { pendingDeleteFn = null; $("deleteConfirmModal").classList.remove("open"); };
+    $("confirmDeleteYesBtn").onclick = () => { const fn = pendingDeleteFn; pendingDeleteFn = null; $("deleteConfirmModal").classList.remove("open"); if (fn) fn(); };
 
-    // INIT
-    populateDivisionSelects();
-    buildPermissionCheckboxes();
     loadVault();
-    $("cfgUrl").value = localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL;
-    $("cfgKey").value = localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY;
-    try {
-      const saved = JSON.parse(localStorage.getItem(PERSISTED_SESSION_KEY) || "null");
-      if (saved?.user) {
-        currentUser = saved.user; rbacState = saved.rbac;
-        $("authGate").classList.add("hidden");
-        $("stripName").textContent = currentUser.name;
-        $("stripId").textContent = currentUser.id.slice(0,12);
-        $("sidebarRoleBadge").textContent = rbacState.role.toUpperCase();
-        $("sidebarUserInfo").textContent = currentUser.email;
-      }
-    } catch {}
-    renderAll();
+    const savedSess = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+    if (savedSess?.email) loginUser(savedSess);
+    else renderAll();
   </script>
 </body>
 </html>
