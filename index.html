@@ -484,6 +484,46 @@
       th, td { border: 1px solid #cbd5e1 !important; padding: 5px 6px !important; color: #0f172a !important; background: #fff !important; }
       th { background: #e8f5ef !important; font-weight: 800 !important; }
     }
+  
+    /* === BRTA-STYLE INSTANT VEHICLE SEARCH & MASTER ADD HUB (v6.3) === */
+    .brta-hero-panel {
+      position: relative; overflow: hidden;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(135deg, rgba(0, 184, 124, 0.14), rgba(14, 165, 233, 0.11), var(--bg-surface));
+      padding: clamp(16px, 2.4vw, 26px);
+      box-shadow: var(--shadow-lg);
+    }
+    .brta-search-bar {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 10px;
+      align-items: center; margin-top: 12px;
+    }
+    .brta-search-input {
+      font-family: var(--font-mono); font-size: 14.5px; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; padding: 13px 16px; border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong); background: var(--bg-elevated);
+    }
+    .brta-chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .brta-result-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 14px;
+    }
+    .brta-spec-card {
+      padding: 14px 16px; border-radius: var(--radius-md);
+      background: var(--bg-surface-2); border: 1px solid var(--border-subtle);
+    }
+    .brta-spec-card .k { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em; }
+    .brta-spec-card .v { font-family: var(--font-mono); font-size: 14.5px; font-weight: 800; color: var(--text-primary); margin-top: 4px; word-break: break-word; }
+    .brta-spec-card .s { font-size: 11.5px; color: var(--badge-fg); margin-top: 3px; font-weight: 600; }
+    .brta-master-form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 12px;
+    }
+    .brta-section-banner {
+      grid-column: 1 / -1; padding: 9px 14px; border-radius: var(--radius-sm);
+      background: var(--badge-bg); border: 1px solid var(--badge-bd);
+      color: var(--badge-fg); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    @media (max-width: 780px) { .brta-search-bar { grid-template-columns: 1fr; } }
+
   </style>
 </head>
 <body>
@@ -612,6 +652,8 @@
       <div class="nav-section-title" data-i18n="navCore">Inspection Operations</div>
       <nav class="nav-list">
         <button class="nav-btn active" data-tab="overview"><span data-i18n="navOverview">Network Map &amp; Overview</span><span class="nav-count" id="cntDivisions">8</span></button>
+        <button class="nav-btn" data-tab="brta-lookup" data-perm="registry_read"><span data-i18n="navBrtaLookup">BRTA Vehicle Lookup</span><span class="badge" style="padding:2px 6px;font-size:9.5px;">A-Z</span></button>
+        <button class="nav-btn" data-tab="add-vehicle" data-perm="registry_write"><span data-i18n="navAddVehicle">+ Add Full Vehicle</span><span class="badge info" style="padding:2px 6px;font-size:9.5px;">ALL</span></button>
         <button class="nav-btn" data-tab="gps-devices" data-perm="gps_read"><span data-i18n="navGps">Hub Vehicles &amp; GPS Devices</span><span class="nav-count" id="cntGps">0</span></button>
         <button class="nav-btn" data-tab="doc-expiry" data-perm="docs_read"><span data-i18n="navDocs">Document Expiry Monitor</span><span class="nav-count" id="cntDocs">0</span></button>
         <button class="nav-btn" data-tab="tyre-log" data-perm="tyre_read"><span data-i18n="navTyre">Tyre &amp; Wheel Inspection</span><span class="nav-count" id="cntTyre">0</span></button>
@@ -782,6 +824,82 @@
         </div>
       </section>
 
+            <!-- TAB 1B: BRTA-STYLE INSTANT VEHICLE LOOKUP (A TO Z) -->
+      <section class="tab-panel" id="tab-brta-lookup">
+        <div class="brta-hero-panel">
+          <div class="card-header" style="margin-bottom:6px;">
+            <div>
+              <span class="badge">BRTA DATABASE MIRROR • A TO Z TELEMETRY</span>
+              <h2 style="font-size:20px;font-weight:800;margin-top:6px;">Instant Vehicle Number Search (Hub • Chassis • Engine • GPS • BRTA • Tyre • Driver)</h2>
+              <p style="font-size:12.5px;color:var(--text-secondary);">Just Vehicle Number diye search korle oi vehicle kon hub er, chassis number theke shuru kore engine number, GPS, tax/fitness/route permit, tyre &amp; driver sob show korbe.</p>
+            </div>
+            <button type="button" class="btn primary" onclick="switchTab('add-vehicle')">+ Add New Full Vehicle</button>
+          </div>
+          <div class="brta-search-bar">
+            <input id="brtaSearchInput" class="brta-search-input" placeholder="Search Vehicle No, Chassis No, Engine No, Hub..." oninput="runBrtaVehicleLookup()" onkeydown="if(event.key==='Enter')runBrtaVehicleLookup()" />
+            <button type="button" class="btn primary" onclick="runBrtaVehicleLookup()">🔍 Search BRTA</button>
+            <button type="button" class="btn cyan" onclick="printBrtaDossier()">🖨 Print Dossier</button>
+            <button type="button" class="btn" onclick="clearBrtaLookup()">Clear</button>
+          </div>
+          <div class="brta-chip-row" id="brtaQuickChips"></div>
+          <div id="brtaLookupResult" style="margin-top:14px;"></div>
+        </div>
+      </section>
+      <!-- TAB 1C: ALL-IN-ONE VEHICLE ADD HUB -->
+      <section class="tab-panel" id="tab-add-vehicle">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="badge info">MASTER VEHICLE ONBOARDING</span>
+              <h2 style="margin-top:4px;">Add Complete Vehicle (A to Z Information — Hub, GPS, BRTA Docs, Tyre, Engine/Chassis, Driver)</h2>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn sm" onclick="resetMasterVehicleForm()">Reset Form</button>
+              <button type="button" class="btn sm primary" onclick="saveMasterVehicle()">💾 Save All Modules</button>
+            </div>
+          </div>
+          <div class="brta-master-form-grid" data-perm="registry_write">
+            <div class="brta-section-banner">1. Vehicle Identity, Hub &amp; GPS Telemetry</div>
+            <div class="field"><label>Vehicle Number *</label><input id="mvVehicleNo" placeholder="e.g. DM-MA-11-9413" /></div>
+            <div class="field"><label>Hub Name *</label><input id="mvHub" list="hubSuggestions" placeholder="e.g. UTTARA HUB" /></div>
+            <div class="field"><label>Vehicle Model</label><select id="mvModel"><option value="DOST PLUS">DOST PLUS</option><option value="Dost LEO">Dost LEO</option><option value="Entara V20">Entara V20</option><option value="TATA Ex-2">TATA Ex-2</option><option value="MEXIMO">MEXIMO</option><option value="EICHER-1055">EICHER-1055</option><option value="PHONIX">PHONIX</option></select></div>
+            <div class="field"><label>Division</label><select id="mvDivision"></select></div>
+            <div class="field"><label>GPS Device Vendor</label><select id="mvVendor"><option value="ADL MOTO VIEWER">ADL MOTO VIEWER</option><option value="Bangla Tracker">Bangla Tracker</option><option value="N/A">N/A (Not Installed)</option></select></div>
+            <div class="field"><label>GPS Status</label><select id="mvGpsStatus"><option value="Online">Online (Active)</option><option value="Offline">Offline</option><option value="Tampered">Tampered / Fault</option></select></div>
+            <div class="field"><label>Inspection Date</label><input id="mvDate" type="date" /></div>
+
+            <div class="brta-section-banner">2. Chassis Number, Engine Number &amp; Using Year (BRTA Core)</div>
+            <div class="field"><label>Chassis Number *</label><input id="mvChassisNo" placeholder="e.g. MB1AA22EXRRBB4562" /></div>
+            <div class="field"><label>Engine Number *</label><input id="mvEngineNo" placeholder="e.g. BRH043997P" /></div>
+            <div class="field"><label>Using Year</label><input id="mvUsingYear" type="number" min="2010" max="2035" value="2026" /></div>
+
+            <div class="brta-section-banner">3. BRTA Document Expiry &amp; RC Status</div>
+            <div class="field"><label>Tax Token Expiry</label><input id="mvTaxExpiry" type="date" /></div>
+            <div class="field"><label>Fitness Expiry</label><input id="mvFitnessExpiry" type="date" /></div>
+            <div class="field"><label>Route Permit Expiry</label><input id="mvRouteExpiry" type="date" /></div>
+            <div class="field"><label>RC / Registration Type</label><select id="mvRcType"><option value="SMART CARD">SMART CARD</option><option value="SLIP">SLIP (Check Expiry)</option><option value="MISSING">MISSING</option></select></div>
+            <div class="field"><label>RC Slip Expiry (if Slip)</label><input id="mvRcExpiry" type="date" /></div>
+
+            <div class="brta-section-banner">4. Tyre &amp; Wheel Audit (4 Wheels + Spare)</div>
+            <div class="field"><label>Front Left (FL)</label><select id="mvTyreFL"><option value="APOLLO">APOLLO</option><option value="MRF">MRF</option><option value="CEAT">CEAT</option><option value="JK TYRE">JK TYRE</option><option value="GAZI">GAZI</option><option value="LOCAL">LOCAL</option></select></div>
+            <div class="field"><label>Front Right (FR)</label><select id="mvTyreFR"><option value="APOLLO">APOLLO</option><option value="MRF">MRF</option><option value="CEAT">CEAT</option><option value="JK TYRE">JK TYRE</option><option value="GAZI">GAZI</option><option value="LOCAL">LOCAL</option></select></div>
+            <div class="field"><label>Rear Left (RL)</label><select id="mvTyreRL"><option value="APOLLO">APOLLO</option><option value="MRF">MRF</option><option value="CEAT">CEAT</option><option value="JK TYRE">JK TYRE</option><option value="GAZI">GAZI</option><option value="LOCAL">LOCAL</option></select></div>
+            <div class="field"><label>Rear Right (RR)</label><select id="mvTyreRR"><option value="APOLLO">APOLLO</option><option value="MRF">MRF</option><option value="CEAT">CEAT</option><option value="JK TYRE">JK TYRE</option><option value="GAZI">GAZI</option><option value="LOCAL">LOCAL</option></select></div>
+            <div class="field"><label>Spare Tyre</label><select id="mvTyreSpare"><option value="APOLLO">APOLLO</option><option value="MRF">MRF</option><option value="MISSING">MISSING</option><option value="DAMAGED">DAMAGED</option></select></div>
+            <div class="field"><label>Tyre Condition</label><select id="mvTyreCond"><option value="GOOD">GOOD</option><option value="AVERAGE">AVERAGE</option><option value="REPLACE SOON">REPLACE SOON</option></select></div>
+
+            <div class="brta-section-banner">5. Driver Handover &amp; Inspection Remarks</div>
+            <div class="field"><label>Driver Name</label><input id="mvDriverName" placeholder="e.g. Mithul molla" /></div>
+            <div class="field"><label>Driver Phone / NID</label><input id="mvDriverPhone" placeholder="e.g. 93425 1516487107" /></div>
+            <div class="field"><label>Driver ID</label><input id="mvDriverId" placeholder="e.g. 100834" /></div>
+            <div class="field" style="grid-column:1 / -1;"><label>Remarks / Notes</label><input id="mvRemarks" placeholder="Full BRTA & inspection notes..." /></div>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap;">
+            <button type="button" class="btn" onclick="resetMasterVehicleForm()">Reset Form</button>
+            <button type="button" class="btn primary" onclick="saveMasterVehicle()">💾 Save Complete Vehicle Record</button>
+          </div>
+        </div>
+      </section>
       <!-- TAB 2: HUB VEHICLES & GPS DEVICES -->
       <section class="tab-panel" id="tab-gps-devices">
         <div class="card">
@@ -2396,6 +2514,230 @@
         ? `ঢাকা ইনসাইড হাব • ${now} • ইনস্পেকশন পোর্টাল সক্রিয়`
         : `Dhaka Inside Hubs • ${now} • Inspection Portal Active`;
     }, 1000);
+
+    // === BRTA-STYLE INSTANT VEHICLE LOOKUP & MASTER VEHICLE ADD (v6.3) ===
+    const EXTRA_PDF_REGISTRY_SEED = [
+      { id: "r_pdf_4", vehicle_no: "DM-MA-11-9421", model: "DOST PLUS", hub: "UTTARA HUB", engine_no: "BRH044048P", chassis_no: "MB1AA22E4RRBB4900", using_year: 2025, entry_by: "PDF-Sync" },
+      { id: "r_pdf_5", vehicle_no: "DM-MA-11-8551", model: "Dost LEO", hub: "UTTARA HUB", engine_no: "HRH030648P", chassis_no: "MB1AA22E0RRHY5081", using_year: 2024, entry_by: "PDF-Sync" },
+      { id: "r_pdf_6", vehicle_no: "DM-MA-11-9392", model: "DOST PLUS", hub: "UTTARA HUB", engine_no: "BRH046455P", chassis_no: "MB1AA22E4RRBB6596", using_year: 2025, entry_by: "PDF-Sync" },
+      { id: "r_pdf_8", vehicle_no: "DM-MA-12-0484", model: "DOST PLUS", hub: "UTTARA HUB", engine_no: "RTH016508P", chassis_no: "MB1AA22E6TRRS6854", using_year: 2026, entry_by: "PDF-Sync" },
+      { id: "r_pdf_9", vehicle_no: "DM-MA-52-0015", model: "Entara V20", hub: "UTTARA HUB", engine_no: "1400D101ATXL02767", chassis_no: "535067T5R300110", using_year: 2026, entry_by: "PDF-Sync" },
+      { id: "r_pdf_11", vehicle_no: "DM-MA-11-9450", model: "Dost LEO", hub: "AGARGON HUB", engine_no: "BRH047467P", chassis_no: "MB1AA22E4RRBB9885", using_year: 2025, entry_by: "PDF-Sync" },
+      { id: "r_pdf_12", vehicle_no: "DM-MA-11-9468", model: "Dost LEO", hub: "AGARGON HUB", engine_no: "BRH046910P", chassis_no: "MB1AA22E6RRBB8396", using_year: 2025, entry_by: "PDF-Sync" },
+      { id: "r_pdf_14", vehicle_no: "DM-MA-51-9754", model: "TATA Ex-2", hub: "AGARGON HUB", engine_no: "275 DI05FVXS69568", chassis_no: "445235R5R301067", using_year: 2024, entry_by: "PDF-Sync" },
+      { id: "r_pdf_16", vehicle_no: "DM-MA-11-7604", model: "MEXIMO", hub: "UTTARKHAN HUB", engine_no: "VAP6K28517", chassis_no: "MA1FN2VARP6K55221", using_year: 2024, entry_by: "PDF-Sync" },
+      { id: "r_pdf_17", vehicle_no: "DM-MA-11-8502", model: "Dost LEO", hub: "UTTARKHAN HUB", engine_no: "MRH019224P", chassis_no: "MB1AA22E9RRMV1838", using_year: 2024, entry_by: "PDF-Sync" },
+      { id: "r_pdf_18", vehicle_no: "DM-MA-11-7095", model: "TATA Ex-2", hub: "UTTARKHAN HUB", engine_no: "275IDI05DWXS50909", chassis_no: "445235P5R301309", using_year: 2023, entry_by: "PDF-Sync" },
+      { id: "r_pdf_19", vehicle_no: "DM-MA-11-9432", model: "Dost LEO", hub: "UTTARKHAN HUB", engine_no: "BRH047423P", chassis_no: "MB1AA22E1RRBB9763", using_year: 2025, entry_by: "PDF-Sync" },
+      { id: "r_pdf_24", vehicle_no: "DM-MA-11-8708", model: "Dost LEO", hub: "TURAG HUB", engine_no: "BRH047025P", chassis_no: "MB1AA22E2RRBB9755", using_year: 2025, entry_by: "PDF-Sync" },
+      { id: "r_pdf_25", vehicle_no: "DM-MA-51-9757", model: "TATA Ex-2", hub: "TURAG HUB", engine_no: "275 DI05GVXS81374", chassis_no: "445235R5R301214", using_year: 2024, entry_by: "PDF-Sync" },
+      { id: "r_pdf_26", vehicle_no: "DM-MA-11-8501", model: "Dost LEO", hub: "TURAG HUB", engine_no: "MRH019149P", chassis_no: "MB1AA22E7RRMV2082", using_year: 2024, entry_by: "PDF-Sync" },
+      { id: "r_pdf_27", vehicle_no: "DM-MA-51-9906", model: "Entara V20", hub: "TURAG HUB", engine_no: "1400D101FUXS67897", chassis_no: "535067S5R301468", using_year: 2025, entry_by: "PDF-Sync" },
+      { id: "r_pdf_28", vehicle_no: "DM-MA-12-0483", model: "DOST PLUS", hub: "TURAG HUB", engine_no: "RTH016584P", chassis_no: "MB1AA22E4TRRS6366", using_year: 2026, entry_by: "PDF-Sync" },
+      { id: "r_pdf_29", vehicle_no: "DM-MA-11-9403", model: "DOST PLUS", hub: "NIKUNJA HUB", engine_no: "BRH045286P", chassis_no: "MB1AA22E1RRBB6913", using_year: 2025, entry_by: "PDF-Sync" },
+      { id: "r_pdf_30", vehicle_no: "DM-MA-11-8671", model: "Dost LEO", hub: "NIKUNJA HUB", engine_no: "BRH046498P", chassis_no: "MB1AA22E5RRBB9099", using_year: 2025, entry_by: "PDF-Sync" },
+      { id: "r_pdf_32", vehicle_no: "DM-MA-11-8126", model: "DOST PLUS", hub: "NIKUNJA HUB", engine_no: "CPH058009P", chassis_no: "MB1AA22E0PRCR2630", using_year: 2025, entry_by: "PDF-Sync" },
+      { id: "r_pdf_33", vehicle_no: "DM-MA-11-9464", model: "Dost LEO", hub: "ADABOR HUB", engine_no: "BRH047419P", chassis_no: "MB1AA22E4RRBB9806", using_year: 2025, entry_by: "PDF-Sync" },
+      { id: "r_pdf_34", vehicle_no: "DM-MA-51-9997", model: "Entara V20", hub: "ADABOR HUB", engine_no: "1400DIOFTXL23059", chassis_no: "535067T5R300488", using_year: 2026, entry_by: "PDF-Sync" },
+      { id: "r_pdf_35", vehicle_no: "DM-MA-11-8727", model: "Dost LEO", hub: "GULSHAN HUB", engine_no: "BRH046494P", chassis_no: "MB1AA22E9RRBB9087", using_year: 2025, entry_by: "PDF-Sync" },
+      { id: "r_pdf_36", vehicle_no: "DM-MA-11-9374", model: "DOST PLUS", hub: "GULSHAN HUB", engine_no: "BRH045155P", chassis_no: "MB1AA22E5RRBB7076", using_year: 2025, entry_by: "PDF-Sync" },
+      { id: "r_pdf_37", vehicle_no: "DM-MA-51-9769", model: "TATA Ex-2", hub: "GULSHAN HUB", engine_no: "275IDI05FVXS74412", chassis_no: "445235R5R301074", using_year: 2024, entry_by: "PDF-Sync" },
+      { id: "r_pdf_40", vehicle_no: "DM-MA-12-0677", model: "Dost LEO", hub: "GULSHAN HUB", engine_no: "STH011856P", chassis_no: "MB1AA22E8TRSR5914", using_year: 2026, entry_by: "PDF-Sync" },
+      { id: "r_pdf_41", vehicle_no: "DM-MA-11-8686", model: "Dost LEO", hub: "BADDA HUB", engine_no: "BRH046661P", chassis_no: "MB1AA22E6RRBB9063", using_year: 2025, entry_by: "PDF-Sync" },
+      { id: "r_pdf_42", vehicle_no: "DM-MA-11-8507", model: "Dost LEO", hub: "BADDA HUB", engine_no: "HRH029796P", chassis_no: "MB1AA22E0RRHY0334", using_year: 2024, entry_by: "PDF-Sync" },
+      { id: "r_pdf_44", vehicle_no: "DM-MA-52-0009", model: "Entara V20", hub: "BADDA HUB", engine_no: "1400D 01ATXL02764", chassis_no: "535067T5R300108", using_year: 2026, entry_by: "PDF-Sync" },
+      { id: "r_pdf_45", vehicle_no: "DM-MA-11-9482", model: "Dost LEO", hub: "BANANI HUB", engine_no: "BRH047481P", chassis_no: "MB1AA22E7RRBB9752", using_year: 2025, entry_by: "PDF-Sync" },
+      { id: "r_pdf_48", vehicle_no: "DM-MA-51-9753", model: "DOST PLUS", hub: "TEJGAON HUB", engine_no: "275IDI05GVXS79501", chassis_no: "445235R5R301223", using_year: 2024, entry_by: "PDF-Sync" },
+      { id: "r_pdf_49", vehicle_no: "DM-MA-11-9442", model: "Dost LEO", hub: "TEJGAON HUB", engine_no: "NSH019867P", chassis_no: "MB1AA22E5SRNE9881", using_year: 2025, entry_by: "PDF-Sync" },
+      { id: "r_pdf_50", vehicle_no: "DM-MA-12-0482", model: "Dost plus", hub: "TEJGAON HUB", engine_no: "RTH016585P", chassis_no: "MB1AA22E0TRRS6297", using_year: 2026, entry_by: "PDF-Sync" },
+      { id: "r_pdf_52", vehicle_no: "DM-MA-11-8717", model: "Dost LEO", hub: "BOSUNDHARA HUB", engine_no: "BRH047019P", chassis_no: "MB1AA22EXRRBB9468", using_year: 2025, entry_by: "PDF-Sync" },
+      { id: "r_pdf_53", vehicle_no: "DM-MA-11-8441", model: "DOST PLUS", hub: "BOSUNDHARA HUB", engine_no: "MRH018830P", chassis_no: "MB1AA22E5RRMU8063", using_year: 2024, entry_by: "PDF-Sync" },
+      { id: "r_pdf_57", vehicle_no: "DM-MA-52-0013", model: "Entara V20", hub: "SAVER HUB", engine_no: "1400D101ATXL02456", chassis_no: "535067T5R300104", using_year: 2026, entry_by: "PDF-Sync" },
+      { id: "r_pdf_58", vehicle_no: "DM-MA-11-6857", model: "DOST PLUS", hub: "BAIPEL HUB", engine_no: "DNH055810P", chassis_no: "MB1AA22E9NRDB7971", using_year: 2023, entry_by: "PDF-Sync" },
+      { id: "r_pdf_59", vehicle_no: "DM-MA-11-8674", model: "Dost LEO", hub: "BAIPEL HUB", engine_no: "BRH046486P", chassis_no: "MB1AA22E5RRBB9085", using_year: 2025, entry_by: "PDF-Sync" },
+      { id: "r_pdf_64", vehicle_no: "DM-MA-11-9444", model: "Dost LEO", hub: "BAIPEL HUB", engine_no: "BRH047433P", chassis_no: "MB1AA22E2RRBB9870", using_year: 2025, entry_by: "PDF-Sync" },
+      { id: "r_pdf_77", vehicle_no: "DM-MA-11-8676", model: "Dost LEO", hub: "CHANDRA HUB", engine_no: "BRH046493P", chassis_no: "MB1AA22E3RRBB9442", using_year: 2025, entry_by: "PDF-Sync" },
+      { id: "r_pdf_84", vehicle_no: "DM-MA-52-0008", model: "Entara V20", hub: "RAJENDROPUR", engine_no: "1400D101ATXL02000", chassis_no: "535067T5R300106", using_year: 2026, entry_by: "PDF-Sync" },
+      { id: "r_pdf_88", vehicle_no: "DM-MA-12-0667", model: "Dost LEO", hub: "TONGI HUB", engine_no: "STH011857P", chassis_no: "MB1AA22E3TRSR5710", using_year: 2026, entry_by: "PDF-Sync" },
+      { id: "r_pdf_115", vehicle_no: "DM-MA-52-0088", model: "Entara V20", hub: "KAPASHIYA HUB", engine_no: "1400D101JTXL35255", chassis_no: "535067T5R301292", using_year: 2026, entry_by: "PDF-Sync" }
+    ];
+    (function mergePdfRegistrySeed() {
+      if (typeof DEMO_SEED_DATA === "undefined" || !Array.isArray(DEMO_SEED_DATA.vehicle_registry)) return;
+      const existing = new Set(DEMO_SEED_DATA.vehicle_registry.map(r => String(r.vehicle_no || "").replace(/[^A-Z0-9]/gi, "").toUpperCase()));
+      EXTRA_PDF_REGISTRY_SEED.forEach(item => {
+        const key = String(item.vehicle_no || "").replace(/[^A-Z0-9]/gi, "").toUpperCase();
+        if (key && !existing.has(key)) { DEMO_SEED_DATA.vehicle_registry.push(item); existing.add(key); }
+      });
+    })();
+    function normPlate(v) { return String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+    function getUnifiedVehicleDossier(query) {
+      const qNorm = normPlate(query);
+      if (!qNorm) return null;
+      const allLists = [
+        ...(vault.vehicle_registry || []),
+        ...(vault.gps_devices || []),
+        ...(vault.doc_expiry || []),
+        ...(vault.tyre_logs || []),
+        ...(vault.driver_handovers || [])
+      ];
+      const matchRow = allLists.find(r =>
+        normPlate(r.vehicle_no).includes(qNorm) ||
+        normPlate(r.chassis_no).includes(qNorm) ||
+        normPlate(r.engine_no).includes(qNorm)
+      );
+      const plate = matchRow?.vehicle_no || query.toUpperCase().trim();
+      const pNorm = normPlate(plate);
+      const reg = (vault.vehicle_registry || []).find(r => normPlate(r.vehicle_no) === pNorm) || {};
+      const gps = (vault.gps_devices || []).find(r => normPlate(r.vehicle_no) === pNorm) || {};
+      const doc = (vault.doc_expiry || []).find(r => normPlate(r.vehicle_no) === pNorm) || {};
+      const tyre = (vault.tyre_logs || []).find(r => normPlate(r.vehicle_no) === pNorm) || {};
+      const ho = (vault.driver_handovers || []).find(r => normPlate(r.vehicle_no) === pNorm) || {};
+      if (!reg.vehicle_no && !gps.vehicle_no && !doc.vehicle_no && !tyre.vehicle_no && !ho.vehicle_no) return null;
+      return {
+        vehicle_no: plate,
+        hub: reg.hub || gps.hub || doc.hub || tyre.hub || ho.hub || "N/A",
+        division: gps.division || "dhaka",
+        model: reg.model || gps.model || doc.model || tyre.model || ho.model || "N/A",
+        chassis_no: reg.chassis_no || "NOT RECORDED",
+        engine_no: reg.engine_no || "NOT RECORDED",
+        using_year: reg.using_year || "N/A",
+        gps_vendor: gps.vendor || "N/A",
+        gps_status: gps.status || "N/A",
+        gps_date: gps.date || "-",
+        tax_expiry: doc.tax_expiry || "-",
+        fitness_expiry: doc.fitness_expiry || "-",
+        route_expiry: doc.route_expiry || "-",
+        rc_type: doc.rc_type || "N/A",
+        rc_expiry: doc.rc_expiry || "-",
+        tyre_fl: tyre.fl || "-", tyre_fr: tyre.fr || "-", tyre_rl: tyre.rl || "-", tyre_rr: tyre.rr || "-", tyre_spare: tyre.spare || "-", tyre_condition: tyre.condition || "N/A",
+        driver_name: ho.driver_name || "Unassigned", driver_phone: ho.driver_phone || "-", driver_id: ho.driver_id || "-", handover_date: ho.date || "-",
+        entry_by: reg.entry_by || gps.entry_by || doc.entry_by || "System"
+      };
+    }
+    function renderBrtaQuickChips() {
+      const box = $("brtaQuickChips"); if (!box) return;
+      const plates = Array.from(new Set([
+        ...(vault.vehicle_registry || []).map(r => r.vehicle_no),
+        ...(vault.gps_devices || []).map(g => g.vehicle_no)
+      ])).slice(0, 10);
+      box.innerHTML = `<span style="font-size:11px;font-weight:700;color:var(--text-muted);align-self:center;">Quick Sample:</span>` +
+        plates.map(p => `<button type="button" class="hub-chip" onclick="$('brtaSearchInput').value='${escHtml(p)}';runBrtaVehicleLookup();">${escHtml(p)}</button>`).join("");
+    }
+    function clearBrtaLookup() { if ($("brtaSearchInput")) $("brtaSearchInput").value = ""; if ($("brtaLookupResult")) $("brtaLookupResult").innerHTML = ""; }
+    function runBrtaVehicleLookup() {
+      const box = $("brtaLookupResult"); if (!box) return;
+      const q = ($("brtaSearchInput")?.value || "").trim();
+      if (!q) { box.innerHTML = `<div class="empty-cell">Vehicle Number, Chassis Number, Engine Number ba Hub diye search korun.</div>`; return; }
+      const d = getUnifiedVehicleDossier(q);
+      if (!d) {
+        box.innerHTML = `<div class="card" style="text-align:center;padding:24px;">
+          <div class="badge warn" style="margin-bottom:8px;">NOT FOUND IN REGISTRY</div>
+          <div style="font-size:14px;font-weight:700;">"${escHtml(q)}" er kono record pawa jayni.</div>
+          <button type="button" class="btn primary" style="margin-top:12px;" onclick="switchTab('add-vehicle');if($('mvVehicleNo'))$('mvVehicleNo').value='${escHtml(q.toUpperCase())}';">+ Add This Vehicle (A to Z)</button>
+        </div>`;
+        return;
+      }
+      const taxD = daysUntil(d.tax_expiry), fitD = daysUntil(d.fitness_expiry), rtD = daysUntil(d.route_expiry);
+      const taxSt = docStatusOf(taxD), fitSt = docStatusOf(fitD), rtSt = docStatusOf(rtD);
+      box.innerHTML = `
+        <div class="card" style="border-color:var(--border-strong);">
+          <div class="card-header">
+            <div>
+              <span class="badge">BRTA &amp; FLEET DOSSIER VERIFIED</span>
+              <h3 style="font-size:20px;font-weight:800;margin-top:6px;font-family:var(--font-mono);">${escHtml(d.vehicle_no)} <span class="badge info">${escHtml(d.hub)}</span></h3>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn sm cyan" onclick="printBrtaDossier()">🖨 Print Dossier</button>
+              <button type="button" class="btn sm" onclick="copyBrtaSummary('${escHtml(d.vehicle_no)}')">📋 Copy Summary</button>
+            </div>
+          </div>
+          <div class="brta-result-grid">
+            <div class="brta-spec-card"><div class="k">Hub &amp; Division</div><div class="v">${escHtml(d.hub)}</div><div class="s">Division: ${escHtml(divLabel(d.division))}</div></div>
+            <div class="brta-spec-card"><div class="k">Chassis Number (A-Z)</div><div class="v">${escHtml(d.chassis_no)}</div><div class="s">Model: ${escHtml(d.model)}</div></div>
+            <div class="brta-spec-card"><div class="k">Engine Number</div><div class="v">${escHtml(d.engine_no)}</div><div class="s">Using Year: ${escHtml(d.using_year)}</div></div>
+            <div class="brta-spec-card"><div class="k">GPS Telemetry</div><div class="v">${escHtml(d.gps_vendor)}</div><div class="s">Status: ${escHtml(d.gps_status)} • ${escHtml(d.gps_date)}</div></div>
+            <div class="brta-spec-card"><div class="k">Tax Token Expiry</div><div class="v">${escHtml(d.tax_expiry)}</div><div class="s"><span class="badge ${taxSt.cls}">${taxD ?? "-"}d • ${taxSt.text}</span></div></div>
+            <div class="brta-spec-card"><div class="k">Fitness Expiry</div><div class="v">${escHtml(d.fitness_expiry)}</div><div class="s"><span class="badge ${fitSt.cls}">${fitD ?? "-"}d • ${fitSt.text}</span></div></div>
+            <div class="brta-spec-card"><div class="k">Route Permit Expiry</div><div class="v">${escHtml(d.route_expiry)}</div><div class="s"><span class="badge ${rtSt.cls}">${rtD ?? "-"}d • ${rtSt.text}</span></div></div>
+            <div class="brta-spec-card"><div class="k">RC / Smart Card</div><div class="v">${escHtml(d.rc_type)}</div><div class="s">Slip Expiry: ${escHtml(d.rc_expiry)}</div></div>
+            <div class="brta-spec-card"><div class="k">Tyre Audit (FL/FR/RL/RR)</div><div class="v">${escHtml(d.tyre_fl)} / ${escHtml(d.tyre_fr)} / ${escHtml(d.tyre_rl)} / ${escHtml(d.tyre_rr)}</div><div class="s">Spare: ${escHtml(d.tyre_spare)} • ${escHtml(d.tyre_condition)}</div></div>
+            <div class="brta-spec-card"><div class="k">Assigned Driver</div><div class="v">${escHtml(d.driver_name)}</div><div class="s">ID: ${escHtml(d.driver_id)} • ${escHtml(d.driver_phone)}</div></div>
+          </div>
+        </div>`;
+    }
+    function copyBrtaSummary(plate) {
+      const d = getUnifiedVehicleDossier(plate); if (!d) return;
+      const txt = `Vehicle: ${d.vehicle_no} | Hub: ${d.hub} | Model: ${d.model} | Chassis: ${d.chassis_no} | Engine: ${d.engine_no} | Year: ${d.using_year} | GPS: ${d.gps_vendor} (${d.gps_status}) | Tax: ${d.tax_expiry} | Fitness: ${d.fitness_expiry} | Route: ${d.route_expiry} | Driver: ${d.driver_name} (${d.driver_id})`;
+      navigator.clipboard?.writeText(txt).then(() => showToast("BRTA dossier copied.")).catch(() => showToast("Copy failed."));
+    }
+    function printBrtaDossier() {
+      const q = ($("brtaSearchInput")?.value || "").trim();
+      const d = getUnifiedVehicleDossier(q);
+      if (!d) return showToast("Search a valid vehicle first.");
+      const root = $("customPrintRoot");
+      root.innerHTML = `<div style="padding:16px;font-family:Arial,sans-serif;color:#0f172a;">
+        <h2 style="color:#007a52;border-bottom:2px solid #007a52;padding-bottom:6px;">Steadfast Courier Ltd. — BRTA &amp; Fleet Vehicle Dossier</h2>
+        <p style="font-size:11pt;margin:8px 0;"><strong>Vehicle No:</strong> ${escHtml(d.vehicle_no)} &nbsp;|&nbsp; <strong>Hub:</strong> ${escHtml(d.hub)} &nbsp;|&nbsp; <strong>Model:</strong> ${escHtml(d.model)}</p>
+        <table style="width:100%;border-collapse:collapse;font-size:10.5pt;">
+          <tr><th style="border:1px solid #cbd5e1;padding:6px;text-align:left;width:28%;">Chassis Number</th><td style="border:1px solid #cbd5e1;padding:6px;">${escHtml(d.chassis_no)}</td></tr>
+          <tr><th style="border:1px solid #cbd5e1;padding:6px;text-align:left;">Engine Number</th><td style="border:1px solid #cbd5e1;padding:6px;">${escHtml(d.engine_no)}</td></tr>
+          <tr><th style="border:1px solid #cbd5e1;padding:6px;text-align:left;">Using Year</th><td style="border:1px solid #cbd5e1;padding:6px;">${escHtml(d.using_year)}</td></tr>
+          <tr><th style="border:1px solid #cbd5e1;padding:6px;text-align:left;">GPS Vendor &amp; Status</th><td style="border:1px solid #cbd5e1;padding:6px;">${escHtml(d.gps_vendor)} — ${escHtml(d.gps_status)} (${escHtml(d.gps_date)})</td></tr>
+          <tr><th style="border:1px solid #cbd5e1;padding:6px;text-align:left;">Tax / Fitness / Route Permit</th><td style="border:1px solid #cbd5e1;padding:6px;">Tax: ${escHtml(d.tax_expiry)} | Fitness: ${escHtml(d.fitness_expiry)} | Route: ${escHtml(d.route_expiry)}</td></tr>
+          <tr><th style="border:1px solid #cbd5e1;padding:6px;text-align:left;">RC / Smart Card</th><td style="border:1px solid #cbd5e1;padding:6px;">${escHtml(d.rc_type)} (Slip Expiry: ${escHtml(d.rc_expiry)})</td></tr>
+          <tr><th style="border:1px solid #cbd5e1;padding:6px;text-align:left;">Tyres (FL/FR/RL/RR/Spare)</th><td style="border:1px solid #cbd5e1;padding:6px;">${escHtml(d.tyre_fl)} / ${escHtml(d.tyre_fr)} / ${escHtml(d.tyre_rl)} / ${escHtml(d.tyre_rr)} / Spare: ${escHtml(d.tyre_spare)} (${escHtml(d.tyre_condition)})</td></tr>
+          <tr><th style="border:1px solid #cbd5e1;padding:6px;text-align:left;">Assigned Driver</th><td style="border:1px solid #cbd5e1;padding:6px;">${escHtml(d.driver_name)} — ID: ${escHtml(d.driver_id)} — ${escHtml(d.driver_phone)}</td></tr>
+        </table>
+      </div>`;
+      document.body.classList.add("printing-custom-report");
+      const cleanup = () => { document.body.classList.remove("printing-custom-report"); root.innerHTML = ""; };
+      window.addEventListener("afterprint", cleanup, { once: true });
+      setTimeout(() => window.print(), 100);
+    }
+    function populateMasterDivisionSelect() {
+      const s = $("mvDivision"); if (!s) return;
+      s.innerHTML = DIVISIONS.map(d => `<option value="${d.id}">${currentLang === "bn" ? d.bn : d.en}</option>`).join("");
+    }
+    function resetMasterVehicleForm() {
+      ["mvVehicleNo", "mvHub", "mvChassisNo", "mvEngineNo", "mvTaxExpiry", "mvFitnessExpiry", "mvRouteExpiry", "mvRcExpiry", "mvDriverName", "mvDriverPhone", "mvDriverId", "mvRemarks"].forEach(id => { const el = $(id); if (el) el.value = ""; });
+    }
+    function saveMasterVehicle() {
+      if (!currentUser) return showToast("Sign in first.");
+      if (!rbacState.perms.registry_write) return showToast(LOCK_MSG);
+      const plate = ($("mvVehicleNo")?.value || "").trim().toUpperCase();
+      const hub = ($("mvHub")?.value || "").trim() || "UTTARA HUB";
+      const model = $("mvModel")?.value || "DOST PLUS";
+      const division = $("mvDivision")?.value || "dhaka";
+      const date = $("mvDate")?.value || new Date().toISOString().slice(0, 10);
+      const idn = getOfficerIdentity(); const actor = idn.shortId || "Inspector";
+      if (!plate) return showToast("Vehicle Number is required.");
+      const pNorm = normPlate(plate);
+      const upsert = (bucket, item) => {
+        vault[bucket] = Array.isArray(vault[bucket]) ? vault[bucket] : [];
+        const idx = vault[bucket].findIndex(r => normPlate(r.vehicle_no) === pNorm);
+        if (idx !== -1) vault[bucket][idx] = { ...vault[bucket][idx], ...item, id: vault[bucket][idx].id };
+        else vault[bucket].unshift({ id: crypto.randomUUID(), ...item });
+      };
+      upsert("vehicle_registry", { vehicle_no: plate, model, hub, engine_no: ($("mvEngineNo")?.value || "").trim().toUpperCase(), chassis_no: ($("mvChassisNo")?.value || "").trim().toUpperCase(), using_year: Number($("mvUsingYear")?.value || 2026), entry_by: actor });
+      upsert("gps_devices", { division, hub, vehicle_no: plate, model, vendor: $("mvVendor")?.value || "ADL MOTO VIEWER", status: $("mvGpsStatus")?.value || "Online", date, entry_by: actor });
+      if ($("mvTaxExpiry")?.value || $("mvFitnessExpiry")?.value || $("mvRouteExpiry")?.value || $("mvRcExpiry")?.value) {
+        upsert("doc_expiry", { vehicle_no: plate, model, hub, tax_expiry: $("mvTaxExpiry")?.value || "", fitness_expiry: $("mvFitnessExpiry")?.value || "", route_expiry: $("mvRouteExpiry")?.value || "", rc_type: $("mvRcType")?.value || "SMART CARD", rc_expiry: $("mvRcExpiry")?.value || "", entry_by: actor });
+      }
+      upsert("tyre_logs", { vehicle_no: plate, model, hub, fl: $("mvTyreFL")?.value || "APOLLO", fr: $("mvTyreFR")?.value || "APOLLO", rl: $("mvTyreRL")?.value || "APOLLO", rr: $("mvTyreRR")?.value || "APOLLO", spare: $("mvTyreSpare")?.value || "APOLLO", condition: $("mvTyreCond")?.value || "GOOD", date, remarks: ($("mvRemarks")?.value || "").trim(), entry_by: actor });
+      if (($("mvDriverName")?.value || "").trim()) {
+        upsert("driver_handovers", { vehicle_no: plate, model, hub, driver_name: ($("mvDriverName")?.value || "").trim(), driver_phone: ($("mvDriverPhone")?.value || "").trim(), driver_id: ($("mvDriverId")?.value || "").trim(), date, remarks: ($("mvRemarks")?.value || "").trim() || "Master onboarding", entry_by: actor });
+      }
+      appendAudit("MASTER_ADD", "vehicle_registry", `Saved A-Z vehicle ${plate} (${hub})`);
+      saveVault(); renderAll(); renderBrtaQuickChips();
+      if ($("brtaSearchInput")) $("brtaSearchInput").value = plate;
+      runBrtaVehicleLookup();
+      showToast(`Complete vehicle ${plate} saved across all modules.`);
+    }
+    const _origRenderAll = renderAll;
+    renderAll = function () { _origRenderAll(); renderBrtaQuickChips(); };
+    populateMasterDivisionSelect();
+    renderBrtaQuickChips();
+
   </script>
 </body>
 </html>
