@@ -1347,6 +1347,7 @@
     }
     async function purgeAllNonAdminUsersAndLogout() {
       if (!currentUser || !isAdminAccount(currentUser.email, currentUser.id)) return showToast(LOCK_MSG);
+      if (!confirm("Admin chara baki sob user-er account, request o permission delete hoye jabe. Apni ki nishchit?")) return;
       const nextEpoch = getSessionEpoch() + 1;
       localStorage.setItem(SESSION_EPOCH_KEY, String(nextEpoch));
       const users = JSON.parse(localStorage.getItem("sf_local_users") || "{}");
@@ -1362,10 +1363,16 @@
       if (perms[ADMIN_EMAIL]) filteredPerms[ADMIN_EMAIL] = perms[ADMIN_EMAIL];
       if (perms[ADMIN_UID]) filteredPerms[ADMIN_UID] = perms[ADMIN_UID];
       saveLocalPermsMap(filteredPerms);
-      const nonAdminEmails = cloudAccountRequestsCache.map(r => String(r.email || "").trim().toLowerCase()).filter(e => e && e !== ADMIN_EMAIL);
+      const nonAdminEmails = Array.from(new Set([
+        ...cloudAccountRequestsCache.map(r => String(r.email || "").trim().toLowerCase()),
+        ...cloudUserRolesCache.map(r => String(r.email || "").trim().toLowerCase())
+      ])).filter(e => e && e !== ADMIN_EMAIL);
       cloudAccountRequestsCache = [];
       cloudUserRolesCache = cloudUserRolesCache.filter(r => String(r.email || "").trim().toLowerCase() === ADMIN_EMAIL);
-      for (const em of nonAdminEmails) { await deleteCloudAccountRequest(em); }
+      for (const em of nonAdminEmails) {
+        await deleteCloudAccountRequest(em);
+        await deleteCloudUserRole(em);
+      }
       $("rbacUserSelect").value = ""; $("rbacUserEmail").value = ""; $("rbacUserId").value = "";
       appendAudit("PURGE_USERS_LOGOUT", "permissions", `Removed non-admin accounts & bumped session epoch to ${nextEpoch}`);
       saveVault(); refreshRbacUserList(); renderTables();
@@ -1503,6 +1510,18 @@
       if (!url || !key || key.startsWith("sb_publishable_")) return false;
       try {
         const res = await fetch(`${url}/rest/v1/${ACCOUNT_REQUESTS_TABLE}?email=eq.${encodeURIComponent(email)}`, {
+          method: "DELETE",
+          headers: { ...getSbAuthHeader(), Accept: "application/json" }
+        });
+        return res.ok;
+      } catch { return false; }
+    }
+    async function deleteCloudUserRole(email) {
+      const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
+      const key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
+      if (!url || !key || key.startsWith("sb_publishable_")) return false;
+      try {
+        const res = await fetch(`${url}/rest/v1/user_roles?email=eq.${encodeURIComponent(email)}`, {
           method: "DELETE",
           headers: { ...getSbAuthHeader(), Accept: "application/json" }
         });
@@ -1861,6 +1880,7 @@
       cloudAccountRequestsCache = cloudAccountRequestsCache.filter(r => String(r.email || "").toLowerCase() !== email);
       cloudUserRolesCache = cloudUserRolesCache.filter(r => String(r.email || "").toLowerCase() !== email);
       await deleteCloudAccountRequest(email);
+      await deleteCloudUserRole(email);
       appendAudit("REJECT_USER", "permissions", `${email} request cancelled & removed from queue`); saveVault(); refreshRbacUserList(); renderTables(); showToast(`Cancelled & removed ${email} request.`);
     }
     async function deleteUserRequest(email, uid) {
@@ -1871,6 +1891,7 @@
       cloudAccountRequestsCache = cloudAccountRequestsCache.filter(r => String(r.email || "").toLowerCase() !== email);
       cloudUserRolesCache = cloudUserRolesCache.filter(r => String(r.email || "").toLowerCase() !== email);
       await deleteCloudAccountRequest(email);
+      await deleteCloudUserRole(email);
       appendAudit("DELETE_USER_REQ", "permissions", `Deleted request for ${email}`); saveVault(); refreshRbacUserList(); renderTables(); showToast(`Deleted request: ${email}.`);
     }
     function populateRbacSelect(rows) {
