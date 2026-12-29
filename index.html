@@ -30,29 +30,24 @@
       --sf-emerald-glow: #28f5b2;
       --sf-emerald-deep: #007a52;
       --sf-cyan: #0ea5e9;
-
       --bg-canvas: #060d12;
       --bg-elevated: #0c1720;
       --bg-surface: rgba(13, 25, 35, 0.92);
       --bg-surface-2: rgba(20, 38, 52, 0.96);
       --bg-surface-3: rgba(27, 50, 68, 0.99);
       --surface-hover: rgba(255, 255, 255, 0.045);
-
-      --auth-panel-bg: linear-gradient(180deg, rgba(13, 25, 35, 0.96), rgba(8, 17, 25, 0.99));
-      --auth-card-bg: var(--bg-surface-2);
-      --overlay-backdrop: rgba(3, 9, 14, 0.84);
+      --auth-panel-bg: radial-gradient(circle at 85% 12%, rgba(14, 165, 233, 0.14), transparent 42%), radial-gradient(circle at 15% 88%, rgba(0, 184, 124, 0.16), transparent 46%), linear-gradient(175deg, #0b1721 0%, #071018 100%);
+      --auth-card-bg: linear-gradient(180deg, rgba(16, 31, 43, 0.94), rgba(10, 21, 30, 0.98));
+      --overlay-backdrop: rgba(3, 9, 14, 0.88);
       --orb-opacity: 0.34;
       --grid-line-a: rgba(0, 214, 143, 0.045);
       --grid-line-b: rgba(14, 165, 233, 0.045);
-
       --border-subtle: rgba(255, 255, 255, 0.09);
       --border-strong: rgba(0, 214, 143, 0.36);
-
       --text-primary: #f2fbf7;
       --text-secondary: #9bb5c2;
       --text-muted: #688291;
       --text-on-accent: #031a12;
-
       --badge-bg: rgba(0, 184, 124, 0.14);
       --badge-fg: var(--sf-emerald-glow);
       --badge-bd: rgba(0, 214, 143, 0.3);
@@ -65,18 +60,16 @@
       --info-bg: rgba(14, 165, 233, 0.16);
       --info-fg: #7dd3fc;
       --info-bd: rgba(14, 165, 233, 0.36);
-
       --radius-xs: 8px;
       --radius-sm: 12px;
       --radius-md: 16px;
       --radius-lg: 22px;
-      --radius-xl: 24px;
+      --radius-xl: 26px;
       --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.28);
       --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.42);
       --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.62);
       --shadow-emerald: 0 12px 32px rgba(0, 184, 124, 0.28);
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-
       --font-en: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-bn: "Hind Siliguri", "Noto Sans Bengali", "SolaimanLipi", "Plus Jakarta Sans", sans-serif;
       --font-mono: "JetBrains Mono", monospace;
@@ -88,22 +81,18 @@
       --bg-surface-2: rgba(246, 250, 248, 0.99);
       --bg-surface-3: rgba(235, 245, 241, 1);
       --surface-hover: rgba(0, 122, 82, 0.055);
-
-      --auth-panel-bg: linear-gradient(180deg, #f8fbfa 0%, #eaf3ef 100%);
-      --auth-card-bg: #ffffff;
+      --auth-panel-bg: radial-gradient(circle at 86% 14%, rgba(2, 132, 199, 0.08), transparent 44%), linear-gradient(175deg, #f8fbfa 0%, #eaf3ef 100%);
+      --auth-card-bg: linear-gradient(180deg, #ffffff 0%, #f7fbf9 100%);
       --overlay-backdrop: rgba(13, 34, 27, 0.56);
       --orb-opacity: 0.14;
       --grid-line-a: rgba(0, 122, 82, 0.05);
       --grid-line-b: rgba(2, 132, 199, 0.04);
-
       --border-subtle: rgba(15, 35, 30, 0.11);
       --border-strong: rgba(0, 158, 107, 0.42);
-
       --text-primary: #0d221b;
       --text-secondary: #3e5b52;
       --text-muted: #647f76;
       --text-on-accent: #ffffff;
-
       --badge-bg: rgba(0, 158, 107, 0.11);
       --badge-fg: #00734d;
       --badge-bd: rgba(0, 158, 107, 0.28);
@@ -116,7 +105,6 @@
       --info-bg: rgba(2, 132, 199, 0.12);
       --info-fg: #075985;
       --info-bd: rgba(2, 132, 199, 0.28);
-
       --shadow-sm: 0 4px 14px rgba(10, 35, 26, 0.06);
       --shadow-md: 0 14px 32px rgba(10, 35, 26, 0.09);
       --shadow-lg: 0 24px 56px rgba(10, 35, 26, 0.14);
@@ -184,6 +172,7 @@
       white-space: nowrap; user-select: none;
     }
     .btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--shadow-sm); background: var(--bg-surface-3); }
+    .btn:active:not(:disabled) { transform: translateY(0) scale(0.985); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn.primary { background: linear-gradient(135deg, var(--sf-emerald-deep), var(--sf-emerald)); color: #ffffff; border-color: transparent; box-shadow: var(--shadow-emerald); }
     html:not([data-theme="light"]) .btn.primary { background: linear-gradient(135deg, var(--sf-emerald), var(--sf-emerald-bright)); color: var(--text-on-accent); }
@@ -192,15 +181,15 @@
     .btn.danger { background: var(--danger-bg); border-color: var(--danger-bd); color: var(--danger-fg); }
     .btn.sm { padding: 6px 10px; font-size: 11.5px; border-radius: var(--radius-xs); }
     .lang-pill { display: inline-flex; align-items: center; background: var(--bg-surface-2); border: 1px solid var(--border-strong); border-radius: 999px; padding: 3px; gap: 2px; }
-    .lang-pill button { border: none; background: transparent; color: var(--text-secondary); font-family: var(--font-en); font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
-    .lang-pill button.active { background: linear-gradient(135deg, var(--sf-emerald-deep), var(--sf-emerald)); color: #ffffff; }
+    .lang-pill button { border: none; background: transparent; color: var(--text-secondary); font-family: var(--font-en); font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; transition: all 0.2s var(--ease-spring); }
+    .lang-pill button.active { background: linear-gradient(135deg, var(--sf-emerald-deep), var(--sf-emerald)); color: #ffffff; box-shadow: 0 2px 10px rgba(0, 184, 124, 0.28); }
     html:not([data-theme="light"]) .lang-pill button.active { background: linear-gradient(135deg, var(--sf-emerald), var(--sf-emerald-bright)); color: var(--text-on-accent); }
-    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--badge-bg); color: var(--badge-fg); border: 1px solid var(--badge-bd); }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--badge-bg); color: var(--badge-fg); border: 1px solid var(--badge-bd); letter-spacing: 0.02em; }
     .badge.warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-bd); }
     .badge.danger { background: var(--danger-bg); color: var(--danger-fg); border-color: var(--danger-bd); }
     .badge.info { background: var(--info-bg); color: var(--info-fg); border-color: var(--info-bd); }
     input, select, textarea {
-      width: 100%; padding: 10.5px 13px; border-radius: var(--radius-sm);
+      width: 100%; padding: 11px 13.5px; border-radius: var(--radius-sm);
       border: 1px solid var(--border-subtle); background: var(--bg-surface-2);
       color: var(--text-primary); font-family: inherit; font-size: 13px; outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
@@ -208,100 +197,121 @@
     input::placeholder, textarea::placeholder { color: var(--text-muted); }
     input:focus, select:focus, textarea:focus { border-color: var(--sf-emerald-bright); box-shadow: 0 0 0 3px rgba(0, 214, 143, 0.16); background: var(--bg-surface-3); }
     textarea { min-height: 76px; resize: vertical; }
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); }
+    .field { display: flex; flex-direction: column; gap: 5.5px; }
+    .field label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); letter-spacing: 0.015em; }
     .route-hint { font-size: 11px; font-weight: 700; margin-top: 2px; min-height: 15px; }
     .route-hint.rec { color: var(--badge-fg); }
     .route-hint.tr { color: var(--warn-fg); }
-    /* Auth Gate + Premium Borderless Kite-Flying Logo Scene */
+
+    /* Premium Enterprise Auth Gate */
     .auth-gate {
       position: fixed; inset: 0; z-index: 1500; display: flex; align-items: stretch; justify-content: center;
       padding: 0; overflow-y: auto;
-      background: radial-gradient(circle at 18% 18%, rgba(0, 184, 124, 0.2), transparent 45%), radial-gradient(circle at 84% 78%, rgba(14, 165, 233, 0.16), transparent 45%), var(--overlay-backdrop);
-      backdrop-filter: blur(18px);
+      background: radial-gradient(circle at 16% 18%, rgba(0, 184, 124, 0.22), transparent 46%), radial-gradient(circle at 86% 80%, rgba(14, 165, 233, 0.18), transparent 46%), var(--overlay-backdrop);
+      backdrop-filter: blur(20px);
     }
     .auth-gate.hidden { display: none; }
-    .auth-shell { width: 100%; min-height: 100dvh; display: grid; grid-template-columns: 1.15fr 0.95fr; border-radius: 0; border: none; background: var(--bg-surface); box-shadow: var(--shadow-lg); }
+    .auth-shell { width: 100%; min-height: 100dvh; display: grid; grid-template-columns: 1.16fr 0.94fr; border-radius: 0; border: none; background: var(--bg-surface); box-shadow: var(--shadow-lg); }
     .auth-hero {
       position: relative; overflow: hidden;
-      padding: clamp(22px, 3.6vw, 42px);
-      background: linear-gradient(155deg, #f3f8f6 0%, #e6f4ee 56%, #d9ede5 100%);
+      padding: clamp(24px, 3.8vw, 46px);
+      background: linear-gradient(155deg, #f5faf8 0%, #e7f5ef 54%, #d6ede4 100%);
       color: #0b1f18;
       border-right: 1px solid rgba(0, 122, 82, 0.18);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
     }
     .auth-hero::before {
       content: ""; position: absolute; inset: 0; pointer-events: none;
-      background-image: linear-gradient(122deg, transparent 0%, transparent 48%, rgba(0, 184, 124, 0.08) 48.4%, transparent 49%),
-        linear-gradient(122deg, transparent 0%, transparent 74%, rgba(15, 23, 42, 0.05) 74.4%, transparent 75%);
+      background-image:
+        linear-gradient(122deg, transparent 0%, transparent 48%, rgba(0, 184, 124, 0.09) 48.4%, transparent 49%),
+        linear-gradient(122deg, transparent 0%, transparent 74%, rgba(14, 165, 233, 0.07) 74.4%, transparent 75%);
     }
-    .hero-brand-row { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; }
-    .hero-brand-row h2 { color: #0b1f18; letter-spacing: -0.02em; }
-    .hero-brand-row p { color: #3c594f; }
+    .hero-brand-row { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; animation: headlineReveal 0.8s var(--ease-spring) forwards; }
+    .hero-brand-row h2 { color: #0b1f18; letter-spacing: -0.025em; }
+    .hero-brand-row p { color: #3c594f; font-weight: 600; }
     .kite-stage {
       position: relative; z-index: 2;
-      width: 100%; min-height: 330px; border-radius: var(--radius-lg);
-      border: 1px solid rgba(0, 122, 82, 0.2);
-      background: radial-gradient(circle at 76% 24%, rgba(0, 214, 143, 0.18), rgba(255, 255, 255, 0.72) 68%), linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(232, 246, 240, 0.92));
+      width: 100%; min-height: 350px; border-radius: var(--radius-xl);
+      border: 1px solid rgba(0, 122, 82, 0.24);
+      background:
+        radial-gradient(circle at 80% 22%, rgba(0, 214, 143, 0.22), rgba(255, 255, 255, 0.78) 64%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(229, 245, 239, 0.95));
       overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
-      padding: clamp(18px, 3vw, 28px);
-      box-shadow: 0 18px 40px rgba(10, 35, 26, 0.08);
+      padding: clamp(20px, 3.2vw, 32px);
+      box-shadow: 0 22px 48px rgba(10, 35, 26, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
-    .kite-copy-wrap { position: relative; z-index: 3; max-width: 440px; }
+    .kite-stage::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(112deg, transparent 28%, rgba(255, 255, 255, 0.45) 50%, transparent 72%);
+      transform: translateX(-120%); animation: shimmerSweep 6.5s ease-in-out infinite;
+    }
+    .kite-copy-wrap { position: relative; z-index: 3; max-width: 455px; }
     .kite-headline {
-      font-size: clamp(26px, 3.2vw, 40px); font-weight: 800; line-height: 1.08; letter-spacing: -0.025em;
+      font-size: clamp(28px, 3.3vw, 42px); font-weight: 800; line-height: 1.07; letter-spacing: -0.03em;
       color: #0b1318; opacity: 0; transform: translateY(18px);
-      animation: headlineReveal 0.9s var(--ease-spring) 0.15s forwards;
+      animation: headlineReveal 0.9s var(--ease-spring) 0.12s forwards;
     }
     .kite-headline .accent {
       display: inline-block; color: #009e6b;
-      background: linear-gradient(90deg, #008c5e, #00c486, #008c5e);
-      background-size: 200% auto;
+      background: linear-gradient(90deg, #007a52, #00d68f, #0284c7, #007a52);
+      background-size: 240% auto;
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      animation: headlineReveal 0.9s var(--ease-spring) 0.15s forwards, textShimmer 4s linear infinite;
+      animation: headlineReveal 0.9s var(--ease-spring) 0.12s forwards, textShimmer 5.2s linear infinite;
     }
     .kite-subcopy {
-      margin-top: 12px; font-size: clamp(13px, 1.35vw, 15.5px); line-height: 1.55; color: #475d55; font-weight: 500;
+      margin-top: 12px; font-size: clamp(13px, 1.35vw, 15.5px); line-height: 1.58; color: #415850; font-weight: 500;
       opacity: 0; transform: translateY(14px);
-      animation: headlineReveal 0.9s var(--ease-spring) 0.35s forwards;
+      animation: headlineReveal 0.9s var(--ease-spring) 0.3s forwards;
     }
     @keyframes headlineReveal { to { opacity: 1; transform: translateY(0); } }
-    @keyframes textShimmer { to { background-position: 200% center; } }
-    .kite-scene-svg { position: relative; z-index: 2; width: 100%; height: 225px; overflow: visible; }
-    .kite-flight-group { transform-box: fill-box; transform-origin: center; animation: kiteSoar 5.2s cubic-bezier(0.37, 0, 0.63, 1) infinite; filter: drop-shadow(0 14px 20px rgba(0, 122, 82, 0.22)); }
-    @keyframes kiteSoar { 0%, 100% { transform: translate(0px, 0px) rotate(-6deg); } 30% { transform: translate(14px, -16px) rotate(5deg); } 65% { transform: translate(-8px, -10px) rotate(-11deg); } }
-    .kite-halo { transform-box: fill-box; transform-origin: center; animation: haloPulse 3.6s ease-in-out infinite; }
-    @keyframes haloPulse { 0%, 100% { transform: scale(0.92); opacity: 0.45; } 50% { transform: scale(1.12); opacity: 0.85; } }
-    .kite-string-path { stroke-dasharray: 6 5; animation: stringFlow 1.9s linear infinite; }
+    @keyframes textShimmer { to { background-position: 240% center; } }
+    .kite-scene-svg { position: relative; z-index: 2; width: 100%; height: 228px; overflow: visible; }
+    .kite-flight-group { transform-box: fill-box; transform-origin: center; animation: kiteSoar 5.6s cubic-bezier(0.37, 0, 0.63, 1) infinite; filter: drop-shadow(0 16px 24px rgba(0, 122, 82, 0.24)); }
+    @keyframes kiteSoar { 0%, 100% { transform: translate(0px, 0px) rotate(-5deg); } 30% { transform: translate(16px, -18px) rotate(5.5deg); } 65% { transform: translate(-10px, -11px) rotate(-10deg); } }
+    .kite-halo { transform-box: fill-box; transform-origin: center; animation: haloPulse 3.8s ease-in-out infinite; }
+    @keyframes haloPulse { 0%, 100% { transform: scale(0.92); opacity: 0.42; } 50% { transform: scale(1.14); opacity: 0.85; } }
+    .kite-string-path { stroke-dasharray: 6 5; animation: stringFlow 1.8s linear infinite; }
     @keyframes stringFlow { to { stroke-dashoffset: -22; } }
-    .kite-employee-group { transform-box: fill-box; transform-origin: bottom center; animation: employeeBreath 3.4s ease-in-out infinite; }
+    .kite-employee-group { transform-box: fill-box; transform-origin: bottom center; animation: employeeBreath 3.5s ease-in-out infinite; }
     @keyframes employeeBreath { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-3px); } }
-    .kite-reel-arm { transform-box: fill-box; transform-origin: 123px 148px; animation: reelAdjust 3.4s ease-in-out infinite; }
-    @keyframes reelAdjust { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-4deg); } }
+    .kite-reel-arm { transform-box: fill-box; transform-origin: 123px 148px; animation: reelAdjust 3.5s ease-in-out infinite; }
+    @keyframes reelAdjust { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-4.5deg); } }
+    .cloud-drift { animation: cloudDrift 14s ease-in-out infinite alternate; }
+    .cloud-drift.slow { animation-duration: 20s; animation-direction: alternate-reverse; }
+    @keyframes cloudDrift { 0% { transform: translateX(-10px); } 100% { transform: translateX(18px); } }
+
     .auth-panel {
-      position: relative; padding: clamp(22px, 4vw, 44px);
+      position: relative; padding: clamp(22px, 4vw, 46px);
       display: flex; flex-direction: column; justify-content: center; gap: 14px;
       background: var(--auth-panel-bg);
     }
     .auth-card-box {
-      width: 100%; max-width: 480px; margin: 0 auto;
+      position: relative; overflow: hidden;
+      width: 100%; max-width: 486px; margin: 0 auto;
       display: flex; flex-direction: column; gap: 14px;
-      padding: clamp(18px, 3vw, 28px); border-radius: var(--radius-lg);
+      padding: clamp(22px, 3.2vw, 32px); border-radius: var(--radius-xl);
       background: var(--auth-card-bg); border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+      animation: authCardEnter 0.72s var(--ease-spring) forwards;
     }
-    .auth-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .auth-card-box::before {
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+      background: linear-gradient(90deg, var(--sf-emerald-deep), var(--sf-emerald-bright), var(--sf-cyan));
+    }
+    @keyframes authCardEnter { from { opacity: 0; transform: translateY(18px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .auth-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
-    .auth-tabs button { border: none; background: transparent; color: var(--text-secondary); padding: 10px; border-radius: var(--radius-sm); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: all 0.2s ease; }
-    .auth-tabs button.active { background: linear-gradient(135deg, var(--sf-emerald-deep), var(--sf-emerald)); color: #ffffff; }
+    .auth-tabs button { border: none; background: transparent; color: var(--text-secondary); padding: 10.5px; border-radius: var(--radius-sm); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: all 0.24s var(--ease-spring); }
+    .auth-tabs button.active { background: linear-gradient(135deg, var(--sf-emerald-deep), var(--sf-emerald)); color: #ffffff; box-shadow: var(--shadow-emerald); }
     html:not([data-theme="light"]) .auth-tabs button.active { background: linear-gradient(135deg, var(--sf-emerald), var(--sf-emerald-bright)); color: var(--text-on-accent); }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 11px; }
+
     .app-shell { position: relative; z-index: 1; display: grid; grid-template-columns: 286px minmax(0, 1fr); width: 100%; min-height: 100dvh; }
     .sidebar { position: sticky; top: 0; height: 100dvh; overflow-y: auto; background: var(--bg-surface); backdrop-filter: blur(18px); border-right: 1px solid var(--border-subtle); padding: 18px 14px; display: flex; flex-direction: column; gap: 14px; }
     .brand-card { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--badge-bg), var(--info-bg)); border: 1px solid var(--border-strong); }
     .sf-logo-badge { width: 48px; height: 48px; border-radius: 12px; background: #ffffff; border: 1px solid rgba(15, 35, 30, 0.14); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; padding: 3px; }
     .sf-logo-badge.sm { width: 38px; height: 38px; border-radius: 10px; padding: 2px; }
-    .sf-logo-badge.lg { width: 58px; height: 58px; border-radius: 14px; padding: 4px; }
+    .sf-logo-badge.lg { width: 58px; height: 58px; border-radius: 15px; padding: 4px; }
     .sf-logo-badge img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .nav-section-title { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--text-muted); padding: 6px 10px 2px; }
     .nav-list { display: flex; flex-direction: column; gap: 4px; }
@@ -491,7 +501,7 @@
           <div class="sf-logo-badge lg"><img src="185943_2.png" alt="Steadfast Courier Ltd. Logo" /></div>
           <div>
             <div class="badge" data-i18n="heroBadge">ENTERPRISE TELEMETRY</div>
-            <h2 style="font-size:21px;font-weight:800;margin-top:6px;">Steadfast Courier Ltd.</h2>
+            <h2 style="font-size:22px;font-weight:800;margin-top:6px;">Steadfast Courier Ltd.</h2>
             <p style="font-size:12.5px;" data-i18n="heroSub">HR &amp; Admin Work Portal</p>
           </div>
         </div>
@@ -504,11 +514,19 @@
             <defs>
               <linearGradient id="kiteStringGrad" x1="0%" y1="100%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="#007a52" />
-                <stop offset="100%" stop-color="#00d68f" />
+                <stop offset="55%" stop-color="#00b87c" />
+                <stop offset="100%" stop-color="#0284c7" />
               </linearGradient>
             </defs>
+            <g class="cloud-drift" opacity="0.55">
+              <ellipse cx="290" cy="48" rx="34" ry="10" fill="#ffffff" />
+              <ellipse cx="308" cy="44" rx="22" ry="12" fill="#ffffff" />
+            </g>
+            <g class="cloud-drift slow" opacity="0.45">
+              <ellipse cx="485" cy="148" rx="28" ry="8" fill="#ffffff" />
+            </g>
             <ellipse cx="114" cy="212" rx="68" ry="6" fill="rgba(15, 35, 30, 0.14)" />
-            <path class="kite-string-path" d="M 134 152 Q 286 136 436 74" fill="none" stroke="url(#kiteStringGrad)" stroke-width="2.2" stroke-linecap="round" />
+            <path class="kite-string-path" d="M 134 152 Q 286 136 436 74" fill="none" stroke="url(#kiteStringGrad)" stroke-width="2.3" stroke-linecap="round" />
             <g class="kite-employee-group">
               <rect x="82" y="126" width="64" height="78" rx="20" fill="#009e6b" />
               <rect x="90" y="158" width="48" height="20" rx="6" fill="#005237" />
@@ -525,7 +543,8 @@
               </g>
             </g>
             <g class="kite-flight-group">
-              <circle class="kite-halo" cx="448" cy="60" r="54" fill="rgba(0, 214, 143, 0.16)" />
+              <circle class="kite-halo" cx="448" cy="60" r="56" fill="rgba(0, 214, 143, 0.16)" />
+              <circle class="kite-halo" cx="448" cy="60" r="68" fill="none" stroke="rgba(0, 184, 124, 0.25)" stroke-width="1.2" stroke-dasharray="5 6" />
               <path d="M 444 98 Q 438 118 450 132 Q 458 144 446 156" fill="none" stroke="#008c5e" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.65" />
               <image href="guri.png" x="394" y="6" width="108" height="108" preserveAspectRatio="xMidYMid meet" />
             </g>
@@ -540,8 +559,12 @@
         <div class="auth-card-box">
           <div class="auth-top">
             <div>
-              <div style="font-size:17px;font-weight:800;" data-i18n="authHeading">Account Access</div>
-              <div style="font-size:12px;color:var(--text-secondary);" data-i18n="authCaption">Request an account (Admin approval required) or sign in</div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                <span class="release-dot" style="width:7px;height:7px;"></span>
+                <span style="font-family:var(--font-mono);font-size:10.5px;font-weight:800;letter-spacing:0.08em;color:var(--badge-fg);text-transform:uppercase;">SSO &amp; RBAC GATEWAY</span>
+              </div>
+              <div style="font-size:20px;font-weight:800;letter-spacing:-0.02em;" data-i18n="authHeading">Account Access</div>
+              <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;" data-i18n="authCaption">Request an account (Admin approval required) or sign in</div>
             </div>
             <div class="lang-pill">
               <button type="button" data-lang-btn="en" class="active" onclick="setLanguage('en')">EN</button>
@@ -565,8 +588,8 @@
           <div class="field"><label data-i18n="lblEmail">Work / Gmail Address</label><input id="authEmail" type="email" placeholder="name@gmail.com" /></div>
           <div class="field"><label data-i18n="lblPassword">Password</label><input id="authPassword" type="password" placeholder="Minimum 6 characters" /></div>
           <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;">
-            <button type="button" class="btn primary" style="flex:1;" id="authSubmitBtn" onclick="submitAuth()" data-i18n="createAccount">Request Account</button>
-            <button type="button" class="btn" onclick="openManualModal()" data-i18n="manualBtn">User Manual</button>
+            <button type="button" class="btn primary" style="flex:1;padding:12px 16px;" id="authSubmitBtn" onclick="submitAuth()" data-i18n="createAccount">Request Account</button>
+            <button type="button" class="btn" style="padding:12px 15px;" onclick="openManualModal()" data-i18n="manualBtn">User Manual</button>
           </div>
           <div id="authStatusMsg" style="font-size:12px;color:var(--warn-fg);min-height:18px;"></div>
         </div>
