@@ -1036,7 +1036,7 @@
     const LOCAL_PERMS_KEY = "sf_local_user_perms_v1";
     const APPROVED_USERS_KEY = "sf_approved_users_v1";
     const SESSION_EPOCH_KEY = "sf_session_epoch_v1";
-    const PURGE_DONE_KEY = "sf_non_admin_purged_v59_force";
+    const PURGE_DONE_KEY = "sf_non_admin_purged_v60_syncfix";
     const THEME_STORAGE_KEY = "sf_theme";
     const LOGO_ASSET_PATH = "185943_2.png";
     const KITE_LOGO_ASSET_PATH = "guri.png";
@@ -1480,15 +1480,27 @@
     async function submitAccountRequestToCloud(payload) {
       const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
       const key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
-      if (!url || !key || key.startsWith("sb_publishable_")) return false;
+      if (!url || !key || key.startsWith("sb_publishable_")) return { ok: false, reason: "missing_config" };
+      const headers = { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=representation" };
       try {
-        const res = await fetch(`${url}/rest/v1/${ACCOUNT_REQUESTS_TABLE}?on_conflict=email`, {
-          method: "POST",
-          headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
-          body: JSON.stringify(payload)
+        let res = await fetch(`${url}/rest/v1/${ACCOUNT_REQUESTS_TABLE}?on_conflict=email`, {
+          method: "POST", headers, body: JSON.stringify(payload)
         });
-        return res.ok;
-      } catch { return false; }
+        if (!res.ok) {
+          // Fallback without on_conflict query param in case email column lacks unique constraint
+          const fallbackPayload = { ...payload };
+          res = await fetch(`${url}/rest/v1/${ACCOUNT_REQUESTS_TABLE}`, {
+            method: "POST",
+            headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "return=representation" },
+            body: JSON.stringify(fallbackPayload)
+          });
+        }
+        if (!res.ok) {
+          const errText = await res.text().catch(() => "");
+          return { ok: false, reason: `HTTP ${res.status}: ${errText.slice(0, 140)}` };
+        }
+        return { ok: true, reason: "ok" };
+      } catch (err) { return { ok: false, reason: err?.message || "network_error" }; }
     }
     async function fetchCloudAccountRequests() {
       const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
@@ -1728,8 +1740,10 @@
         permsMap[uid] = zeroEntry; permsMap[email] = zeroEntry; saveLocalPermsMap(permsMap);
         const cloudReq = { email, full_name: profile.full_name, short_id: profile.employee_id, designation: profile.designation, division: profile.division, role: "user", status: "pending", permissions: { ...ZERO_WORK_PERMS }, created_at: new Date().toISOString() };
         cloudAccountRequestsCache = [cloudReq, ...cloudAccountRequestsCache.filter(x => String(x.email || "").toLowerCase() !== email)];
-        const pushed = await submitAccountRequestToCloud(cloudReq);
-        $("authStatusMsg").textContent = pushed ? "Account request sent to Admin Cloud Queue (visible on all PCs/phones)." : "Account request saved locally & queued. Wait for Admin approval.";
+        const pushRes = await submitAccountRequestToCloud(cloudReq);
+        $("authStatusMsg").textContent = pushRes.ok
+          ? "Account request sent to Admin Cloud Queue (visible on all PCs/phones)."
+          : `Cloud queue error (${pushRes.reason}). Run SQL setup in Supabase & check anon key.`;
         return showToast("Pending Admin Approval.");
       }
       cloudAccountRequestsCache = await fetchCloudAccountRequests();
@@ -1930,10 +1944,25 @@
       renderPendingUsersTable();
     }
     async function refreshRbacUserList() {
-      cloudAccountRequestsCache = await fetchCloudAccountRequests();
+      const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
+      const key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
+      const anonHeaders = { apikey: key, Authorization: `Bearer ${key}`, Accept: "application/json" };
+      let reqErr = "";
+      try {
+        const res = await fetch(`${url}/rest/v1/${ACCOUNT_REQUESTS_TABLE}?select=*&order=created_at.desc`, { headers: anonHeaders });
+        if (res.ok) {
+          cloudAccountRequestsCache = await res.json();
+        } else {
+          reqErr = `HTTP ${res.status}`;
+          cloudAccountRequestsCache = await fetchCloudAccountRequests();
+        }
+      } catch (e) {
+        reqErr = e?.message || "fetch_failed";
+      }
       let rows = [];
       if (sbClient) { try { rows = await restSelectUserRoles(); cloudUserRolesCache = rows; } catch {} }
       populateRbacSelect(rows);
+      if (reqErr) showToast(`Request sync warning: ${reqErr}`);
     }
     function onSelectRbacUser() { const s = $("rbacUserSelect"); if (!s.value) return; $("rbacUserId").value = s.value; $("rbacUserEmail").value = s.options[s.selectedIndex]?.dataset?.email || ""; loadRbacPermissions(); }
     async function loadRbacPermissions() {
@@ -2217,7 +2246,8 @@
       const pushed = await pushSharedVaultToCloud();
       await refreshRbacUserList();
       renderAll();
-      showToast(pushed ? "Synced Shared HRM Vault & Requests." : "Saved locally (create hr_shared_vault table for cross-PC cloud sync).");
+      const reqCount = (cloudAccountRequestsCache || []).length;
+      showToast(pushed ? `Synced Vault & ${reqCount} Cloud Request(s).` : `Vault local; fetched ${reqCount} Cloud Request(s).`);
     }
     function exportJsonBackup() { if (!rbacState.perms.security_backup) return showToast(LOCK_MSG); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ user: currentUser?.email, exported_at: new Date().toISOString(), vault }, null, 2)], { type: "application/json" })); a.download = `steadfast-hr-vault-${new Date().toISOString().slice(0, 10)}.json`; a.click(); }
     function importJsonBackup(event) { if (!rbacState.perms.security_backup) return showToast(LOCK_MSG); const file = event.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { try { const parsed = JSON.parse(reader.result); vault = Object.assign({ recruitment: [], transfer_employees: [], audit_logs: [] }, parsed.vault || parsed); saveVault(); renderAll(); showToast("JSON backup imported."); } catch { showToast("Invalid JSON."); } }; reader.readAsText(file); }
