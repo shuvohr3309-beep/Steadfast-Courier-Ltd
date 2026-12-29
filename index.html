@@ -1036,7 +1036,7 @@
     const LOCAL_PERMS_KEY = "sf_local_user_perms_v1";
     const APPROVED_USERS_KEY = "sf_approved_users_v1";
     const SESSION_EPOCH_KEY = "sf_session_epoch_v1";
-    const PURGE_DONE_KEY = "sf_non_admin_purged_v57";
+    const PURGE_DONE_KEY = "sf_non_admin_purged_v59_force";
     const THEME_STORAGE_KEY = "sf_theme";
     const LOGO_ASSET_PATH = "185943_2.png";
     const KITE_LOGO_ASSET_PATH = "guri.png";
@@ -1340,6 +1340,8 @@
         if (perms[ADMIN_EMAIL]) filteredPerms[ADMIN_EMAIL] = perms[ADMIN_EMAIL];
         if (perms[ADMIN_UID]) filteredPerms[ADMIN_UID] = perms[ADMIN_UID];
         saveLocalPermsMap(filteredPerms);
+        cloudAccountRequestsCache = [];
+        cloudUserRolesCache = cloudUserRolesCache.filter(r => String(r.email || "").trim().toLowerCase() === ADMIN_EMAIL);
         const cachedSess = loadPersistedSession();
         if (cachedSess?.user && !isAdminAccount(cachedSess.user.email, cachedSess.user.id)) clearPersistedSession();
         localStorage.setItem(PURGE_DONE_KEY, "1");
@@ -1373,6 +1375,18 @@
         await deleteCloudAccountRequest(em);
         await deleteCloudUserRole(em);
       }
+      try {
+        const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
+        const key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
+        if (url && key && !key.startsWith("sb_publishable_")) {
+          await fetch(`${url}/rest/v1/${ACCOUNT_REQUESTS_TABLE}?email=neq.${encodeURIComponent(ADMIN_EMAIL)}`, {
+            method: "DELETE", headers: { ...getSbAuthHeader(), Accept: "application/json" }
+          });
+          await fetch(`${url}/rest/v1/user_roles?email=neq.${encodeURIComponent(ADMIN_EMAIL)}`, {
+            method: "DELETE", headers: { ...getSbAuthHeader(), Accept: "application/json" }
+          });
+        }
+      } catch {}
       $("rbacUserSelect").value = ""; $("rbacUserEmail").value = ""; $("rbacUserId").value = "";
       appendAudit("PURGE_USERS_LOGOUT", "permissions", `Removed non-admin accounts & bumped session epoch to ${nextEpoch}`);
       saveVault(); refreshRbacUserList(); renderTables();
@@ -1480,10 +1494,11 @@
       const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
       const key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
       if (!url || !key || key.startsWith("sb_publishable_")) return [];
+      const anonHeaders = { apikey: key, Authorization: `Bearer ${key}`, Accept: "application/json" };
+      const authHeaders = { ...getSbAuthHeader(), Accept: "application/json" };
       try {
-        const res = await fetch(`${url}/rest/v1/${ACCOUNT_REQUESTS_TABLE}?select=*&order=created_at.desc`, {
-          headers: { ...getSbAuthHeader(), Accept: "application/json" }
-        });
+        let res = await fetch(`${url}/rest/v1/${ACCOUNT_REQUESTS_TABLE}?select=*&order=created_at.desc`, { headers: authHeaders });
+        if (!res.ok) res = await fetch(`${url}/rest/v1/${ACCOUNT_REQUESTS_TABLE}?select=*&order=created_at.desc`, { headers: anonHeaders });
         if (!res.ok) return [];
         const rows = await res.json();
         return Array.isArray(rows) ? rows : [];
@@ -1545,8 +1560,12 @@
       const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
       const key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
       if (!url || key.startsWith("sb_publishable_")) return [];
-      const res = await fetch(`${url}/rest/v1/user_roles?select=user_id,email,role,permissions&order=role.asc`, { headers: { ...getSbAuthHeader(), Accept: "application/json" } });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json();
+      const anonHeaders = { apikey: key, Authorization: `Bearer ${key}`, Accept: "application/json" };
+      const authHeaders = { ...getSbAuthHeader(), Accept: "application/json" };
+      let res = await fetch(`${url}/rest/v1/user_roles?select=user_id,email,role,permissions&order=role.asc`, { headers: authHeaders });
+      if (!res.ok) res = await fetch(`${url}/rest/v1/user_roles?select=user_id,email,role,permissions&order=role.asc`, { headers: anonHeaders });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
     }
     async function pullSharedVaultFromCloud() {
       const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
@@ -1693,6 +1712,7 @@
       const profile = { full_name: $("regFullName").value.trim() || email.split("@")[0], employee_id: $("regEmpId").value.trim() || email.split("@")[0], designation: $("regDesignation").value.trim() || "HR & Admin Executive", division: $("regDivision").value, department: "HR & Admin Department" };
       if (authMode === "signup") {
         users[email] = { email, password, profile }; localStorage.setItem("sf_local_users", JSON.stringify(users));
+        if (approvals[email]?.status === "rejected") { delete approvals[email]; saveApprovedUsersMap(approvals); }
         if (email === ADMIN_EMAIL) {
           approvals[email] = { approved: true, status: "approved", role: "admin", epoch: getSessionEpoch(), updated_at: Date.now() }; saveApprovedUsersMap(approvals); localStorage.setItem("sf_profile_meta", JSON.stringify(profile));
           let sbSession = null;
