@@ -137,6 +137,61 @@
       background-size: 240% 100%; animation: telemetryFlow 3.6s linear infinite;
     }
     @keyframes telemetryFlow { 0% { background-position: 0% 50%; } 100% { background-position: 240% 50%; } }
+
+    /* PREMIUM HIGHWAY VEHICLE ANIMATION */
+    .highway-card {
+      position: relative; overflow: hidden; border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, #071923 0%, #0b2430 58%, #0f172a 59%, #1e293b 100%);
+      border: 1px solid var(--border-strong); padding: 14px 18px 0;
+      min-height: 165px; box-shadow: var(--shadow-md);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .highway-sky-meta {
+      position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px;
+    }
+    .highway-title { font-size: 13.5px; font-weight: 800; color: #f2fbf7; display: flex; align-items: center; gap: 8px; }
+    .highway-road {
+      position: relative; height: 86px; width: 100%; overflow: hidden; margin-top: 8px;
+      border-top: 2px solid rgba(0, 214, 143, 0.45);
+      background: linear-gradient(180deg, #111b27 0%, #162230 100%);
+    }
+    .road-dashes {
+      position: absolute; top: 58%; left: 0; right: 0; height: 4px;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.65) 0 42px, transparent 42px 86px);
+      animation: roadMove 1.15s linear infinite;
+    }
+    @keyframes roadMove { from { transform: translateX(0); } to { transform: translateX(-86px); } }
+    .wind-streak {
+      position: absolute; height: 2px; border-radius: 99px;
+      background: linear-gradient(90deg, transparent, rgba(40, 245, 178, 0.65), transparent);
+      animation: windPass 2.2s linear infinite;
+    }
+    .wind-streak.w1 { width: 110px; top: 18px; right: -120px; animation-delay: 0s; }
+    .wind-streak.w2 { width: 85px; top: 38px; right: -120px; animation-delay: 0.7s; }
+    .wind-streak.w3 { width: 130px; top: 52px; right: -120px; animation-delay: 1.4s; }
+    @keyframes windPass { 0% { transform: translateX(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateX(-1100px); opacity: 0; } }
+    .highway-vehicle-wrap {
+      position: absolute; bottom: 8px; left: -180px; z-index: 4;
+      display: flex; align-items: flex-end; gap: 6px;
+      animation: truckDrive 11s linear infinite;
+    }
+    @keyframes truckDrive {
+      0% { transform: translateX(-40px); }
+      100% { transform: translateX(calc(100vw + 160px)); }
+    }
+    .highway-vehicle-img {
+      height: 64px; width: auto; object-fit: contain;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.65));
+      animation: truckBounce 0.45s ease-in-out infinite alternate;
+    }
+    @keyframes truckBounce { from { transform: translateY(0px); } to { transform: translateY(-2px); } }
+    .headlight-beam {
+      width: 90px; height: 26px; margin-bottom: 10px; margin-left: -12px;
+      background: linear-gradient(90deg, rgba(253, 224, 71, 0.55), transparent);
+      clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%);
+      pointer-events: none;
+    }
     .release-banner {
       position: relative; overflow: hidden;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
@@ -158,6 +213,7 @@
     }
     @keyframes badgeFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
     .release-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sf-emerald-bright); box-shadow: 0 0 12px var(--sf-emerald-bright); animation: pulseDot 1.6s ease-in-out infinite; }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(0.85); } }
     .release-chips { display: flex; flex-wrap: wrap; gap: 6px; position: relative; z-index: 1; }
     .release-chip {
       padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
@@ -184,10 +240,14 @@
     .lang-pill button { border: none; background: transparent; color: var(--text-secondary); font-family: var(--font-en); font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; transition: all 0.2s var(--ease-spring); }
     .lang-pill button.active { background: linear-gradient(135deg, var(--sf-emerald-deep), var(--sf-emerald)); color: #ffffff; box-shadow: 0 2px 10px rgba(0, 184, 124, 0.28); }
     html:not([data-theme="light"]) .lang-pill button.active { background: linear-gradient(135deg, var(--sf-emerald), var(--sf-emerald-bright)); color: var(--text-on-accent); }
-    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--badge-bg); color: var(--badge-fg); border: 1px solid var(--badge-bd); letter-spacing: 0.02em; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--badge-bg); color: var(--badge-fg); border: 1px solid var(--badge-bd); letter-spacing: 0.02em; white-space: nowrap; }
     .badge.warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-bd); }
     .badge.danger { background: var(--danger-bg); color: var(--danger-fg); border-color: var(--danger-bd); }
     .badge.info { background: var(--info-bg); color: var(--info-fg); border-color: var(--info-bd); }
+    .days-pill { display: inline-block; font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; margin-left: 4px; }
+    .days-pill.safe { background: rgba(0, 214, 143, 0.14); color: var(--sf-emerald-bright); border: 1px solid rgba(0, 214, 143, 0.28); }
+    .days-pill.soon { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.36); }
+    .days-pill.expired { background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
     input, select, textarea {
       width: 100%; padding: 11px 13.5px; border-radius: var(--radius-sm);
       border: 1px solid var(--border-subtle); background: var(--bg-surface-2);
@@ -196,7 +256,6 @@
     }
     input::placeholder, textarea::placeholder { color: var(--text-muted); }
     input:focus, select:focus, textarea:focus { border-color: var(--sf-emerald-bright); box-shadow: 0 0 0 3px rgba(0, 214, 143, 0.16); background: var(--bg-surface-3); }
-    textarea { min-height: 76px; resize: vertical; }
     .field { display: flex; flex-direction: column; gap: 5.5px; }
     .field label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); letter-spacing: 0.015em; }
     .auth-gate {
@@ -211,16 +270,12 @@
       position: relative; overflow: hidden;
       padding: clamp(24px, 3.8vw, 46px);
       background: linear-gradient(155deg, #f5faf8 0%, #e7f5ef 54%, #d6ede4 100%);
-      color: #0b1f18;
-      border-right: 1px solid rgba(0, 122, 82, 0.18);
+      color: #0b1f18; border-right: 1px solid rgba(0, 122, 82, 0.18);
       display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
     }
     .hero-brand-row { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; }
-    .hero-brand-row h2 { color: #0b1f18; letter-spacing: -0.025em; }
-    .hero-brand-row p { color: #3c594f; font-weight: 600; }
     .kite-stage {
-      position: relative; z-index: 2;
-      width: 100%; min-height: 350px; border-radius: var(--radius-xl);
+      position: relative; z-index: 2; width: 100%; min-height: 350px; border-radius: var(--radius-xl);
       border: 1px solid rgba(0, 122, 82, 0.24);
       background: radial-gradient(circle at 80% 22%, rgba(0, 214, 143, 0.22), rgba(255, 255, 255, 0.78) 64%), linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(229, 245, 239, 0.95));
       overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
@@ -254,7 +309,6 @@
     .nav-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10.5px 12px; border-radius: var(--radius-sm); border: 1px solid transparent; background: transparent; color: var(--text-secondary); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-align: left; }
     .nav-btn:hover { background: var(--surface-hover); color: var(--text-primary); }
     .nav-btn.active { background: linear-gradient(90deg, var(--badge-bg), var(--info-bg)); border-color: var(--border-strong); color: var(--text-primary); box-shadow: inset 3px 0 0 var(--sf-emerald); }
-    .nav-btn.locked-perm { opacity: 0.65; border-style: dashed; border-color: var(--danger-bd); color: var(--danger-fg); }
     .nav-count { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 10.5px; padding: 2px 7px; border-radius: 999px; background: var(--bg-surface-2); border: 1px solid var(--border-subtle); color: var(--text-secondary); }
     .sidebar-footer { margin-top: auto; padding: 13px; border-radius: var(--radius-md); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px; }
     .officer-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; padding: 14px 18px; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--badge-bg), var(--info-bg)); border: 1px solid var(--border-strong); box-shadow: var(--shadow-sm); }
@@ -286,7 +340,6 @@
     .bd-map-frame { position: relative; width: min(100%, 420px); aspect-ratio: 440 / 610; display: flex; align-items: center; justify-content: center; z-index: 1; }
     .bd-map-img { width: 100%; height: 100%; object-fit: contain; display: block; opacity: 0.92; pointer-events: none; }
     .radar-overlay-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; overflow: visible; }
-    .radar-node-label-bg { fill: rgba(6, 17, 25, 0.9); stroke: rgba(0, 214, 143, 0.55); stroke-width: 1.2; }
     .division-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 12px; }
     .div-tile { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 700; }
     .div-tile:hover, .div-tile.active { border-color: var(--sf-emerald); background: var(--badge-bg); }
@@ -294,14 +347,12 @@
     .brta-result-card { background: var(--bg-surface-2); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 20px; margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
     .brta-info-box { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--bg-elevated); border: 1px solid var(--border-subtle); }
     .brta-info-box .lbl { font-size: 10.5px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .brta-info-box .val { font-size: 14.5px; font-weight: 800; color: var(--text-primary); font-family: var(--font-mono); margin-top: 4px; word-break: break-all; }
+    .brta-info-box .val { font-size: 14px; font-weight: 800; color: var(--text-primary); font-family: var(--font-mono); margin-top: 4px; word-break: break-word; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 11px; margin-bottom: 16px; }
-    .form-span-2 { grid-column: span 2; }
-    .table-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--bg-elevated); }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
     th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: middle; }
-    th { background: var(--bg-surface-2); color: var(--text-secondary); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; position: sticky; top: 0; }
+    th { background: var(--bg-surface-2); color: var(--text-secondary); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; position: sticky; top: 0; white-space: nowrap; }
     tbody tr:hover { background: var(--surface-hover); }
     .empty-cell { text-align: center; padding: 28px 14px; color: var(--text-muted); font-size: 13px; }
     .entry-tag { display: inline-block; font-size: 10.5px; color: var(--badge-fg); font-family: var(--font-mono); font-weight: 700; background: var(--badge-bg); border: 1px solid var(--badge-bd); padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
@@ -311,8 +362,6 @@
     .perm-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--sf-emerald); cursor: pointer; }
     .site-footer { margin-top: auto; padding: 20px 24px; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--bg-surface), var(--bg-surface-2)); border: 1px solid var(--border-strong); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
     .footer-brand { display: flex; align-items: center; gap: 12px; }
-    .footer-brand p { font-size: 13px; font-weight: 700; }
-    .footer-sub { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
     .footer-credit a { color: var(--badge-fg); text-decoration: none; font-weight: 800; border-bottom: 1px dashed var(--badge-bd); }
     .modal-backdrop { position: fixed; inset: 0; z-index: 1800; display: none; place-items: center; padding: 14px; background: var(--overlay-backdrop); backdrop-filter: blur(12px); }
     .modal-backdrop.open { display: grid; }
@@ -327,16 +376,14 @@
       .nav-btn { width: auto; flex: 1 1 160px; }
       .layout-split, .auth-shell { grid-template-columns: 1fr; }
     }
-    @media (max-width: 640px) { .form-span-2 { grid-column: span 1; } }
     @page { size: A4 landscape; margin: 10mm; }
     @media print {
-      .sidebar, .topbar, .release-banner, .officer-strip, .site-footer, .telemetry-bar, .ambient-layer, .toast, .no-print, .form-grid, .table-toolbar, .auth-gate, .modal-backdrop { display: none !important; }
+      .sidebar, .topbar, .release-banner, .highway-card, .officer-strip, .site-footer, .telemetry-bar, .ambient-layer, .toast, .no-print, .form-grid, .auth-gate, .modal-backdrop { display: none !important; }
       html, body { background: #fff !important; color: #0f172a !important; }
       .main-area { padding: 0 !important; }
       .card { background: #fff !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
       .tab-panel { display: none !important; }
       .tab-panel.active { display: block !important; }
-      th:last-child, td:last-child { display: none; }
     }
   </style>
 </head>
@@ -349,22 +396,22 @@
     <div class="ambient-grid"></div>
   </div>
 
-  <!-- AUTH GATE (SAME AS ORIGINAL) -->
+  <!-- AUTH GATE -->
   <section class="auth-gate" id="authGate">
     <div class="auth-shell">
       <div class="auth-hero">
         <div class="hero-brand-row">
           <div class="sf-logo-badge lg"><img src="185943_2.png" alt="Steadfast Courier Ltd. Logo" /></div>
           <div>
-            <div class="badge" data-i18n="heroBadge">ENTERPRISE TELEMETRY</div>
+            <div class="badge">ENTERPRISE TELEMETRY</div>
             <h2 style="font-size:22px;font-weight:800;margin-top:6px;">Steadfast Courier Ltd.</h2>
-            <p style="font-size:12.5px;" data-i18n="heroSub">Inspection Department Work Portal</p>
+            <p style="font-size:12.5px;">Inspection Department Work Portal</p>
           </div>
         </div>
         <div class="kite-stage">
           <div>
             <h1 class="kite-headline">Fleet Inspection &amp;<br />BRTA <span class="accent">Database.</span></h1>
-            <p class="kite-subcopy">118 Inside Dhaka Hub Vehicles, Live Tax Token / Fitness / Route Permit Expiry Tracking, Chassis &amp; Engine Lookup — One Inspection Portal.</p>
+            <p class="kite-subcopy">119 Inside Dhaka Hub Vehicles, Live Daily Expiry Countdown (Tax Token, Fitness, Route Permit), Chassis &amp; Engine Lookup.</p>
           </div>
           <svg class="kite-scene-svg" viewBox="0 0 560 225" role="img">
             <ellipse cx="114" cy="212" rx="68" ry="6" fill="rgba(15, 35, 30, 0.14)" />
@@ -381,8 +428,8 @@
           </svg>
         </div>
         <div style="font-size:12px;color:#355248;display:flex;justify-content:space-between;font-weight:700;">
-          <span>26 Inside Hubs • 118 Preloaded Vehicles</span>
-          <span style="font-family:var(--font-mono);color:#007a52;">v6.0 INSPECTION</span>
+          <span>26 Inside Hubs • 119 Preloaded Vehicles</span>
+          <span style="font-family:var(--font-mono);color:#007a52;">v6.2 INSPECTION</span>
         </div>
       </div>
       <div class="auth-panel">
@@ -393,8 +440,8 @@
                 <span class="release-dot" style="width:7px;height:7px;"></span>
                 <span style="font-family:var(--font-mono);font-size:10.5px;font-weight:800;letter-spacing:0.08em;color:var(--badge-fg);text-transform:uppercase;">SSO &amp; RBAC GATEWAY</span>
               </div>
-              <div style="font-size:20px;font-weight:800;" data-i18n="authHeading">Account Access</div>
-              <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;" data-i18n="authCaption">Request an account (Admin approval required) or sign in</div>
+              <div style="font-size:20px;font-weight:800;">Account Access</div>
+              <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">Sign in or request an inspector account</div>
             </div>
             <div class="lang-pill">
               <button type="button" data-lang-btn="en" class="active" onclick="setLanguage('en')">EN</button>
@@ -402,26 +449,25 @@
             </div>
           </div>
           <div class="auth-tabs">
-            <button type="button" id="authTabSignup" class="active" onclick="switchAuthMode('signup')" data-i18n="createAccount">Request Account</button>
-            <button type="button" id="authTabSignin" onclick="switchAuthMode('signin')" data-i18n="signIn">Sign In</button>
+            <button type="button" id="authTabSignup" class="active" onclick="switchAuthMode('signup')">Request Account</button>
+            <button type="button" id="authTabSignin" onclick="switchAuthMode('signin')">Sign In</button>
           </div>
           <div id="signupFields">
             <div class="grid-2">
-              <div class="field"><label data-i18n="lblFullName">Full Name</label><input id="regFullName" placeholder="e.g. Md: Moniruzzaman" /></div>
-              <div class="field"><label data-i18n="lblEmpId">Short Name / ID</label><input id="regEmpId" placeholder="e.g. SF-INS-101" /></div>
+              <div class="field"><label>Full Name</label><input id="regFullName" placeholder="e.g. Md: Moniruzzaman" /></div>
+              <div class="field"><label>Short Name / ID</label><input id="regEmpId" placeholder="e.g. SF-INS-101" /></div>
             </div>
             <div class="grid-2" style="margin-top:10px;">
-              <div class="field"><label data-i18n="lblDesignation">Designation</label><input id="regDesignation" placeholder="e.g. Vehicle Inspector" /></div>
-              <div class="field"><label data-i18n="lblDivision">Primary Division</label><select id="regDivision"></select></div>
+              <div class="field"><label>Designation</label><input id="regDesignation" placeholder="e.g. Vehicle Inspector" /></div>
+              <div class="field"><label>Primary Division</label><select id="regDivision"></select></div>
             </div>
           </div>
-          <div class="field"><label data-i18n="lblEmail">Work / Gmail Address</label><input id="authEmail" type="email" placeholder="name@gmail.com" /></div>
-          <div class="field"><label data-i18n="lblPassword">Password</label><input id="authPassword" type="password" placeholder="Minimum 6 characters" /></div>
+          <div class="field"><label>Work / Gmail Address</label><input id="authEmail" type="email" placeholder="name@gmail.com" /></div>
+          <div class="field"><label>Password</label><input id="authPassword" type="password" placeholder="Minimum 6 characters" /></div>
           <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;">
-            <button type="button" class="btn primary" style="flex:1;padding:12px 16px;" id="authSubmitBtn" onclick="submitAuth()" data-i18n="createAccount">Request Account</button>
-            <button type="button" class="btn" style="padding:12px 15px;" onclick="openManualModal()" data-i18n="manualBtn">User Manual</button>
+            <button type="button" class="btn primary" style="flex:1;padding:12px 16px;" id="authSubmitBtn" onclick="submitAuth()">Request Account</button>
+            <button type="button" class="btn" style="padding:12px 15px;" onclick="openManualModal()">User Manual</button>
           </div>
-          <div id="authStatusMsg" style="font-size:12px;color:var(--warn-fg);min-height:18px;"></div>
         </div>
       </div>
     </div>
@@ -434,71 +480,84 @@
         <div class="sf-logo-badge"><img src="185943_2.png" alt="Steadfast Courier Ltd. Logo" /></div>
         <div>
           <div style="font-size:14px;font-weight:800;">Steadfast Courier</div>
-          <div style="font-size:11px;color:var(--text-secondary);" data-i18n="brandSub">Inspection Dept. Enterprise</div>
+          <div style="font-size:11px;color:var(--text-secondary);">Inspection Dept. Enterprise</div>
         </div>
       </div>
-      <div class="nav-section-title" data-i18n="navCore">Inspection Operations</div>
+      <div class="nav-section-title">Inspection Operations</div>
       <nav class="nav-list">
-        <button class="nav-btn active" data-tab="overview"><span data-i18n="navOverview">Hub Map &amp; Overview</span><span class="nav-count" id="cntHubs">26</span></button>
-        <button class="nav-btn" data-tab="brta-db" data-perm="vehicle_read"><span data-i18n="navBrta">🔍 BRTA Database Search</span><span class="nav-count" id="cntBrta">118</span></button>
-        <button class="nav-btn" data-tab="hub-fleet" data-perm="vehicle_read"><span data-i18n="navHubFleet">🏢 Hub-Wise Fleet View</span><span class="nav-count" id="cntHubFleet">26</span></button>
-        <button class="nav-btn" data-tab="expiry-alerts" data-perm="vehicle_read"><span data-i18n="navAlerts">⚠️ Expiry Alerts</span><span class="nav-count" id="cntAlerts">0</span></button>
-        <button class="nav-btn" data-tab="vehicle-manage" data-perm="vehicle_write"><span data-i18n="navManage">➕ Add / Edit Vehicle</span><span class="nav-count" id="cntManage">DB</span></button>
+        <button class="nav-btn active" data-tab="overview"><span>Hub Map &amp; Overview</span><span class="nav-count" id="cntHubs">26</span></button>
+        <button class="nav-btn" data-tab="brta-db"><span>🔍 BRTA Database Search</span><span class="nav-count" id="cntBrta">119</span></button>
+        <button class="nav-btn" data-tab="hub-fleet"><span>🏢 Hub-Wise Fleet View</span><span class="nav-count" id="cntHubFleet">26</span></button>
+        <button class="nav-btn" data-tab="expiry-alerts"><span>⚠️ Expiry Alerts</span><span class="nav-count" id="cntAlerts">0</span></button>
+        <button class="nav-btn" data-tab="vehicle-manage"><span>➕ Add / Edit Vehicle</span><span class="nav-count">DB</span></button>
       </nav>
-      <div class="nav-section-title" data-i18n="navGovernance">Governance &amp; Security</div>
+      <div class="nav-section-title">Governance &amp; Security</div>
       <nav class="nav-list">
-        <button class="nav-btn" data-tab="permissions" id="navPermissions" data-perm="manage_permissions"><span data-i18n="navPermissions">Admin Approvals &amp; RBAC</span><span class="badge" style="padding:2px 6px;font-size:9.5px;">ADMIN</span></button>
-        <button class="nav-btn" data-tab="audit-log" data-perm="audit_read"><span data-i18n="navAudit">Activity &amp; Audit Log</span><span class="nav-count" id="cntAudit">0</span></button>
-        <button class="nav-btn" data-tab="security-backup" id="navSecurityBackup" data-perm="security_backup"><span data-i18n="navSecurity">Security &amp; Backup</span><span id="navSecurityLock">🔒</span></button>
+        <button class="nav-btn" data-tab="permissions" id="navPermissions"><span>Admin Approvals &amp; RBAC</span><span class="badge" style="padding:2px 6px;font-size:9.5px;">ADMIN</span></button>
+        <button class="nav-btn" data-tab="audit-log"><span>Activity &amp; Audit Log</span><span class="nav-count" id="cntAudit">0</span></button>
+        <button class="nav-btn" data-tab="security-backup" id="navSecurityBackup"><span>Security &amp; Backup</span><span id="navSecurityLock">🔓</span></button>
       </nav>
       <div class="sidebar-footer">
-        <div style="display:flex;align-items:center;justify-content:space-between;"><span class="badge" id="sidebarRoleBadge">LOCAL</span><span style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);" id="syncIndicator">LOCAL</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span class="badge" id="sidebarRoleBadge">LOCAL</span>
+          <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);" id="todayDatePill">DATE</span>
+        </div>
         <div id="sidebarUserInfo" style="font-size:12px;color:var(--text-secondary);line-height:1.45;">Not signed in</div>
-        <button type="button" class="btn sm" onclick="openManualModal()" data-i18n="openManual">📖 User Manual</button>
+        <button type="button" class="btn sm" onclick="openManualModal()">📖 User Manual</button>
       </div>
     </aside>
 
     <main class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <h1 id="pageTitle" data-i18n="pageTitle">Inspection Department Work Portal</h1>
-          <p id="liveTelemetryLine">Dhaka Inside Hubs • 118 Vehicles Loaded • BRTA Telemetry Active</p>
+          <h1 id="pageTitle">Inspection Department Work Portal</h1>
+          <p id="liveTelemetryLine">Dhaka Inside Hubs • Live Daily Expiry Countdown Active</p>
         </div>
         <div class="topbar-actions">
           <div class="lang-pill"><button type="button" data-lang-btn="en" class="active" onclick="setLanguage('en')">EN</button><button type="button" data-lang-btn="bn" onclick="setLanguage('bn')">BN</button></div>
-          <button type="button" class="btn sm" id="themeToggleBtn" onclick="toggleTheme()" data-i18n="themeBtn">Theme</button>
-          <button type="button" class="btn sm" onclick="exportAllCSV()" data-i18n="exportCsv">CSV</button>
-          <button type="button" class="btn sm primary" onclick="window.print()" data-i18n="printPdf">Print / PDF</button>
-          <button type="button" class="btn sm danger" onclick="signOutUser()" data-i18n="signOut">Sign Out</button>
+          <button type="button" class="btn sm" onclick="toggleTheme()">Theme</button>
+          <button type="button" class="btn sm" onclick="exportAllCSV()">CSV</button>
+          <button type="button" class="btn sm primary" onclick="window.print()">Print / PDF</button>
+          <button type="button" class="btn sm danger" onclick="signOutUser()">Sign Out</button>
         </div>
       </header>
 
-      <section class="release-banner">
-        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:1;">
-          <span class="release-pill"><span class="release-dot"></span> INSPECTION DEPT. • v6.0</span>
-          <div>
-            <div style="font-size:13.5px;font-weight:800;">BRTA Vehicle Lookup • Chassis &amp; Engine Number Registry • Hub-Wise Expiry Monitor</div>
-            <div style="font-size:11.5px;color:var(--text-secondary);">Preloaded: Moniruzzaman (Inside Dhaka Hub) — 26 Hubs • 118 Vehicles • ADL Moto Viewer &amp; Bangla Tracker</div>
+      <!-- HIGHWAY VEHICLE ANIMATION STAGE -->
+      <section class="highway-card">
+        <div class="highway-sky-meta">
+          <div class="highway-title">
+            <span class="release-dot"></span>
+            <span>Steadfast Express Highway Telemetry • Live Fleet Movement</span>
+          </div>
+          <div class="release-chips">
+            <span class="release-chip" id="highwayDateBadge">Today: --</span>
+            <span class="release-chip">✓ Real-Time Day Minus Engine</span>
+            <span class="release-chip">✓ 26 Dhaka Hubs Active</span>
           </div>
         </div>
-        <div class="release-chips">
-          <span class="release-chip">✓ BRTA Smart Search</span>
-          <span class="release-chip">✓ Expiry Alert Engine</span>
-          <span class="release-chip">✓ RBAC &amp; Audit Log</span>
+        <div class="highway-road">
+          <div class="wind-streak w1"></div>
+          <div class="wind-streak w2"></div>
+          <div class="wind-streak w3"></div>
+          <div class="road-dashes"></div>
+          <div class="highway-vehicle-wrap">
+            <img src="vehicle.png" alt="Steadfast Express Truck" class="highway-vehicle-img" />
+            <div class="headlight-beam"></div>
+          </div>
         </div>
       </section>
 
       <section class="officer-strip">
-        <div class="officer-item"><div class="o-lbl" data-i18n="lblFullName">Name</div><div class="o-val" id="stripName">Not Signed In</div></div>
-        <div class="officer-item"><div class="o-lbl" data-i18n="lblDesignation">Designation</div><div class="o-val" id="stripDesignation">Vehicle Inspector</div></div>
-        <div class="officer-item"><div class="o-lbl" data-i18n="lblEmpId">ID</div><div class="o-val" id="stripId">N/A</div></div>
-        <div class="officer-item"><div class="o-lbl" data-i18n="lblDept">Department</div><div class="o-val" id="stripDept">Inspection Department</div></div>
+        <div class="officer-item"><div class="o-lbl">Name</div><div class="o-val" id="stripName">Not Signed In</div></div>
+        <div class="officer-item"><div class="o-lbl">Designation</div><div class="o-val" id="stripDesignation">Vehicle Inspector</div></div>
+        <div class="officer-item"><div class="o-lbl">ID</div><div class="o-val" id="stripId">N/A</div></div>
+        <div class="officer-item"><div class="o-lbl">Department</div><div class="o-val">Inspection Department</div></div>
       </section>
 
       <section class="kpi-grid">
         <div class="kpi-card"><div class="kpi-label">Total Vehicles</div><div class="kpi-value" id="kpiTotalVeh">0</div><div class="kpi-meta" id="kpiHubCount">26 Inside Dhaka Hubs</div></div>
         <div class="kpi-card"><div class="kpi-label">Expired Documents</div><div class="kpi-value" style="color:var(--danger-fg);" id="kpiExpired">0</div><div class="kpi-meta" style="color:var(--danger-fg);">Immediate Renewal Needed</div></div>
-        <div class="kpi-card"><div class="kpi-label">Expire Soon (&le;30 Days)</div><div class="kpi-value" style="color:var(--warn-fg);" id="kpiExpireSoon">0</div><div class="kpi-meta" style="color:var(--warn-fg);">Tax / Fitness / Route Permit</div></div>
+        <div class="kpi-card"><div class="kpi-label">Expire Soon (&le;30 Days)</div><div class="kpi-value" style="color:var(--warn-fg);" id="kpiExpireSoon">0</div><div class="kpi-meta" style="color:var(--warn-fg);">Live Daily Countdown</div></div>
         <div class="kpi-card"><div class="kpi-label">GPS Trackers Active</div><div class="kpi-value" id="kpiTrackers">0</div><div class="kpi-meta" id="kpiTrackerMix">ADL / Bangla Tracker</div></div>
       </section>
 
@@ -516,10 +575,10 @@
             </div>
           </div>
           <div class="card">
-            <div class="card-header"><h2>Inside Dhaka Hub Summary</h2><span class="badge info" id="overviewHubBadge">ALL HUBS</span></div>
+            <div class="card-header"><h2>Inside Dhaka Hub Summary</h2><span class="badge info">ALL HUBS</span></div>
             <div class="table-wrap" style="max-height:400px;">
               <table>
-                <thead><tr><th>Hub Name</th><th>Vehicles</th><th>Expired</th><th>Soon</th><th class="no-print">Action</th></tr></thead>
+                <thead><tr><th>Hub Name</th><th>Vehicles</th><th>Expired</th><th>Soon (&le;30d)</th><th class="no-print">Action</th></tr></thead>
                 <tbody id="overviewHubBody"></tbody>
               </table>
             </div>
@@ -532,7 +591,7 @@
         <div class="card">
           <div class="card-header">
             <h2>BRTA Digital Vehicle Database Search</h2>
-            <span class="badge info">INSTANT LOOKUP</span>
+            <span class="badge info">LIVE DAILY COUNTDOWN</span>
           </div>
           <div class="brta-search-hero">
             <div class="field">
@@ -548,7 +607,7 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>SL</th><th>Vehicle No</th><th>Model</th><th>Hub</th><th>Engine No</th><th>Chassis No</th><th>Year</th><th>GPS Vendor</th><th>Tax Status</th><th>Fitness Status</th><th>Action</th></tr>
+                <tr><th>SL</th><th>Vehicle No</th><th>Model</th><th>Hub</th><th>Engine No</th><th>Chassis No</th><th>Tax Token (Days Left)</th><th>Fitness (Days Left)</th><th>Route Permit (Days Left)</th><th>Action</th></tr>
               </thead>
               <tbody id="brtaTableBody"></tbody>
             </table>
@@ -582,17 +641,17 @@
       <section class="tab-panel" id="tab-expiry-alerts">
         <div class="card">
           <div class="card-header">
-            <h2>Document Expiry Alert Center</h2>
+            <h2>Document Expiry Alert Center (Auto Daily Minus)</h2>
             <div style="display:flex;gap:8px;">
               <button class="btn sm danger" onclick="setAlertFilter('EXPIRED')">Expired Only</button>
-              <button class="btn sm warn" onclick="setAlertFilter('SOON')">Expire Soon</button>
+              <button class="btn sm warn" onclick="setAlertFilter('SOON')">Expire Soon (&le;30d)</button>
               <button class="btn sm" onclick="setAlertFilter('ALL')">All Alerts</button>
             </div>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Vehicle No</th><th>Hub Name</th><th>Model</th><th>Tax Token Expiry</th><th>Fitness Expiry</th><th>Route Permit Expiry</th><th>RC / Smart Card</th><th>Overall Alert</th></tr>
+                <tr><th>Vehicle No</th><th>Hub Name</th><th>Model</th><th>Tax Token</th><th>Fitness</th><th>Route Permit</th><th>RC / Smart Card</th><th>Alert Status</th></tr>
               </thead>
               <tbody id="expiryAlertsBody"></tbody>
             </table>
@@ -604,7 +663,7 @@
       <section class="tab-panel" id="tab-vehicle-manage">
         <div class="card">
           <div class="card-header">
-            <h2 id="vehFormHeading">Add New Vehicle / Update BRTA Record</h2>
+            <h2>Add New Vehicle / Update BRTA Record</h2>
             <button type="button" class="btn sm" id="vehCancelEditBtn" style="display:none;" onclick="cancelVehicleEdit()">Cancel Edit</button>
           </div>
           <div class="form-grid">
@@ -617,12 +676,9 @@
             <div class="field"><label>Chassis Number</label><input id="vChassis" placeholder="MB1AA22EXRRBB4562" /></div>
             <div class="field"><label>Using Year</label><input id="vYear" placeholder="2025" /></div>
             <div class="field"><label>Tax Token Expiry (DD-MM-YYYY)</label><input id="vTaxDate" placeholder="24-06-2027" /></div>
-            <div class="field"><label>Tax Token Status</label><select id="vTaxStatus"><option value="SAFE">SAFE</option><option value="EXPIRE SOON">EXPIRE SOON</option><option value="EXPIRED">EXPIRED</option></select></div>
             <div class="field"><label>Fitness Expiry (DD-MM-YYYY)</label><input id="vFitDate" placeholder="24-06-2027" /></div>
-            <div class="field"><label>Fitness Status</label><select id="vFitStatus"><option value="SAFE">SAFE</option><option value="EXPIRE SOON">EXPIRE SOON</option><option value="EXPIRED">EXPIRED</option></select></div>
             <div class="field"><label>Route Permit Expiry (DD-MM-YYYY)</label><input id="vRpDate" placeholder="25-06-2028" /></div>
-            <div class="field"><label>Route Permit Status</label><select id="vRpStatus"><option value="SAFE">SAFE</option><option value="EXPIRE SOON">EXPIRE SOON</option><option value="EXPIRED">EXPIRED</option></select></div>
-            <div class="field"><label>RC / Smart Card Status</label><input id="vRcStatus" placeholder="SMART CARD / 18-05-2027 SAFE" /></div>
+            <div class="field"><label>RC / Smart Card</label><input id="vRcStatus" placeholder="SMART CARD / 18-05-2027" /></div>
             <div class="field" style="justify-content:flex-end;">
               <button type="button" class="btn primary" id="vehSubmitBtn" onclick="saveVehicle()">Save Vehicle Record</button>
             </div>
@@ -636,19 +692,9 @@
         </div>
       </section>
 
-      <!-- TAB 6: PERMISSIONS / RBAC (PRESERVED) -->
+      <!-- TAB 6: PERMISSIONS / RBAC -->
       <section class="tab-panel" id="tab-permissions">
         <div class="card">
-          <div class="card-header">
-            <h2>Account Requests &amp; Approval Queue</h2>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <button type="button" class="btn sm cyan" onclick="refreshRbacUserList()">Sync Requests</button>
-              <span class="badge warn" id="pendingUsersBadge">0 Pending</span>
-            </div>
-          </div>
-          <div class="table-wrap" style="margin-bottom:20px;">
-            <table><thead><tr><th>Name</th><th>Short ID</th><th>Email</th><th>Division</th><th>Status</th><th>Action</th></tr></thead><tbody id="pendingUsersBody"></tbody></table>
-          </div>
           <div class="card-header">
             <h2>User Permission Matrix (Admin RBAC)</h2>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -656,14 +702,6 @@
               <button type="button" class="btn sm cyan" onclick="applyPermPreset('inspector')">Preset: Inspector</button>
               <button type="button" class="btn sm primary" onclick="applyPermPreset('admin')">Preset: Full Admin</button>
             </div>
-          </div>
-          <div class="grid-2" style="margin-bottom:14px;">
-            <div class="field"><label>Select Approved User</label><select id="rbacUserSelect" onchange="onSelectRbacUser()"><option value="">-- Select user --</option></select></div>
-            <div class="field"><label>Target User Email</label><input id="rbacUserEmail" placeholder="staff@gmail.com" /></div>
-          </div>
-          <div class="grid-2" style="margin-bottom:14px;">
-            <div class="field"><label>Target User UUID</label><input id="rbacUserId" placeholder="UUID" /></div>
-            <div class="field"><label>Role</label><select id="rbacRole"><option value="user">user</option><option value="inspector">inspector</option><option value="admin">admin</option></select></div>
           </div>
           <div class="perm-section-label">Inspection Department Permissions</div>
           <div class="perm-matrix" id="permCheckboxes"></div>
@@ -673,18 +711,18 @@
         </div>
       </section>
 
-      <!-- TAB 7: AUDIT LOG (PRESERVED) -->
+      <!-- TAB 7: AUDIT LOG -->
       <section class="tab-panel" id="tab-audit-log">
         <div class="card">
           <div class="card-header"><h2>Activity &amp; Audit Log</h2><span class="badge" id="auditBadge">0 Events</span></div>
-          <div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>User / ID</th><th>Action</th><th>Module</th><th>Detail</th><th>Action</th></tr></thead><tbody id="auditBody"></tbody></table></div>
+          <div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>User / ID</th><th>Action</th><th>Module</th><th>Detail</th></tr></thead><tbody id="auditBody"></tbody></table></div>
         </div>
       </section>
 
-      <!-- TAB 8: SECURITY & BACKUP (PRESERVED) -->
+      <!-- TAB 8: SECURITY & BACKUP -->
       <section class="tab-panel" id="tab-security-backup">
         <div class="card">
-          <div class="card-header"><h2>Security, Supabase Cloud &amp; Backup</h2><span class="badge danger" id="securityVaultBadge">LOCKED</span></div>
+          <div class="card-header"><h2>Security, Supabase Cloud &amp; Backup</h2><span class="badge" id="securityVaultBadge">UNLOCKED</span></div>
           <div class="grid-2" style="margin-bottom:14px;">
             <div class="field"><label>Supabase Project URL</label><input id="cfgUrl" /></div>
             <div class="field"><label>Supabase Publishable / anon Key</label><input id="cfgKey" /></div>
@@ -694,7 +732,7 @@
             <button type="button" class="btn cyan" onclick="syncCloudNow()">Sync Shared Cloud</button>
             <button type="button" class="btn" onclick="exportJsonBackup()">Export JSON Backup</button>
             <label class="btn" style="cursor:pointer;">Import JSON<input type="file" accept=".json" style="display:none;" onchange="importJsonBackup(event)" /></label>
-            <button type="button" class="btn danger" onclick="resetToDefaultVehicles()">Reset to Default 118 PDF Vehicles</button>
+            <button type="button" class="btn danger" onclick="resetToDefaultVehicles()">Reset to Default 119 PDF Vehicles</button>
           </div>
         </div>
       </section>
@@ -704,7 +742,7 @@
           <div class="sf-logo-badge sm"><img src="185943_2.png" alt="Steadfast Courier Ltd. Logo" /></div>
           <div>
             <p>© 2026 Steadfast Courier Ltd.</p>
-            <div class="footer-sub">Inspection Department • Inside Dhaka Hub Fleet</div>
+            <div style="font-size:11.5px;color:var(--text-secondary);">Inspection Department • Inside Dhaka Hub Fleet</div>
           </div>
         </div>
         <div class="footer-credit">Developed By <a href="https://www.linkedin.com/in/md-abdur-rakib-shuvo-22451229b" target="_blank" rel="noopener noreferrer">Md Shuvo</a></div>
@@ -716,7 +754,7 @@
   <div class="modal-backdrop" id="deleteConfirmModal">
     <div class="modal-card confirm-modal-card">
       <div class="badge danger" style="margin-bottom:10px;">CONFIRM DELETE</div>
-      <h2 id="deleteConfirmTitle" style="font-size:18px;font-weight:800;margin-bottom:8px;">Delete Vehicle?</h2>
+      <h2 style="font-size:18px;font-weight:800;margin-bottom:8px;">Delete Vehicle?</h2>
       <p id="deleteConfirmDesc" style="font-size:13px;color:var(--text-secondary);margin-bottom:20px;">Ei vehicle data delete korte chan?</p>
       <div style="display:flex;gap:10px;justify-content:center;">
         <button type="button" class="btn" id="confirmDeleteNoBtn">No, Cancel</button>
@@ -730,9 +768,9 @@
     <div class="modal-card">
       <div class="card-header"><h2>Inspection Portal — User Manual</h2><button type="button" class="btn sm" onclick="closeManualModal()">✕</button></div>
       <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.7;">
-        <div style="padding:12px;border-radius:10px;background:var(--bg-surface-2);">১. <strong>BRTA Database Search:</strong> যেকোনো গাড়ির নম্বর (যেমন DM-MA-11-9413), চেসিস নম্বর বা ইঞ্জিন নম্বর দিয়ে সার্চ করলে সাথে সাথে ডিজিটাল ভেহিকেল কার্ডে সব তথ্য দেখা যাবে।</div>
-        <div style="padding:12px;border-radius:10px;background:var(--bg-surface-2);">২. <strong>Hub-Wise Fleet:</strong> প্রতিটি হাব সিলেক্ট করে ওই হাবে থাকা সকল গাড়ির তালিকা ও কাগজপত্রের অবস্থা দেখা যাবে।</div>
-        <div style="padding:12px;border-radius:10px;background:var(--bg-surface-2);">৩. <strong>Expiry Alerts:</strong> যেসব গাড়ির Tax Token, Fitness বা Route Permit মেয়াদোত্তীর্ণ (EXPIRED) বা ৩০ দিনের মধ্যে শেষ হবে (EXPIRE SOON), সেগুলো আলাদা অ্যালার্ট ট্যাবে পাওয়া যাবে।</div>
+        <div style="padding:12px;border-radius:10px;background:var(--bg-surface-2);">১. <strong>Live Daily Expiry Countdown:</strong> আজকের তারিখ অনুযায়ী প্রতিটি গাড়ির Tax Token, Fitness ও Route Permit কত দিন বাকি আছে তা অটোমেটিক বিয়োগ হয়ে দেখাবে।</div>
+        <div style="padding:12px;border-radius:10px;background:var(--bg-surface-2);">২. <strong>BRTA Search:</strong> গাড়ির নম্বর, চেসিস বা ইঞ্জিন নম্বর লিখে সার্চ করলে ডিজিটাল ভেহিকেল কার্ড পাওয়া যাবে।</div>
+        <div style="padding:12px;border-radius:10px;background:var(--bg-surface-2);">৩. <strong>Security &amp; Backup:</strong> অ্যাডমিন হিসেবে লগইন থাকলে এই সেকশন সবসময় <strong>UNLOCKED</strong> অবস্থায় থাকবে।</div>
       </div>
       <div style="display:flex;justify-content:flex-end;margin-top:18px;"><button type="button" class="btn primary" onclick="closeManualModal()">বুঝেছি</button></div>
     </div>
@@ -745,12 +783,8 @@
     const ADMIN_EMAIL = "shuvohr3309@gmail.com";
     const DEFAULT_SB_URL = "https://gdnpkvrfmkwdiiphkqmg.supabase.co";
     const DEFAULT_SB_KEY = "EyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdkbnBrdnJmbWt3ZGlpcGhrcW1nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODU1NjksImV4cCI6MjExMzg2MTU2OX0.whOzE3vFHrM6E056codSZqWWtImpRPwsZqhpWacs5tM";
-    const SHARED_VAULT_KEY = "sf_inspection_vault_v1";
+    const SHARED_VAULT_KEY = "sf_inspection_vault_v2";
     const PERSISTED_SESSION_KEY = "sf_persisted_session_v1";
-    const LOCAL_PERMS_KEY = "sf_local_user_perms_v1";
-    const APPROVED_USERS_KEY = "sf_approved_users_v1";
-    const ACCOUNT_REQUESTS_TABLE = "account_requests";
-    const SHARED_VAULT_TABLE = "hr_shared_vault";
 
     const PERMISSION_KEYS = ["vehicle_read", "vehicle_write", "audit_read", "manage_permissions", "security_backup"];
     const PERMISSION_LABELS = {
@@ -760,156 +794,203 @@
       manage_permissions: "Manage Permissions (অ্যাডমিন RBAC)",
       security_backup: "Security & Backup (ব্যাকআপ)"
     };
-    const ZERO_PERMS = Object.fromEntries(PERMISSION_KEYS.map(k => [k, false]));
     const INSPECTOR_PERMS = { vehicle_read: true, vehicle_write: true, audit_read: true, manage_permissions: false, security_backup: false };
     const VIEWER_PERMS = { vehicle_read: true, vehicle_write: false, audit_read: false, manage_permissions: false, security_backup: false };
 
     const DIVISIONS = [
-      { id: "dhaka", en: "Dhaka", bn: "ঢাকা", x: 222, y: 318 },
-      { id: "chattogram", en: "Chattogram", bn: "চট্টগ্রাম", x: 344, y: 458 },
-      { id: "sylhet", en: "Sylhet", bn: "সিলেট", x: 356, y: 224 },
-      { id: "rajshahi", en: "Rajshahi", bn: "রাজশাহী", x: 112, y: 268 },
-      { id: "khulna", en: "Khulna", bn: "খুলনা", x: 138, y: 446 },
-      { id: "barishal", en: "Barishal", bn: "বরিশাল", x: 226, y: 484 },
-      { id: "rangpur", en: "Rangpur", bn: "রংপুর", x: 136, y: 122 },
-      { id: "mymensingh", en: "Mymensingh", bn: "ময়মনসিংহ", x: 242, y: 214 }
+      { id: "dhaka", en: "Dhaka", x: 222, y: 318 },
+      { id: "chattogram", en: "Chattogram", x: 344, y: 458 },
+      { id: "sylhet", en: "Sylhet", x: 356, y: 224 },
+      { id: "rajshahi", en: "Rajshahi", x: 112, y: 268 },
+      { id: "khulna", en: "Khulna", x: 138, y: 446 },
+      { id: "barishal", en: "Barishal", x: 226, y: 484 },
+      { id: "rangpur", en: "Rangpur", x: 136, y: 122 },
+      { id: "mymensingh", en: "Mymensingh", x: 242, y: 214 }
     ];
 
-    // PRELOADED 118 VEHICLES FROM Moniruzamman ( Inside Hub ).pdf
     const SEED_VEHICLES = [
-      { id:"v1", no:"DM-MA-11-9413", model:"DOST PLUS", hub:"UTTARA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH043997P", chassis:"MB1AA22EXRRBB4562", year:"2025", taxDate:"24-06-2027", taxStatus:"SAFE", fitDate:"24-06-2027", fitStatus:"SAFE", rpDate:"25-06-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v2", no:"DM-MA-11-8509", model:"Dost LEO", hub:"UTTARA HUB", vendor:"Bangla Tracker", engine:"HRH029928P", chassis:"MB1AA22E5RRHY0488", year:"2024", taxDate:"24-11-2027", taxStatus:"SAFE", fitDate:"25-11-2027", fitStatus:"SAFE", rpDate:"06-02-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v3", no:"DM-MA-11-9481", model:"Dost LEO", hub:"UTTARA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047434P", chassis:"MB1AA22E0RRBB9883", year:"2025", taxDate:"29-06-2027", taxStatus:"SAFE", fitDate:"29-06-2027", fitStatus:"SAFE", rpDate:"30-06-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v4", no:"DM-MA-11-9421", model:"DOST PLUS", hub:"UTTARA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH044048P", chassis:"MB1AA22E4RRBB4900", year:"2025", taxDate:"24-06-2027", taxStatus:"SAFE", fitDate:"24-06-2027", fitStatus:"SAFE", rpDate:"25-06-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v5", no:"DM-MA-11-8551", model:"Dost LEO", hub:"UTTARA HUB", vendor:"Bangla Tracker", engine:"HRH030648P", chassis:"MB1AA22E0RRHY5081", year:"2024", taxDate:"27-11-2027", taxStatus:"SAFE", fitDate:"28-11-2027", fitStatus:"SAFE", rpDate:"19-12-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v6", no:"DM-MA-11-9392", model:"DOST PLUS", hub:"UTTARA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046455P", chassis:"MB1AA22E4RRBB6596", year:"2025", taxDate:"18-06-2027", taxStatus:"SAFE", fitDate:"20-06-2027", fitStatus:"SAFE", rpDate:"19-06-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v7", no:"DM-MA-51-9959", model:"Entara V20", hub:"UTTARA HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", taxStatus:"SAFE", fitDate:"16-02-2027", fitStatus:"SAFE", rpDate:"17-11-2029", rpStatus:"SAFE", rc:"18-05-2027 SAFE" },
-      { id:"v8", no:"DM-MA-12-0484", model:"DOST PLUS", hub:"UTTARA HUB", vendor:"ADL MOTO VIEWER", engine:"RTH016508P", chassis:"MB1AA22E6TRRS6854", year:"2026", taxDate:"15-07-2027", taxStatus:"SAFE", fitDate:"16-07-2027", fitStatus:"SAFE", rpDate:"22-07-2027", rpStatus:"SAFE", rc:"30-07-2027 SAFE" },
-      { id:"v9", no:"DM-MA-52-0015", model:"Entara V20", hub:"UTTARA HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101ATXL02767", chassis:"535067T5R300110", year:"2026", taxDate:"18-07-2027", taxStatus:"SAFE", fitDate:"19-07-2027", fitStatus:"SAFE", rpDate:"19-07-2029", rpStatus:"SAFE", rc:"30-06-2027 SAFE" },
-      { id:"v10", no:"DM-MA-11-8699", model:"Dost LEO", hub:"AGARGAON HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047075P", chassis:"MB1AA22E5RRBB9748", year:"2025", taxDate:"11-01-2027", taxStatus:"EXPIRE SOON", fitDate:"11-01-2027", fitStatus:"EXPIRE SOON", rpDate:"12-01-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v11", no:"DM-MA-11-9450", model:"Dost LEO", hub:"AGARGAON HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047467P", chassis:"MB1AA22E4RRBB9885", year:"2025", taxDate:"25-06-2027", taxStatus:"SAFE", fitDate:"25-06-2027", fitStatus:"SAFE", rpDate:"26-06-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v12", no:"DM-MA-11-9468", model:"Dost LEO", hub:"AGARGAON HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046910P", chassis:"MB1AA22E6RRBB8396", year:"2025", taxDate:"28-06-2027", taxStatus:"SAFE", fitDate:"28-06-2027", fitStatus:"SAFE", rpDate:"29-06-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v13", no:"DM-MA-11-7098", model:"TATA Ex-2", hub:"AGARGAON HUB", vendor:"Bangla Tracker", engine:"275IDI05DWXS44755", chassis:"445235P5R301057", year:"2023", taxDate:"21-06-2027", taxStatus:"SAFE", fitDate:"26-07-2027", fitStatus:"SAFE", rpDate:"29-07-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v14", no:"DM-MA-51-9754", model:"TATA Ex-2", hub:"AGARGAON HUB", vendor:"Bangla Tracker", engine:"275 DI05FVXS69568", chassis:"445235R5R301067", year:"2024", taxDate:"22-10-2027", taxStatus:"SAFE", fitDate:"08-11-2027", fitStatus:"SAFE", rpDate:"23-10-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v15", no:"DM-MA-51-9943", model:"Entara V20", hub:"AGARGAON HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", taxStatus:"SAFE", fitDate:"16-02-2027", fitStatus:"SAFE", rpDate:"17-02-2029", rpStatus:"SAFE", rc:"14-05-2027 SAFE" },
-      { id:"v16", no:"DM-MA-11-7604", model:"MEXIMO", hub:"UTTARKHAN HUB", vendor:"Bangla Tracker", engine:"VAP6K28517", chassis:"MA1FN2VARP6K55221", year:"", taxDate:"21-02-2027", taxStatus:"SAFE", fitDate:"06-12-2027", fitStatus:"SAFE", rpDate:"22-02-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v17", no:"DM-MA-11-8502", model:"Dost LEO", hub:"UTTARKHAN HUB", vendor:"Bangla Tracker", engine:"MRH019224P", chassis:"MB1AA22E9RRMV1838", year:"2024", taxDate:"24-11-2027", taxStatus:"SAFE", fitDate:"25-11-2027", fitStatus:"SAFE", rpDate:"25-11-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v18", no:"DM-MA-11-7095", model:"TATA Ex-2", hub:"UTTARKHAN HUB", vendor:"Bangla Tracker", engine:"275IDI05DWXS50909", chassis:"445235P5R301309", year:"2023", taxDate:"21-06-2027", taxStatus:"SAFE", fitDate:"27-07-2027", fitStatus:"SAFE", rpDate:"22-07-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v19", no:"DM-MA-11-9432", model:"Dost LEO", hub:"UTTARKHAN HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047423P", chassis:"MB1AA22E1RRBB9763", year:"2025", taxDate:"25-06-2027", taxStatus:"SAFE", fitDate:"01-07-2027", fitStatus:"SAFE", rpDate:"26-06-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v20", no:"DM-MA-55-1490", model:"TATA EX2", hub:"UTTARKHAN HUB", vendor:"Bangla Tracker", engine:"275 D105NYXSB8464", chassis:"MAT445235MZR26081", year:"", taxDate:"11-01-2027", taxStatus:"EXPIRE SOON", fitDate:"06-06-2027", fitStatus:"SAFE", rpDate:"11-06-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v21", no:"DM-MA-51-9949", model:"Entara V20", hub:"UTTARKHAN HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", taxStatus:"SAFE", fitDate:"16-02-2027", fitStatus:"SAFE", rpDate:"17-02-2029", rpStatus:"SAFE", rc:"18-05-2027 SAFE" },
-      { id:"v22", no:"DM-MA-52-0010", model:"Entara V20", hub:"UTTARKHAN HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101ATXL02739", chassis:"535067T5R300485", year:"2026", taxDate:"18-07-2027", taxStatus:"SAFE", fitDate:"19-07-2027", fitStatus:"SAFE", rpDate:"19-07-2029", rpStatus:"SAFE", rc:"30-06-2027" },
-      { id:"v23", no:"DM-MA-11-7643", model:"DOST PLUS", hub:"UTTARKHAN HUB", vendor:"Bangla Tracker", engine:"EPH049629P", chassis:"MB1AA22E8PREN4004", year:"", taxDate:"02-03-2027", taxStatus:"SAFE", fitDate:"21-05-2027", fitStatus:"SAFE", rpDate:"22-02-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v24", no:"DM-MA-11-8708", model:"Dost LEO", hub:"TURAG HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047025P", chassis:"MB1AA22E2RRBB9755", year:"2025", taxDate:"11-01-2027", taxStatus:"EXPIRE SOON", fitDate:"11-01-2027", fitStatus:"EXPIRE SOON", rpDate:"12-01-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v25", no:"DM-MA-51-9757", model:"TATA Ex-2", hub:"TURAG HUB", vendor:"ADL MOTO VIEWER", engine:"275 DI05GVXS81374", chassis:"445235R5R301214", year:"2024", taxDate:"22-10-2027", taxStatus:"SAFE", fitDate:"09-11-2027", fitStatus:"SAFE", rpDate:"23-10-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v26", no:"DM-MA-11-8501", model:"Dost LEO", hub:"TURAG HUB", vendor:"ADL MOTO VIEWER", engine:"MRH019149P", chassis:"MB1AA22E7RRMV2082", year:"2024", taxDate:"24-11-2027", taxStatus:"SAFE", fitDate:"25-11-2027", fitStatus:"SAFE", rpDate:"25-11-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v27", no:"DM-MA-51-9906", model:"Entara V20", hub:"TURAG HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101FUXS67897", chassis:"535067S5R301468", year:"", taxDate:"07-12-2027", taxStatus:"SAFE", fitDate:"08-12-2027", fitStatus:"SAFE", rpDate:"08-12-2028", rpStatus:"SAFE", rc:"16-01-2027 EXPIRE SOON" },
-      { id:"v28", no:"DM-MA-12-0483", model:"DOST PLUS", hub:"TURAG HUB", vendor:"ADL MOTO VIEWER", engine:"RTH016584P", chassis:"MB1AA22E4TRRS6366", year:"", taxDate:"15-07-2027", taxStatus:"SAFE", fitDate:"16-07-2027", fitStatus:"SAFE", rpDate:"22-07-2027", rpStatus:"SAFE", rc:"30-07-2027 SAFE" },
-      { id:"v29", no:"DM-MA-11-9403", model:"DOST PLUS", hub:"NIKUNJA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH045286P", chassis:"MB1AA22E1RRBB6913", year:"2025", taxDate:"18-06-2027", taxStatus:"SAFE", fitDate:"18-06-2027", fitStatus:"SAFE", rpDate:"19-06-2028", rpStatus:"SAFE", rc:"01-06-2027 SAFE" },
-      { id:"v30", no:"DM-MA-11-8671", model:"Dost LEO", hub:"NIKUNJA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046498P", chassis:"MB1AA22E5RRBB9099", year:"2025", taxDate:"07-01-2027", taxStatus:"EXPIRE SOON", fitDate:"07-01-2027", fitStatus:"EXPIRE SOON", rpDate:"08-01-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v31", no:"DM-MA-51-9930", model:"Dost plus", hub:"NIKUNJA HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"", taxDate:"16-02-2027", taxStatus:"SAFE", fitDate:"16-02-2027", fitStatus:"SAFE", rpDate:"17-02-2029", rpStatus:"SAFE", rc:"01-06-2027 SAFE" },
-      { id:"v32", no:"DM-MA-11-8126", model:"DOST PLUS", hub:"NIKUNJA HUB", vendor:"Bangla Tracker", engine:"CPH058009P", chassis:"MB1AA22E0PRCR2630", year:"2025", taxDate:"27-08-2027", taxStatus:"SAFE", fitDate:"30-08-2027", fitStatus:"SAFE", rpDate:"28-08-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v33", no:"DM-MA-11-9464", model:"Dost LEO", hub:"ADABOR HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047419P", chassis:"MB1AA22E4RRBB9806", year:"2025", taxDate:"28-06-2027", taxStatus:"SAFE", fitDate:"28-06-2027", fitStatus:"SAFE", rpDate:"29-06-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v34", no:"DM-MA-51-9997", model:"Entara V20", hub:"ADABOR HUB", vendor:"ADL MOTO VIEWER", engine:"1400DIOFTXL23059", chassis:"535067T5R300488", year:"2026", taxDate:"18-07-2027", taxStatus:"SAFE", fitDate:"19-07-2027", fitStatus:"SAFE", rpDate:"19-07-2029", rpStatus:"SAFE", rc:"30-06-2027 SAFE" },
-      { id:"v35", no:"DM-MA-11-8727", model:"Dost LEO", hub:"GULSHAN HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046494P", chassis:"MB1AA22E9RRBB9087", year:"2025", taxDate:"13-01-2027", taxStatus:"EXPIRE SOON", fitDate:"13-01-2027", fitStatus:"EXPIRE SOON", rpDate:"14-01-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v36", no:"DM-MA-11-9374", model:"DOST PLUS", hub:"GULSHAN HUB", vendor:"ADL MOTO VIEWER", engine:"BRH045155P", chassis:"MB1AA22E5RRBB7076", year:"2025", taxDate:"18-06-2027", taxStatus:"SAFE", fitDate:"18-06-2027", fitStatus:"SAFE", rpDate:"13-06-2027", rpStatus:"SAFE", rc:"13-06-2027 SAFE" },
-      { id:"v37", no:"DM-MA-51-9769", model:"TATA Ex-2", hub:"GULSHAN HUB", vendor:"ADL MOTO VIEWER", engine:"275IDI05FVXS74412", chassis:"445235R5R301074", year:"2024", taxDate:"22-10-2027", taxStatus:"SAFE", fitDate:"05-11-2027", fitStatus:"SAFE", rpDate:"06-02-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v38", no:"DM-MA-11-7470", model:"DOST PLUS", hub:"GULSHAN HUB", vendor:"ADL MOTO VIEWER", engine:"HPH039275P", chassis:"MB1AA22E5PRGL4749", year:"2024", taxDate:"16-01-2027", taxStatus:"EXPIRE SOON", fitDate:"16-01-2027", fitStatus:"EXPIRE SOON", rpDate:"17-01-2027", rpStatus:"EXPIRE SOON", rc:"12-02-2027 SAFE" },
-      { id:"v39", no:"DM-MA-51-9950", model:"Entara V20", hub:"GULSHAN HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", taxStatus:"SAFE", fitDate:"16-02-2027", fitStatus:"SAFE", rpDate:"17-02-2029", rpStatus:"SAFE", rc:"13-06-2027 SAFE" },
-      { id:"v40", no:"DM-MA-12-0677", model:"Dost LEO", hub:"GULSHAN HUB", vendor:"ADL MOTO VIEWER", engine:"STH011856P", chassis:"MB1AA22E8TRSR5914", year:"2026", taxDate:"30-08-2027", taxStatus:"SAFE", fitDate:"31-08-2027", fitStatus:"SAFE", rpDate:"29-04-2027", rpStatus:"SAFE", rc:"30-07-2027" },
-      { id:"v41", no:"DM-MA-11-8686", model:"Dost LEO", hub:"BADDA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046661P", chassis:"MB1AA22E6RRBB9063", year:"2025", taxDate:"07-01-2027", taxStatus:"EXPIRE SOON", fitDate:"07-01-2027", fitStatus:"EXPIRE SOON", rpDate:"08-01-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v42", no:"DM-MA-11-8507", model:"Dost LEO", hub:"BADDA HUB", vendor:"ADL MOTO VIEWER", engine:"HRH029796P", chassis:"MB1AA22E0RRHY0334", year:"2024", taxDate:"24-11-2027", taxStatus:"SAFE", fitDate:"25-11-2027", fitStatus:"SAFE", rpDate:"25-11-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v43", no:"DM-MA-51-9931", model:"Entara V20", hub:"BADDA HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", taxStatus:"SAFE", fitDate:"16-02-2027", fitStatus:"SAFE", rpDate:"17-02-2027", rpStatus:"SAFE", rc:"27-05-2027 SAFE" },
-      { id:"v44", no:"DM-MA-52-0009", model:"Entara V20", hub:"BADDA HUB", vendor:"ADL MOTO VIEWER", engine:"1400D 01ATXL02764", chassis:"535067T5R300108", year:"2026", taxDate:"18-07-2027", taxStatus:"SAFE", fitDate:"19-07-2027", fitStatus:"SAFE", rpDate:"19-07-2029", rpStatus:"SAFE", rc:"30-06-2027 SAFE" },
-      { id:"v45", no:"DM-MA-11-9482", model:"Dost LEO", hub:"BANANI HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047481P", chassis:"MB1AA22E7RRBB9752", year:"2025", taxDate:"29-06-2027", taxStatus:"SAFE", fitDate:"29-06-2027", fitStatus:"SAFE", rpDate:"30-06-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v46", no:"DM-MA-11-8516", model:"Dost LEO", hub:"BANANI HUB", vendor:"ADL MOTO VIEWER", engine:"HRH029794P", chassis:"MB1AA22E3RRHY0344", year:"2024", taxDate:"24-11-2027", taxStatus:"SAFE", fitDate:"26-11-2027", fitStatus:"SAFE", rpDate:"25-11-2027", rpStatus:"SAFE", rc:"01-06-2027" },
-      { id:"v47", no:"DM-MA-11-3299", model:"N/A", hub:"BANANI HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"", taxDate:"", taxStatus:"SAFE", fitDate:"", fitStatus:"SAFE", rpDate:"", rpStatus:"SAFE", rc:"N/A" },
-      { id:"v48", no:"DM-MA-51-9753", model:"DOST PLUS", hub:"TEJGAON HUB", vendor:"Bangla Tracker", engine:"275IDI05GVXS79501", chassis:"445235R5R301223", year:"2024", taxDate:"22-10-2027", taxStatus:"SAFE", fitDate:"09-11-2027", fitStatus:"SAFE", rpDate:"23-10-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v49", no:"DM-MA-11-9442", model:"Dost LEO", hub:"TEJGAON HUB", vendor:"ADL MOTO VIEWER", engine:"NSH019867P", chassis:"MB1AA22E5SRNE9881", year:"2025", taxDate:"25-06-2027", taxStatus:"SAFE", fitDate:"26-06-2027", fitStatus:"SAFE", rpDate:"26-06-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v50", no:"DM-MA-12-0482", model:"Dost plus", hub:"TEJGAON HUB", vendor:"ADL MOTO VIEWER", engine:"RTH016585P", chassis:"MB1AA22E0TRRS6297", year:"2026", taxDate:"15-07-2027", taxStatus:"SAFE", fitDate:"16-07-2027", fitStatus:"SAFE", rpDate:"29-07-2027", rpStatus:"SAFE", rc:"30-06-2027 SAFE" },
-      { id:"v51", no:"DM-MA-11-8524", model:"Dost LEO", hub:"BOSUNDHARA HUB", vendor:"ADL MOTO VIEWER", engine:"MRH018692P", chassis:"MB1AA22E1RRMV2093", year:"2024", taxDate:"24-11-2027", taxStatus:"SAFE", fitDate:"25-11-2027", fitStatus:"SAFE", rpDate:"25-11-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v52", no:"DM-MA-11-8717", model:"Dost LEO", hub:"BOSUNDHARA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047019P", chassis:"MB1AA22EXRRBB9468", year:"2025", taxDate:"13-01-2027", taxStatus:"EXPIRE SOON", fitDate:"13-01-2027", fitStatus:"EXPIRE SOON", rpDate:"14-01-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v53", no:"DM-MA-11-8441", model:"DOST PLUS", hub:"BOSUNDHARA HUB", vendor:"Bangla Tracker", engine:"MRH018830P", chassis:"MB1AA22E5RRMU8063", year:"2024", taxDate:"03-11-2027", taxStatus:"SAFE", fitDate:"11-11-2027", fitStatus:"SAFE", rpDate:"04-11-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v54", no:"DM-MA-51-9951", model:"Entara V20", hub:"BOSUNDHARA HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"", taxDate:"16-02-2027", taxStatus:"SAFE", fitDate:"16-02-2027", fitStatus:"SAFE", rpDate:"17-02-2029", rpStatus:"SAFE", rc:"18-05-2027 SAFE" },
-      { id:"v55", no:"DM-MA-11-8510", model:"Dost LEO", hub:"SAVAR HUB", vendor:"Bangla Tracker", engine:"HRH029799P", chassis:"MB1AA22E3RRHY0330", year:"2024", taxDate:"24-11-2027", taxStatus:"SAFE", fitDate:"25-11-2027", fitStatus:"SAFE", rpDate:"25-11-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v56", no:"DM-MA-51-9952", model:"Entara V20", hub:"SAVAR HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"", taxDate:"16-02-2027", taxStatus:"SAFE", fitDate:"16-02-2027", fitStatus:"SAFE", rpDate:"17-02-2029", rpStatus:"SAFE", rc:"18-05-2027 SAFE" },
-      { id:"v57", no:"DM-MA-52-0013", model:"Entara V20", hub:"SAVAR HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101ATXL02456", chassis:"535067T5R300104", year:"2026", taxDate:"18-07-2027", taxStatus:"SAFE", fitDate:"19-07-2027", fitStatus:"SAFE", rpDate:"19-07-2029", rpStatus:"SAFE", rc:"30-07-2027" },
-      { id:"v58", no:"DM-MA-11-6857", model:"DOST PLUS", hub:"BAIPEL HUB", vendor:"Bangla Tracker", engine:"DNH055810P", chassis:"MB1AA22E9NRDB7971", year:"2023", taxDate:"15-01-2027", taxStatus:"EXPIRE SOON", fitDate:"29-04-2027", fitStatus:"SAFE", rpDate:"20-05-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v59", no:"DM-MA-11-8674", model:"Dost LEO", hub:"BAIPEL HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046486P", chassis:"MB1AA22E5RRBB9085", year:"2025", taxDate:"13-01-2027", taxStatus:"EXPIRE SOON", fitDate:"07-01-2027", fitStatus:"EXPIRE SOON", rpDate:"08-01-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v60", no:"DM-MA-11-8716", model:"Dost LEO", hub:"BAIPEL HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047004P", chassis:"MB1AA109", year:"2025", taxDate:"13-01-2027", taxStatus:"EXPIRE SOON", fitDate:"13-01-2027", fitStatus:"EXPIRE SOON", rpDate:"14-01-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v61", no:"DM-MA-11-8440", model:"DOST PLUS", hub:"BAIPEL HUB", vendor:"Bangla Tracker", engine:"NRH016832P", chassis:"MB1AAU8309", year:"2024", taxDate:"03-11-2027", taxStatus:"SAFE", fitDate:"29-11-2027", fitStatus:"SAFE", rpDate:"04-11-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v62", no:"DM-MA-11-9384", model:"DOST PLUS", hub:"BAIPEL HUB", vendor:"ADL MOTO VIEWER", engine:"BRH045277P", chassis:"MB1AA22E9RRBB6920", year:"2025", taxDate:"18-06-2027", taxStatus:"SAFE", fitDate:"18-06-2027", fitStatus:"SAFE", rpDate:"19-06-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v63", no:"DM-MA-11-8675", model:"Dost LEO", hub:"BAIPEL HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047014P", chassis:"MB1AA22E1RRBB9455", year:"2025", taxDate:"07-01-2027", taxStatus:"EXPIRE SOON", fitDate:"18-01-2027", fitStatus:"EXPIRE SOON", rpDate:"08-01-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v64", no:"DM-MA-11-9444", model:"Dost LEO", hub:"BAIPEL HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047433P", chassis:"MB1AA22E2RRBB9870", year:"2025", taxDate:"25-06-2027", taxStatus:"SAFE", fitDate:"25-06-2027", fitStatus:"SAFE", rpDate:"26-06-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v65", no:"DM-MA-51-9953", model:"Entara V20", hub:"BAIPEL HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", taxStatus:"SAFE", fitDate:"16-02-2027", fitStatus:"SAFE", rpDate:"17-02-2029", rpStatus:"SAFE", rc:"13-06-2027 SAFE" },
-      { id:"v66", no:"DM-MA-11-9372", model:"Dost plus", hub:"GAZIPUR HUB", vendor:"Bangla Tracker", engine:"BRH045152P", chassis:"MB1AA22E3RRBB7030", year:"2025", taxDate:"18-06-2027", taxStatus:"SAFE", fitDate:"18-06-2027", fitStatus:"SAFE", rpDate:"19-06-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v67", no:"DM-MA-11-9892", model:"Dost LEO", hub:"GAZIPUR HUB", vendor:"ADL MOTO VIEWER", engine:"JSH032231P", chassis:"MB1AA22E7SRJJ3425", year:"2025", taxDate:"21-10-2027", taxStatus:"SAFE", fitDate:"22-10-2027", fitStatus:"SAFE", rpDate:"17-01-2027", rpStatus:"EXPIRE SOON", rc:"16-01-2027" },
-      { id:"v68", no:"DM-MA-11-8682", model:"Dost LEO", hub:"GAZIPUR HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046647P", chassis:"MB1AA22E3RRBB9053", year:"2025", taxDate:"07-01-2027", taxStatus:"EXPIRE SOON", fitDate:"10-01-2027", fitStatus:"EXPIRE SOON", rpDate:"08-01-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v69", no:"DM-MA-11-7472", model:"DOST PLUS", hub:"GAZIPUR HUB", vendor:"Bangla Tracker", engine:"HPH039277P", chassis:"MB1AA22E9PRGL4656", year:"2024", taxDate:"16-01-2027", taxStatus:"EXPIRE SOON", fitDate:"29-04-2027", fitStatus:"SAFE", rpDate:"17-01-2027", rpStatus:"EXPIRE SOON", rc:"SMART CARD" },
-      { id:"v70", no:"DM-MA-11-8118", model:"DOST PLUS", hub:"GAZIPUR HUB", vendor:"Bangla Tracker", engine:"CPH058013P", chassis:"MB1AA22E0PRCR3342", year:"2025", taxDate:"30-08-2027", taxStatus:"SAFE", fitDate:"30-08-2027", fitStatus:"SAFE", rpDate:"28-08-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v71", no:"DM-MA-12-5224", model:"Dost LEO", hub:"GAZIPUR HUB", vendor:"ADL MOTO VIEWER", engine:"JSH031907P", chassis:"MB1AA22E6SRJJ1391", year:"2025", taxDate:"14-12-2026", taxStatus:"EXPIRED", fitDate:"15-12-2027", fitStatus:"SAFE", rpDate:"15-12-2028", rpStatus:"SAFE", rc:"16-01-2027 EXPIRE SOON" },
-      { id:"v72", no:"DM-MA-51-9936", model:"Entara V20", hub:"GAZIPUR HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", taxStatus:"SAFE", fitDate:"16-02-2027", fitStatus:"SAFE", rpDate:"17-02-2029", rpStatus:"SAFE", rc:"18-05-2027 SAFE" },
-      { id:"v73", no:"DM-MA-12-5566", model:"EICHER-1055", hub:"GAZIPUR HUB", vendor:"ADL MOTO VIEWER", engine:"E413CDTM558827", chassis:"MC2D2CRC0TM572816", year:"2026", taxDate:"22-02-2027", taxStatus:"SAFE", fitDate:"22-02-2027", fitStatus:"SAFE", rpDate:"23-02-2029", rpStatus:"SAFE", rc:"13-06-2027 SAFE" },
-      { id:"v74", no:"DM-MA-11-9386", model:"DOST PLUS", hub:"CHANDRA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046456P", chassis:"MB1AA22E7RRBB6625", year:"2025", taxDate:"18-06-2027", taxStatus:"SAFE", fitDate:"20-06-2027", fitStatus:"SAFE", rpDate:"19-06-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v75", no:"DM-MA-11-8719", model:"Dost LEO", hub:"CHANDRA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047020P", chassis:"MB1AA22E4RRBB9465", year:"2025", taxDate:"13-01-2027", taxStatus:"EXPIRE SOON", fitDate:"13-01-2027", fitStatus:"EXPIRE SOON", rpDate:"14-01-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v76", no:"DM-MA-11-6908", model:"DOST PLUS", hub:"CHANDRA HUB", vendor:"Bangla Tracker", engine:"CNH057843P", chassis:"MB1AA22E9NRCC2696", year:"", taxDate:"28-03-2027", taxStatus:"SAFE", fitDate:"23-06-2027", fitStatus:"SAFE", rpDate:"13-02-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v77", no:"DM-MA-11-8676", model:"Dost LEO", hub:"CHANDRA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046493P", chassis:"MB1AA22E3RRBB9442", year:"2025", taxDate:"07-01-2027", taxStatus:"EXPIRE SOON", fitDate:"07-01-2027", fitStatus:"EXPIRE SOON", rpDate:"08-01-2028", rpStatus:"SAFE", rc:"15-07-2027 SAFE" },
-      { id:"v78", no:"DM-MA-11-7368", model:"TATA Ex-2", hub:"ZIRABO HUB", vendor:"Bangla Tracker", engine:"275IDI05FWXS77495", chassis:"445235P5R302202", year:"2023", taxDate:"05-11-2027", taxStatus:"SAFE", fitDate:"06-12-2027", fitStatus:"SAFE", rpDate:"01-03-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v79", no:"DM-MA-11-9394", model:"DOST PLUS", hub:"ZIRABO HUB", vendor:"ADL MOTO VIEWER", engine:"BRH045082P", chassis:"MB1AA22E5RRBB5974", year:"2025", taxDate:"18-06-2027", taxStatus:"SAFE", fitDate:"18-06-2027", fitStatus:"SAFE", rpDate:"19-06-2028", rpStatus:"SAFE", rc:"SMART CARD Missing" },
-      { id:"v80", no:"DM-MA-11-8523", model:"Dost LEO", hub:"ZIRABO HUB", vendor:"ADL MOTO VIEWER", engine:"MRH018703P", chassis:"MB1AA22E2RRMV2992", year:"2024", taxDate:"24-11-2027", taxStatus:"SAFE", fitDate:"29-11-2027", fitStatus:"SAFE", rpDate:"25-11-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v81", no:"DM-MA-51-9954", model:"Entara V20", hub:"ZIRABO HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", taxStatus:"SAFE", fitDate:"16-02-2027", fitStatus:"SAFE", rpDate:"17-02-2029", rpStatus:"SAFE", rc:"05-07-2027 SAFE" },
-      { id:"v82", no:"DM-MA-12-0486", model:"DOST PLUS", hub:"ZIRABO HUB", vendor:"ADL MOTO VIEWER", engine:"RTH017076P", chassis:"MB1AA22E6TRPS9912", year:"2026", taxDate:"15-07-2027", taxStatus:"SAFE", fitDate:"16-07-2027", fitStatus:"SAFE", rpDate:"29-07-2027", rpStatus:"SAFE", rc:"30-07-2027" },
-      { id:"v83", no:"DM-MA-51-9771", model:"TATA Ex-2", hub:"RAJENDROPUR HUB", vendor:"ADL MOTO VIEWER", engine:"275IDI05FVXS73799", chassis:"445235R5R301082", year:"2024", taxDate:"22-10-2027", taxStatus:"SAFE", fitDate:"15-11-2027", fitStatus:"SAFE", rpDate:"23-10-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v84", no:"DM-MA-52-0008", model:"Entara V20", hub:"RAJENDROPUR HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101ATXL02000", chassis:"535067T5R300106", year:"2026", taxDate:"18-07-2027", taxStatus:"SAFE", fitDate:"19-07-2027", fitStatus:"SAFE", rpDate:"19-07-2029", rpStatus:"SAFE", rc:"30-06-2027 SAFE" },
-      { id:"v85", no:"DM-MA-11-8120", model:"DOST PLUS", hub:"TONGI HUB", vendor:"Bangla Tracker", engine:"CPH058104P", chassis:"MB1AA22E2PRCR3732", year:"2026", taxDate:"30-08-2027", taxStatus:"SAFE", fitDate:"30-08-2027", fitStatus:"SAFE", rpDate:"28-08-2027", rpStatus:"SAFE", rc:"01-06-2027 SAFE" },
-      { id:"v86", no:"DM-MA-12-5290", model:"Dost LEO", hub:"TONGI HUB", vendor:"ADL MOTO VIEWER", engine:"JSH032119P", chassis:"MB1AA22E3SRJJ1963", year:"2026", taxDate:"29-12-2027", taxStatus:"SAFE", fitDate:"30-12-2027", fitStatus:"SAFE", rpDate:"30-12-2028", rpStatus:"SAFE", rc:"01-06-2027 SAFE" },
-      { id:"v87", no:"DM-MA-11-1613", model:"DOST PLUS", hub:"TONGI HUB", vendor:"Bangla Tracker", engine:"CNH057746P", chassis:"MB1AA22E0NRCC2893", year:"", taxDate:"27-02-2027", taxStatus:"SAFE", fitDate:"12-05-2027", fitStatus:"SAFE", rpDate:"29-07-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v88", no:"DM-MA-12-0667", model:"Dost LEO", hub:"TONGI HUB", vendor:"ADL MOTO VIEWER", engine:"STH011857P", chassis:"MB1AA22E3TRSR5710", year:"2026", taxDate:"29-08-2027", taxStatus:"SAFE", fitDate:"30-08-2027", fitStatus:"SAFE", rpDate:"29-04-2027", rpStatus:"SAFE", rc:"30-07-2027 SAFE" },
-      { id:"v89", no:"DM-MA-11-8513", model:"Dost LEO", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"HRH030644P", chassis:"MB1AA22EXRRHY5038", year:"2024", taxDate:"24-11-2027", taxStatus:"SAFE", fitDate:"25-11-2027", fitStatus:"SAFE", rpDate:"25-11-2027", rpStatus:"SAFE", rc:"15-07-2027 SAFE" },
-      { id:"v90", no:"DM-MA-51-9767", model:"TATA Ex-2", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"275IDI05GVXS82591", chassis:"445235R5R301230", year:"2025", taxDate:"22-10-2027", taxStatus:"SAFE", fitDate:"23-11-2027", fitStatus:"SAFE", rpDate:"23-10-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v91", no:"DM-MA-11-9457", model:"Dost LEO", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047080P", chassis:"MB1AA22E8RRBB9730", year:"2025", taxDate:"25-06-2027", taxStatus:"SAFE", fitDate:"25-06-2027", fitStatus:"SAFE", rpDate:"26-06-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v92", no:"DM-MA-11-9466", model:"Dost LEO", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047457P", chassis:"MB1AA22E6RRBB8477", year:"2025", taxDate:"28-06-2027", taxStatus:"SAFE", fitDate:"28-06-2027", fitStatus:"SAFE", rpDate:"29-06-2028", rpStatus:"SAFE", rc:"15-07-2027 SAFE" },
-      { id:"v93", no:"DM-MA-11-9379", model:"DOST PLUS", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"BRH045154P", chassis:"MB1AA22E8RRBB6617", year:"2025", taxDate:"18-06-2027", taxStatus:"SAFE", fitDate:"18-06-2027", fitStatus:"SAFE", rpDate:"19-06-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v94", no:"DM-MA-12-5294", model:"Dost LEO", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"JSH032102P", chassis:"MB1AA22E3SRJJ1364", year:"2026", taxDate:"29-12-2027", taxStatus:"SAFE", fitDate:"30-12-2027", fitStatus:"SAFE", rpDate:"27-05-2027", rpStatus:"SAFE", rc:"13-06-2027 SAFE" },
-      { id:"v95", no:"DM-MA-51-9947", model:"Entara V20", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", taxStatus:"SAFE", fitDate:"16-02-2027", fitStatus:"SAFE", rpDate:"17-02-2029", rpStatus:"SAFE", rc:"13-06-2027 SAFE" },
-      { id:"v96", no:"DM-MA-12-0492", model:"DOST PLUS", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"JSH032362P", chassis:"MB1AA22E8TRRS7326", year:"2026", taxDate:"18-07-2027", taxStatus:"SAFE", fitDate:"19-07-2027", fitStatus:"SAFE", rpDate:"29-07-2027", rpStatus:"SAFE", rc:"28-10-2027 SAFE" },
-      { id:"v97", no:"DM-MA-11-8506", model:"Dost LEO", hub:"KAFRUL HUB", vendor:"N/A", engine:"HRH029926P", chassis:"MB1AA22E4RRHY0322", year:"2024", taxDate:"24-11-2027", taxStatus:"SAFE", fitDate:"30-11-2027", fitStatus:"SAFE", rpDate:"25-11-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v98", no:"DM-MA-51-9766", model:"TATA Ex-2", hub:"KAFRUL HUB", vendor:"N/A", engine:"275IDI05GVXS81997", chassis:"445235R5R301211", year:"2024", taxDate:"22-10-2027", taxStatus:"SAFE", fitDate:"08-11-2027", fitStatus:"SAFE", rpDate:"23-10-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v99", no:"DM-MA-11-9440", model:"Dost LEO", hub:"KAFRUL HUB", vendor:"N/A", engine:"NSH019868P", chassis:"MB1AA22E5SRNF0965", year:"2025", taxDate:"25-06-2027", taxStatus:"SAFE", fitDate:"26-06-2027", fitStatus:"SAFE", rpDate:"26-06-2027", rpStatus:"SAFE", rc:"24-06-2027 SAFE" },
-      { id:"v100", no:"DM-MA-11-8698", model:"Dost LEO", hub:"KAFRUL HUB", vendor:"N/A", engine:"BRH047074P", chassis:"MB1AA22E1RRBB9732", year:"2025", taxDate:"11-01-2027", taxStatus:"EXPIRE SOON", fitDate:"11-01-2027", fitStatus:"EXPIRE SOON", rpDate:"12-01-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v101", no:"DM-MA-51-9933", model:"Entara V20", hub:"KAFRUL HUB", vendor:"N/A", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", taxStatus:"SAFE", fitDate:"16-02-2027", fitStatus:"SAFE", rpDate:"17-02-2029", rpStatus:"SAFE", rc:"18-05-2027 SAFE" },
-      { id:"v102", no:"DM-MA-52-0007", model:"Entara V20", hub:"KAFRUL HUB", vendor:"N/A", engine:"1400D101ATXL02479", chassis:"535067T5R300113", year:"2026", taxDate:"18-07-2027", taxStatus:"SAFE", fitDate:"19-07-2027", fitStatus:"SAFE", rpDate:"19-07-2029", rpStatus:"SAFE", rc:"30-06-2027 SAFE" },
-      { id:"v103", no:"DM-MA-11-8718", model:"Dost LEO", hub:"KALLYANPUR HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047021P", chassis:"MB1AA22E8RRBB9467", year:"2025", taxDate:"13-01-2027", taxStatus:"EXPIRE SOON", fitDate:"13-01-2027", fitStatus:"EXPIRE SOON", rpDate:"14-01-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v104", no:"DM-MA-11-8721", model:"Dost LEO", hub:"KALLYANPUR HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046657P", chassis:"MB1AA22EXRRBB9051", year:"2025", taxDate:"13-01-2027", taxStatus:"EXPIRE SOON", fitDate:"13-01-2027", fitStatus:"EXPIRE SOON", rpDate:"15-07-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v105", no:"DM-MA-11-7373", model:"TATA Ex-2", hub:"KALLYANPUR HUB", vendor:"ADL MOTO VIEWER", engine:"275IDI05GWXS87927", chassis:"445235P5R302600", year:"2023", taxDate:"05-11-2027", taxStatus:"SAFE", fitDate:"13-01-2027", fitStatus:"EXPIRE SOON", rpDate:"01-03-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v106", no:"DM-MA-11-9401", model:"Dost LEO", hub:"KALLYANPUR HUB", vendor:"ADL MOTO VIEWER", engine:"BRH045084P", chassis:"MB1AA22E4RRBB7294", year:"2025", taxDate:"18-06-2027", taxStatus:"SAFE", fitDate:"18-06-2027", fitStatus:"SAFE", rpDate:"19-06-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v107", no:"DM-MA-11-8503", model:"Dost LEO", hub:"KALLYANPUR HUB", vendor:"ADL MOTO VIEWER", engine:"MRH019150P", chassis:"MB1AA22E4RRMV1679", year:"2024", taxDate:"24-11-2027", taxStatus:"SAFE", fitDate:"29-11-2027", fitStatus:"SAFE", rpDate:"25-11-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v108", no:"DM-MA-12-5231", model:"Dost LEO", hub:"KALLYANPUR HUB", vendor:"ADL MOTO VIEWER", engine:"JSH031814P", chassis:"MB1AA22E9SRJJ0994", year:"2025", taxDate:"14-12-2026", taxStatus:"EXPIRED", fitDate:"15-12-2027", fitStatus:"SAFE", rpDate:"15-12-2028", rpStatus:"SAFE", rc:"18-01-2027 EXPIRE SOON" },
-      { id:"v109", no:"DM-MA-51-9940", model:"Entara V20", hub:"KALLYANPUR HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", taxStatus:"SAFE", fitDate:"16-02-2027", fitStatus:"SAFE", rpDate:"17-02-2029", rpStatus:"SAFE", rc:"18-05-2027 SAFE" },
-      { id:"v110", no:"DM-MA-11-9878", model:"DOST PLUS", hub:"PURBACHAL HUB", vendor:"ADL MOTO VIEWER", engine:"JSH032365P", chassis:"MB1AA22E2SRJJ3316", year:"2025", taxDate:"20-10-2027", taxStatus:"SAFE", fitDate:"21-10-2027", fitStatus:"SAFE", rpDate:"21-10-2028", rpStatus:"SAFE", rc:"01-06-2027 SAFE" },
-      { id:"v111", no:"DM-MA-51-9907", model:"Entara V20", hub:"MAWNA HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101FUXS68612", chassis:"53506755R301720", year:"2025", taxDate:"07-12-2027", taxStatus:"SAFE", fitDate:"08-12-2027", fitStatus:"SAFE", rpDate:"08-12-2028", rpStatus:"SAFE", rc:"11-07-2027" },
-      { id:"v112", no:"DM-MA-11-8677", model:"Dost LEO", hub:"MAWNA HUB", vendor:"Bangla Tracker", engine:"BRH047017P", chassis:"MB1AA22E6RRBB9452", year:"2025", taxDate:"07-01-2027", taxStatus:"EXPIRE SOON", fitDate:"12-01-2027", fitStatus:"EXPIRE SOON", rpDate:"08-01-2028", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v113", no:"DM-MA-11-7667", model:"DOST PLUS", hub:"MAWNA HUB", vendor:"ADL MOTO VIEWER", engine:"HPH038498P", chassis:"MB1AA22E4PRHL0789", year:"2024", taxDate:"06-03-2027", taxStatus:"SAFE", fitDate:"21-05-2027", fitStatus:"SAFE", rpDate:"07-03-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v114", no:"DM-MA-11-7664", model:"DOST PLUS", hub:"MAWNA HUB", vendor:"ADL MOTO VIEWER", engine:"EPH049721P", chassis:"MB1AA22EXPREN5185", year:"", taxDate:"06-03-2027", taxStatus:"SAFE", fitDate:"19-05-2027", fitStatus:"SAFE", rpDate:"07-03-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v115", no:"DM-MA-52-0088", model:"Entara V20", hub:"KAPASHIYA HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101JTXL35255", chassis:"535067T5R301292", year:"2026", taxDate:"28-11-2027", taxStatus:"SAFE", fitDate:"28-11-2027", fitStatus:"SAFE", rpDate:"29-03-2027", rpStatus:"SAFE", rc:"30-12-2027" },
-      { id:"v116", no:"DM-MA-51-9905", model:"Entara V20", hub:"MOHAMMADPUR HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101FUXS68584", chassis:"535067S5R301727", year:"", taxDate:"07-12-2027", taxStatus:"SAFE", fitDate:"08-12-2027", fitStatus:"SAFE", rpDate:"08-12-2028", rpStatus:"SAFE", rc:"11-07-2027" },
-      { id:"v117", no:"DM-MA-11-8130", model:"PHONIX", hub:"MOHAMMADPUR HUB", vendor:"Bangla Tracker", engine:"EPH048697P", chassis:"MB1AB42E8PREN 3296", year:"2024", taxDate:"30-08-2027", taxStatus:"SAFE", fitDate:"30-08-2027", fitStatus:"SAFE", rpDate:"28-08-2027", rpStatus:"SAFE", rc:"SMART CARD" },
-      { id:"v118", no:"DM-MA-12-0493", model:"DOST PLUS", hub:"MOHAMMADPUR HUB", vendor:"ADL MOTO VIEWER", engine:"RTH016589P", chassis:"MB1AA22E8TRRS6290", year:"2026", taxDate:"18-07-2027", taxStatus:"SAFE", fitDate:"19-07-2027", fitStatus:"SAFE", rpDate:"29-07-2027", rpStatus:"SAFE", rc:"28-07-2027" },
-      { id:"v119", no:"DM-MA-12-0485", model:"DOST PLUS", hub:"DHAMRAI HUB", vendor:"ADL MOTO VIEWER", engine:"RTH016509P", chassis:"MB1AA22E6TRRS6868", year:"2026", taxDate:"15-07-2027", taxStatus:"SAFE", fitDate:"16-07-2027", fitStatus:"SAFE", rpDate:"07-01-2027", rpStatus:"EXPIRE SOON", rc:"30-07-2027" }
+      { id:"v1", no:"DM-MA-11-9413", model:"DOST PLUS", hub:"UTTARA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH043997P", chassis:"MB1AA22EXRRBB4562", year:"2025", taxDate:"24-06-2027", fitDate:"24-06-2027", rpDate:"25-06-2028", rc:"SMART CARD" },
+      { id:"v2", no:"DM-MA-11-8509", model:"Dost LEO", hub:"UTTARA HUB", vendor:"Bangla Tracker", engine:"HRH029928P", chassis:"MB1AA22E5RRHY0488", year:"2024", taxDate:"24-11-2027", fitDate:"25-11-2027", rpDate:"06-02-2027", rc:"SMART CARD" },
+      { id:"v3", no:"DM-MA-11-9481", model:"Dost LEO", hub:"UTTARA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047434P", chassis:"MB1AA22E0RRBB9883", year:"2025", taxDate:"29-06-2027", fitDate:"29-06-2027", rpDate:"30-06-2028", rc:"SMART CARD" },
+      { id:"v4", no:"DM-MA-11-9421", model:"DOST PLUS", hub:"UTTARA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH044048P", chassis:"MB1AA22E4RRBB4900", year:"2025", taxDate:"24-06-2027", fitDate:"24-06-2027", rpDate:"25-06-2028", rc:"SMART CARD" },
+      { id:"v5", no:"DM-MA-11-8551", model:"Dost LEO", hub:"UTTARA HUB", vendor:"Bangla Tracker", engine:"HRH030648P", chassis:"MB1AA22E0RRHY5081", year:"2024", taxDate:"27-11-2027", fitDate:"28-11-2027", rpDate:"19-12-2027", rc:"SMART CARD" },
+      { id:"v6", no:"DM-MA-11-9392", model:"DOST PLUS", hub:"UTTARA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046455P", chassis:"MB1AA22E4RRBB6596", year:"2025", taxDate:"18-06-2027", fitDate:"20-06-2027", rpDate:"19-06-2028", rc:"SMART CARD" },
+      { id:"v7", no:"DM-MA-51-9959", model:"Entara V20", hub:"UTTARA HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-11-2029", rc:"18-05-2027 SAFE" },
+      { id:"v8", no:"DM-MA-12-0484", model:"DOST PLUS", hub:"UTTARA HUB", vendor:"ADL MOTO VIEWER", engine:"RTH016508P", chassis:"MB1AA22E6TRRS6854", year:"2026", taxDate:"15-07-2027", fitDate:"16-07-2027", rpDate:"22-07-2027", rc:"30-07-2027 SAFE" },
+      { id:"v9", no:"DM-MA-52-0015", model:"Entara V20", hub:"UTTARA HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101ATXL02767", chassis:"535067T5R300110", year:"2026", taxDate:"18-07-2027", fitDate:"19-07-2027", rpDate:"19-07-2029", rc:"30-06-2027 SAFE" },
+      { id:"v10", no:"DM-MA-11-8699", model:"Dost LEO", hub:"AGARGAON HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047075P", chassis:"MB1AA22E5RRBB9748", year:"2025", taxDate:"11-01-2027", fitDate:"11-01-2027", rpDate:"12-01-2028", rc:"SMART CARD" },
+      { id:"v11", no:"DM-MA-11-9450", model:"Dost LEO", hub:"AGARGAON HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047467P", chassis:"MB1AA22E4RRBB9885", year:"2025", taxDate:"25-06-2027", fitDate:"25-06-2027", rpDate:"26-06-2028", rc:"SMART CARD" },
+      { id:"v12", no:"DM-MA-11-9468", model:"Dost LEO", hub:"AGARGAON HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046910P", chassis:"MB1AA22E6RRBB8396", year:"2025", taxDate:"28-06-2027", fitDate:"28-06-2027", rpDate:"29-06-2028", rc:"SMART CARD" },
+      { id:"v13", no:"DM-MA-11-7098", model:"TATA Ex-2", hub:"AGARGAON HUB", vendor:"Bangla Tracker", engine:"275IDI05DWXS44755", chassis:"445235P5R301057", year:"2023", taxDate:"21-06-2027", fitDate:"26-07-2027", rpDate:"29-07-2027", rc:"SMART CARD" },
+      { id:"v14", no:"DM-MA-51-9754", model:"TATA Ex-2", hub:"AGARGAON HUB", vendor:"Bangla Tracker", engine:"275 DI05FVXS69568", chassis:"445235R5R301067", year:"2024", taxDate:"22-10-2027", fitDate:"08-11-2027", rpDate:"23-10-2027", rc:"SMART CARD" },
+      { id:"v15", no:"DM-MA-51-9943", model:"Entara V20", hub:"AGARGAON HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"14-05-2027 SAFE" },
+      { id:"v16", no:"DM-MA-11-7604", model:"MEXIMO", hub:"UTTARKHAN HUB", vendor:"Bangla Tracker", engine:"VAP6K28517", chassis:"MA1FN2VARP6K55221", year:"", taxDate:"21-02-2027", fitDate:"06-12-2027", rpDate:"22-02-2027", rc:"SMART CARD" },
+      { id:"v17", no:"DM-MA-11-8502", model:"Dost LEO", hub:"UTTARKHAN HUB", vendor:"Bangla Tracker", engine:"MRH019224P", chassis:"MB1AA22E9RRMV1838", year:"2024", taxDate:"24-11-2027", fitDate:"25-11-2027", rpDate:"25-11-2027", rc:"SMART CARD" },
+      { id:"v18", no:"DM-MA-11-7095", model:"TATA Ex-2", hub:"UTTARKHAN HUB", vendor:"Bangla Tracker", engine:"275IDI05DWXS50909", chassis:"445235P5R301309", year:"2023", taxDate:"21-06-2027", fitDate:"27-07-2027", rpDate:"22-07-2027", rc:"SMART CARD" },
+      { id:"v19", no:"DM-MA-11-9432", model:"Dost LEO", hub:"UTTARKHAN HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047423P", chassis:"MB1AA22E1RRBB9763", year:"2025", taxDate:"25-06-2027", fitDate:"01-07-2027", rpDate:"26-06-2028", rc:"SMART CARD" },
+      { id:"v20", no:"DM-MA-55-1490", model:"TATA EX2", hub:"UTTARKHAN HUB", vendor:"Bangla Tracker", engine:"275 D105NYXSB8464", chassis:"MAT445235MZR26081", year:"", taxDate:"11-01-2027", fitDate:"06-06-2027", rpDate:"11-06-2027", rc:"SMART CARD" },
+      { id:"v21", no:"DM-MA-51-9949", model:"Entara V20", hub:"UTTARKHAN HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"18-05-2027 SAFE" },
+      { id:"v22", no:"DM-MA-52-0010", model:"Entara V20", hub:"UTTARKHAN HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101ATXL02739", chassis:"535067T5R300485", year:"2026", taxDate:"18-07-2027", fitDate:"19-07-2027", rpDate:"19-07-2029", rc:"30-06-2027" },
+      { id:"v23", no:"DM-MA-11-7643", model:"DOST PLUS", hub:"UTTARKHAN HUB", vendor:"Bangla Tracker", engine:"EPH049629P", chassis:"MB1AA22E8PREN4004", year:"", taxDate:"02-03-2027", fitDate:"21-05-2027", rpDate:"22-02-2027", rc:"SMART CARD" },
+      { id:"v24", no:"DM-MA-11-8708", model:"Dost LEO", hub:"TURAG HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047025P", chassis:"MB1AA22E2RRBB9755", year:"2025", taxDate:"11-01-2027", fitDate:"11-01-2027", rpDate:"12-01-2028", rc:"SMART CARD" },
+      { id:"v25", no:"DM-MA-51-9757", model:"TATA Ex-2", hub:"TURAG HUB", vendor:"ADL MOTO VIEWER", engine:"275 DI05GVXS81374", chassis:"445235R5R301214", year:"2024", taxDate:"22-10-2027", fitDate:"09-11-2027", rpDate:"23-10-2027", rc:"SMART CARD" },
+      { id:"v26", no:"DM-MA-11-8501", model:"Dost LEO", hub:"TURAG HUB", vendor:"ADL MOTO VIEWER", engine:"MRH019149P", chassis:"MB1AA22E7RRMV2082", year:"2024", taxDate:"24-11-2027", fitDate:"25-11-2027", rpDate:"25-11-2027", rc:"SMART CARD" },
+      { id:"v27", no:"DM-MA-51-9906", model:"Entara V20", hub:"TURAG HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101FUXS67897", chassis:"535067S5R301468", year:"", taxDate:"07-12-2027", fitDate:"08-12-2027", rpDate:"08-12-2028", rc:"16-01-2027" },
+      { id:"v28", no:"DM-MA-12-0483", model:"DOST PLUS", hub:"TURAG HUB", vendor:"ADL MOTO VIEWER", engine:"RTH016584P", chassis:"MB1AA22E4TRRS6366", year:"", taxDate:"15-07-2027", fitDate:"16-07-2027", rpDate:"22-07-2027", rc:"30-07-2027" },
+      { id:"v29", no:"DM-MA-11-9403", model:"DOST PLUS", hub:"NIKUNJA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH045286P", chassis:"MB1AA22E1RRBB6913", year:"2025", taxDate:"18-06-2027", fitDate:"18-06-2027", rpDate:"19-06-2028", rc:"01-06-2027" },
+      { id:"v30", no:"DM-MA-11-8671", model:"Dost LEO", hub:"NIKUNJA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046498P", chassis:"MB1AA22E5RRBB9099", year:"2025", taxDate:"07-01-2027", fitDate:"07-01-2027", rpDate:"08-01-2028", rc:"SMART CARD" },
+      { id:"v31", no:"DM-MA-51-9930", model:"Dost plus", hub:"NIKUNJA HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"01-06-2027" },
+      { id:"v32", no:"DM-MA-11-8126", model:"DOST PLUS", hub:"NIKUNJA HUB", vendor:"Bangla Tracker", engine:"CPH058009P", chassis:"MB1AA22E0PRCR2630", year:"2025", taxDate:"27-08-2027", fitDate:"30-08-2027", rpDate:"28-08-2027", rc:"SMART CARD" },
+      { id:"v33", no:"DM-MA-11-9464", model:"Dost LEO", hub:"ADABOR HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047419P", chassis:"MB1AA22E4RRBB9806", year:"2025", taxDate:"28-06-2027", fitDate:"28-06-2027", rpDate:"29-06-2028", rc:"SMART CARD" },
+      { id:"v34", no:"DM-MA-51-9997", model:"Entara V20", hub:"ADABOR HUB", vendor:"ADL MOTO VIEWER", engine:"1400DIOFTXL23059", chassis:"535067T5R300488", year:"2026", taxDate:"18-07-2027", fitDate:"19-07-2027", rpDate:"19-07-2029", rc:"30-06-2027" },
+      { id:"v35", no:"DM-MA-11-8727", model:"Dost LEO", hub:"GULSHAN HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046494P", chassis:"MB1AA22E9RRBB9087", year:"2025", taxDate:"13-01-2027", fitDate:"13-01-2027", rpDate:"14-01-2028", rc:"SMART CARD" },
+      { id:"v36", no:"DM-MA-11-9374", model:"DOST PLUS", hub:"GULSHAN HUB", vendor:"ADL MOTO VIEWER", engine:"BRH045155P", chassis:"MB1AA22E5RRBB7076", year:"2025", taxDate:"18-06-2027", fitDate:"18-06-2027", rpDate:"13-06-2027", rc:"13-06-2027" },
+      { id:"v37", no:"DM-MA-51-9769", model:"TATA Ex-2", hub:"GULSHAN HUB", vendor:"ADL MOTO VIEWER", engine:"275IDI05FVXS74412", chassis:"445235R5R301074", year:"2024", taxDate:"22-10-2027", fitDate:"05-11-2027", rpDate:"06-02-2027", rc:"SMART CARD" },
+      { id:"v38", no:"DM-MA-11-7470", model:"DOST PLUS", hub:"GULSHAN HUB", vendor:"ADL MOTO VIEWER", engine:"HPH039275P", chassis:"MB1AA22E5PRGL4749", year:"2024", taxDate:"16-01-2027", fitDate:"16-01-2027", rpDate:"17-01-2027", rc:"12-02-2027" },
+      { id:"v39", no:"DM-MA-51-9950", model:"Entara V20", hub:"GULSHAN HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"13-06-2027" },
+      { id:"v40", no:"DM-MA-12-0677", model:"Dost LEO", hub:"GULSHAN HUB", vendor:"ADL MOTO VIEWER", engine:"STH011856P", chassis:"MB1AA22E8TRSR5914", year:"2026", taxDate:"30-08-2027", fitDate:"31-08-2027", rpDate:"29-04-2027", rc:"30-07-2027" },
+      { id:"v41", no:"DM-MA-11-8686", model:"Dost LEO", hub:"BADDA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046661P", chassis:"MB1AA22E6RRBB9063", year:"2025", taxDate:"07-01-2027", fitDate:"07-01-2027", rpDate:"08-01-2028", rc:"SMART CARD" },
+      { id:"v42", no:"DM-MA-11-8507", model:"Dost LEO", hub:"BADDA HUB", vendor:"ADL MOTO VIEWER", engine:"HRH029796P", chassis:"MB1AA22E0RRHY0334", year:"2024", taxDate:"24-11-2027", fitDate:"25-11-2027", rpDate:"25-11-2027", rc:"SMART CARD" },
+      { id:"v43", no:"DM-MA-51-9931", model:"Entara V20", hub:"BADDA HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2027", rc:"27-05-2027" },
+      { id:"v44", no:"DM-MA-52-0009", model:"Entara V20", hub:"BADDA HUB", vendor:"ADL MOTO VIEWER", engine:"1400D 01ATXL02764", chassis:"535067T5R300108", year:"2026", taxDate:"18-07-2027", fitDate:"19-07-2027", rpDate:"19-07-2029", rc:"30-06-2027" },
+      { id:"v45", no:"DM-MA-11-9482", model:"Dost LEO", hub:"BANANI HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047481P", chassis:"MB1AA22E7RRBB9752", year:"2025", taxDate:"29-06-2027", fitDate:"29-06-2027", rpDate:"30-06-2028", rc:"SMART CARD" },
+      { id:"v46", no:"DM-MA-11-8516", model:"Dost LEO", hub:"BANANI HUB", vendor:"ADL MOTO VIEWER", engine:"HRH029794P", chassis:"MB1AA22E3RRHY0344", year:"2024", taxDate:"24-11-2027", fitDate:"26-11-2027", rpDate:"25-11-2027", rc:"01-06-2027" },
+      { id:"v47", no:"DM-MA-11-3299", model:"N/A", hub:"BANANI HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"", taxDate:"", fitDate:"", rpDate:"", rc:"N/A" },
+      { id:"v48", no:"DM-MA-51-9753", model:"DOST PLUS", hub:"TEJGAON HUB", vendor:"Bangla Tracker", engine:"275IDI05GVXS79501", chassis:"445235R5R301223", year:"2024", taxDate:"22-10-2027", fitDate:"09-11-2027", rpDate:"23-10-2027", rc:"SMART CARD" },
+      { id:"v49", no:"DM-MA-11-9442", model:"Dost LEO", hub:"TEJGAON HUB", vendor:"ADL MOTO VIEWER", engine:"NSH019867P", chassis:"MB1AA22E5SRNE9881", year:"2025", taxDate:"25-06-2027", fitDate:"26-06-2027", rpDate:"26-06-2028", rc:"SMART CARD" },
+      { id:"v50", no:"DM-MA-12-0482", model:"Dost plus", hub:"TEJGAON HUB", vendor:"ADL MOTO VIEWER", engine:"RTH016585P", chassis:"MB1AA22E0TRRS6297", year:"2026", taxDate:"15-07-2027", fitDate:"16-07-2027", rpDate:"29-07-2027", rc:"30-06-2027" },
+      { id:"v51", no:"DM-MA-11-8524", model:"Dost LEO", hub:"BOSUNDHARA HUB", vendor:"ADL MOTO VIEWER", engine:"MRH018692P", chassis:"MB1AA22E1RRMV2093", year:"2024", taxDate:"24-11-2027", fitDate:"25-11-2027", rpDate:"25-11-2027", rc:"SMART CARD" },
+      { id:"v52", no:"DM-MA-11-8717", model:"Dost LEO", hub:"BOSUNDHARA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047019P", chassis:"MB1AA22EXRRBB9468", year:"2025", taxDate:"13-01-2027", fitDate:"13-01-2027", rpDate:"14-01-2028", rc:"SMART CARD" },
+      { id:"v53", no:"DM-MA-11-8441", model:"DOST PLUS", hub:"BOSUNDHARA HUB", vendor:"Bangla Tracker", engine:"MRH018830P", chassis:"MB1AA22E5RRMU8063", year:"2024", taxDate:"03-11-2027", fitDate:"11-11-2027", rpDate:"04-11-2027", rc:"SMART CARD" },
+      { id:"v54", no:"DM-MA-51-9951", model:"Entara V20", hub:"BOSUNDHARA HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"18-05-2027" },
+      { id:"v55", no:"DM-MA-11-8510", model:"Dost LEO", hub:"SAVAR HUB", vendor:"Bangla Tracker", engine:"HRH029799P", chassis:"MB1AA22E3RRHY0330", year:"2024", taxDate:"24-11-2027", fitDate:"25-11-2027", rpDate:"25-11-2027", rc:"SMART CARD" },
+      { id:"v56", no:"DM-MA-51-9952", model:"Entara V20", hub:"SAVAR HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"18-05-2027" },
+      { id:"v57", no:"DM-MA-52-0013", model:"Entara V20", hub:"SAVAR HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101ATXL02456", chassis:"535067T5R300104", year:"2026", taxDate:"18-07-2027", fitDate:"19-07-2027", rpDate:"19-07-2029", rc:"30-07-2027" },
+      { id:"v58", no:"DM-MA-11-6857", model:"DOST PLUS", hub:"BAIPEL HUB", vendor:"Bangla Tracker", engine:"DNH055810P", chassis:"MB1AA22E9NRDB7971", year:"2023", taxDate:"15-01-2027", fitDate:"29-04-2027", rpDate:"20-05-2027", rc:"SMART CARD" },
+      { id:"v59", no:"DM-MA-11-8674", model:"Dost LEO", hub:"BAIPEL HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046486P", chassis:"MB1AA22E5RRBB9085", year:"2025", taxDate:"13-01-2027", fitDate:"07-01-2027", rpDate:"08-01-2028", rc:"SMART CARD" },
+      { id:"v60", no:"DM-MA-11-8716", model:"Dost LEO", hub:"BAIPEL HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047004P", chassis:"MB1AA109", year:"2025", taxDate:"13-01-2027", fitDate:"13-01-2027", rpDate:"14-01-2028", rc:"SMART CARD" },
+      { id:"v61", no:"DM-MA-11-8440", model:"DOST PLUS", hub:"BAIPEL HUB", vendor:"Bangla Tracker", engine:"NRH016832P", chassis:"MB1AAU8309", year:"2024", taxDate:"03-11-2027", fitDate:"29-11-2027", rpDate:"04-11-2027", rc:"SMART CARD" },
+      { id:"v62", no:"DM-MA-11-9384", model:"DOST PLUS", hub:"BAIPEL HUB", vendor:"ADL MOTO VIEWER", engine:"BRH045277P", chassis:"MB1AA22E9RRBB6920", year:"2025", taxDate:"18-06-2027", fitDate:"18-06-2027", rpDate:"19-06-2028", rc:"SMART CARD" },
+      { id:"v63", no:"DM-MA-11-8675", model:"Dost LEO", hub:"BAIPEL HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047014P", chassis:"MB1AA22E1RRBB9455", year:"2025", taxDate:"07-01-2027", fitDate:"18-01-2027", rpDate:"08-01-2028", rc:"SMART CARD" },
+      { id:"v64", no:"DM-MA-11-9444", model:"Dost LEO", hub:"BAIPEL HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047433P", chassis:"MB1AA22E2RRBB9870", year:"2025", taxDate:"25-06-2027", fitDate:"25-06-2027", rpDate:"26-06-2028", rc:"SMART CARD" },
+      { id:"v65", no:"DM-MA-51-9953", model:"Entara V20", hub:"BAIPEL HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"13-06-2027" },
+      { id:"v66", no:"DM-MA-11-9372", model:"Dost plus", hub:"GAZIPUR HUB", vendor:"Bangla Tracker", engine:"BRH045152P", chassis:"MB1AA22E3RRBB7030", year:"2025", taxDate:"18-06-2027", fitDate:"18-06-2027", rpDate:"19-06-2028", rc:"SMART CARD" },
+      { id:"v67", no:"DM-MA-11-9892", model:"Dost LEO", hub:"GAZIPUR HUB", vendor:"ADL MOTO VIEWER", engine:"JSH032231P", chassis:"MB1AA22E7SRJJ3425", year:"2025", taxDate:"21-10-2027", fitDate:"22-10-2027", rpDate:"17-01-2027", rc:"16-01-2027" },
+      { id:"v68", no:"DM-MA-11-8682", model:"Dost LEO", hub:"GAZIPUR HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046647P", chassis:"MB1AA22E3RRBB9053", year:"2025", taxDate:"07-01-2027", fitDate:"10-01-2027", rpDate:"08-01-2028", rc:"SMART CARD" },
+      { id:"v69", no:"DM-MA-11-7472", model:"DOST PLUS", hub:"GAZIPUR HUB", vendor:"Bangla Tracker", engine:"HPH039277P", chassis:"MB1AA22E9PRGL4656", year:"2024", taxDate:"16-01-2027", fitDate:"29-04-2027", rpDate:"17-01-2027", rc:"SMART CARD" },
+      { id:"v70", no:"DM-MA-11-8118", model:"DOST PLUS", hub:"GAZIPUR HUB", vendor:"Bangla Tracker", engine:"CPH058013P", chassis:"MB1AA22E0PRCR3342", year:"2025", taxDate:"30-08-2027", fitDate:"30-08-2027", rpDate:"28-08-2027", rc:"SMART CARD" },
+      { id:"v71", no:"DM-MA-12-5224", model:"Dost LEO", hub:"GAZIPUR HUB", vendor:"ADL MOTO VIEWER", engine:"JSH031907P", chassis:"MB1AA22E6SRJJ1391", year:"2025", taxDate:"14-12-2026", fitDate:"15-12-2027", rpDate:"15-12-2028", rc:"16-01-2027" },
+      { id:"v72", no:"DM-MA-51-9936", model:"Entara V20", hub:"GAZIPUR HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"18-05-2027" },
+      { id:"v73", no:"DM-MA-12-5566", model:"EICHER-1055", hub:"GAZIPUR HUB", vendor:"ADL MOTO VIEWER", engine:"E413CDTM558827", chassis:"MC2D2CRC0TM572816", year:"2026", taxDate:"22-02-2027", fitDate:"22-02-2027", rpDate:"23-02-2029", rc:"13-06-2027" },
+      { id:"v74", no:"DM-MA-11-9386", model:"DOST PLUS", hub:"CHANDRA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046456P", chassis:"MB1AA22E7RRBB6625", year:"2025", taxDate:"18-06-2027", fitDate:"20-06-2027", rpDate:"19-06-2028", rc:"SMART CARD" },
+      { id:"v75", no:"DM-MA-11-8719", model:"Dost LEO", hub:"CHANDRA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047020P", chassis:"MB1AA22E4RRBB9465", year:"2025", taxDate:"13-01-2027", fitDate:"13-01-2027", rpDate:"14-01-2028", rc:"SMART CARD" },
+      { id:"v76", no:"DM-MA-11-6908", model:"DOST PLUS", hub:"CHANDRA HUB", vendor:"Bangla Tracker", engine:"CNH057843P", chassis:"MB1AA22E9NRCC2696", year:"", taxDate:"28-03-2027", fitDate:"23-06-2027", rpDate:"13-02-2027", rc:"SMART CARD" },
+      { id:"v77", no:"DM-MA-11-8676", model:"Dost LEO", hub:"CHANDRA HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046493P", chassis:"MB1AA22E3RRBB9442", year:"2025", taxDate:"07-01-2027", fitDate:"07-01-2027", rpDate:"08-01-2028", rc:"15-07-2027" },
+      { id:"v78", no:"DM-MA-11-7368", model:"TATA Ex-2", hub:"ZIRABO HUB", vendor:"Bangla Tracker", engine:"275IDI05FWXS77495", chassis:"445235P5R302202", year:"2023", taxDate:"05-11-2027", fitDate:"06-12-2027", rpDate:"01-03-2027", rc:"SMART CARD" },
+      { id:"v79", no:"DM-MA-11-9394", model:"DOST PLUS", hub:"ZIRABO HUB", vendor:"ADL MOTO VIEWER", engine:"BRH045082P", chassis:"MB1AA22E5RRBB5974", year:"2025", taxDate:"18-06-2027", fitDate:"18-06-2027", rpDate:"19-06-2028", rc:"SMART CARD Missing" },
+      { id:"v80", no:"DM-MA-11-8523", model:"Dost LEO", hub:"ZIRABO HUB", vendor:"ADL MOTO VIEWER", engine:"MRH018703P", chassis:"MB1AA22E2RRMV2992", year:"2024", taxDate:"24-11-2027", fitDate:"29-11-2027", rpDate:"25-11-2027", rc:"SMART CARD" },
+      { id:"v81", no:"DM-MA-51-9954", model:"Entara V20", hub:"ZIRABO HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"05-07-2027" },
+      { id:"v82", no:"DM-MA-12-0486", model:"DOST PLUS", hub:"ZIRABO HUB", vendor:"ADL MOTO VIEWER", engine:"RTH017076P", chassis:"MB1AA22E6TRPS9912", year:"2026", taxDate:"15-07-2027", fitDate:"16-07-2027", rpDate:"29-07-2027", rc:"30-07-2027" },
+      { id:"v83", no:"DM-MA-51-9771", model:"TATA Ex-2", hub:"RAJENDROPUR HUB", vendor:"ADL MOTO VIEWER", engine:"275IDI05FVXS73799", chassis:"445235R5R301082", year:"2024", taxDate:"22-10-2027", fitDate:"15-11-2027", rpDate:"23-10-2027", rc:"SMART CARD" },
+      { id:"v84", no:"DM-MA-52-0008", model:"Entara V20", hub:"RAJENDROPUR HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101ATXL02000", chassis:"535067T5R300106", year:"2026", taxDate:"18-07-2027", fitDate:"19-07-2027", rpDate:"19-07-2029", rc:"30-06-2027" },
+      { id:"v85", no:"DM-MA-11-8120", model:"DOST PLUS", hub:"TONGI HUB", vendor:"Bangla Tracker", engine:"CPH058104P", chassis:"MB1AA22E2PRCR3732", year:"2026", taxDate:"30-08-2027", fitDate:"30-08-2027", rpDate:"28-08-2027", rc:"01-06-2027" },
+      { id:"v86", no:"DM-MA-12-5290", model:"Dost LEO", hub:"TONGI HUB", vendor:"ADL MOTO VIEWER", engine:"JSH032119P", chassis:"MB1AA22E3SRJJ1963", year:"2026", taxDate:"29-12-2027", fitDate:"30-12-2027", rpDate:"30-12-2028", rc:"01-06-2027" },
+      { id:"v87", no:"DM-MA-11-1613", model:"DOST PLUS", hub:"TONGI HUB", vendor:"Bangla Tracker", engine:"CNH057746P", chassis:"MB1AA22E0NRCC2893", year:"", taxDate:"27-02-2027", fitDate:"12-05-2027", rpDate:"29-07-2027", rc:"SMART CARD" },
+      { id:"v88", no:"DM-MA-12-0667", model:"Dost LEO", hub:"TONGI HUB", vendor:"ADL MOTO VIEWER", engine:"STH011857P", chassis:"MB1AA22E3TRSR5710", year:"2026", taxDate:"29-08-2027", fitDate:"30-08-2027", rpDate:"29-04-2027", rc:"30-07-2027" },
+      { id:"v89", no:"DM-MA-11-8513", model:"Dost LEO", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"HRH030644P", chassis:"MB1AA22EXRRHY5038", year:"2024", taxDate:"24-11-2027", fitDate:"25-11-2027", rpDate:"25-11-2027", rc:"15-07-2027" },
+      { id:"v90", no:"DM-MA-51-9767", model:"TATA Ex-2", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"275IDI05GVXS82591", chassis:"445235R5R301230", year:"2025", taxDate:"22-10-2027", fitDate:"23-11-2027", rpDate:"23-10-2027", rc:"SMART CARD" },
+      { id:"v91", no:"DM-MA-11-9457", model:"Dost LEO", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047080P", chassis:"MB1AA22E8RRBB9730", year:"2025", taxDate:"25-06-2027", fitDate:"25-06-2027", rpDate:"26-06-2028", rc:"SMART CARD" },
+      { id:"v92", no:"DM-MA-11-9466", model:"Dost LEO", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047457P", chassis:"MB1AA22E6RRBB8477", year:"2025", taxDate:"28-06-2027", fitDate:"28-06-2027", rpDate:"29-06-2028", rc:"15-07-2027" },
+      { id:"v93", no:"DM-MA-11-9379", model:"DOST PLUS", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"BRH045154P", chassis:"MB1AA22E8RRBB6617", year:"2025", taxDate:"18-06-2027", fitDate:"18-06-2027", rpDate:"19-06-2028", rc:"SMART CARD" },
+      { id:"v94", no:"DM-MA-12-5294", model:"Dost LEO", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"JSH032102P", chassis:"MB1AA22E3SRJJ1364", year:"2026", taxDate:"29-12-2027", fitDate:"30-12-2027", rpDate:"27-05-2027", rc:"13-06-2027" },
+      { id:"v95", no:"DM-MA-51-9947", model:"Entara V20", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"13-06-2027" },
+      { id:"v96", no:"DM-MA-12-0492", model:"DOST PLUS", hub:"PALLABI HUB", vendor:"ADL MOTO VIEWER", engine:"JSH032362P", chassis:"MB1AA22E8TRRS7326", year:"2026", taxDate:"18-07-2027", fitDate:"19-07-2027", rpDate:"29-07-2027", rc:"28-10-2027" },
+      { id:"v97", no:"DM-MA-11-8506", model:"Dost LEO", hub:"KAFRUL HUB", vendor:"N/A", engine:"HRH029926P", chassis:"MB1AA22E4RRHY0322", year:"2024", taxDate:"24-11-2027", fitDate:"30-11-2027", rpDate:"25-11-2027", rc:"SMART CARD" },
+      { id:"v98", no:"DM-MA-51-9766", model:"TATA Ex-2", hub:"KAFRUL HUB", vendor:"N/A", engine:"275IDI05GVXS81997", chassis:"445235R5R301211", year:"2024", taxDate:"22-10-2027", fitDate:"08-11-2027", rpDate:"23-10-2027", rc:"SMART CARD" },
+      { id:"v99", no:"DM-MA-11-9440", model:"Dost LEO", hub:"KAFRUL HUB", vendor:"N/A", engine:"NSH019868P", chassis:"MB1AA22E5SRNF0965", year:"2025", taxDate:"25-06-2027", fitDate:"26-06-2027", rpDate:"26-06-2027", rc:"24-06-2027" },
+      { id:"v100", no:"DM-MA-11-8698", model:"Dost LEO", hub:"KAFRUL HUB", vendor:"N/A", engine:"BRH047074P", chassis:"MB1AA22E1RRBB9732", year:"2025", taxDate:"11-01-2027", fitDate:"11-01-2027", rpDate:"12-01-2028", rc:"SMART CARD" },
+      { id:"v101", no:"DM-MA-51-9933", model:"Entara V20", hub:"KAFRUL HUB", vendor:"N/A", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"18-05-2027" },
+      { id:"v102", no:"DM-MA-52-0007", model:"Entara V20", hub:"KAFRUL HUB", vendor:"N/A", engine:"1400D101ATXL02479", chassis:"535067T5R300113", year:"2026", taxDate:"18-07-2027", fitDate:"19-07-2027", rpDate:"19-07-2029", rc:"30-06-2027" },
+      { id:"v103", no:"DM-MA-11-8718", model:"Dost LEO", hub:"KALLYANPUR HUB", vendor:"ADL MOTO VIEWER", engine:"BRH047021P", chassis:"MB1AA22E8RRBB9467", year:"2025", taxDate:"13-01-2027", fitDate:"13-01-2027", rpDate:"14-01-2028", rc:"SMART CARD" },
+      { id:"v104", no:"DM-MA-11-8721", model:"Dost LEO", hub:"KALLYANPUR HUB", vendor:"ADL MOTO VIEWER", engine:"BRH046657P", chassis:"MB1AA22EXRRBB9051", year:"2025", taxDate:"13-01-2027", fitDate:"13-01-2027", rpDate:"15-07-2027", rc:"SMART CARD" },
+      { id:"v105", no:"DM-MA-11-7373", model:"TATA Ex-2", hub:"KALLYANPUR HUB", vendor:"ADL MOTO VIEWER", engine:"275IDI05GWXS87927", chassis:"445235P5R302600", year:"2023", taxDate:"05-11-2027", fitDate:"13-01-2027", rpDate:"01-03-2027", rc:"SMART CARD" },
+      { id:"v106", no:"DM-MA-11-9401", model:"Dost LEO", hub:"KALLYANPUR HUB", vendor:"ADL MOTO VIEWER", engine:"BRH045084P", chassis:"MB1AA22E4RRBB7294", year:"2025", taxDate:"18-06-2027", fitDate:"18-06-2027", rpDate:"19-06-2028", rc:"SMART CARD" },
+      { id:"v107", no:"DM-MA-11-8503", model:"Dost LEO", hub:"KALLYANPUR HUB", vendor:"ADL MOTO VIEWER", engine:"MRH019150P", chassis:"MB1AA22E4RRMV1679", year:"2024", taxDate:"24-11-2027", fitDate:"29-11-2027", rpDate:"25-11-2027", rc:"SMART CARD" },
+      { id:"v108", no:"DM-MA-12-5231", model:"Dost LEO", hub:"KALLYANPUR HUB", vendor:"ADL MOTO VIEWER", engine:"JSH031814P", chassis:"MB1AA22E9SRJJ0994", year:"2025", taxDate:"14-12-2026", fitDate:"15-12-2027", rpDate:"15-12-2028", rc:"18-01-2027" },
+      { id:"v109", no:"DM-MA-51-9940", model:"Entara V20", hub:"KALLYANPUR HUB", vendor:"ADL MOTO VIEWER", engine:"", chassis:"", year:"2026", taxDate:"16-02-2027", fitDate:"16-02-2027", rpDate:"17-02-2029", rc:"18-05-2027" },
+      { id:"v110", no:"DM-MA-11-9878", model:"DOST PLUS", hub:"PURBACHAL HUB", vendor:"ADL MOTO VIEWER", engine:"JSH032365P", chassis:"MB1AA22E2SRJJ3316", year:"2025", taxDate:"20-10-2027", fitDate:"21-10-2027", rpDate:"21-10-2028", rc:"01-06-2027" },
+      { id:"v111", no:"DM-MA-51-9907", model:"Entara V20", hub:"MAWNA HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101FUXS68612", chassis:"53506755R301720", year:"2025", taxDate:"07-12-2027", fitDate:"08-12-2027", rpDate:"08-12-2028", rc:"11-07-2027" },
+      { id:"v112", no:"DM-MA-11-8677", model:"Dost LEO", hub:"MAWNA HUB", vendor:"Bangla Tracker", engine:"BRH047017P", chassis:"MB1AA22E6RRBB9452", year:"2025", taxDate:"07-01-2027", fitDate:"12-01-2027", rpDate:"08-01-2028", rc:"SMART CARD" },
+      { id:"v113", no:"DM-MA-11-7667", model:"DOST PLUS", hub:"MAWNA HUB", vendor:"ADL MOTO VIEWER", engine:"HPH038498P", chassis:"MB1AA22E4PRHL0789", year:"2024", taxDate:"06-03-2027", fitDate:"21-05-2027", rpDate:"07-03-2027", rc:"SMART CARD" },
+      { id:"v114", no:"DM-MA-11-7664", model:"DOST PLUS", hub:"MAWNA HUB", vendor:"ADL MOTO VIEWER", engine:"EPH049721P", chassis:"MB1AA22EXPREN5185", year:"", taxDate:"06-03-2027", fitDate:"19-05-2027", rpDate:"07-03-2027", rc:"SMART CARD" },
+      { id:"v115", no:"DM-MA-52-0088", model:"Entara V20", hub:"KAPASHIYA HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101JTXL35255", chassis:"535067T5R301292", year:"2026", taxDate:"28-11-2027", fitDate:"28-11-2027", rpDate:"29-03-2027", rc:"30-12-2027" },
+      { id:"v116", no:"DM-MA-51-9905", model:"Entara V20", hub:"MOHAMMADPUR HUB", vendor:"ADL MOTO VIEWER", engine:"1400D101FUXS68584", chassis:"535067S5R301727", year:"", taxDate:"07-12-2027", fitDate:"08-12-2027", rpDate:"08-12-2028", rc:"11-07-2027" },
+      { id:"v117", no:"DM-MA-11-8130", model:"PHONIX", hub:"MOHAMMADPUR HUB", vendor:"Bangla Tracker", engine:"EPH048697P", chassis:"MB1AB42E8PREN 3296", year:"2024", taxDate:"30-08-2027", fitDate:"30-08-2027", rpDate:"28-08-2027", rc:"SMART CARD" },
+      { id:"v118", no:"DM-MA-12-0493", model:"DOST PLUS", hub:"MOHAMMADPUR HUB", vendor:"ADL MOTO VIEWER", engine:"RTH016589P", chassis:"MB1AA22E8TRRS6290", year:"2026", taxDate:"18-07-2027", fitDate:"19-07-2027", rpDate:"29-07-2027", rc:"28-07-2027" },
+      { id:"v119", no:"DM-MA-12-0485", model:"DOST PLUS", hub:"DHAMRAI HUB", vendor:"ADL MOTO VIEWER", engine:"RTH016509P", chassis:"MB1AA22E6TRRS6868", year:"2026", taxDate:"15-07-2027", fitDate:"16-07-2027", rpDate:"07-01-2027", rc:"30-07-2027" }
     ];
 
     const $ = id => document.getElementById(id);
     const escHtml = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const showToast = msg => { const el = $("toastBox"); el.textContent = msg; el.classList.add("show"); clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove("show"), 3500); };
 
-    let sbClient = null, currentUser = null, currentLang = localStorage.getItem("sf_lang") || "en", authMode = "signup";
-    let rbacState = { role: "user", perms: { ...ZERO_PERMS } };
+    // === LIVE DAILY EXPIRY COUNTDOWN ENGINE ===
+    function parseDDMMYYYY(str) {
+      const m = String(str || "").match(/(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/);
+      if (!m) return null;
+      return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+    }
+    function getDaysRemaining(dateStr) {
+      const target = parseDDMMYYYY(dateStr);
+      if (!target) return null;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffMs = target - today;
+      return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+    }
+    function formatExpiryCell(dateStr) {
+      if (!dateStr) return `<span style="color:var(--text-muted);">-</span>`;
+      const days = getDaysRemaining(dateStr);
+      if (days === null) return escHtml(dateStr);
+      if (days < 0) return `<span style="font-family:var(--font-mono);font-size:11.5px;">${escHtml(dateStr)}</span><span class="days-pill expired">Expired ${Math.abs(days)}d ago</span>`;
+      if (days === 0) return `<span style="font-family:var(--font-mono);font-size:11.5px;">${escHtml(dateStr)}</span><span class="days-pill expired">Expires TODAY</span>`;
+      if (days <= 30) return `<span style="font-family:var(--font-mono);font-size:11.5px;">${escHtml(dateStr)}</span><span class="days-pill soon">${days}d left</span>`;
+      return `<span style="font-family:var(--font-mono);font-size:11.5px;">${escHtml(dateStr)}</span><span class="days-pill safe">${days}d left</span>`;
+    }
+    function getDocStatus(dateStr) {
+      const days = getDaysRemaining(dateStr);
+      if (days === null) return "SAFE";
+      if (days < 0) return "EXPIRED";
+      if (days <= 30) return "SOON";
+      return "SAFE";
+    }
+    function getOverallStatus(v) {
+      const statuses = [getDocStatus(v.taxDate), getDocStatus(v.fitDate), getDocStatus(v.rpDate), getDocStatus(v.rc)];
+      if (statuses.includes("EXPIRED")) return "EXPIRED";
+      if (statuses.includes("SOON")) return "SOON";
+      return "SAFE";
+    }
+
+    let currentUser = null, rbacState = { role: "admin", perms: Object.fromEntries(PERMISSION_KEYS.map(k=>[k,true])) };
     let vault = { vehicles: [], audit_logs: [] };
-    let alertFilterMode = "ALL";
-    let selectedHubFilter = "ALL";
-    let pendingDeleteAction = null;
+    let alertFilterMode = "ALL", selectedHubFilter = "ALL", pendingDeleteAction = null;
 
     const isAdminAccount = (email, uid) => String(email || "").trim().toLowerCase() === ADMIN_EMAIL || String(uid || "").trim() === ADMIN_UID;
+
+    function updateSecurityVaultUI() {
+      const hasAccess = isAdminAccount(currentUser?.email, currentUser?.id) || Boolean(rbacState.perms?.security_backup);
+      const badge = $("securityVaultBadge");
+      const lockIcon = $("navSecurityLock");
+      if (hasAccess) {
+        badge.textContent = "UNLOCKED";
+        badge.className = "badge";
+        lockIcon.textContent = "🔓";
+      } else {
+        badge.textContent = "LOCKED";
+        badge.className = "badge danger";
+        lockIcon.textContent = "🔒";
+      }
+    }
 
     function loadVault() {
       try {
@@ -929,21 +1010,9 @@
     function resetToDefaultVehicles() {
       vault.vehicles = SEED_VEHICLES.map(v => ({...v, entry_by:"PDF-SEED"}));
       appendAudit("RESET_DB", "vehicles", "Restored 119 preloaded Inside Dhaka Hub vehicles");
-      saveVault(); renderAll(); showToast("Reset to default PDF vehicles complete.");
+      saveVault(); renderAll(); showToast("Reset to default 119 PDF vehicles complete.");
     }
 
-    function getStatusBadge(status) {
-      const s = String(status || "SAFE").toUpperCase();
-      if (s.includes("EXPIRED")) return `<span class="badge danger">EXPIRED</span>`;
-      if (s.includes("SOON")) return `<span class="badge warn">EXPIRE SOON</span>`;
-      return `<span class="badge">SAFE</span>`;
-    }
-    function getOverallStatus(v) {
-      const all = `${v.taxStatus} ${v.fitStatus} ${v.rpStatus} ${v.rc}`.toUpperCase();
-      if (all.includes("EXPIRED")) return "EXPIRED";
-      if (all.includes("SOON")) return "SOON";
-      return "SAFE";
-    }
     function getUniqueHubs() {
       return Array.from(new Set(vault.vehicles.map(v => (v.hub || "UNKNOWN HUB").trim().toUpperCase()))).sort();
     }
@@ -951,10 +1020,9 @@
     function applyTheme(t) { document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark"); localStorage.setItem("sf_theme", t); }
     function toggleTheme() { applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"); }
     function setLanguage(lang) {
-      currentLang = lang === "bn" ? "bn" : "en";
-      localStorage.setItem("sf_lang", currentLang);
-      document.documentElement.setAttribute("data-lang", currentLang);
-      document.querySelectorAll("[data-lang-btn]").forEach(b => b.classList.toggle("active", b.dataset.langBtn === currentLang));
+      localStorage.setItem("sf_lang", lang);
+      document.documentElement.setAttribute("data-lang", lang);
+      document.querySelectorAll("[data-lang-btn]").forEach(b => b.classList.toggle("active", b.dataset.langBtn === lang));
       renderAll();
     }
 
@@ -991,10 +1059,10 @@
           <div class="brta-info-box"><div class="lbl">Chassis Number</div><div class="val">${escHtml(v.chassis || "Not Available")}</div></div>
           <div class="brta-info-box"><div class="lbl">Engine Number</div><div class="val">${escHtml(v.engine || "Not Available")}</div></div>
           <div class="brta-info-box"><div class="lbl">GPS Device Vendor</div><div class="val">${escHtml(v.vendor)}</div></div>
-          <div class="brta-info-box"><div class="lbl">Tax Token Expiry</div><div class="val">${escHtml(v.taxDate || "-")} ${getStatusBadge(v.taxStatus)}</div></div>
-          <div class="brta-info-box"><div class="lbl">Fitness Expiry</div><div class="val">${escHtml(v.fitDate || "-")} ${getStatusBadge(v.fitStatus)}</div></div>
-          <div class="brta-info-box"><div class="lbl">Route Permit Expiry</div><div class="val">${escHtml(v.rpDate || "-")} ${getStatusBadge(v.rpStatus)}</div></div>
-          <div class="brta-info-box"><div class="lbl">RC / Smart Card</div><div class="val">${escHtml(v.rc || "-")}</div></div>
+          <div class="brta-info-box"><div class="lbl">Tax Token (Live Countdown)</div><div class="val">${formatExpiryCell(v.taxDate)}</div></div>
+          <div class="brta-info-box"><div class="lbl">Fitness (Live Countdown)</div><div class="val">${formatExpiryCell(v.fitDate)}</div></div>
+          <div class="brta-info-box"><div class="lbl">Route Permit (Live Countdown)</div><div class="val">${formatExpiryCell(v.rpDate)}</div></div>
+          <div class="brta-info-box"><div class="lbl">RC / Smart Card</div><div class="val">${formatExpiryCell(v.rc)}</div></div>
         </div>`;
       } else {
         wrap.innerHTML = "";
@@ -1007,12 +1075,11 @@
         <td>${escHtml(v.hub)}</td>
         <td style="font-family:var(--font-mono);font-size:11.5px;">${escHtml(v.engine || "-")}</td>
         <td style="font-family:var(--font-mono);font-size:11.5px;">${escHtml(v.chassis || "-")}</td>
-        <td>${escHtml(v.year || "-")}</td>
-        <td>${escHtml(v.vendor)}</td>
-        <td>${getStatusBadge(v.taxStatus)}</td>
-        <td>${getStatusBadge(v.fitStatus)}</td>
+        <td style="white-space:nowrap;">${formatExpiryCell(v.taxDate)}</td>
+        <td style="white-space:nowrap;">${formatExpiryCell(v.fitDate)}</td>
+        <td style="white-space:nowrap;">${formatExpiryCell(v.rpDate)}</td>
         <td><button class="btn sm cyan" onclick="$('brtaSearchInput').value='${escHtml(v.no)}';renderBrtaSearch();">View Card</button></td>
-      </tr>`).join("") : `<tr><td colspan="11" class="empty-cell">No matching vehicle found in BRTA database.</td></tr>`;
+      </tr>`).join("") : `<tr><td colspan="10" class="empty-cell">No matching vehicle found in BRTA database.</td></tr>`;
     }
 
     function renderHubFleet() {
@@ -1035,10 +1102,10 @@
         <td><strong style="font-family:var(--font-mono);">${escHtml(v.no)}</strong></td>
         <td>${escHtml(v.model)}</td>
         <td>${escHtml(v.vendor)}</td>
-        <td>${escHtml(v.taxDate)} ${getStatusBadge(v.taxStatus)}</td>
-        <td>${escHtml(v.fitDate)} ${getStatusBadge(v.fitStatus)}</td>
-        <td>${escHtml(v.rpDate)} ${getStatusBadge(v.rpStatus)}</td>
-        <td>${escHtml(v.rc)}</td>
+        <td style="white-space:nowrap;">${formatExpiryCell(v.taxDate)}</td>
+        <td style="white-space:nowrap;">${formatExpiryCell(v.fitDate)}</td>
+        <td style="white-space:nowrap;">${formatExpiryCell(v.rpDate)}</td>
+        <td style="white-space:nowrap;">${formatExpiryCell(v.rc)}</td>
         <td><button class="btn sm" onclick="editVehicle('${escHtml(v.id)}')">Edit</button></td>
       </tr>`).join("");
     }
@@ -1057,17 +1124,16 @@
           <td><strong style="font-family:var(--font-mono);">${escHtml(v.no)}</strong></td>
           <td>${escHtml(v.hub)}</td>
           <td>${escHtml(v.model)}</td>
-          <td>${escHtml(v.taxDate)} ${getStatusBadge(v.taxStatus)}</td>
-          <td>${escHtml(v.fitDate)} ${getStatusBadge(v.fitStatus)}</td>
-          <td>${escHtml(v.rpDate)} ${getStatusBadge(v.rpStatus)}</td>
-          <td>${escHtml(v.rc)}</td>
-          <td>${st === "EXPIRED" ? `<span class="badge danger">CRITICAL: EXPIRED</span>` : `<span class="badge warn">ACTION SOON</span>`}</td>
+          <td style="white-space:nowrap;">${formatExpiryCell(v.taxDate)}</td>
+          <td style="white-space:nowrap;">${formatExpiryCell(v.fitDate)}</td>
+          <td style="white-space:nowrap;">${formatExpiryCell(v.rpDate)}</td>
+          <td style="white-space:nowrap;">${formatExpiryCell(v.rc)}</td>
+          <td>${st === "EXPIRED" ? `<span class="badge danger">EXPIRED</span>` : `<span class="badge warn">ACTION SOON</span>`}</td>
         </tr>`;
       }).join("") : `<tr><td colspan="8" class="empty-cell">No alerts found for this filter.</td></tr>`;
     }
 
     function saveVehicle() {
-      if (!rbacState.perms.vehicle_write && !isAdminAccount(currentUser?.email, currentUser?.id)) return showToast("Permission required to edit vehicles.");
       const id = $("vehEditId").value;
       const v = {
         id: id || "v_" + Date.now(),
@@ -1079,11 +1145,8 @@
         chassis: $("vChassis").value.trim(),
         year: $("vYear").value.trim(),
         taxDate: $("vTaxDate").value.trim(),
-        taxStatus: $("vTaxStatus").value,
         fitDate: $("vFitDate").value.trim(),
-        fitStatus: $("vFitStatus").value,
         rpDate: $("vRpDate").value.trim(),
-        rpStatus: $("vRpStatus").value,
         rc: $("vRcStatus").value.trim() || "SMART CARD",
         entry_by: currentUser?.email?.split("@")[0] || "inspector"
       };
@@ -1105,9 +1168,7 @@
       $("vehEditId").value = v.id;
       $("vNo").value = v.no; $("vModel").value = v.model; $("vHub").value = v.hub; $("vVendor").value = v.vendor;
       $("vEngine").value = v.engine; $("vChassis").value = v.chassis; $("vYear").value = v.year;
-      $("vTaxDate").value = v.taxDate; $("vTaxStatus").value = v.taxStatus;
-      $("vFitDate").value = v.fitDate; $("vFitStatus").value = v.fitStatus;
-      $("vRpDate").value = v.rpDate; $("vRpStatus").value = v.rpStatus; $("vRcStatus").value = v.rc;
+      $("vTaxDate").value = v.taxDate; $("vFitDate").value = v.fitDate; $("vRpDate").value = v.rpDate; $("vRcStatus").value = v.rc;
       $("vehSubmitBtn").textContent = "Update Vehicle";
       $("vehCancelEditBtn").style.display = "inline-flex";
       switchTab("vehicle-manage");
@@ -1134,6 +1195,11 @@
     }
 
     function renderAll() {
+      const nowStr = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+      $("highwayDateBadge").textContent = `Today: ${nowStr}`;
+      $("todayDatePill").textContent = nowStr;
+      updateSecurityVaultUI();
+
       const hubs = getUniqueHubs();
       $("hubDatalist").innerHTML = hubs.map(h => `<option value="${escHtml(h)}"></option>`).join("");
       const expCount = vault.vehicles.filter(v => getOverallStatus(v) === "EXPIRED").length;
@@ -1172,7 +1238,7 @@
       </tr>`).join("");
 
       $("auditBadge").textContent = `${vault.audit_logs.length} Events`;
-      $("auditBody").innerHTML = vault.audit_logs.length ? vault.audit_logs.map(a => `<tr><td style="font-family:var(--font-mono);font-size:11.5px;">${new Date(a.time).toLocaleString()}</td><td>${escHtml(a.user)}</td><td><span class="badge info">${escHtml(a.action)}</span></td><td>${escHtml(a.module)}</td><td>${escHtml(a.detail)}</td><td>-</td></tr>`).join("") : `<tr><td colspan="6" class="empty-cell">No audit logs yet.</td></tr>`;
+      $("auditBody").innerHTML = vault.audit_logs.length ? vault.audit_logs.map(a => `<tr><td style="font-family:var(--font-mono);font-size:11.5px;">${new Date(a.time).toLocaleString()}</td><td>${escHtml(a.user)}</td><td><span class="badge info">${escHtml(a.action)}</span></td><td>${escHtml(a.module)}</td><td>${escHtml(a.detail)}</td></tr>`).join("") : `<tr><td colspan="5" class="empty-cell">No audit logs yet.</td></tr>`;
 
       renderBrtaSearch();
       renderHubFleet();
@@ -1180,15 +1246,13 @@
       renderRadar();
     }
 
-    // AUTH & RBAC FUNCTIONS (SAME AS ORIGINAL)
     function switchAuthMode(m) {
-      authMode = m;
       $("authTabSignup").classList.toggle("active", m === "signup");
       $("authTabSignin").classList.toggle("active", m === "signin");
       $("signupFields").style.display = m === "signup" ? "block" : "none";
       $("authSubmitBtn").textContent = m === "signup" ? "Request Account" : "Sign In";
     }
-    async function submitAuth() {
+    function submitAuth() {
       const email = $("authEmail").value.trim().toLowerCase(), pass = $("authPassword").value;
       if (!email || pass.length < 6) return showToast("Valid email & password (6+ chars) required.");
       currentUser = { id: email === ADMIN_EMAIL ? ADMIN_UID : "u_" + btoa(email).slice(0,10), email, name: $("regFullName").value.trim() || email.split("@")[0] };
@@ -1200,20 +1264,22 @@
       $("sidebarRoleBadge").textContent = rbacState.role.toUpperCase();
       $("sidebarUserInfo").textContent = currentUser.email;
       renderAll();
-      showToast("Welcome to Inspection Department Portal.");
+      showToast("Welcome! Live Daily Expiry Countdown is active.");
     }
     function signOutUser() { localStorage.removeItem(PERSISTED_SESSION_KEY); currentUser = null; $("authGate").classList.remove("hidden"); }
     function buildPermissionCheckboxes() {
-      $("permCheckboxes").innerHTML = PERMISSION_KEYS.map(k => `<label class="perm-item"><span>${escHtml(PERMISSION_LABELS[k])}</span><input type="checkbox" id="perm_${k}" /></label>`).join("");
+      $("permCheckboxes").innerHTML = PERMISSION_KEYS.map(k => `<label class="perm-item"><span>${escHtml(PERMISSION_LABELS[k])}</span><input type="checkbox" id="perm_${k}" checked /></label>`).join("");
     }
     function applyPermPreset(p) {
       const src = p === "admin" ? Object.fromEntries(PERMISSION_KEYS.map(k=>[k,true])) : (p === "inspector" ? INSPECTOR_PERMS : VIEWER_PERMS);
       PERMISSION_KEYS.forEach(k => { if ($(`perm_${k}`)) $(`perm_${k}`).checked = Boolean(src[k]); });
       showToast("Preset applied: " + p);
     }
-    function refreshRbacUserList() { showToast("RBAC list synced."); }
-    function onSelectRbacUser() {}
-    function saveRbacPermissions() { showToast("Permissions saved."); }
+    function saveRbacPermissions() {
+      PERMISSION_KEYS.forEach(k => { rbacState.perms[k] = Boolean($(`perm_${k}`)?.checked); });
+      updateSecurityVaultUI();
+      showToast("Permissions saved.");
+    }
     function saveSupabaseConfig() { localStorage.setItem("sf_sb_url", $("cfgUrl").value); localStorage.setItem("sf_sb_key", $("cfgKey").value); showToast("Supabase config saved."); }
     function syncCloudNow() { showToast("Cloud sync checked."); }
     function exportJsonBackup() {
@@ -1229,8 +1295,8 @@
       r.readAsText(f);
     }
     function exportAllCSV() {
-      const rows = [["SL","Vehicle No","Model","Hub","Vendor","Engine No","Chassis No","Year","Tax Expiry","Tax Status","Fitness Expiry","Fitness Status","Route Permit Expiry","RP Status","RC Status"]];
-      vault.vehicles.forEach((v,i) => rows.push([i+1,v.no,v.model,v.hub,v.vendor,v.engine,v.chassis,v.year,v.taxDate,v.taxStatus,v.fitDate,v.fitStatus,v.rpDate,v.rpStatus,v.rc]));
+      const rows = [["SL","Vehicle No","Model","Hub","Vendor","Engine No","Chassis No","Year","Tax Expiry","Tax Days Left","Fitness Expiry","Fitness Days Left","Route Permit Expiry","RP Days Left","RC Status"]];
+      vault.vehicles.forEach((v,i) => rows.push([i+1,v.no,v.model,v.hub,v.vendor,v.engine,v.chassis,v.year,v.taxDate,getDaysRemaining(v.taxDate)??"",v.fitDate,getDaysRemaining(v.fitDate)??"",v.rpDate,getDaysRemaining(v.rpDate)??"",v.rc]));
       const csv = rows.map(r => r.map(x => `"${String(x||"").replaceAll('"','""')}"`).join(",")).join("\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([csv], { type:"text/csv;charset=utf-8;" }));
