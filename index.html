@@ -1583,6 +1583,65 @@
       else { const target = hub.trim() || "Other Hub"; hint.className = "route-hint tr"; hint.textContent = currentLang === "bn" ? `→ অটো-রাউট: Transfer রিপোর্টে সেভ হবে (Savar Fleet Management → ${target})` : `→ Auto-route: Transfer Report (Savar Fleet Management → ${target})`; }
     }
     function switchAuthMode(mode) { authMode = mode; $("authTabSignup").classList.toggle("active", mode === "signup"); $("authTabSignin").classList.toggle("active", mode === "signin"); $("signupFields").style.display = mode === "signup" ? "block" : "none"; $("authSubmitBtn").textContent = I18N[currentLang][mode === "signup" ? "createAccount" : "signIn"]; $("authStatusMsg").textContent = ""; }
+
+    function startLiveSharedSync() {
+      if (window._sfLiveSyncTimer) clearInterval(window._sfLiveSyncTimer);
+      window._sfLiveSyncTimer = setInterval(async () => {
+        try {
+          const prevReqJson = JSON.stringify(cloudAccountRequestsCache);
+          const nextReqs = await fetchCloudAccountRequests();
+          if (nextReqs.length || prevReqJson !== "[]") {
+            cloudAccountRequestsCache = nextReqs;
+            renderPendingUsersTable();
+            if (currentUser && isAdminAccount(currentUser.email, currentUser.id)) {
+              populateRbacSelect(cloudUserRolesCache);
+            }
+          }
+          if (currentUser) {
+            const beforeVault = JSON.stringify({
+              r: vault.recruitment,
+              t: vault.transfer_employees,
+              a: vault.audit_logs
+            });
+            const pulled = await pullSharedVaultFromCloud();
+            if (pulled) {
+              const afterVault = JSON.stringify({
+                r: vault.recruitment,
+                t: vault.transfer_employees,
+                a: vault.audit_logs
+              });
+              if (beforeVault !== afterVault) {
+                await resolvePermissions();
+                renderAll();
+              }
+            }
+          }
+        } catch {}
+      }, 12000);
+
+      if (sbClient && !window._sfRealtimeBound) {
+        window._sfRealtimeBound = true;
+        try {
+          sbClient
+            .channel("sf-hr-shared-live")
+            .on("postgres_changes", { event: "*", schema: "public", table: ACCOUNT_REQUESTS_TABLE }, async () => {
+              cloudAccountRequestsCache = await fetchCloudAccountRequests();
+              renderPendingUsersTable();
+              if (currentUser && isAdminAccount(currentUser.email, currentUser.id)) {
+                populateRbacSelect(cloudUserRolesCache);
+              }
+            })
+            .on("postgres_changes", { event: "*", schema: "public", table: SHARED_VAULT_TABLE }, async () => {
+              if (!currentUser) return;
+              await pullSharedVaultFromCloud();
+              await resolvePermissions();
+              renderAll();
+            })
+            .subscribe();
+        } catch {}
+      }
+    }
+
     function initSupabase() {
       try {
         const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL); const key = (localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
@@ -1590,6 +1649,7 @@
         if (!window.supabase) { $("authStatusMsg").textContent = "Local vault mode ready."; return; }
         sbClient = window.supabase.createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "implicit" } });
         fetchCloudAccountRequests().then(rows => { cloudAccountRequestsCache = rows; renderPendingUsersTable(); }).catch(() => {});
+        startLiveSharedSync();
         sbClient.auth.getSession().then(async ({ data }) => {
           const u = data?.session?.user;
           if (!u) return;
