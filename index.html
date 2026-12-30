@@ -2434,20 +2434,7 @@
         </div>`;
 
       if (action === "html") {
-        const standalone = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Steadfast Inspection Report - ${todayStr}</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#0f172a;background:#fff}table{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:10.5px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}th{background:#e8f5ef;font-weight:700}.print-bar{display:flex;justify-content:flex-end;margin-bottom:14px}.print-bar button{background:#007a52;color:#fff;border:none;padding:8px 16px;border-radius:6px;font-weight:700;cursor:pointer}@page{size:A4 landscape;margin:10mm}@media print{.print-bar{display:none!important}body{padding:0}}</style></head><body><div class="print-bar"><button onclick="window.print()">Print / Save A4 PDF</button></div>${reportInnerHtml}<script>
-    // === CROSS-DEVICE REAL-TIME ADMIN REQUEST POLLING (v6.5) ===
-    setInterval(() => {
-      if (currentUser && isAdminAccount(currentUser.email, currentUser.id)) {
-        fetchCloudAccountRequests().then(rows => {
-          if (Array.isArray(rows)) {
-            cloudAccountRequestsCache = rows;
-            renderPendingUsersTable();
-          }
-        }).catch(() => {});
-      }
-    }, 15000);
-<\/script>
-</body></html>`;
+        const standalone = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Steadfast Inspection Report - ${todayStr}</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#0f172a;background:#fff}table{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:10.5px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}th{background:#e8f5ef;font-weight:700}.print-bar{display:flex;justify-content:flex-end;margin-bottom:14px}.print-bar button{background:#007a52;color:#fff;border:none;padding:8px 16px;border-radius:6px;font-weight:700;cursor:pointer}@page{size:A4 landscape;margin:10mm}@media print{.print-bar{display:none!important}body{padding:0}}</style></head><body><div class="print-bar"><button onclick="window.print()">Print / Save A4 PDF</button></div>${reportInnerHtml}</body></html>`;
         const a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob([standalone], { type: "text/html;charset=utf-8;" }));
         a.download = `steadfast-inspection-${sectionKey}-${todayStr}.html`;
@@ -2790,6 +2777,18 @@
     window.addEventListener("online", () => { flushOfflineVaultQueue(); showToast("Back online — syncing inspection vault."); });
     window.addEventListener("offline", () => { if ($("syncIndicator")) $("syncIndicator").textContent = "OFFLINE-Q"; });
     openSfIdb().then(() => flushOfflineVaultQueue()).catch(() => {});
+
+    // === CROSS-DEVICE REAL-TIME ADMIN REQUEST POLLING (v6.5) ===
+    setInterval(() => {
+      if (currentUser && isAdminAccount(currentUser.email, currentUser.id)) {
+        fetchCloudAccountRequests().then(rows => {
+          if (Array.isArray(rows)) {
+            cloudAccountRequestsCache = rows;
+            renderPendingUsersTable();
+          }
+        }).catch(() => {});
+      }
+    }, 15000);
 </script>
 </body>
 </html>
