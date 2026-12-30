@@ -524,6 +524,16 @@
     }
     @media (max-width: 780px) { .brta-search-bar { grid-template-columns: 1fr; } }
 
+  
+    .password-wrap { position: relative; display: flex; align-items: center; }
+    .password-wrap input { padding-right: 44px; }
+    .password-eye-btn {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      border: none; background: transparent; color: var(--text-secondary);
+      cursor: pointer; padding: 6px; border-radius: 8px; display: inline-flex;
+      align-items: center; justify-content: center; font-size: 15px; line-height: 1;
+    }
+    .password-eye-btn:hover { color: var(--badge-fg); background: var(--surface-hover); }
   </style>
 </head>
 <body>
@@ -621,6 +631,7 @@
             <div class="grid-2">
               <div class="field"><label data-i18n="lblFullName">Full Name</label><input id="regFullName" placeholder="e.g. Enter Full Name" /></div>
               <div class="field"><label data-i18n="lblEmpId">Unique Username *</label><input id="regEmpId" placeholder="e.g. unique_username" /></div>
+              <div class="field"><label data-i18n="lblIdNumber">ID Number *</label><input id="regIdNumber" placeholder="e.g. SF-INSP-1042" /></div>
             </div>
             <div class="grid-2" style="margin-top:10px;">
               <div class="field"><label data-i18n="lblDesignation">Designation</label><input id="regDesignation" placeholder="e.g. Inspection Officer" /></div>
@@ -628,7 +639,7 @@
             </div>
           </div>
           <div class="field"><label data-i18n="lblEmail">Work / Gmail Address</label><input id="authEmail" type="email" placeholder="name@gmail.com" /></div>
-          <div class="field"><label data-i18n="lblPassword">Password</label><input id="authPassword" type="password" placeholder="Minimum 6 characters" /></div>
+          <div class="field"><label data-i18n="lblPassword">Password</label><div class="password-wrap"><input id="authPassword" type="password" placeholder="Minimum 6 characters" /><button type="button" class="password-eye-btn" id="togglePasswordBtn" aria-label="Show or hide password" onclick="togglePasswordVisibility()">👁</button></div></div>
           <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;">
             <button type="button" class="btn primary" style="flex:1;padding:12px 16px;" id="authSubmitBtn" onclick="submitAuth()" data-i18n="createAccount">Request Account</button>
             <button type="button" class="btn" style="padding:12px 15px;" onclick="openManualModal()" data-i18n="manualBtn">User Manual</button>
@@ -1379,7 +1390,7 @@
       en: {
         heroBadge: "ENTERPRISE TELEMETRY", heroSub: "Inspection Department Work Portal",
         heroFooter: "Dhaka Inside Hubs • Fleet Inspection Telemetry", authHeading: "Account Access", authCaption: "Request an account (Admin approval required) or sign in",
-        createAccount: "Request Account", signIn: "Sign In", lblFullName: "Inspector Name", lblEmpId: "Unique Username *", lblDesignation: "Designation",
+        createAccount: "Request Account", signIn: "Sign In", lblFullName: "Inspector Name", lblEmpId: "Unique Username *", lblIdNumber: "ID Number *", lblDesignation: "Designation",
         lblDept: "Department", lblDivision: "Primary Division", lblEmail: "Work / Gmail Address", lblPassword: "Password",
         manualBtn: "User Manual", brandSub: "Inspection Dept. Hybrid", navCore: "Inspection Operations",
         navOverview: "Network Map & Overview", navGps: "Hub Vehicles & GPS Devices", navDocs: "Document Expiry Monitor",
@@ -1409,7 +1420,7 @@
       bn: {
         heroBadge: "এন্টারপ্রাইজ টেলিমেট্রি", heroSub: "ইনস্পেকশন ডিপার্টমেন্ট ওয়ার্ক পোর্টাল",
         heroFooter: "ঢাকা ইনসাইড হাব • ফ্লিট ইনস্পেকশন টেলিমেট্রি", authHeading: "অ্যাকাউন্ট অ্যাক্সেস", authCaption: "অ্যাকাউন্ট রিকোয়েস্ট করুন (Admin অনুমোদন লাগবে) অথবা সাইন ইন করুন",
-        createAccount: "অ্যাকাউন্ট রিকোয়েস্ট", signIn: "সাইন ইন", lblFullName: "ইনস্পেক্টর নাম", lblEmpId: "ইউনিক ইউজারনেম *", lblDesignation: "পদবি",
+        createAccount: "অ্যাকাউন্ট রিকোয়েস্ট", signIn: "সাইন ইন", lblFullName: "ইনস্পেক্টর নাম", lblEmpId: "ইউনিক ইউজারনেম *", lblIdNumber: "আইডি নম্বর *", lblDesignation: "পদবি",
         lblDept: "ডিপার্টমেন্ট", lblDivision: "মূল বিভাগ", lblEmail: "ইমেইল / জিমেইল", lblPassword: "পাসওয়ার্ড",
         manualBtn: "ইউজার ম্যানুয়াল", brandSub: "ইনস্পেকশন হাইব্রিড", navCore: "ইনস্পেকশন কার্যক্রম",
         navOverview: "নেটওয়ার্ক ম্যাপ ও সারসংক্ষেপ", navGps: "হাব গাড়ি ও GPS ডিভাইস", navDocs: "ডকুমেন্ট মেয়াদ মনিটর",
@@ -1534,9 +1545,25 @@
       if (cloudRole) return true;
       return false;
     }
+    function togglePasswordVisibility() {
+      const inp = $("authPassword");
+      const btn = $("togglePasswordBtn");
+      if (!inp) return;
+      const isPass = inp.type === "password";
+      inp.type = isPass ? "text" : "password";
+      if (btn) btn.textContent = isPass ? "🙈" : "👁";
+    }
+    function parsePermsSafe(raw) {
+      if (!raw) return {};
+      if (typeof raw === "string") {
+        try { return JSON.parse(raw) || {}; } catch { return {}; }
+      }
+      return typeof raw === "object" ? raw : {};
+    }
     function normalizePermObject(rawPerms) {
+      const parsed = parsePermsSafe(rawPerms);
       const out = {};
-      PERMISSION_KEYS.forEach(k => { out[k] = Boolean(rawPerms && Object.prototype.hasOwnProperty.call(rawPerms, k) ? rawPerms[k] : false); });
+      PERMISSION_KEYS.forEach(k => { out[k] = Boolean(parsed && Object.prototype.hasOwnProperty.call(parsed, k) ? parsed[k] : false); });
       return out;
     }
     function findLocalSavedPerm(uid, email) {
