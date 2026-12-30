@@ -619,8 +619,8 @@
           </div>
           <div id="signupFields">
             <div class="grid-2">
-              <div class="field"><label data-i18n="lblFullName">Full Name</label><input id="regFullName" placeholder="e.g. Md. Moniruzzaman" /></div>
-              <div class="field"><label data-i18n="lblEmpId">Short Name / ID</label><input id="regEmpId" placeholder="e.g. SF-INSP-104" /></div>
+              <div class="field"><label data-i18n="lblFullName">Full Name</label><input id="regFullName" placeholder="e.g. Enter Full Name" /></div>
+              <div class="field"><label data-i18n="lblEmpId">Unique Username *</label><input id="regEmpId" placeholder="e.g. unique_username" /></div>
             </div>
             <div class="grid-2" style="margin-top:10px;">
               <div class="field"><label data-i18n="lblDesignation">Designation</label><input id="regDesignation" placeholder="e.g. Inspection Officer" /></div>
@@ -777,7 +777,7 @@
               <span class="badge" data-i18n="highwayBadge">HIGHWAY FLEET TELEMETRY</span>
               <strong style="font-size:14px;" data-i18n="highwayTitle">Steadfast Live Fleet Inspection &amp; Compliance Dispatch</strong>
             </div>
-            <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--sf-emerald-glow);" id="highwayStatusText">Dhaka Inside Hubs • Inspector: Md. Moniruzzaman</div>
+            <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--sf-emerald-glow);" id="highwayStatusText">Dhaka Inside Hubs • Shared Inspection Network</div>
           </div>
           <div class="highway-stage" aria-label="Steadfast delivery vehicle running on highway">
             <div class="highway-cityline"></div>
@@ -889,7 +889,7 @@
             <div class="field"><label>Tyre Condition</label><select id="mvTyreCond"><option value="GOOD">GOOD</option><option value="AVERAGE">AVERAGE</option><option value="REPLACE SOON">REPLACE SOON</option></select></div>
 
             <div class="brta-section-banner">5. Driver Handover &amp; Inspection Remarks</div>
-            <div class="field"><label>Driver Name</label><input id="mvDriverName" placeholder="e.g. Mithul molla" /></div>
+            <div class="field"><label>Driver Name</label><input id="mvDriverName" placeholder="e.g. Enter Driver Name" /></div>
             <div class="field"><label>Driver Phone / NID</label><input id="mvDriverPhone" placeholder="e.g. 93425 1516487107" /></div>
             <div class="field"><label>Driver ID</label><input id="mvDriverId" placeholder="e.g. 100834" /></div>
             <div class="field" style="grid-column:1 / -1;"><label>Remarks / Notes</label><input id="mvRemarks" placeholder="Full BRTA & inspection notes..." /></div>
@@ -1061,7 +1061,7 @@
             <div class="field"><label>Vehicle No</label><input id="hoVehicleNo" placeholder="e.g. DM-MA-51-9940" /></div>
             <div class="field"><label>Vehicle Model</label><select id="hoModel"><option value="Entara V20">Entara V20</option><option value="Dost LEO">Dost LEO</option><option value="DOST PLUS">DOST PLUS</option><option value="TATA Ex-2">TATA Ex-2</option></select></div>
             <div class="field"><label>Hub Name</label><input id="hoHub" list="hubSuggestions" placeholder="e.g. KALLYANPUR HUB" /></div>
-            <div class="field"><label>Driver Name</label><input id="hoDriverName" placeholder="e.g. Mithul molla" /></div>
+            <div class="field"><label>Driver Name</label><input id="hoDriverName" placeholder="e.g. Enter Driver Name" /></div>
             <div class="field"><label>Driver Phone / NID</label><input id="hoDriverPhone" placeholder="e.g. 93425 1516487107" /></div>
             <div class="field"><label>Driver ID</label><input id="hoDriverId" placeholder="e.g. 100834" /></div>
             <div class="field"><label>Handover Date</label><input id="hoDate" type="date" /></div>
@@ -1270,7 +1270,7 @@
     const ADMIN_UID = "e76432c9-4ff5-4d9b-bada-ccd5d9e88aa0";
     const ADMIN_EMAIL = "shuvohr3309@gmail.com";
     const DEFAULT_SB_URL = "https://gdnpkvrfmkwdiiphkqmg.supabase.co";
-    const DEFAULT_SB_KEY = "EyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdkbnBrdnJmbWt3ZGlpcGhrcW1nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODU1NjksImV4cCI6MjExMzg2MTU2OX0.whOzE3vFHrM6E056codSZqWWtImpRPwsZqhpWacs5tM";
+    const DEFAULT_SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdkbnBrdnJmbWt3ZGlpcGhrcW1nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODU1NjksImV4cCI6MjExMzg2MTU2OX0.whOzE3vFHrM6E056codSZqWWtImpRPwsZqhpWacs5tM";
     const ACCOUNT_REQUESTS_TABLE = "account_requests";
     const SHARED_VAULT_TABLE = "inspection_shared_vault";
     const SHARED_VAULT_KEY = "sf_insp_shared_vault_v1";
@@ -1379,7 +1379,7 @@
       en: {
         heroBadge: "ENTERPRISE TELEMETRY", heroSub: "Inspection Department Work Portal",
         heroFooter: "Dhaka Inside Hubs • Fleet Inspection Telemetry", authHeading: "Account Access", authCaption: "Request an account (Admin approval required) or sign in",
-        createAccount: "Request Account", signIn: "Sign In", lblFullName: "Inspector Name", lblEmpId: "Short ID", lblDesignation: "Designation",
+        createAccount: "Request Account", signIn: "Sign In", lblFullName: "Inspector Name", lblEmpId: "Unique Username *", lblDesignation: "Designation",
         lblDept: "Department", lblDivision: "Primary Division", lblEmail: "Work / Gmail Address", lblPassword: "Password",
         manualBtn: "User Manual", brandSub: "Inspection Dept. Hybrid", navCore: "Inspection Operations",
         navOverview: "Network Map & Overview", navGps: "Hub Vehicles & GPS Devices", navDocs: "Document Expiry Monitor",
@@ -1409,7 +1409,7 @@
       bn: {
         heroBadge: "এন্টারপ্রাইজ টেলিমেট্রি", heroSub: "ইনস্পেকশন ডিপার্টমেন্ট ওয়ার্ক পোর্টাল",
         heroFooter: "ঢাকা ইনসাইড হাব • ফ্লিট ইনস্পেকশন টেলিমেট্রি", authHeading: "অ্যাকাউন্ট অ্যাক্সেস", authCaption: "অ্যাকাউন্ট রিকোয়েস্ট করুন (Admin অনুমোদন লাগবে) অথবা সাইন ইন করুন",
-        createAccount: "অ্যাকাউন্ট রিকোয়েস্ট", signIn: "সাইন ইন", lblFullName: "ইনস্পেক্টর নাম", lblEmpId: "শর্ট ID", lblDesignation: "পদবি",
+        createAccount: "অ্যাকাউন্ট রিকোয়েস্ট", signIn: "সাইন ইন", lblFullName: "ইনস্পেক্টর নাম", lblEmpId: "ইউনিক ইউজারনেম *", lblDesignation: "পদবি",
         lblDept: "ডিপার্টমেন্ট", lblDivision: "মূল বিভাগ", lblEmail: "ইমেইল / জিমেইল", lblPassword: "পাসওয়ার্ড",
         manualBtn: "ইউজার ম্যানুয়াল", brandSub: "ইনস্পেকশন হাইব্রিড", navCore: "ইনস্পেকশন কার্যক্রম",
         navOverview: "নেটওয়ার্ক ম্যাপ ও সারসংক্ষেপ", navGps: "হাব গাড়ি ও GPS ডিভাইস", navDocs: "ডকুমেন্ট মেয়াদ মনিটর",
@@ -1636,10 +1636,18 @@
       return { apikey: key, Authorization: `Bearer ${jwt || key}` };
     }
 
+    function getValidSbConfig() {
+      let url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
+      let key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
+      if (!url || !url.includes(".supabase.co")) url = DEFAULT_SB_URL;
+      if (!key || key.startsWith("sb_publishable_") || key.split(".").length !== 3) key = DEFAULT_SB_KEY;
+      if (key.startsWith("EyJ")) key = "e" + key.slice(1);
+      localStorage.setItem("sf_sb_url", url);
+      localStorage.setItem("sf_sb_key", key);
+      return { url, key };
+    }
     async function submitAccountRequestToCloud(payload) {
-      const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
-      const key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
-      if (!url || !key || key.startsWith("sb_publishable_")) return { ok: false, reason: "missing_config" };
+      const { url, key } = getValidSbConfig();
       const headers = { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=representation" };
       try {
         let res = await fetch(`${url}/rest/v1/${ACCOUNT_REQUESTS_TABLE}?on_conflict=email`, { method: "POST", headers, body: JSON.stringify(payload) });
@@ -1650,9 +1658,7 @@
       } catch (err) { return { ok: false, reason: err?.message || "network_error" }; }
     }
     async function fetchCloudAccountRequests() {
-      const url = normalizeSbUrl(localStorage.getItem("sf_sb_url") || DEFAULT_SB_URL);
-      const key = String(localStorage.getItem("sf_sb_key") || DEFAULT_SB_KEY).trim();
-      if (!url || !key || key.startsWith("sb_publishable_")) return [];
+      const { url, key } = getValidSbConfig();
       const anonHeaders = { apikey: key, Authorization: `Bearer ${key}`, Accept: "application/json" };
       try {
         let res = await fetch(`${url}/rest/v1/${ACCOUNT_REQUESTS_TABLE}?select=*&order=created_at.desc`, { headers: { ...getSbAuthHeader(), Accept: "application/json" } });
@@ -1777,6 +1783,23 @@
       const users = JSON.parse(localStorage.getItem("sf_local_users") || "{}"); const approvals = getApprovedUsersMap(); const uid = computeLocalUid(email);
       const profile = { full_name: $("regFullName").value.trim() || email.split("@")[0], employee_id: $("regEmpId").value.trim() || email.split("@")[0], designation: $("regDesignation").value.trim() || "Inspection Officer", division: $("regDivision").value, department: "Inspection Department" };
       if (authMode === "signup") {
+        const rawUsername = $("regEmpId").value.trim();
+        if (!rawUsername || rawUsername.length < 3) {
+          $("authStatusMsg").textContent = "Please enter a Unique Username (minimum 3 characters).";
+          return showToast("Unique Username required (min 3 chars).");
+        }
+        const normUser = rawUsername.toLowerCase();
+        // Refresh cloud list to guarantee cross-device uniqueness
+        try { cloudAccountRequestsCache = await fetchCloudAccountRequests(); } catch {}
+        try { cloudUserRolesCache = await restSelectUserRoles(); } catch {}
+        const localTaken = Object.values(users).some(u => String(u.email || "").toLowerCase() !== email && String(u.profile?.employee_id || "").trim().toLowerCase() === normUser);
+        const cloudReqTaken = (cloudAccountRequestsCache || []).some(r => String(r.email || "").toLowerCase() !== email && String(r.short_id || "").trim().toLowerCase() === normUser);
+        const cloudRoleTaken = (cloudUserRolesCache || []).some(r => String(r.email || "").toLowerCase() !== email && String(r.username || "").trim().toLowerCase() === normUser);
+        if (localTaken || cloudReqTaken || cloudRoleTaken) {
+          $("authStatusMsg").textContent = `Username "${rawUsername}" is already taken! Please choose a different unique username.`;
+          return showToast("Username already taken!");
+        }
+        profile.employee_id = rawUsername;
         users[email] = { email, password, profile }; localStorage.setItem("sf_local_users", JSON.stringify(users));
         if (approvals[email]?.status === "rejected") { delete approvals[email]; saveApprovedUsersMap(approvals); }
         if (email === ADMIN_EMAIL) {
@@ -2410,7 +2433,20 @@
         </div>`;
 
       if (action === "html") {
-        const standalone = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Steadfast Inspection Report - ${todayStr}</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#0f172a;background:#fff}table{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:10.5px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}th{background:#e8f5ef;font-weight:700}.print-bar{display:flex;justify-content:flex-end;margin-bottom:14px}.print-bar button{background:#007a52;color:#fff;border:none;padding:8px 16px;border-radius:6px;font-weight:700;cursor:pointer}@page{size:A4 landscape;margin:10mm}@media print{.print-bar{display:none!important}body{padding:0}}</style></head><body><div class="print-bar"><button onclick="window.print()">Print / Save A4 PDF</button></div>${reportInnerHtml}</body></html>`;
+        const standalone = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Steadfast Inspection Report - ${todayStr}</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#0f172a;background:#fff}table{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:10.5px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}th{background:#e8f5ef;font-weight:700}.print-bar{display:flex;justify-content:flex-end;margin-bottom:14px}.print-bar button{background:#007a52;color:#fff;border:none;padding:8px 16px;border-radius:6px;font-weight:700;cursor:pointer}@page{size:A4 landscape;margin:10mm}@media print{.print-bar{display:none!important}body{padding:0}}</style></head><body><div class="print-bar"><button onclick="window.print()">Print / Save A4 PDF</button></div>${reportInnerHtml}<script>
+    // === CROSS-DEVICE REAL-TIME ADMIN REQUEST POLLING (v6.5) ===
+    setInterval(() => {
+      if (currentUser && isAdminAccount(currentUser.email, currentUser.id)) {
+        fetchCloudAccountRequests().then(rows => {
+          if (Array.isArray(rows)) {
+            cloudAccountRequestsCache = rows;
+            renderPendingUsersTable();
+          }
+        }).catch(() => {});
+      }
+    }, 15000);
+</script>
+</body></html>`;
         const a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob([standalone], { type: "text/html;charset=utf-8;" }));
         a.download = `steadfast-inspection-${sectionKey}-${todayStr}.html`;
